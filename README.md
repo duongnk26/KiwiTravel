@@ -106,3 +106,11 @@ Bộ nhớ đệm chỉ chứa giao diện và tài nguyên tĩnh theo phiên b�
 ## Phase 5 · Diễn tập và phục hồi
 
 Xem [checklist diễn tập trên hai máy và cách quay lại bản ổn định](docs/dien-tap-p5.md). Bản sao cá nhân bao gồm tiến độ 79 trạm và hàng đợi. Tệp mở ở chế độ chỉ xem, không thay sổ hiện tại. Phục hồi hàng đợi cần phiên hợp lệ và xác nhận riêng.
+
+## P6 · Ảnh kỷ niệm
+
+- Với chuyến hai máy, mở trạm đã đóng ấn hoặc đã hoàn tất lượt của mình, chọn **Xem và ghim ảnh**. Mỗi người ghim một ảnh mỗi trạm. Người còn lượt cứu chưa xem được ảnh. Mở **Hồi ký → Ảnh kỷ niệm** để xem danh sách, bấm tên ảnh để tải. Chỉ người ghim được xóa. Chọn **Làm mới và gửi lại** để cập nhật album đang mở.
+- Chọn tệp trình duyệt đọc được tối đa 25 MB. Thiết bị vẽ lại ảnh thành JPEG, cạnh dài tối đa 1.280 px, tối đa 300.000 byte. Máy chủ kiểm tra và mã hóa lại, bỏ EXIF. Kho riêng giới hạn 3.000 ảnh đang ghim mỗi môi trường (tối đa 900 MB dữ liệu ảnh, chưa tính lịch sử hoặc tệp mồ côi). Theo dõi dung lượng và lưu lượng trên Neon. Giữ bản gốc riêng.
+- Khi mất mạng, IndexedDB soan-photos giữ ảnh chờ theo chuyến và người chơi. Mở lại đúng chuyến trên cùng trình duyệt khi có mạng. Nếu kết quả trạm chưa lên máy chủ, đợi đồng bộ lượt rồi gửi lại. Kiểm tra số ảnh chờ trong Hồi ký trước khi đổi máy. JSON P5 và bưu thiếp không chứa ảnh. Ảnh đã gửi cần mạng để xem, xóa. Xóa dữ liệu trình duyệt sẽ mất ảnh chờ.
+- Trước khi phát hành, chạy migrations/002.sql bằng npm run migrate trên nhánh đích. Cấp SELECT, INSERT, UPDATE bảng photos cho vai trò ứng dụng. Tạo bucket memories private trên nhánh Neon Singapore tương ứng. Cấu hình PHOTO_ENDPOINT, PHOTO_KEY, PHOTO_SECRET trên máy chủ từ endpoint S3, token_id và s3_secret_access_key của credential storage:read và storage:write. Tách khóa theo môi trường, không dùng tiền tố VITE_. Không sao chép kho chứa ảnh thật sang môi trường thử nghiệm.
+- npm run test:api với biến PHOTO_* của kho thử riêng sẽ kiểm tra thêm ảnh mẫu, quyền truy cập, EXIF, hạn mức, gửi lại, lưu khi mất mạng và xóa. Dùng DATABASE_URL_UNPOOLED thử nghiệm. Không dùng khóa production. Nếu giao dịch DB bị gián đoạn sau thao tác ghi kho, đối chiếu khóa trip/slot/id.jpg với bảng photos trước khi dọn tệp.

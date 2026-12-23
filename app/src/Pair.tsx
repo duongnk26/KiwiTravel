@@ -579,7 +579,7 @@ export function Pair() {
             }}
           >
             <Phone
-              key={t.tripId}
+              key={t.tripId + ":" + t.active}
               online
               send={send}
               manage={() => show("menu")}

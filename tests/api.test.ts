@@ -18,6 +18,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
   });
   await db.query("SET search_path TO " + schema);
   await db.query(await readFile("migrations/001.sql", "utf8"));
+  await db.query(await readFile("migrations/002.sql", "utf8"));
   url.searchParams.set("options", "-c search_path=" + schema);
   process.env.DATABASE_URL = url.href;
   const { default: handler } = await import("../server/handler.js");
@@ -115,6 +116,60 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
         b("actions", op("fail", id)),
       ]);
   }
+  await c("photos", { op: "list" }, 401);
+  if (process.env.PHOTO_ENDPOINT) {
+    const sharp = (await import("sharp")).default;
+    const jpeg = (
+      await sharp({
+        create: { width: 64, height: 64, channels: 3, background: "blue" },
+      })
+        .withExif({ IFD0: { Artist: "Private" } })
+        .jpeg()
+        .toBuffer()
+    ).toString("base64");
+    const id = crypto.randomUUID(),
+      pin = { op: "put", station: "mm-02", id, jpeg };
+    await a("photos", { ...pin, station: "mm-03" }, 409);
+    await a("photos", { ...pin, jpeg: "abcd" }, 400);
+    await db.query(
+      "insert into photos(trip,slot,station,id) select $1,'p1','quota-'||n,gen_random_uuid() from generate_series(1,3000) n",
+      [tripId],
+    );
+    await a("photos", pin, 507);
+    await db.query("delete from photos where station like 'quota-%'");
+    await a("photos", pin);
+    try {
+      const outsider = device();
+      await outsider("trips", profile);
+      const foreign = await outsider("session");
+      await db.query("update trips set status='active' where id=$1", [
+        foreign.tripId,
+      ]);
+      await outsider("photos", { op: "get", id }, 404);
+      await db.query("delete from trips where id=$1", [foreign.tripId]);
+      await db.query(
+        "update station_progress set state=jsonb_set(state,'{playerStatus,p2}',to_jsonb('pending'::text)) where station='mm-02' and trip=$1",
+        [tripId],
+      );
+      await b("photos", { op: "get", id }, 404);
+      await db.query(
+        "update station_progress set state=jsonb_set(state,'{playerStatus,p2}',to_jsonb('failed'::text)) where station='mm-02' and trip=$1",
+        [tripId],
+      );
+      await a("photos", pin);
+      assert.equal((await b("photos", { op: "list" })).length, 1);
+      await b("photos", { op: "delete", id }, 404);
+      const file = await b("photos", { op: "get", id });
+      assert.equal(
+        (await sharp(Buffer.from(file.jpeg, "base64")).metadata()).exif,
+        undefined,
+      );
+    } finally {
+      await a("photos", { op: "delete", id });
+    }
+    await b("photos", { op: "get", id }, 404);
+    await a("photos", pin, 409);
+  }
   const state = await b("session");
   assert.deepEqual(state.entries["mm-02"].playerStatus, {
     p1: "failed",
@@ -134,7 +189,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
   const expired = await a("invites", {});
   await db.query("update invites set expires=now()-interval '1 minute'");
   await device()("join", { ...expired, profile }, 403);
-  await device()("trips", profile);
+  if (!process.env.PHOTO_ENDPOINT) await device()("trips", profile);
   await device()("trips", profile, 429);
   await db.query("delete from rate_limits");
   console.log("API OK");
@@ -209,6 +264,30 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     timeout: 10000,
   });
   await expect(right.locator(".sync-chip")).toHaveCount(0, { timeout: 15000 });
+  if (process.env.PHOTO_ENDPOINT) {
+    await left.context().setOffline(true);
+    await left.locator("#btnTogglePhoto").click();
+    await left.locator("dialog input").setInputFiles("icons/icon-192.png");
+    await left.getByText(/Chờ gửi ·/).waitFor();
+    await left.getByRole("button", { name: "Đóng", exact: true }).click();
+    await left.reload();
+    await left.locator("[data-online=true] [data-jump-site=minh-mang]").click();
+    await left.locator(".bingo-cell").first().click();
+    await left.locator("#btnTogglePhoto").click();
+    await left.getByText(/Chờ gửi ·/).waitFor();
+    await left.context().setOffline(false);
+    await left.locator("dialog").getByText(/Xem ·/).click();
+    await left.locator("dialog img").waitFor();
+    await right.locator("#btnTogglePhoto").click();
+    await right.locator("dialog").getByText(/Xem ·/).click();
+    await right.locator("dialog img").waitFor();
+    await expect(right.getByText("Xóa ảnh")).toHaveCount(0);
+    left.once("dialog", (d) => d.accept());
+    await left.getByText("Xóa ảnh").click();
+    await left.getByText("Chưa có ảnh ghim.").waitFor();
+    await left.getByRole("button", { name: "Đóng", exact: true }).click();
+    console.log("Photo offline + sync + delete OK");
+  }
   await right.reload();
   await right.locator("[data-online=true] [data-jump-site=minh-mang]").click();
   await expect(right.locator(".bingo-cell").first()).toContainText("An");

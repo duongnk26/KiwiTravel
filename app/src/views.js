@@ -338,7 +338,7 @@ export function renderPages(state) {
     let done = 0;
     let p1 = 0;
     let p2 = 0;
-    let photoCount = 0;
+    const photoCount = state.photoCount ?? 0;
     let failedBoth = 0;
     let p1Failed = 0;
     let p2Failed = 0;
@@ -353,7 +353,7 @@ export function renderPages(state) {
       }
       if (!e.stampedBy && e.playerStatus.p1 === "failed") p1Failed++;
       if (!e.stampedBy && e.playerStatus.p2 === "failed") p2Failed++;
-      if (e.hasPhoto) photoCount++;
+
     });
     const bingoMap = snapshotAllBingoCounts();
     const totalBingos = Object.values(bingoMap).reduce((a, b) => a + b, 0);
@@ -1213,6 +1213,7 @@ export function renderPages(state) {
 
     return `
           <div class="space-y-4 pb-2">
+            ${state.online?`<button id="btnAlbum" class="w-full p-2 rounded-[6px] text-sm font-bold" style="border:2px solid var(--vien);color:var(--lam);">Ảnh kỷ niệm · ${totals.photoCount} ảnh${state.waiting?" · "+state.waiting+" chờ gửi":""}</button>`:""}
             <div class="seal-frame-subtle p-4 text-center space-y-2.5">
               <div class="hue-kicker text-xs" style="color:var(--lam);">Hồi ký Cố đô · 4N3Đ</div>
               <h2 class="hue-serif text-xl font-semibold" style="color:var(--muc);">${esc(p1.name)} &amp; ${esc(p2.name)} ở Huế</h2>
@@ -1668,9 +1669,9 @@ export function renderPages(state) {
             <button type="button" id="btnTogglePhoto" class="w-full px-3 py-2 rounded-[6px] flex items-center justify-between gap-2 text-xs cursor-pointer" style="border:2px solid var(--vien);background:var(--the);color:${e.hasPhoto ? "var(--lam)" : "var(--muc)"};">
               <span class="flex items-center gap-2 font-semibold">
                 ${ICONS.camera}
-                <span>${e.hasPhoto ? "✓ Đã ghim ảnh vào Hồi ký" : "+ Ghim ảnh kỷ niệm"}</span>
+                <span>${state.online ? "Xem và ghim ảnh" : "+ Ghim ảnh kỷ niệm"}</span>
               </span>
-              <span class="text-xs font-bold" style="color:var(--lam);">${e.hasPhoto ? "Gỡ" : "Chọn"}</span>
+              <span class="text-xs font-bold" style="color:var(--lam);">${state.online ? "Mở" : "Chọn"}</span>
             </button>
           </section>
 

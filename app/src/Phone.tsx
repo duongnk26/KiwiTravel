@@ -1,3 +1,4 @@
+import { Photos, usePhotos } from "./Photos";
 import { savePostcard } from "./postcard";
 import {
   memo,
@@ -52,6 +53,8 @@ export function Phone({
   const [settings, settingsOpen] = useState(false);
   const { t, update } = useTrip();
   const { profiles, active, open, entries } = t;
+  const album = usePhotos(online && !readOnly);
+  const [photos, setPhotos] = useState(false);
   const [slot, edit] = useState(active);
   const [dropdown, drop] = useState(false);
   const [dictTab, tab] = useState("kientruc");
@@ -68,6 +71,8 @@ export function Phone({
     charId: profiles[p].char,
   });
   const pages = renderPages({
+    photoCount: album.pins.length,
+    waiting: album.pending.length,
     screen: t.screen,
     activeSiteId: t.site,
     activeSection: t.section,
@@ -121,7 +126,7 @@ export function Phone({
   }, [open, diploma, active]);
   useEffect(() => {
     function escape(e: KeyboardEvent) {
-      if (e.key !== "Escape") return;
+      if (photos || e.key !== "Escape") return;
       if (diploma) show("");
       else if (confirming) ask(false);
       else if (open) navigate({ open: null });
@@ -222,7 +227,16 @@ export function Phone({
         );
         return editNote(false);
       case "btnTogglePhoto":
-        return toast("Ghim ảnh sẽ có trong phiên bản sau.");
+      case "btnAlbum":
+        if (readOnly || !online)
+          return toast("Ảnh dành cho chuyến chơi hai máy.");
+        if (
+          open &&
+          !entry?.stampedBy &&
+          entry?.playerStatus[active] !== "failed"
+        )
+          return toast("Hoàn thành lượt trước khi mở ảnh.");
+        return setPhotos(true);
       case "btnSavePostcard":
         void savePostcard(
           t,
@@ -289,6 +303,9 @@ export function Phone({
       onClick={click}
       onInput={input}
     >
+      {photos && (
+        <Photos album={album} station={open} close={() => setPhotos(false)} />
+      )}
       <div
         className="header-men-lam relative z-10 shrink-0 flex items-center justify-between px-3.5 pt-2.5 pb-2"
         style={{ borderBottom: "2px solid var(--vien)" }}

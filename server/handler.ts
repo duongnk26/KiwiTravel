@@ -44,14 +44,14 @@ const ttl = Number(env.INVITE_TTL_MINUTES) || 10;
 const poll = Number(env.POLL_INTERVAL_MS) || 4000;
 const idle = Number(env.IDLE_POLL_INTERVAL_MS) || 30000;
 type Request = IncomingMessage & { body?: unknown };
-async function body(req: Request) {
+async function body(req: Request, limit = 8192) {
   if (!req.headers["content-type"]?.startsWith("application/json"))
     fail(415, "Cần JSON");
   if (req.body !== undefined) return req.body;
   let s = "";
   for await (const chunk of req) {
     s += chunk;
-    if (s.length > 8192) fail(413, "Dữ liệu quá dài");
+    if (s.length > limit) fail(413, "Dữ liệu quá dài");
   }
   try {
     return JSON.parse(s);
@@ -76,7 +76,7 @@ export default async function handler(req: Request, res: ServerResponse) {
         (secure ? "https://" : "http://") + req.headers.host
     )
       fail(403, "Sai nguồn yêu cầu");
-    const b = read ? {} : await body(req);
+    const b = read ? {} : await body(req, path === "photos" ? 410000 : 8192);
     const token = hash(
       req.headers.cookie
         ?.split(/; */)
@@ -232,7 +232,7 @@ export default async function handler(req: Request, res: ServerResponse) {
         return {};
       }
       const t = await one(
-        `SELECT t.*,s.slot FROM trips t JOIN sessions s ON s.trip=t.id WHERE s.token=$1 AND s.expires>now() AND (t.status!='waiting' OR t.created>now()-interval '24 hours') ${read ? "FOR SHARE OF t" : "FOR UPDATE OF t,s"}`,
+        `SELECT t.*,s.slot FROM trips t JOIN sessions s ON s.trip=t.id WHERE s.token=$1 AND s.expires>now() AND (t.status!='waiting' OR t.created>now()-interval '24 hours') ${path === "photos" ? "" : read ? "FOR SHARE OF t" : "FOR UPDATE OF t,s"}`,
         token,
       );
       if (!t) fail(401, "Phiên đã hết hạn. Hãy khôi phục bằng mã cá nhân.");
@@ -242,6 +242,11 @@ export default async function handler(req: Request, res: ServerResponse) {
         fail(409, "Phiên đã đổi. Hãy tải lại.");
       if (t.content !== data.meta.version)
         fail(409, "Cần cập nhật phiên bản nội dung.");
+      if (path === "photos") {
+        if (t.status !== "active") invalid();
+        const { photos } = await import("./photos.js");
+        return photos(client, id, p, b, fail);
+      }
       if (read) {
         if (
           path === "state" &&
