@@ -1,0 +1,122 @@
+[
+  {
+    "id": "dn-01",
+    "ten_tram": "Kỳ Đài",
+    "cum": "Đại Nội Huế",
+    "nhiem_vu_quan_sat": "Đứng trước Kỳ Đài, hãy đếm số tầng bệ chồng lên nhau đỡ cột cờ và đếm tổng số khẩu súng thần công đồng bày quanh khu vực cửa Thể Nhơn – Quảng Đức bên cạnh.",
+    "giai_ma_lich_su": "Kỳ Đài có 3 tầng bệ chóp cụt chồng lên nhau (khởi dựng năm 1807 thời Gia Long), còn chín khẩu súng đồng là Bảo vật quốc gia Cửu Vị Thần Công, chia thành 4 khẩu mang tên bốn mùa (Xuân, Hạ, Thu, Đông) và 5 khẩu mang tên Ngũ hành (Kim, Mộc, Thủy, Hỏa, Thổ). Bộ súng được đúc từ năm 1803 đến cuối năm 1804 bằng đồng thu từ binh khí Tây Sơn, được sắc phong 'Thần Oai vô địch thượng tướng quân' và chủ yếu dùng làm biểu trưng vương triều, bắn lệnh trong đại lễ. Năm 1917 dưới thời vua Khải Định, 9 khẩu súng được dời từ trước cửa Ngọ Môn ra khu vực Kỳ Đài (hai cửa Thể Nhơn – Quảng Đức) như hiện nay.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://www.vietnamplus.vn/cuu-vi-than-cong-tuyet-tac-nghe-thuat-duc-dong-cua-trieu-nguyen-post1080836.vnp",
+    "status": "verified"
+  },
+  {
+    "id": "dn-02",
+    "ten_tram": "Ngọ Môn",
+    "cum": "Đại Nội Huế",
+    "nhiem_vu_quan_sat": "Đứng trước Ngọ Môn, hãy đếm các lối đi xuyên qua nền đài và chỉ ra hai cửa ngoài cùng nằm ở hai cánh chữ U khác với ba cửa thẳng ở giữa.",
+    "giai_ma_lich_su": "Xây dựng năm 1833 dưới thời vua Minh Mạng trên nền đài chữ U, Ngọ Môn có 5 lối đi theo thức 'minh tam ám ngũ' (ba cửa thẳng, hai cửa quanh): cửa chính giữa chỉ dành cho nhà vua, hai cửa Tả/Hữu Giáp Môn hai bên dành cho quan văn võ, còn hai cửa Tả/Hữu Dịch Môn ở hai cánh chữ U dành cho binh lính, voi ngựa theo hầu. Cách phân lối này thể hiện thứ bậc lễ chế nghiêm ngặt của triều đình ngay tại cổng chính phía Nam của Hoàng thành.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Ngo-Mon-546198",
+    "status": "verified"
+  },
+  {
+    "id": "dn-04",
+    "ten_tram": "Cầu Trung Đạo & Sân Đại Triều",
+    "cum": "Đại Nội Huế",
+    "nhiem_vu_quan_sat": "Đứng trên sân Đại Triều Nghi, hãy tìm hai hàng trụ bia phẩm quan hai bên sân và cho biết hàng nào dành cho quan văn, hàng nào dành cho quan võ.",
+    "giai_ma_lich_su": "Hai hàng bia phẩm trật (Phẩm Sơn) đặt dọc hai bên sân Đại Triều Nghi theo nguyên tắc 'tả văn, hữu võ' (tính từ ngai vàng nhìn ra): bên trái là ban văn, bên phải là ban võ. Mỗi bia khắc bậc phẩm hàm để các quan tự đứng đúng thứ bậc khi dự lễ đại triều vào mùng 1 và ngày 15 âm lịch hằng tháng. Điều ít biết là đầu triều Gia Long từng xếp ngược lại, đến đời vua Minh Mạng mới chuẩn hóa đúng lệ 'tả văn, hữu võ' như hiện nay.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://visithue.vn/quy-dinh-ta-van-huu-vo-co-tu-khi-nao/?pid=MjI2MDJ8Y3NkbGRs0",
+    "status": "verified"
+  },
+  {
+    "id": "dn-05",
+    "ten_tram": "Điện Thái Hòa",
+    "cum": "Đại Nội Huế",
+    "nhiem_vu_quan_sat": "Đứng ở hiên hoặc bên trong Điện Thái Hòa, hãy nhìn lên mái để nhận ra hai mái nối liền nhau và tìm các cột gỗ lim sơn son thếp vàng vẽ rồng mây vừa được trùng tu.",
+    "giai_ma_lich_su": "Điện Thái Hòa được xây theo lối 'trùng thiềm điệp ốc' (hai nếp nhà nối liền mái chồng lên nhau), toàn bộ khung sườn bằng gỗ lim với 80 cột sơn vẽ rồng vờn mây thếp vàng tôn nghiêm ngai vua. Công trình vừa hoàn thành dự án bảo tồn, tu bổ tổng thể gần 3 năm và chính thức mở cửa đón khách trở lại vào ngày 23/11/2024 đúng dịp Ngày Di sản Văn hóa Việt Nam.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://baovanhoa.vn/mo-cua-don-khach-tham-quan-dien-thai-hoa-sau-3-nam-trung-tu-112720.html",
+    "status": "verified"
+  },
+  {
+    "id": "dn-07",
+    "ten_tram": "Tả – Hữu Vu",
+    "cum": "Đại Nội Huế",
+    "nhiem_vu_quan_sat": "Bước vào Tả Vu hoặc Hữu Vu, hãy ngước nhìn trần và tường để tìm các họa tiết vẽ màu theo phong cách phương Tây xen lẫn họa tiết cung đình như lưỡng long chầu nhật, tứ linh, tứ quý.",
+    "giai_ma_lich_su": "Tả Vu (bên trái, dành cho quan văn) và Hữu Vu (bên phải, dành cho quan võ) khởi dựng năm 1819 ở hai bên sân Điện Cần Chánh làm nơi các quan chỉnh y phục, chuẩn bị nghi lễ trước khi vào thiết triều. Trong đợt đại trùng tu năm 1923 thời vua Khải Định, hai tòa nhà được thay trần bê tông, lát gạch hoa và vẽ trang trí giao thoa Âu – Á nhưng vẫn giữ các đề tài cung đình truyền thống như lưỡng long chầu nhật, tứ linh và tứ quý.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://thanhnien.vn/phuc-hoi-trang-tri-noi-that-ta-vu-dai-noi-hue-185282447.htm",
+    "status": "verified"
+  },
+  {
+    "id": "dn-09",
+    "ten_tram": "Hiển Lâm Các",
+    "cum": "Đại Nội Huế",
+    "nhiem_vu_quan_sat": "Đứng trước Hiển Lâm Các, hãy đếm số tầng của ngôi lầu gỗ, so số gian từng tầng và nhìn quanh xem có công trình nào trong Hoàng thành cao hơn nó không.",
+    "giai_ma_lich_su": "Hiển Lâm Các (xây 1821–1822 thời Minh Mạng cùng với Thế Miếu) cao khoảng 17m, gồm 3 tầng thu nhỏ dần theo thứ tự tầng một 5 gian, tầng hai 3 gian và tầng ba 1 gian. Theo quy chế triều Nguyễn, không công trình nào trong Hoàng thành được xây cao vượt lầu này vì đây là đài tưởng niệm công tích các vua Nguyễn và các công thần khai quốc.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://visithue.vn/Hue%5D-Hien-Lam-Cac-%E2%80%93-dinh-cao-cua-nghe-thuat-kien-truc-Viet.html/?pid=MjAyOTN8Y3NkbGRs0",
+    "status": "verified"
+  },
+  {
+    "id": "dn-10",
+    "ten_tram": "Cửu Đỉnh",
+    "cum": "Đại Nội Huế",
+    "nhiem_vu_quan_sat": "Đứng trước sân Thế Miếu, hãy tìm chiếc đỉnh nằm chính giữa và nhích ra trước so với tám đỉnh còn lại rồi đếm các hình chạm nổi trên mặt một chiếc đỉnh.",
+    "giai_ma_lich_su": "Chiếc đỉnh lớn đặt chính giữa là Cao Đỉnh, ứng với miếu hiệu Thế Tổ (vua Gia Long); bộ Cửu Đỉnh do vua Minh Mạng cho đúc từ năm 1835 đến 1837. Toàn bộ 9 đỉnh mang tổng cộng 162 bản đúc nổi hình ảnh và chữ Hán về núi sông, tinh tú, sản vật, động thực vật Việt Nam thế kỷ XIX. Ngày 8/5/2024, hồ sơ 'Những bản đúc nổi trên chín đỉnh đồng ở Hoàng cung Huế' được ghi danh vào Danh mục Di sản Tư liệu khu vực châu Á – Thái Bình Dương của UNESCO (MOWCAP) và đón bằng công nhận tại Huế ngày 23/11/2024.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://vietnamtourism.gov.vn/post/56218; https://tuoitre.vn/hue-don-bang-cong-nhan-nhung-ban-duc-noi-tren-chin-dinh-dong-la-di-san-tu-lieu-khu-vuc-20241123140508518.htm",
+    "status": "verified"
+  },
+  {
+    "id": "dn-08",
+    "ten_tram": "Thế Miếu",
+    "cum": "Đại Nội Huế",
+    "nhiem_vu_quan_sat": "Đứng ở sân trước Thế Miếu, hãy đếm số gian chính ở mặt tiền và nhận ra tòa nhà gồm hai nếp mái nối liền nhau.",
+    "giai_ma_lich_su": "Thế Miếu (Thế Tổ Miếu, xây 1821–1822 thời vua Minh Mạng) là đại công trình gỗ kiểu 'trùng thiềm điệp ốc' có phần nhà chính gồm 9 gian và 2 chái kép, nối với nhà trước 11 gian 2 chái đơn. Bên trong, án thờ vua Gia Long đặt tại gian giữa, còn các vua kế vị sắp xếp hai bên theo nguyên tắc Nho giáo 'tả chiêu, hữu mục'.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/The-Mieu-The-To-Mieu-746295",
+    "status": "verified"
+  },
+  {
+    "id": "dn-11",
+    "ten_tram": "Cung Diên Thọ & Trường Sanh",
+    "cum": "Đại Nội Huế",
+    "nhiem_vu_quan_sat": "Đi qua Cung Diên Thọ sang Cung Trường Sanh, hãy tìm hệ trường lang có mái che nối các tòa nhà và hồ nước cùng hòn non bộ trong khuôn viên Trường Sanh.",
+    "giai_ma_lich_su": "Cung Diên Thọ (khởi dựng năm 1804 thời Gia Long với tên ban đầu là Trường Thọ) là nơi ở của các Hoàng thái hậu, có hệ trường lang có mái che nối các tòa nhà giúp đi lại thuận tiện dưới mưa nắng xứ Huế. Ngay phía sau là Cung Trường Sanh (khởi công năm 1821 thời Minh Mạng với tên Trường Ninh làm hoa viên cho vua đưa mẹ dạo chơi, được vua Khải Định đại trùng tu và đổi tên năm 1923), nổi bật với hồ nước và hòn non bộ tĩnh lặng.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Cung-Truong-Sanh-Cung-Truong-Sinh-177274",
+    "status": "verified"
+  },
+  {
+    "id": "dn-14",
+    "ten_tram": "Điện Kiến Trung",
+    "cum": "Đại Nội Huế",
+    "nhiem_vu_quan_sat": "Đứng trước mặt tiền Điện Kiến Trung, hãy tìm lớp trang trí khảm gốm sứ và các nét kiến trúc phương Tây pha trong công trình truyền thống Việt.",
+    "giai_ma_lich_su": "Điện Kiến Trung được vua Khải Định xây dựng giai đoạn 1921–1923 theo phong cách giao thoa độc đáo giữa kiến trúc Pháp, Phục hưng Ý và nghệ thuật khảm gốm sứ truyền thống Việt Nam. Công trình bị phá hủy hoàn toàn năm 1947 chỉ còn nền móng, sau đó được Trung tâm Bảo tồn Di tích Cố đô Huế khởi công phục hồi từ tháng 2/2019 (tổng mức đầu tư hơn 123 tỷ đồng) và hoàn thành, mở cửa đón khách trở lại đầu năm 2024.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://baochinhphu.vn/dau-tu-hon-123-ty-dong-phuc-hoi-di-tich-dien-kien-trung-102252080.htm",
+    "status": "verified"
+  },
+  {
+    "id": "dn-15",
+    "ten_tram": "Duyệt Thị Đường",
+    "cum": "Đại Nội Huế",
+    "nhiem_vu_quan_sat": "Đứng trước Duyệt Thị Đường, hãy quan sát tòa nhà gỗ và tìm sân khấu nơi hiện vẫn biểu diễn Nhã nhạc cung đình Huế cho du khách.",
+    "giai_ma_lich_su": "Duyệt Thị Đường được dựng năm 1826 dưới thời vua Minh Mạng (dời từ nhà hát cũ Thanh Phong Đường xây năm 1805) và được xem là nhà hát cung đình cổ nhất Việt Nam còn tồn tại. Trước đây nơi này dành cho vua, hoàng thân, quan đại thần và sứ thần thưởng thức tuồng và múa cung đình; hiện nay là sân khấu chính bảo tồn và biểu diễn Nhã nhạc cung đình Huế.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Duyet-Thi-Duong-532516",
+    "status": "verified"
+  },
+  {
+    "id": "dn-16",
+    "ten_tram": "Cửa Hiển Nhơn",
+    "cum": "Đại Nội Huế",
+    "nhiem_vu_quan_sat": "Đứng trước cửa Hiển Nhơn, hãy đối chiếu tấm biển tên cổng với hướng thành để xác định cổng nằm ở mặt thành phía nào của Hoàng thành Huế.",
+    "giai_ma_lich_su": "Cửa Hiển Nhơn nằm ở mặt Đông Hoàng thành, đối xứng với cửa Chương Đức ở mặt Tây theo lệ 'tả nam, hữu nữ' (tính từ trong cung nhìn ra): Hiển Nhơn dành cho quan lại và nam giới, còn Chương Đức dành cho phái nữ trong hoàng thất. Cả hai cổng đều có kiến trúc tam quan 2 tầng và được đại trùng tu, khảm sành sứ tinh xảo dưới thời vua Khải Định (1921–1923).",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://vov.vn/van-hoa/di-san/chiem-nguong-4-cong-vao-hoang-thanh-hue-post1114709.vov",
+    "status": "verified"
+  }
+]

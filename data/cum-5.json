@@ -1,0 +1,92 @@
+[
+  {
+    "id": "cu-01",
+    "ten_tram": "Bún bò Huế",
+    "cum": "Bản đồ Ẩm thực",
+    "nhiem_vu_quan_sat": "Quan sát tên gọi ghi trên bảng hiệu quán, ngửi hương nước dùng đầu tiên và nhìn đĩa rau ăn kèm để kiểm tra xem có mắm ruốc – sả cùng bắp chuối bào, rau răm hay hành tây xắt mỏng không.",
+    "giai_ma_lich_su": "Theo khảo cứu của Trần Đức Anh Sơn, người Huế chính gốc tại quê nhà thường chỉ gọi giản dị là \"bún bò\" hoặc \"bún bò – giò heo\" chứ ít khi thêm chữ \"Huế\", đồng thời lấy hương mắm ruốc và sả làm nền vị đặc trưng cho nước dùng. Tô bún truyền thống vốn tinh giản với thịt bắp, giò heo và phần rau gồm bắp chuối bào, rau răm, hành tây xắt mỏng chứ không nhiều loại rau sống, giá đỗ hay đồ ăn kèm cải biên như ở các địa phương khác. Chiếc nồi nhôm truyền thống dáng đáy tròn, cổ thắt, sâu lòng, miệng nhỏ mà ông ghi nhận cũng góp phần giữ nhiệt cho nước dùng đậm đà suốt buổi bán.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "Trần Đức Anh Sơn, sách 'Kiểu Huế' (2016) và bài nghiên cứu 'Ăn ngon thì đến Huế' (2019, lưu trữ học thuật ResearchGate); bài khảo cứu 'Bún bò xứ Huế' của Trần Đức Anh Sơn.",
+    "status": "verified"
+  },
+  {
+    "id": "cu-02",
+    "ten_tram": "Cà phê muối",
+    "cum": "Bản đồ Ẩm thực",
+    "nhiem_vu_quan_sat": "Thử nhấp riêng lớp kem mặn trên mặt ly trước khi khuấy rồi cảm nhận xem vị đắng của cà phê phin dịu đi hay nổi bật hơn.",
+    "giai_ma_lich_su": "Cà phê muối Huế là thức uống đương đại ra đời khoảng năm 2010 tại quán số 10 Nguyễn Lương Bằng (sau mở thêm cơ sở 142 Đặng Thái Thân), do vợ chồng anh Trần Nguyên Hữu Phong và chị Hồ Thị Thanh Hương sáng tạo. Một lượng muối nhỏ đánh cùng lớp kem sữa giúp tiết chế vị đắng gắt của cà phê phin, đồng thời nâng hậu vị ngọt béo đặc trưng.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://vnexpress.net/ca-phe-muoi-xu-hue-4149177.html",
+    "status": "verified"
+  },
+  {
+    "id": "cu-03",
+    "ten_tram": "Bánh bèo",
+    "cum": "Bản đồ Ẩm thực",
+    "nhiem_vu_quan_sat": "Quan sát chiếc chén sứ nhỏ đựng bánh bèo, lớp nhân phủ trên mặt bánh và dụng cụ dùng để lấy bánh xem gồm những gì.",
+    "giai_ma_lich_su": "Bánh bèo chén xứ Huế được đổ thật mỏng trong những chén sứ nhỏ vừa lòng bàn tay, phủ lớp tôm chấy đỏ cam, mỡ hành xanh và da heo chiên giòn rụm tạo tương phản mềm – giòn. Theo nếp ăn truyền thống, thực khách chan nước mắm ngọt nhẹ nấu từ nước luộc tôm và dùng thanh dao tre hoặc thìa tre nhỏ lóc bánh ăn chậm rãi từng chén.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://vnexpress.net/cac-mon-an-duong-pho-viet-trong-top-ngon-nhat-dong-nam-a-4853187.html",
+    "status": "verified"
+  },
+  {
+    "id": "cu-04",
+    "ten_tram": "Bánh nậm & Bánh lọc",
+    "cum": "Bản đồ Ẩm thực",
+    "nhiem_vu_quan_sat": "Mở song song một gói bánh nậm và một gói bánh lọc rồi so sánh màu sắc, độ trong và độ dai của hai lớp bột bọc nhân bên trong.",
+    "giai_ma_lich_su": "Bánh nậm được làm chủ yếu từ bột gạo mịn với nhân tôm thịt băm nên có màu trắng đục, mềm nhẹ và dễ tan, còn bánh bột lọc làm từ tinh bột sắn (bột năng) cho lớp vỏ trong suốt, dai dẻo để lộ con tôm rim bên trong. Nghề làm bánh bèo, nậm, lọc truyền thống tại Huế gắn liền với làng Đức Bưu (có lịch sử hơn 150 năm và đã được công nhận làng nghề truyền thống năm 2021).",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Lang-nghe-banh-beo-nam-loc-Duc-Buu-phuong-Huong-An-830679",
+    "status": "verified"
+  },
+  {
+    "id": "cu-05",
+    "ten_tram": "Cơm hến",
+    "cum": "Bản đồ Ẩm thực",
+    "nhiem_vu_quan_sat": "Quan sát sự kết hợp nhiệt độ giữa phần cơm với chén nước luộc hến đi kèm, đồng thời nhận diện các lớp nhân và rau gia vị trên tô cơm hến.",
+    "giai_ma_lich_su": "Cơm hến gắn liền với Cồn Hến trên sông Hương — nơi nổi tiếng có nguồn hến ngọt thịt và được xem như thế đất Tả Thanh Long đối ứng Cồn Dã Viên. Nét độc đáo nhất của món ăn bình dân này là phối cơm nguội tơi xốp với chén nước luộc hến nóng bốc khói, kết hợp hến xào, tóp mỡ, đậu phộng, khế chua, bắp chuối bào và mắm ruốc cay tạo đủ vị chua, cay, mặn, ngọt, bùi.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://vnexpress.net/hon-hue-tu-phan-com-nguoi-4054735.html",
+    "status": "verified"
+  },
+  {
+    "id": "cu-06",
+    "ten_tram": "Bánh khoái & Nem lụi",
+    "cum": "Bản đồ Ẩm thực",
+    "nhiem_vu_quan_sat": "Quan sát độ dày vàng giòn của vỏ bánh khoái cùng phần nem lụi nướng và thử nhận diện độ sánh nâu béo bùi của chén nước lèo chấm kèm.",
+    "giai_ma_lich_su": "Bánh khoái Huế có lớp vỏ đổ dày, nhỏ gọn và vàng giòn với nhân tôm, thịt, trứng cút, giá đỗ, thường được phục vụ cùng nem lụi nướng thơm lừng trên bếp than. Điểm làm nên bản sắc của cặp đặc sản này là chén nước lèo nâu sánh nấu công phu từ gan heo, thịt băm, đậu phộng, mè rang và tương đậu nành tạo vị béo bùi đậm đà.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://vnexpress.net/quan-banh-khoai-26-nam-o-hue-5132915.html; https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Banh-khoai-700711",
+    "status": "verified"
+  },
+  {
+    "id": "cu-07",
+    "ten_tram": "Chè bột lọc heo quay",
+    "cum": "Bản đồ Ẩm thực",
+    "nhiem_vu_quan_sat": "Thử một viên bột lọc bọc nhân thịt heo quay rồi nếm nước đường trong chén để tìm loại gia vị ấm giúp cân bằng vị béo.",
+    "giai_ma_lich_su": "Chè bột lọc heo quay gây ấn tượng với sự đối lập mặn – ngọt giữa viên nhân thịt ba chỉ quay rim ngũ vị và lớp vỏ bột năng dẻo trong, nấu trong nước đường phèn ngọt thanh cùng gừng tươi cắt lát giúp làm ấm và khử ngấy. [Giai thoại] Truyền thông và dân gian hay kể món chè này từng là thức quà 'tiến vua' trong cung đình triều Nguyễn nhưng chưa có sử liệu chính thống ghi chép rõ.",
+    "loai_thong_tin": "giai_thoai",
+    "nguon": "https://tuoitre.vn/dulichtphcm/che-bot-loc-heo-quay-dac-san-co-mot-khong-hai-o-xu-hue-10753664.htm",
+    "status": "verified"
+  },
+  {
+    "id": "cu-09",
+    "ten_tram": "Bánh canh Nam Phổ",
+    "cum": "Bản đồ Ẩm thực",
+    "nhiem_vu_quan_sat": "Nhìn màu đỏ cam và độ sánh của nước dùng trong chén bánh canh nóng rồi quan sát độ mềm mượt của sợi bánh.",
+    "giai_ma_lich_su": "Bánh canh Nam Phổ có nguồn gốc từ làng cổ Nam Phổ (phường Phú Thượng, Huế), nổi bật với nước dùng đặc sánh sắc đỏ cam tự nhiên từ tôm, cua và gạch cua vùng đầm phá. Sợi bánh (con bột) ngắn và mềm mượt được làm từ bột gạo pha bột lọc, thường thưởng thức nóng kèm nước mắm ruốc pha ớt xanh cay nồng.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://tuoitre.vn/nld/cuoc-thi-tu-hao-hang-viet-ve-xu-mong-mo-ghe-hang-banh-canh-nam-pho-196240821102510909.htm",
+    "status": "verified"
+  },
+  {
+    "id": "cu-12",
+    "ten_tram": "Trà cung đình & Mè xửng",
+    "cum": "Bản đồ Ẩm thực",
+    "nhiem_vu_quan_sat": "Thử ăn một miếng mè xửng rồi nhấp ngay một ngụm trà thảo mộc ấm để cảm nhận sự thay đổi của vị ngọt dẻo mạch nha và hương mè rang.",
+    "giai_ma_lich_su": "Mè xửng là đặc sản lâu đời của Huế làm từ mạch nha, đường, bột gạo, đậu phộng rang và lớp mè vàng phủ ngoài, được gìn giữ qua nhiều thế hệ với các cơ sở truyền thống nổi tiếng như Thiên Hương (khởi nguồn từ những năm 1940 ở phố cổ Gia Hội). Khi thưởng thức cùng một ngụm trà nóng, vị chát dịu giúp trung hòa độ ngọt dẻo của mạch nha và làm nổi bật hậu vị thơm bùi của đậu phộng, mè rang.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://khamphahue.com.vn/Du-lich/Ban-can-biet/Chi-tiet/tid/Me-xung-Hue.html/pid/16206/cid/313; https://sohuutritue.net.vn/dac-san-me-xung-gan-nua-the-ky-goi-tron-vi-ngot-thien-huong-d390014.html",
+    "status": "verified"
+  }
+]

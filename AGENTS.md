@@ -17,48 +17,48 @@ Tài liệu quy tắc dự án được Antigravity (App, IDE, CLI) tự động
   - Tổng cộng: **79 trạm/mục** (lưu chuẩn hóa ở `data/hue-stations.json`).
 - **Nhân vật:** 4 chân dung Nam/Nữ mang dấu ấn Huế (chọn ở màn Onboarding, gắn với ấn triện riêng).
 
-## 2. Ngôn ngữ thiết kế đã chốt ("Modern Imperial Huế Editorial × Goshuin Stamp Book")
+## 2. Ngôn ngữ thiết kế đã chốt ("Men lam Huế — Sổ Ấn Huế")
 
-Mọi thay đổi UI (prototype HTML hiện tại lẫn bản React/PWA sau này) phải tuân thủ nghiêm ngặt:
+Mọi thay đổi UI (prototype HTML hiện tại lẫn bản React/PWA sau này) tuân thủ hệ thống **men lam Huế** (khối đặc, viền dày, tương phản rõ, **không dùng nền kem hay vàng**):
 
 - **Typography (hỗ trợ đầy đủ dấu tiếng Việt):**
-  - Tiêu đề editorial: Google Fonts **`Spectral`** (`500, 600, 700`, `subset=vietnamese`, `line-height >= 1.28`).
-  - Nhãn UI, tab, nút bấm, nội dung: Google Fonts **`Be Vietnam Pro`** (`400, 500, 600`, `subset=vietnamese`; nhãn in hoa giãn chữ `0.04em–0.08em`).
-  - **Cấm** dùng font `monospace` cho chữ tiếng Việt có dấu chồng (`Ế, Ấ, Ổ, Ữ, Đ`).
-  - **Cấm** cỡ chữ dưới `12px`.
-- **Bảng màu Cố đô sáng hiện đại:**
-  - Nền giấy Dó sáng: `#F6F4EE` (kèm vân giấy SVG mảnh 3–4% opacity)
-  - Bề mặt thẻ / bottom sheet: `#FDFBF7`
-  - Mực chính (chàm than): `#16212B`
-  - Chữ phụ: `#5A646E`
-  - Đường kẻ mảnh (hairline): `#DDD7C8`
-  - Xanh Pháp lam Huế (UI chính & Người chơi 2): `#1B4965`
-  - Đỏ son ấn triện (CTA đóng ấn & Người chơi 1): `#A42423`
-  - Vàng đồng cổ (đường thắng Bingo & họa tiết hồi văn): `#B38B3F`
+  - Tiêu đề và tên di tích: Google Fonts **`Source Serif 4`** (`600, 700`, `subset=vietnamese`).
+  - Nhãn UI, tab, nút bấm, nội dung: Google Fonts **`Be Vietnam Pro`** (`400, 500, 600, 700`, `subset=vietnamese`).
+  - Bỏ nhãn in hoa giãn chữ, thay bằng chữ thường đậm.
+  - Cỡ chữ tối thiểu `12px`, `line-height: 1.4`; số thứ tự ô dùng `font-variant-numeric: tabular-nums`.
+- **Bảng màu CSS (`:root`):**
+  - `--nen: #F3F6F7` · `--the: #FFFFFF` · `--vien: #D5DEE3`
+  - `--muc: #14283A` · `--muc-phu: #52606D`
+  - `--lam: #2B5C94` · `--lam-nhat: #E3ECF6`
+  - `--do-son: #B8332B` · `--do-nhat: #F9E5E2`
+  - `--khoa: #E4E8EA` · `--khoa-chu: #8A949C`
 - **Hình khối & cấu trúc:**
-  - Góc sắc kiến trúc `0px–4px`, chia tách bằng kẻ ngang `1px` và họa tiết hồi văn góc mảnh.
-  - **Cấm** phong cách SaaS bo tròn (`rounded-lg`, `rounded-xl`, `rounded-2xl`, `rounded-3xl`, `rounded-full`).
-  - **Cấm** thẻ lồng thẻ (card-inside-card) rườm rà; form ghi chú kiểu gạch chân phẳng như viết vào sổ tay du hành.
-- **Ấn triện & đường thắng Bingo:**
-  - **Cấm** icon dấu chân thú hoặc avatar hoạt hình bên trong nút đóng ấn.
-  - Người chơi 1 (Minh): **ấn tròn đỏ son** `#A42423`, xoay nghiêng `-9deg` đè nhẹ góc ô.
-  - Người chơi 2 (An): **ấn vuông Pháp lam** `#1B4965`, xoay nghiêng `+7deg` đè nhẹ góc ô.
-  - Đường Bingo hoàn thành phải **nổi bật ngay lập tức**: nền vàng đồng nhẹ `#F5EBD6` + **đường nối SVG liên tục** (`vector-effect="non-scaling-stroke"`).
-- **Kỹ năng thiết kế local:** Nếu trên máy Mac của người dùng có cài thêm skill thiết kế cá nhân (ví dụ `kiwiapp`), hãy kiểm tra và vận dụng phần bố cục/tương tác phù hợp nhưng **không phá vỡ** bảng màu, typography tiếng Việt và tinh thần góc cạnh Cố đô nêu trên.
+  - Thẻ và ô bo góc `6px`, viền `2px solid var(--vien)`, **bỏ bóng đổ mờ**.
+  - Header dùng tranh minh họa tông `--lam/--muc` kèm họa tiết kỷ hà kiểu sứ lam độ đậm 8–10% (chỉ ở header).
+  - Tab bar dưới: tab đang chọn nền `--lam`, chữ trắng.
+- **Trạng thái ô Bingo & Ấn triện:**
+  - Chưa chơi: nền `--the`, viền `--vien`.
+  - Đã đóng dấu Minh (ấn tròn đỏ son `--do-son`, xoay `-9deg`): nền `--do-nhat`, viền `--do-son`.
+  - Đã đóng dấu An (ấn vuông lam `--lam`, xoay `+7deg`): nền `--lam-nhat`, viền `--lam`.
+  - Luôn hiện tên chủ ô (`Minh`/`An`), không thay bằng chữ `"Bingo"`.
+  - Ô kế tiếp: nền `--lam-nhat`, viền `3px solid var(--lam)`.
+  - Ô khóa: nền `--khoa`, chữ `--khoa-chu`, gạch chéo mờ (`repeating-linear-gradient`) và dấu X.
+  - Hàng Bingo: khung viền dày `3px solid var(--muc)` bao quanh cả hàng, dải tiêu đề `"BINGO · HÀNG 1"` khối đặc `--muc` chữ trắng; giữ nguyên nền ô, bỏ đường gạch ngang cắt qua chữ.
+  - Icon nhỏ góc ô tô đậm bằng `--muc-phu`.
 
 ## 3. Luồng Gameplay cốt lõi (2-Player Compare → Seal / Fail-Lock Bingo)
 
 Mỗi trạm đi qua đúng 3 bước chặt chẽ:
 
-1. **`01 / Nhiệm vụ quan sát`:**
+1. **`Quan sát tại chỗ`:**
    - Hỏi **1 chi tiết vật lý cụ thể** quan sát được ngay tại hiện trường (đếm gian, so màu ngói, nhận diện chi tiết kiến trúc/món ăn).
    - Ô ghi chú gạch chân mang tính tùy chọn (có thể giữ đáp án trong đầu) → bấm **`Mở đáp án để đối chiếu (<Tên>)`**.
    - **Chống lộ (Anti-spoiler):** Khi trạng thái của người đang cầm máy là `pending`, **tuyệt đối không render** `answerKey` hay `decode` trong DOM.
-2. **`02 / Đối chiếu đáp án & Xác nhận`:**
+2. **`Đối chiếu đáp án`:**
    - Mở khung **`Đáp án chuẩn tại hiện trường`** (các cặp `[Nhãn, Giá trị]` gạch đầu dòng). Chưa mở phần giải mã lịch sử ở bước `reviewing`.
    - Hai nút quyết định:
-     - **`Đúng rồi · Đóng ấn (<Tên>)`** → `stampedBy = cur`, `playerStatus[cur] = "passed"`, tính vào đường Bingo và mở khóa `03 / Giải mã lịch sử`.
-     - **`✕ Sai rồi · Hủy đóng ấn (Không hoàn thành)`** → **bắt buộc** hiện hộp xác nhận cảnh báo rõ (còn lượt cứu ô hay sẽ khóa đường Bingo) → bấm **`Xác nhận không hoàn thành`** để ghi nhận `playerStatus[cur] = "failed"` (không đóng ấn) và mở giải mã cho riêng người vừa thử.
+     - **`Đúng rồi · Đóng ấn (<Tên>)`** → `stampedBy = cur`, `playerStatus[cur] = "passed"`, tính vào đường Bingo và mở khóa `Giải mã câu chuyện`.
+     - **`✕ Chưa đúng · Không đóng ấn`** → **bắt buộc** hiện hộp xác nhận cảnh báo rõ (còn lượt cứu ô hay sẽ khóa đường Bingo) → bấm **`Xác nhận không hoàn thành`** để ghi nhận `playerStatus[cur] = "failed"` (không đóng ấn) và mở giải mã cho riêng người vừa thử.
 3. **Cơ chế cứu ô & khóa đường Bingo:**
    - **1 người `failed`, người kia đang `pending`:** Ô chuyển trạng thái `Chờ <Tên>` (còn 1 lượt cứu ô). Khi chuyển sang người thứ 2, đáp án & giải mã **tự khóa lại chống lộ** để người thứ 2 tự quan sát và cứu ô.
    - **Cả 2 cùng `failed` (`2/2`):** Ô bị khóa (`Không đạt`, nền gạch chéo + dấu `✕` xám than), **không tính hoàn thành**, và **mọi hàng/cột/đường chéo Bingo đi qua ô đó bị tính là đường bị khóa (không thể hoàn thành)**.

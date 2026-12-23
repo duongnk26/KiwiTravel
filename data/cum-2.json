@@ -1,0 +1,162 @@
+[
+  {
+    "id": "mm-01",
+    "ten_tram": "Đại Hồng Môn",
+    "cum": "Lăng Minh Mạng",
+    "nhiem_vu_quan_sat": "Đứng trước 3 lối cổng Đại Hồng Môn, kiểm tra xem lối nào đang đóng kín vĩnh viễn và bạn phải đi qua lối cổng nào để vào trong lăng.",
+    "giai_ma_lich_su": "Cửa chính giữa của Đại Hồng Môn (cao hơn 9m, rộng 12m) chỉ mở đúng một lần trong lịch sử để đưa linh cữu vua Minh Mạng vào an táng năm 1841, sau đó đóng kín vĩnh viễn theo nghi lễ cung đình. Mọi hoạt động tế lễ lẫn khách tham quan từ xưa đến nay đều phải ra vào qua hai cổng phụ hai bên là Tả Hồng Môn và Hữu Hồng Môn.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng (Hiếu Lăng); Đại Nam thực lục",
+    "status": "verified"
+  },
+  {
+    "id": "mm-02",
+    "ten_tram": "Sân Bái Đình",
+    "cum": "Lăng Minh Mạng",
+    "nhiem_vu_quan_sat": "Bước vào sân Bái Đình ngay sau Đại Hồng Môn, quan sát chất liệu gạch lát mặt sân và hai hàng tượng đá đứng chầu đối xứng hai bên.",
+    "giai_ma_lich_su": "Mặt sân Bái Đình (kích thước khoảng 45m × 45m) được lát gạch Bát Tràng chứ không phải đá thanh như một số ghi chép nhầm lẫn trước đây. Hai bên sân đặt đối xứng các hàng tượng quan văn, quan võ cùng voi và ngựa bằng đá đứng chầu nghiêm trang. Bố cục này mô phỏng một triều đình thu nhỏ luôn túc trực, hộ vệ nhà vua trong cõi vĩnh hằng.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng (Hiếu Lăng)",
+    "status": "verified"
+  },
+  {
+    "id": "mm-03",
+    "ten_tram": "Bi Đình Thánh Đức",
+    "cum": "Lăng Minh Mạng",
+    "nhiem_vu_quan_sat": "Tiến vào trong Bi Đình trên đồi Phụng Thần Sơn, quan sát tấm bia đá thanh 'Thánh Đức Thần Công', phần bệ đá đỡ phía dưới và các ô cửa vòm xung quanh nhà bia.",
+    "giai_ma_lich_su": "Bi Đình tọa lạc trên đỉnh đồi Phụng Thần Sơn ở cuối sân Bái Đình, thiết kế kiên cố với các ô cửa vòm thông thoáng để bảo vệ tấm bia đá thanh khắc bài 'Ngự chế Thánh Đức Thần Công bi ký' do vua Thiệu Trị soạn thảo ghi công đức vua cha Minh Mạng. Tấm bia lớn đặt trang trọng trên bệ đá chạm khắc tinh xảo, khép lại không gian sân chầu trước khi bước lên khu vực tẩm điện.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://vnexpress.net/lang-mo-vi-hoang-de-nhieu-con-nhat-su-viet-4444531.html",
+    "status": "verified"
+  },
+  {
+    "id": "mm-05",
+    "ten_tram": "Hiển Đức Môn & Điện Sùng Ân",
+    "cum": "Lăng Minh Mạng",
+    "nhiem_vu_quan_sat": "Bước qua cổng gỗ 3 lối Hiển Đức Môn để vào khu tẩm điện, quan sát nếp mái kép nối liền và không gian thờ tự bên trong Điện Sùng Ân.",
+    "giai_ma_lich_su": "Hiển Đức Môn dựng theo lối gỗ \"thượng lâu hạ môn\" 3 gian 3 lối đi, lợp ngói hoàng lưu ly vàng, mở lối dẫn vào trung tâm thờ cúng của Hiếu Lăng. Ngay sau cổng là Điện Sùng Ân xây kiểu \"trùng thiềm điệp ốc\" (tiền điện và chính điện nối liền trên một nền móng), nơi đặt bài vị thờ vua Minh Mạng và Tá Thiên Nhân Hoàng hậu (Hồ Thị Hoa). Không gian nội điện trang trí sơn son thếp vàng kết hợp ô hộc \"nhất thi nhất họa\", thể hiện chuẩn mực nghi lễ Nho giáo thời Nguyễn.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng; Đại Nam thực lục",
+    "status": "verified"
+  },
+  {
+    "id": "mm-06",
+    "ten_tram": "Hồ Trừng Minh & 3 cầu đá",
+    "cum": "Lăng Minh Mạng",
+    "nhiem_vu_quan_sat": "Bước ra khỏi cổng vòm gạch Hoằng Trạch Môn sau điện Sùng Ân, đếm xem có mấy cây cầu đá bắc song song qua hồ Trừng Minh hướng về phía Minh Lâu.",
+    "giai_ma_lich_su": "Có đúng 3 cây cầu đá song song bắc qua hồ Trừng Minh gồm Trung Đạo ở chính giữa, Tả Phù bên trái và Hữu Bật bên phải. Theo lễ chế triều Nguyễn, cầu Trung Đạo chỉ dành riêng cho nhà vua (và linh hồn nhà vua), còn hai cầu hai bên dành cho quan lại và đoàn tùy tùng. Cổng Hoằng Trạch Môn cùng mặt hồ phẳng lặng đánh dấu bước chuyển từ khu tẩm điện sang không gian tưởng niệm tĩnh tại.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng (Hiếu Lăng); Cổng thông tin Du lịch Huế (huetourism.gov.vn / hue.gov.vn)",
+    "status": "verified"
+  },
+  {
+    "id": "mm-07",
+    "ten_tram": "Minh Lâu",
+    "cum": "Lăng Minh Mạng",
+    "nhiem_vu_quan_sat": "Đứng trên bậc thềm hoặc tầng trên của lầu Minh Lâu, đếm tổng số tầng mái của tòa lầu vuông và phóng tầm mắt dọc theo trục thẳng phía trước lẫn phía sau.",
+    "giai_ma_lich_su": "Minh Lâu (\"lầu sáng\") là tòa phương đình 2 tầng 8 mái dựng trên đỉnh đồi Tam Tài Sơn (còn gọi Tam Đài Sơn), biểu trưng cho thuyết Thiên – Địa – Nhân giao hòa. Từ vị trí này có thể cảm nhận rõ toàn bộ trục Thần đạo dài khoảng 700m chạy thẳng từ Đại Hồng Môn tới tận Bửu Thành. Theo quan niệm cung đình, lầu là nơi biểu trưng cho chốn vua suy ngẫm và dừng chân của linh hồn trước khi về cõi vĩnh hằng.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng; Đại Nam nhất thống chí",
+    "status": "verified"
+  },
+  {
+    "id": "mm-08",
+    "ten_tram": "Hồ Tân Nguyệt",
+    "cum": "Lăng Minh Mạng",
+    "nhiem_vu_quan_sat": "Nhìn xuống mặt hồ ngay trước khu mộ từ cầu đá Thông Minh Chính Trực để nhận diện hình dáng uốn cong đặc biệt của bờ hồ.",
+    "giai_ma_lich_su": "Hồ Tân Nguyệt có dáng vầng trăng non (hình lưỡi liềm) ôm lấy vòng tường thành tròn Bửu Thành ở phía sau. Trong triết lý phong thủy và âm dương phương Đông, hồ mang hành Âm bao bọc lấy khu mộ tròn mang hành Dương, gửi gắm mong ước che chở và yên nghỉ vĩnh hằng. Cây cầu đá Thông Minh Chính Trực bắc thẳng qua mặt hồ là lối dẫn cuối cùng tiến lên ngọn đồi lăng mộ.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng; Đại Nam thực lục",
+    "status": "verified"
+  },
+  {
+    "id": "mm-09",
+    "ten_tram": "Bửu Thành Khải Trạch",
+    "cum": "Lăng Minh Mạng",
+    "nhiem_vu_quan_sat": "Quan sát bức tường thành hình tròn bao kín ngọn đồi thông Khải Trạch Sơn phía sau hồ Tân Nguyệt và vị trí cánh cửa đồng Bửu Thành Môn.",
+    "giai_ma_lich_su": "Bửu Thành là vòng tường gạch hình tròn bao kín đồi thông Khải Trạch Sơn ở cuối trục thần đạo, có cánh cửa đồng Bửu Thành Môn làm lối vào duy nhất phía sau cầu đá Thông Minh Chính Trực. Bên trong vòng thành là huyền cung an táng vua Minh Mạng (nhà vua băng hà ngày 28 tháng Chạp năm Canh Tý, tức 20/01/1841 dương lịch, và an táng tháng 7 năm Tân Sửu / 20/08/1841). Cánh cửa đồng thường ngày luôn khóa kín giữ sự tôn nghiêm tuyệt đối, khác với cửa giữa Đại Hồng Môn ngoài cùng chỉ mở một lần khi đưa tang.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://eticket.hueworldheritage.org.vn/diem-den/lang-minh-mang",
+    "status": "verified"
+  },
+  {
+    "id": "td-01",
+    "ten_tram": "Vụ Khiêm Môn",
+    "cum": "Lăng Tự Đức",
+    "nhiem_vu_quan_sat": "Khi bước qua cửa Vụ Khiêm Môn ở vòng tường La thành, để ý đường lát gạch Bát Tràng phía trong chạy uốn lượn men theo cảnh quan thay vì đi thẳng tuột.",
+    "giai_ma_lich_su": "Vụ Khiêm Môn là một trong ba cửa mở trên vòng La thành bao quanh Khiêm Lăng. Khác hẳn trục Thần đạo thẳng tắp và nghiêm cẩn ở lăng Minh Mạng, lối đi từ Vụ Khiêm Môn uốn mềm men theo hồ Lưu Khiêm và miếu Sơn Thần. Cách bố trí này phản chiếu tâm hồn thi sĩ ưa gần gũi thiên nhiên của vua Tự Đức, biến khu lăng thành một hoa viên rộng lớn.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Tự Đức (Khiêm Lăng)",
+    "status": "verified"
+  },
+  {
+    "id": "td-02",
+    "ten_tram": "Hồ Lưu Khiêm",
+    "cum": "Lăng Tự Đức",
+    "nhiem_vu_quan_sat": "Đứng bên bờ hồ Lưu Khiêm, quan sát hòn đảo nhỏ nằm giữa lòng hồ cùng các lối cầu kết nối đảo với bờ.",
+    "giai_ma_lich_su": "Hồ Lưu Khiêm vốn được đào rộng từ một con suối nhỏ để đóng vai trò \"minh đường\" tụ thủy theo phong thủy toàn khu lăng. Giữa hồ là đảo Tịnh Khiêm — nơi xưa vua Tự Đức cho trồng hoa quý và dựng hang nhỏ nuôi thú hiếm, nối với bờ bằng ba cây cầu Tuần Khiêm, Tiễn Khiêm và Do Khiêm. Không gian hồ nước, sen nở và đồi thông tạo nên vẻ trầm lắng, nên thơ đặc trưng của Khiêm Lăng.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Tự Đức (Khiêm Lăng)",
+    "status": "verified"
+  },
+  {
+    "id": "td-03",
+    "ten_tram": "Xung Khiêm Tạ",
+    "cum": "Lăng Tự Đức",
+    "nhiem_vu_quan_sat": "Quan sát kết cấu ngôi nhà thủy tạ Xung Khiêm Tạ ven bờ Bắc hồ Lưu Khiêm, chú ý phần sàn gỗ vươn hẳn ra trên mặt nước.",
+    "giai_ma_lich_su": "Xây dựng năm 1864 (khi công trình còn mang tên Vạn Niên Cơ), Xung Khiêm Tạ gồm phần chính doanh trên bờ và phần tiền doanh đặt trên hàng cột vươn ra mặt hồ Lưu Khiêm. Không gian thoáng mở đón gió hồ là nơi vua Tự Đức thường đọc sách, làm thơ, ngắm hoa và hóng mát khi còn tại vị. Cách đó không xa là Dũ Khiêm Tạ — bến thuyền riêng để nhà vua ngự thuyền dạo chơi trên mặt hồ.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Tự Đức; Cổng thông tin điện tử Thừa Thiên Huế (hue.gov.vn)",
+    "status": "verified"
+  },
+  {
+    "id": "td-04",
+    "ten_tram": "Khiêm Cung Môn",
+    "cum": "Lăng Tự Đức",
+    "nhiem_vu_quan_sat": "Đếm số dãy bậc đá thanh phía trước và số tầng mái của Khiêm Cung Môn, đồng thời nhìn chữ \"Khiêm\" nổi bật trên biển cổng.",
+    "giai_ma_lich_su": "Khiêm Cung Môn thiết kế kiểu vọng lâu 2 tầng mái uy nghi soi bóng xuống hồ Lưu Khiêm, phía trước có 3 dãy tam cấp bằng đá thanh dẫn vào khu tẩm điện. Gần 50 công trình lớn nhỏ khắp lăng đều mang chữ \"Khiêm\" (sau vụ binh biến Chày Vôi năm 1866, Vạn Niên Cơ đổi thành Khiêm Cung rồi Khiêm Lăng). Chữ này thể hiện tư tưởng tự xét mình và tinh thần khiêm nhường theo Kinh Dịch mà vua Tự Đức gửi gắm.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Tự Đức (Khiêm Lăng)",
+    "status": "verified"
+  },
+  {
+    "id": "td-05",
+    "ten_tram": "Điện Hòa Khiêm & Minh Khiêm Đường",
+    "cum": "Lăng Tự Đức",
+    "nhiem_vu_quan_sat": "Sau khi đi qua Khiêm Cung Môn vào Điện Hòa Khiêm, tìm ngay khu nhà hát cổ Minh Khiêm Đường nằm bên cạnh trong khu tẩm điện.",
+    "giai_ma_lich_su": "Điện Hòa Khiêm là chính điện trung tâm của khu tẩm điện: khi còn sống vua Tự Đức dùng làm nơi làm việc, còn sau khi vua băng hà được chuyển thành nơi thờ bài vị vua và hoàng hậu. Nằm kế cận là nhà hát Minh Khiêm Đường (xây khoảng năm 1865), nơi vua thưởng thức tuồng cổ và nhã nhạc cung đình. Minh Khiêm Đường được ghi nhận là một trong những nhà hát cổ nhất Việt Nam còn được bảo tồn đến nay.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Tự Đức (Khiêm Lăng)",
+    "status": "verified"
+  },
+  {
+    "id": "td-06",
+    "ten_tram": "Bái Đình Khiêm Lăng",
+    "cum": "Lăng Tự Đức",
+    "nhiem_vu_quan_sat": "Đứng cạnh hai hàng tượng quan văn võ bằng đá ở sân Bái Đình Khiêm Lăng và so sánh chiều cao tượng với vóc dáng một người trưởng thành.",
+    "giai_ma_lich_su": "[Giai thoại] Các tượng quan văn võ tại sân Bái Đình Lăng Tự Đức có kích thước nhỏ thấp hơn rõ rệt so với tượng đá ở các lăng Gia Long hay Minh Mạng. Tương truyền vì vua Tự Đức vốn có thể chất gầy yếu, dáng người nhỏ nên thợ phải tạc tượng quan thấp nhỏ hơn để giữ lễ chế và tương xứng với vị chủ lăng.",
+    "loai_thong_tin": "giai_thoai",
+    "nguon": "https://eticket.hueworldheritage.org.vn/diem-den/lang-tu-duc",
+    "status": "verified"
+  },
+  {
+    "id": "td-07",
+    "ten_tram": "Bi Đình Khiêm Cung Ký",
+    "cum": "Lăng Tự Đức",
+    "nhiem_vu_quan_sat": "Bước vào Bi Đình nhìn cả mặt trước lẫn mặt sau tấm bia đá thanh khổng lồ và phần bệ đá chạm trổ phía dưới thay vì rùa đá.",
+    "giai_ma_lich_su": "Khác với thông lệ vua kế vị viết bia \"Thánh đức thần công\" cho vua cha, vua Tự Đức không có con nối dõi nên tự soạn bài \"Khiêm Cung Ký\" năm 1871 (khắc xong năm 1875) để giãi bày cuộc đời và cả khuyết điểm của mình. Tấm bia nặng khoảng 20–22 tấn, cao hơn 4m, đặt trên bệ đá thanh nguyên khối chạm hoa văn và khắc gần 4.935 chữ Hán kín hai mặt — dài nhất trong hệ thống văn bia vua Nguyễn. Bia đã được Thủ tướng Chính phủ công nhận là Bảo vật quốc gia năm 2015 (Quyết định số 2382/QĐ-TTg).",
+    "loai_thong_tin": "su_kien",
+    "nguon": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn); Quyết định số 2382/QĐ-TTg ngày 25/12/2015 công nhận Bảo vật quốc gia; hồ sơ Bia Khiêm Cung Ký",
+    "status": "verified"
+  },
+  {
+    "id": "td-09",
+    "ten_tram": "Tiểu Khiêm Trì & Bửu Thành",
+    "cum": "Lăng Tự Đức",
+    "nhiem_vu_quan_sat": "Quan sát hồ nhỏ hình bán nguyệt Tiểu Khiêm Trì nằm giữa Bi Đình và vòng tường Bửu Thành, rồi so sánh sự giản dị của khu mộ với cụm hồ điện rộng lớn.",
+    "giai_ma_lich_su": "Theo sử liệu chính thống (Đại Nam thực lục) và Trung tâm Bảo tồn Di tích Cố đô Huế, Tiểu Khiêm Trì có dáng bán nguyệt dùng trữ nước mưa và tạo minh đường phong thủy trước Bửu Thành — vòng tường bao quanh nơi an táng chính thức của vua Tự Đức. [Giai thoại] Dân gian truyền miệng rằng để chống đào trộm, thi hài vua được chôn bí mật ở nơi khác và 200 phu lính tham gia hạ huyệt bị sát hại để giữ kín tung tích. Đến nay, các tài liệu chính sử không có bất kỳ ghi chép nào xác thực truyền thuyết trên.",
+    "loai_thong_tin": "giai_thoai",
+    "nguon": "Đại Nam thực lục; Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – xác nhận Bửu Thành là nơi an táng chính thức, không ghi chép việc giết 200 phu lính hay mộ giả",
+    "status": "verified"
+  }
+]

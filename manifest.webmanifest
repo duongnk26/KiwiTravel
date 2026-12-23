@@ -1,0 +1,13 @@
+{
+  "name": "Sổ Ấn Kinh Kỳ",
+  "short_name": "Sổ Ấn",
+  "lang": "vi",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#2B5C94",
+  "background_color": "#F3F6F7",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
