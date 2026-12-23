@@ -1,0 +1,3278 @@
+{
+  "meta": {
+    "name": "Sổ Ấn Kinh Kỳ — Huế Travel Bingo",
+    "tripProfile": "4N3Đ · 2 người (lịch sử, kiến trúc, ẩm thực, nhịp sống)",
+    "version": "0.3.0",
+    "factCheckNote": "Dữ liệu hiện là bản nháp phục vụ dựng giao diện (factCheckStatus: needs_verification). Hãy dùng skill .agents/skills/hue-fact-check để đối chiếu nguồn sử liệu chính thống trước khi sử dụng thực địa.",
+    "counts": {
+      "totalItems": 79,
+      "historicalSites": 5,
+      "historicalItems": 49,
+      "extraCategories": 3,
+      "extraItems": 30,
+      "flaggedTodos": 4
+    }
+  },
+  "characters": [
+    {
+      "id": "nam-nguthan",
+      "gender": "nam",
+      "title": "Công Tử Áo Ngũ Thân",
+      "subtitle": "Khăn đóng · Ấn tròn đỏ son",
+      "svg": "<svg viewBox=\"0 0 64 64\" class=\"w-full h-full block\" role=\"img\" aria-label=\"Công Tử Áo Ngũ Thân Huế\"><rect width=\"64\" height=\"64\" fill=\"#ECEAE2\"/><path d=\"M12 64 C13 49 20 43 32 43 C44 43 51 49 52 64 Z\" fill=\"#1B4965\"/><path d=\"M27 43 L32 47 L37 43 L37 46 L32 50 L27 46 Z\" fill=\"#FDFBF7\"/><path d=\"M32 48 L43 52 L43 64\" fill=\"none\" stroke=\"#B38B3F\" stroke-width=\"1.4\"/><circle cx=\"38.5\" cy=\"51\" r=\"1.4\" fill=\"#D9B467\"/><path d=\"M44 57 L55 47 A14 14 0 0 1 58 56 Z\" fill=\"#FDFBF7\" stroke=\"#A42423\" stroke-width=\"1\"/><rect x=\"28.5\" y=\"38\" width=\"7\" height=\"7\" fill=\"#E6C19D\"/><ellipse cx=\"32\" cy=\"30\" rx=\"11\" ry=\"12.5\" fill=\"#F0D0B1\"/><path d=\"M19 24 C19 13 45 13 45 24 C42 20 22 20 19 24 Z\" fill=\"#16212B\"/><circle cx=\"27.8\" cy=\"30.5\" r=\"1.35\" fill=\"#16212B\"/><circle cx=\"36.2\" cy=\"30.5\" r=\"1.35\" fill=\"#16212B\"/><path d=\"M29.2 35.8 Q32 37.6 34.8 35.8\" stroke=\"#8A4B3C\" stroke-width=\"1.2\" fill=\"none\"/></svg>"
+    },
+    {
+      "id": "nam-nhosinh",
+      "gender": "nam",
+      "title": "Nho Sinh Triều Nguyễn",
+      "subtitle": "Mũ chữ nhân · Áo giao lĩnh",
+      "svg": "<svg viewBox=\"0 0 64 64\" class=\"w-full h-full block\" role=\"img\" aria-label=\"Nho Sinh Triều Nguyễn\"><rect width=\"64\" height=\"64\" fill=\"#EFECE4\"/><path d=\"M12 64 C13 49 20 43 32 43 C44 43 51 49 52 64 Z\" fill=\"#722322\"/><path d=\"M24 44 L36 60 L39 58 L28 43 Z\" fill=\"#FDFBF7\"/><path d=\"M40 44 L32 54 L29 51 L36 43 Z\" fill=\"#C9A25E\"/><rect x=\"44\" y=\"45\" width=\"7\" height=\"16\" transform=\"rotate(14 47 53)\" fill=\"#FDFBF7\" stroke=\"#B38B3F\" stroke-width=\"1.2\"/><rect x=\"28.5\" y=\"38\" width=\"7\" height=\"7\" fill=\"#E6C19D\"/><ellipse cx=\"32\" cy=\"30.5\" rx=\"10.8\" ry=\"12.2\" fill=\"#F0D0B1\"/><path d=\"M13 21 L22 20 L22 24 L13 23 ZM42 20 L51 21 L51 23 L42 24 Z\" fill=\"#16212B\"/><path d=\"M20 24 L21 15 Q32 10 43 15 L44 24 Q32 21 20 24 Z\" fill=\"#1B252E\"/><circle cx=\"32\" cy=\"18.5\" r=\"2\" fill=\"#B38B3F\"/><circle cx=\"27.8\" cy=\"31\" r=\"1.35\" fill=\"#16212B\"/><circle cx=\"36.2\" cy=\"31\" r=\"1.35\" fill=\"#16212B\"/><path d=\"M29.4 36.2 Q32 37.8 34.6 36.2\" stroke=\"#8A4B3C\" stroke-width=\"1.2\" fill=\"none\"/></svg>"
+    },
+    {
+      "id": "nu-nonbaitho",
+      "gender": "nu",
+      "title": "Thiếu Nữ Nón Bài Thơ",
+      "subtitle": "Áo dài tím · Ấn vuông Pháp lam",
+      "svg": "<svg viewBox=\"0 0 64 64\" class=\"w-full h-full block\" role=\"img\" aria-label=\"Thiếu Nữ Nón Bài Thơ Huế\"><rect width=\"64\" height=\"64\" fill=\"#EFECE5\"/><path d=\"M19 25 Q16 42 20 56 L44 56 Q48 42 45 25 Z\" fill=\"#232126\"/><path d=\"M14 64 C16 50 22 44 32 44 C42 44 48 50 50 64 Z\" fill=\"#5D4966\"/><path d=\"M28 43 L32 47 L36 43 L36 46 L32 50 L28 46 Z\" fill=\"#70597A\"/><path d=\"M44 59 Q47 50 52 49 Q51 56 44 59 Z\" fill=\"#C47482\"/><rect x=\"29\" y=\"39\" width=\"6\" height=\"6\" fill=\"#EBC8AA\"/><ellipse cx=\"32\" cy=\"32\" rx=\"10.2\" ry=\"11.2\" fill=\"#F5D7BC\"/><path d=\"M7 26 L32 9 L57 26 Q32 30 7 26 Z\" fill=\"#E3C78C\" stroke=\"#B38B3F\" stroke-width=\"1.1\"/><path d=\"M21 27 Q23 41 28 45M43 27 Q41 41 36 45\" stroke=\"#5D4966\" stroke-width=\"1\" fill=\"none\"/><circle cx=\"28\" cy=\"32.5\" r=\"1.25\" fill=\"#16212B\"/><circle cx=\"36\" cy=\"32.5\" r=\"1.25\" fill=\"#16212B\"/><path d=\"M29.6 37.2 Q32 38.8 34.4 37.2\" stroke=\"#9A4E52\" stroke-width=\"1.2\" fill=\"none\"/></svg>"
+    },
+    {
+      "id": "nu-nhatbinh",
+      "gender": "nu",
+      "title": "Công Nương Áo Nhật Bình",
+      "subtitle": "Khăn vành dây · Cổ áo ngũ sắc",
+      "svg": "<svg viewBox=\"0 0 64 64\" class=\"w-full h-full block\" role=\"img\" aria-label=\"Công Nương Áo Nhật Bình\"><rect width=\"64\" height=\"64\" fill=\"#EEEBE3\"/><path d=\"M10 64 C12 48 20 43 32 43 C44 43 52 48 54 64 Z\" fill=\"#1B4965\"/><path d=\"M23 44 L23 59 L41 59 L41 44\" fill=\"none\" stroke=\"#B38B3F\" stroke-width=\"3.4\"/><path d=\"M26 44 L26 56 L38 56 L38 44\" fill=\"#FDFBF7\"/><path d=\"M26 48 H38 M26 52 H38\" stroke=\"#A42423\" stroke-width=\"1\"/><ellipse cx=\"32\" cy=\"29\" rx=\"12\" ry=\"11\" fill=\"#1E2126\"/><rect x=\"29\" y=\"39\" width=\"6\" height=\"6\" fill=\"#EBC8AA\"/><ellipse cx=\"32\" cy=\"31\" rx=\"10.2\" ry=\"11.4\" fill=\"#F5D7BC\"/><path d=\"M15 24 Q32 10 49 24 Q32 18 15 24 Z\" fill=\"#C9A25E\" stroke=\"#8D6928\" stroke-width=\"0.9\"/><circle cx=\"32\" cy=\"17.5\" r=\"2\" fill=\"#A42423\"/><circle cx=\"28\" cy=\"31.8\" r=\"1.25\" fill=\"#16212B\"/><circle cx=\"36\" cy=\"31.8\" r=\"1.25\" fill=\"#16212B\"/><path d=\"M29.5 36.2 Q32 37.8 34.5 36.2\" stroke=\"#9A4E52\" stroke-width=\"1.2\" fill=\"none\"/></svg>"
+    }
+  ],
+  "historicalSites": [
+    {
+      "id": "dai-noi",
+      "name": "Đại Nội Huế",
+      "shortName": "Đại Nội",
+      "cols": 4,
+      "rows": 4,
+      "subtitle": "Kỳ Đài → Ngọ Môn → Cửa Hiển Nhơn",
+      "items": [
+        {
+          "id": "dn-01",
+          "order": 1,
+          "title": "Kỳ Đài",
+          "subtitle": "Cột cờ & Cửu Vị Thần Công",
+          "icon": "pillar",
+          "spot": "Đứng trước mặt tiền Kỳ Đài, đếm xem có tổng cộng bao nhiêu tầng bệ gạch đá đỡ cột cờ và hai bên cửa Thể Nhơn – Quảng Đức bày bao nhiêu khẩu súng thần công.",
+          "decode": "Kỳ Đài xây năm 1807 gồm 3 tầng chóp cụt chồng lên nhau (cao hơn 17m). Hai bên đặt 9 khẩu Cửu Vị Thần Công đúc thời Gia Long (1803–1804) chia thành 4 mùa và 5 hành. Điều thú vị là cả 9 khẩu pháo chưa từng khai hỏa trong chiến trận mà được phong tước 'Thần oai vô địch' để trấn giữ kinh đô.",
+          "answerKey": [
+            [
+              "Số tầng bệ Kỳ Đài",
+              "3 tầng chóp cụt chồng nhau (cao ~17,5m)"
+            ],
+            [
+              "Súng thần công",
+              "9 khẩu — 4 khẩu (Tứ thời) và 5 khẩu (Ngũ hành)"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Cửa vào",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p1",
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "passed",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "3 tầng bệ, 9 khẩu pháo chia 4 bên trái 5 bên phải",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "dn-02",
+          "order": 2,
+          "title": "Ngọ Môn",
+          "subtitle": "5 lối vòm & Lầu Ngũ Phụng",
+          "icon": "gate",
+          "spot": "Đếm 5 lối vòm phía dưới cổng Ngọ Môn, chú ý màu viền/khung của cửa chính giữa và hình dáng khác biệt của 2 cửa ngoài cùng.",
+          "decode": "Xây năm 1833 đời Minh Mạng, 5 lối đi phân tầng lễ nghi nghiêm ngặt: cửa giữa (Ngọ Môn) viền vàng chỉ mở khi vua qua; 2 cửa thẳng kế bên (Tả/Hữu Giáp môn) dành cho quan văn võ; còn 2 cửa vòm cong uốn theo cánh chữ U ngoài cùng (Tả/Hữu Dịch môn) là lối binh lính, voi ngựa hộ giá.",
+          "answerKey": [
+            [
+              "Cửa chính giữa",
+              "Viền khung vàng, dành riêng cho nhà vua"
+            ],
+            [
+              "2 cửa ngoài cùng",
+              "Vòm cong đặt trên cánh chữ U, cho binh lính – voi ngựa"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Cổng chính",
+          "quiz": {
+            "q": "Hai cửa vòm cong ngoài cùng của Ngọ Môn xưa dành cho ai?",
+            "options": [
+              "Quan văn võ",
+              "Binh lính, voi và ngựa",
+              "Hoàng hậu"
+            ],
+            "answerIdx": 1,
+            "explain": "5 cửa Ngọ Môn phân cấp nghiêm ngặt: giữa là vua, kế là quan văn võ, ngoài cùng là binh lính và voi ngựa."
+          },
+          "initial": {
+            "stampedBy": "p2",
+            "ratings": {},
+            "hasPhoto": true,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "passed"
+            },
+            "notes": {
+              "p1": "",
+              "p2": "Cửa giữa viền vàng, 2 cửa ngoài uốn cong"
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "dn-03",
+          "order": 3,
+          "title": "Trung Đạo",
+          "subtitle": "Cầu đá giữa hồ Thái Dịch",
+          "icon": "bridge",
+          "spot": "Đứng đầu cầu Trung Đạo, quan sát lan can đá và chiếc cổng tam quan bằng đồng/gạch đặt ở đầu cầu phía Điện Thái Hòa.",
+          "decode": "Cầu Trung Đạo chạy trên trục thần đạo nối thẳng Ngọ Môn tới Điện Thái Hòa. Ba nhịp vòm qua hồ Thái Dịch tạo khoảng dừng tĩnh lặng và tụ thủy phong thủy. Chiếc cổng đồng Đại Triều Nghi ở cuối cầu xưa được khảm vàng tinh xảo để nhắc quan lại chỉnh trang uy nghi trước sân chầu.",
+          "answerKey": [
+            [
+              "Trục & kết cấu cầu",
+              "Cầu đá thẳng trục nối Ngọ Môn – Điện Thái Hòa"
+            ],
+            [
+              "Cổng cuối cầu",
+              "Cổng Đại Triều Nghi làm bằng đồng – gạch, 3 lối"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Hồ Thái Dịch",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p1",
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "passed",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "Cầu thẳng trục 3 lối, nối thẳng tới cổng trước điện",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": "Kiểm chứng cấu tạo 2 cổng/trụ đồng pháp lam ở hai đầu cầu Trung Đạo theo hiện trạng trùng tu mới nhất."
+        },
+        {
+          "id": "dn-04",
+          "order": 4,
+          "title": "Sân Đại Triều",
+          "subtitle": "Bia đá Cửu Phẩm quan",
+          "icon": "stele",
+          "spot": "Đếm số hàng bia đá cắm trên sân gạch Bát Tràng trước Điện Thái Hòa và đọc thử một dòng khắc phẩm hàm ở mặt bia.",
+          "decode": "Hai bên sân có hai dãy bia Cửu Phẩm Sơn Đá (bên Đông là quan văn, bên Tây là quan võ) đánh số từ Chánh/Tòng Nhất đến Cửu phẩm. Khi đại triều, mỗi vị quan phải đứng đúng sau tấm bia hàm của mình — chỉ bằng vị trí đá trên sân đã thể hiện trọn bậc thang quyền lực triều Nguyễn.",
+          "answerKey": [
+            [
+              "Bố trí trên sân",
+              "2 dãy đối xứng: bên Đông quan văn, bên Tây quan võ"
+            ],
+            [
+              "Nội dung khắc bia",
+              "Ghi thứ bậc từ Chánh/Tòng Nhất đến Cửu phẩm"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Sân chầu",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p2",
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "passed"
+            },
+            "notes": {
+              "p1": "",
+              "p2": "Bia đá xếp thành 2 dãy đối xứng văn – võ"
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": "Kiểm chứng cách xếp 2 hàng bia phẩm quan (Chánh/Tòng Nhất đến Cửu phẩm) hai bên sân Đại Triều Nghi."
+        },
+        {
+          "id": "dn-05",
+          "order": 5,
+          "title": "Điện Thái Hòa",
+          "subtitle": "Ngai vàng & 80 cột lim",
+          "icon": "roof",
+          "spot": "Bước vào trong điện hoặc nhìn từ hiên, đếm xem tòa điện có mấy lớp mái chồng lên nhau và chú ý số lượng cột gỗ lim sơn son thếp vàng.",
+          "decode": "Hoàn thành năm 1805 đời Gia Long, Điện Thái Hòa theo lối 'trùng thiềm điệp ốc' (2 mái nối liền nhau) đỡ bởi 80 cột gỗ lim chạm rồng mây thếp vàng. Không gian mở rộng không vách ngăn giúp đón gió Nam từ sông Hương và khuếch đại oai nghiêm của ngai vàng giữa trục chính.",
+          "answerKey": [
+            [
+              "Kiểu mái đặc trưng",
+              "2 mái nối liền nhau ('trùng thiềm điệp ốc')"
+            ],
+            [
+              "Hệ cột chịu lực",
+              "80 cột gỗ lim sơn son thếp vàng chạm rồng mây"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Trung tâm",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p1",
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "passed",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "2 tầng mái liền nhau, hàng cột lim vẽ rồng",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "dn-06",
+          "order": 6,
+          "title": "Nhất Thi Họa",
+          "subtitle": "Thơ tranh trên cổ diềm",
+          "icon": "poem",
+          "spot": "Ngước lên dải ván gỗ (cổ diềm) dưới mái hiên Điện Thái Hòa: đếm thử xem một ô khắc thơ chữ Hán nằm cạnh những ô hình gì.",
+          "decode": "Cổ diềm được chia thành hàng trăm ô hộc xen kẽ đều đặn: cứ 1 ô thơ chữ Hán ('nhất thi') lại cạnh 1 ô tranh phong cảnh hoặc bát bửu ('nhất họa'). Phát triển rực rỡ thời Minh Mạng – Thiệu Trị, lối trang trí này biến cả cung điện thành một tập thơ gỗ khổng lồ ca ngợi non sông Đại Nam.",
+          "answerKey": [
+            [
+              "Quy luật sắp xếp",
+              "Xen kẽ 1 ô thơ chữ Hán cạnh 1 ô tranh vẽ"
+            ],
+            [
+              "Chủ đề ô tranh",
+              "Phong cảnh thiên nhiên hoặc hoa văn Bát Bửu"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Cổ diềm",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p2",
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "passed"
+            },
+            "notes": {
+              "p1": "",
+              "p2": "Cứ 1 ô thơ lại đặt cạnh 1 ô tranh gỗ"
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "dn-07",
+          "order": 7,
+          "title": "Tả Hữu Vu",
+          "subtitle": "Nhà chuẩn bị lễ triều của quan văn võ",
+          "icon": "temple",
+          "spot": "Bước qua sân sau Điện Thái Hòa, quan sát hai dãy nhà song song hai bên (Tả Vu và Hữu Vu) và so sánh màu ngói trên mái với Điện Thái Hòa.",
+          "decode": "Tả Vu (bên trái, phía Đông) dành cho quan văn; Hữu Vu (bên phải, phía Tây) dành cho quan võ chỉnh trang mũ áo, soạn sớ tấu và dự yến sau đại triều. Cả hai chỉ được lợp ngói Thanh Lưu Ly xanh thay vì ngói vàng Hoàng Lưu Ly — khẳng định cấp bậc dưới chính điện nơi vua ngự.",
+          "answerKey": [
+            [
+              "Phân vai hai dãy",
+              "Tả Vu (Đông): quan văn · Hữu Vu (Tây): quan võ"
+            ],
+            [
+              "Màu ngói so với chính điện",
+              "Ngói xanh Thanh Lưu Ly (thấp bậc hơn ngói vàng)"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Sân sau",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "dn-08",
+          "order": 8,
+          "title": "Thế Miếu",
+          "subtitle": "Nơi thờ các vua triều Nguyễn",
+          "icon": "temple",
+          "spot": "Đứng ở sân trước Thế Miếu, hãy đếm số gian chính ở mặt tiền và để ý xem trên mái điện có màu ngói gì khác với Điện Thái Hòa không. Mô tả nhanh chi tiết bạn thấy.",
+          "decode": "Thế Tổ Miếu (xây năm 1821–1822 thời Minh Mạng) gồm đúng 9 gian chính và 2 chái — tuân thủ quy chế số lẻ thuộc Dương, trong đó số 9 (Cửu) tượng trưng ngôi chí tôn để đặt 10 án thờ các vua Nguyễn theo thế thứ 'tả chiêu hữu mục' (án Gia Long ở gian giữa). Mái điện lợp ngói Hoàng Lưu Ly vàng giống Điện Thái Hòa để khẳng định cấp bậc tối cao của miếu thờ hoàng tộc, trong khi các dãy phụ Tả/Hữu Tùng Tự quanh sân chỉ được lợp ngói Thanh Lưu Ly xanh. Một chi tiết ít người biết: theo lệ triều Nguyễn, phụ nữ hoàng tộc kể cả Hoàng hậu cũng không được bước vào hành lễ bên trong chính điện Thế Miếu.",
+          "answerKey": [
+            [
+              "Số gian mặt tiền",
+              "9 gian chính + 2 chái (số lẻ thuộc Dương)"
+            ],
+            [
+              "Màu ngói mái điện",
+              "Ngói Hoàng Lưu Ly (vàng) — giống Điện Thái Hòa; chỉ dãy phụ quanh sân lợp ngói xanh"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Khu miếu",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "dn-09",
+          "order": 9,
+          "title": "Hiển Lâm Các",
+          "subtitle": "Lầu 3 tầng cao nhất Hoàng thành",
+          "icon": "pagoda",
+          "spot": "Đứng ở khoảng sân giữa Thế Miếu và Hiển Lâm Các, đếm số tầng mái của ngôi lầu gỗ và chú ý xem có công trình nào quanh đó cao hơn nó không.",
+          "decode": "Hoàn thành năm 1822, Hiển Lâm Các cao 17m với 3 tầng mái ngói vàng — giữ vị trí cao nhất trong Đại Nội theo quy chế xưa nhằm ghi công các vua và công thần nhà Nguyễn. Không tòa nhà nào khác trong Hoàng thành được phép xây cao vượt lầu tưởng niệm này.",
+          "answerKey": [
+            [
+              "Số tầng mái",
+              "3 tầng mái ngói vàng, cao ~17m"
+            ],
+            [
+              "Độ cao quanh khu",
+              "Cao nhất trong Đại Nội theo quy chế triều Nguyễn"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Sân Thế Miếu",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "failed",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "dn-10",
+          "order": 10,
+          "title": "Cửu Đỉnh",
+          "subtitle": "9 đỉnh đồng khắc 153 hình tượng",
+          "icon": "urn",
+          "spot": "Đi quanh 9 chiếc đỉnh đồng trước sân Hiển Lâm Các: so sánh vị trí đỉnh cao nhất và tìm tối thiểu 2 hình chạm nổi sông biển hoặc cây trái Việt Nam.",
+          "decode": "Đúc thời Minh Mạng (1835–1837), Cửu Đỉnh đặt đỉnh Cao Đỉnh (ứng với vua Gia Long) ở chính giữa, nhô cao hơn và tiến ra trước 3m so với các đỉnh khác. Mỗi đỉnh chạm đúng 17 hình tượng đặc trưng Đại Nam (9 × 17 = 153 hình) — được xem là 'bách khoa toàn thư bằng đồng' và là Di sản Tư liệu thế giới UNESCO.",
+          "answerKey": [
+            [
+              "Đỉnh cao & nhô nhất",
+              "Cao Đỉnh (ứng vua Gia Long), đặt chính giữa"
+            ],
+            [
+              "Số hình chạm nổi",
+              "17 hình/đỉnh — tổng cộng 153 hình sông núi, sản vật"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Trước Thế Miếu",
+          "quiz": {
+            "q": "Mỗi chiếc đỉnh trong bộ Cửu Đỉnh khắc bao nhiêu hình tượng?",
+            "options": [
+              "12 hình",
+              "17 hình",
+              "24 hình"
+            ],
+            "answerIdx": 1,
+            "explain": "9 đỉnh × 17 hình = 153 hình tượng sông núi, sản vật Đại Nam."
+          },
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "dn-11",
+          "order": 11,
+          "title": "Diên Thọ",
+          "subtitle": "Cung ở của Hoàng Thái Hậu",
+          "icon": "wood",
+          "spot": "Khi bước vào Cung Diên Thọ, nhìn các dãy hành lang gỗ nối giữa những tòa nhà chính xem có điểm gì đặc biệt để đi lại trong ngày mưa Huế.",
+          "decode": "Hệ thống hành lang có mái che ('trường lang') nối kín mọi tòa nhà trong Cung Diên Thọ giúp Hoàng Thái Hậu (như Đức Từ Dụ) di chuyển quanh cung mà không bị nắng mưa miền Trung chạm tới. Đây là cụm kiến trúc cung đình lớn còn giữ được cấu trúc khá nguyên vẹn.",
+          "answerKey": [
+            [
+              "Điểm nối các tòa nhà",
+              "Hệ trường lang gỗ có mái che chạy kín quanh cung"
+            ],
+            [
+              "Công dụng thực tế",
+              "Giúp Hoàng Thái Hậu di chuyển không ướt mưa, tránh nắng"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Phía Tây",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "dn-12",
+          "order": 12,
+          "title": "Trường Sanh",
+          "subtitle": "Hoa viên Thái Hoàng Thái Hậu",
+          "icon": "lotus",
+          "spot": "Tìm con kênh nước chạy bao quanh khuôn viên Trường Sanh và để ý lối vào từ phía Diên Thọ sang có mấy cây cầu đá bắc qua.",
+          "decode": "Xây năm 1822, Cung Trường Sanh được bao trọn bởi một hào nước uốn quanh và non bộ mô phỏng thiên nhiên xứ Huế, giúp giảm nhiệt mùa hè tới 2–3°C. Đây là nơi nghỉ dưỡng tĩnh lặng dành riêng cho bậc mẫu hậu cao tuổi nhất triều đình.",
+          "answerKey": [
+            [
+              "Địa hình bao quanh",
+              "Hào nước/kênh uốn quanh kết hợp hòn non bộ"
+            ],
+            [
+              "Tác dụng vi khí hậu",
+              "Giảm nhiệt mùa hè ~2–3°C, tạo không gian dưỡng lão"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Tây Bắc",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "dn-13",
+          "order": 13,
+          "title": "Tử Cấm Thành",
+          "subtitle": "Dấu tích hành lang sơn đỏ",
+          "icon": "wall",
+          "spot": "Quan sát các mảng nền móng cũ xen kẽ với dãy hành lang sơn đỏ mới phục dựng: để ý chiều rộng lối đi và hướng chạy thẳng vào nội cung.",
+          "decode": "Tử Cấm Thành là khu vực sinh hoạt riêng tư của hoàng gia (vua, hậu phi, thái giám). Hệ hành lang dài sơn đỏ từng nối liền Điện Cần Chánh, Càn Thành, Khôn Thái — nơi vua làm việc hàng ngày và tránh cái nắng gay gắt đất thần kinh.",
+          "answerKey": [
+            [
+              "Hướng chạy hành lang",
+              "Chạy dọc bao quanh sân, nối thẳng vào khu nội cung"
+            ],
+            [
+              "Vai trò lịch sử",
+              "Nối Điện Cần Chánh – Càn Thành, che nắng mưa cho vua quan"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Nội cung",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "dn-14",
+          "order": 14,
+          "title": "Kiến Trung",
+          "subtitle": "Điện phục dựng giao thoa Á – Âu",
+          "icon": "roof",
+          "spot": "Đứng trước mặt tiền Điện Kiến Trung, tìm ít nhất 2 chi tiết mang phong cách châu Âu (vòm cửa, lan can) đặt cạnh 1 chi tiết truyền thống Việt Nam (rồng, ngói).",
+          "decode": "Hoàn thành năm 1923 đời Khải Định, là nơi ở của vua Bảo Đại – Nam Phương Hoàng hậu. Công trình trộn lẫn kiến trúc Ý (Phục Hưng), Pháp (Tân Cổ Điển) với mái rồng khảm gốm Việt. Sau khi bị phá hủy năm 1947, điện được phục dựng và mở cửa lại từ đầu năm 2024.",
+          "answerKey": [
+            [
+              "Nét châu Âu",
+              "Vòm cửa cuốn kiểu Ý/Pháp, lan can con tiện, phù điêu đắp nổi"
+            ],
+            [
+              "Nét Việt Nam",
+              "Mái ngói lưu ly, rồng chầu khảm sành sứ rực rỡ"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Cuối trục",
+          "quiz": {
+            "q": "Vị vua cuối cùng sống tại Điện Kiến Trung là ai?",
+            "options": [
+              "Minh Mạng",
+              "Tự Đức",
+              "Bảo Đại"
+            ],
+            "answerIdx": 2,
+            "explain": "Điện Kiến Trung là nơi ở và làm việc của vua Bảo Đại trước năm 1945."
+          },
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "dn-15",
+          "order": 15,
+          "title": "Duyệt Thị Đường",
+          "subtitle": "Nhà hát cổ nhất Việt Nam",
+          "icon": "music",
+          "spot": "Ngước nhìn trần sân khấu Duyệt Thị Đường và các hàng cột gỗ hai bên khán phòng: chú ý màu sắc trang trí và số tầng khán đài.",
+          "decode": "Xây năm 1826, Duyệt Thị Đường là nhà hát cổ nhất Việt Nam còn lại. Trần vòm xanh điểm mây sao để tạo cảm giác bầu trời đêm khi diễn tuồng cổ và Nhã nhạc; phần gác phía trên dành cho các phi tần ngồi sau mành tre theo dõi mà không lộ diện.",
+          "answerKey": [
+            [
+              "Màu sắc trần vòm",
+              "Nền xanh điểm mây sao tạo không gian bầu trời đêm"
+            ],
+            [
+              "Bố trí khán đài",
+              "2 tầng — gác trên cho phi tần ngồi sau mành tre"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Cánh Đông",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "dn-16",
+          "order": 16,
+          "title": "Cửa Hiển Nhơn",
+          "subtitle": "Cổng khảm sành sứ phía Đông",
+          "icon": "mosaic",
+          "spot": "Bước ra khỏi Hoàng thành, quay lại nhìn các mảng khảm sành sứ trên đỉnh cổng Tam Quan cửa Hiển Nhơn và đếm xem có mấy mái cong.",
+          "decode": "Cửa Hiển Nhơn là lối ra truyền thống bên Đông dành cho quan lại và nam giới (đối xứng với cửa Chương Đức bên Tây cho nữ giới). Cổng được vua Khải Định cho trùng tu bằng kỹ thuật khảm sành sứ màu xanh – vàng – đỏ rực rỡ đầu thế kỷ 20.",
+          "answerKey": [
+            [
+              "Cấu trúc mái",
+              "Cổng Tam Quan 3 tầng mái uốn cong khảm gốm"
+            ],
+            [
+              "Phân luồng xưa",
+              "Bên Đông cho quan/nam giới (đối xứng Chương Đức bên Tây)"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Lối ra Đông",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        }
+      ]
+    },
+    {
+      "id": "minh-mang",
+      "name": "Lăng Minh Mạng",
+      "shortName": "Minh Mạng",
+      "cols": 3,
+      "rows": 3,
+      "subtitle": "Trục Thần Đạo đối xứng tuyệt đối",
+      "items": [
+        {
+          "id": "mm-01",
+          "order": 1,
+          "title": "Đại Hồng Môn",
+          "subtitle": "Cổng mở đúng một lần duy nhất",
+          "icon": "gate",
+          "spot": "Đứng trước 3 lối cổng Đại Hồng Môn, kiểm tra xem lối nào đang khóa kín và khách tham quan phải đi qua lối nào.",
+          "decode": "Cửa chính giữa chỉ mở đúng 1 lần trong lịch sử khi đưa linh cữu vua Minh Mạng vào lăng năm 1841, sau đó đóng kín vĩnh viễn. Người đến viếng lẫn tế lễ đều phải đi hai cửa phụ Tả/Hữu Hồng Môn.",
+          "answerKey": [
+            [
+              "Cửa khóa kín",
+              "Cửa chính giữa (chỉ mở 1 lần năm 1841)"
+            ],
+            [
+              "Lối khách đi",
+              "2 cửa phụ Tả Hồng Môn và Hữu Hồng Môn"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Cổng chính",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p1",
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "passed",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "Cửa giữa đóng kín, đi qua cổng phụ bên phải",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "mm-02",
+          "order": 2,
+          "title": "Bái Đình",
+          "subtitle": "Tượng quan văn võ & voi ngựa",
+          "icon": "stele",
+          "spot": "Đếm xem mỗi bên sân chầu có bao nhiêu tượng quan văn võ, voi và ngựa đứng đối xứng qua lối gạch giữa.",
+          "decode": "Quy chuẩn lăng Nguyễn xếp tượng quan chầu theo thứ bậc văn (bên trái) – võ (bên phải) cùng voi ngựa hộ giá. Riêng sân Bái Đình ở Hiếu Lăng nổi tiếng rộng thoáng và lát đá thanh cổ điển.",
+          "answerKey": [
+            [
+              "Trật tự đối xứng",
+              "Quan văn – võ cùng voi, ngựa xếp đều 2 bên lối giữa"
+            ],
+            [
+              "Chất liệu mặt sân",
+              "Lát đá thanh vuông cổ điển, rộng thoáng"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Sân chầu",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p2",
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "passed"
+            },
+            "notes": {
+              "p1": "",
+              "p2": "Hai dãy tượng quan đối xứng đều tăm tắp"
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "mm-03",
+          "order": 3,
+          "title": "Bi Đình",
+          "subtitle": "Bia Thánh Đức Thần Công",
+          "icon": "poem",
+          "spot": "Nhìn vào trong nhà bia mái ngói: tìm tên vị vua đã viết bài văn bia và quan sát đế rùa/bệ đá đỡ tấm bia.",
+          "decode": "Tấm bia lớn do chính vua Thiệu Trị ngự chế để ca ngợi công nghiệp vua cha Minh Mạng — vị vua hoàn thiện hệ thống hành chính 30 tỉnh thành và đưa Đại Nam lên thời kỳ cực thịnh.",
+          "answerKey": [
+            [
+              "Tác giả văn bia",
+              "Vua Thiệu Trị (con trai vua Minh Mạng)"
+            ],
+            [
+              "Bệ đỡ & kiến trúc",
+              "Đặt trên bệ đá vững trong lầu Bi Đình vuông 4 cửa vòm"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Nhà bia",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p1",
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "passed",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "Bia đá dựng giữa lầu vuông 4 hướng mở",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "mm-04",
+          "order": 4,
+          "title": "Hiển Đức Môn",
+          "subtitle": "Cổng bước vào khu tẩm điện",
+          "icon": "gate",
+          "spot": "Quan sát sự thay đổi độ cao nền đất khi bước qua Hiển Đức Môn từ sân chầu vào khu điện thờ.",
+          "decode": "Mỗi lớp cổng ở Hiếu Lăng lại nâng nền cao thêm vài bậc nhằm tạo nhịp chuyển không gian từ trần thế uy nghiêm sang chốn tĩnh lặng linh thiêng.",
+          "answerKey": [
+            [
+              "Thay đổi cao độ",
+              "Nền khu tẩm điện nâng cao hơn hẳn sân Bái Đình"
+            ],
+            [
+              "Ý nghĩa thiết kế",
+              "Chuyển nhịp không gian từ trần thế sang chốn linh thiêng"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Cổng tẩm điện",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "mm-05",
+          "order": 5,
+          "title": "Điện Sùng Ân",
+          "subtitle": "Chính điện thờ vua & hoàng hậu",
+          "icon": "temple",
+          "spot": "Đếm số gian mặt tiền Điện Sùng Ân và nhìn màu sắc sơn son bên trong so với không gian rừng thông bên ngoài.",
+          "decode": "Điện Sùng Ân thờ bài vị vua Minh Mạng và Hoàng hậu Tá Thiên Nhân — đặt đúng tâm điểm trục Thần Đạo với tỷ lệ gỗ lim vuông vức, nghiêm cẩn đúng tính cách trọng Nho giáo của nhà vua.",
+          "answerKey": [
+            [
+              "Vị trí bố cục",
+              "Nằm đúng tâm điểm trục Thần Đạo"
+            ],
+            [
+              "Thẩm mỹ đối lập",
+              "Nội thất sơn son ấm nóng nổi bật giữa rừng thông trầm tĩnh"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Tẩm điện",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "mm-06",
+          "order": 6,
+          "title": "Hoằng Trạch",
+          "subtitle": "3 cầu đá qua hồ Trừng Minh",
+          "icon": "bridge",
+          "spot": "Bước ra sau điện tới cổng Hoằng Trạch: nhìn xem có mấy cây cầu đá bắc song song qua hồ Trừng Minh và cây cầu nào đặt ở giữa.",
+          "decode": "Ba cây cầu (Trung Đạo, Tả Phù, Hữu Bật) tượng trưng sự cân bằng Thiên – Địa – Nhân; cầu giữa chỉ dành riêng cho nghi thức rước bài vị vua trong ngày giỗ.",
+          "answerKey": [
+            [
+              "Số cầu đá",
+              "3 cầu song song: Trung Đạo (giữa), Tả Phù, Hữu Bật"
+            ],
+            [
+              "Quy tắc đi lại",
+              "Cầu giữa chỉ dùng khi rước bài vị vua ngày giỗ"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Hồ Trừng Minh",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "mm-07",
+          "order": 7,
+          "title": "Minh Lâu",
+          "subtitle": "Lầu sáng 8 mái đồi Tam Tài",
+          "icon": "pagoda",
+          "spot": "Leo lên tầng trên Minh Lâu, nhìn thẳng về hướng trước và hướng sau để kiểm chứng các cổng có nằm cùng một đường thẳng không.",
+          "decode": "Nằm trên đồi Tam Tài, Minh Lâu là vị trí duy nhất thu trọn toàn bộ trục Thần Đạo dài gần 700m — minh chứng đỉnh cao cho quy hoạch đối xứng nghiêm cẩn nhất trong các lăng Huế.",
+          "answerKey": [
+            [
+              "Kiểm chứng trục",
+              "Tất cả cổng, điện và hồ thẳng hàng tuyệt đối (~700m)"
+            ],
+            [
+              "Ý nghĩa đồi Tam Tài",
+              "Tượng trưng Thiên – Địa – Nhân giao hòa"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Đồi Tam Tài",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "mm-08",
+          "order": 8,
+          "title": "Cầu Thông Minh",
+          "subtitle": "Hồ Tân Nguyệt hình trăng khuyết",
+          "icon": "lotus",
+          "spot": "Nhìn hình dáng mặt hồ ngay trước tường thành cuối cùng xem giống hình gì khi nhìn từ trên bậc cầu đá.",
+          "decode": "Hồ Tân Nguyệt uốn cong như vầng trăng non ôm lấy Bửu Thành tròn đầy — gửi gắm triết lý âm dương viên mãn và nước bao bọc đất lành.",
+          "answerKey": [
+            [
+              "Hình dáng hồ",
+              "Uốn cong hình vầng trăng khuyết (Tân Nguyệt)"
+            ],
+            [
+              "Triết lý phong thủy",
+              "Ôm lấy Bửu Thành tròn — tượng trưng âm dương viên mãn"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Hồ cuối",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "mm-09",
+          "order": 9,
+          "title": "Bửu Thành",
+          "subtitle": "Đồi Khải Trạch khóa quanh năm",
+          "icon": "tree",
+          "spot": "Quan sát bức tường tròn bao quanh ngọn đồi thông phía sau và tìm vị trí cánh cửa đồng dẫn vào khu mộ.",
+          "decode": "Bửu Thành xây khép kín bao quanh huyền cung vua Minh Mạng. Cánh cửa đồng phía trước chỉ mở đúng một lần mỗi năm vào ngày giỗ vua (20/8 âm lịch) để làm lễ.",
+          "answerKey": [
+            [
+              "Hình khối tường thành",
+              "Tường tròn xây kín ôm trọn đồi thông Khải Trạch"
+            ],
+            [
+              "Lịch mở cửa đồng",
+              "Chỉ mở 1 lần/năm vào ngày giỗ vua (20/8 âm lịch)"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Huyền cung",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": "Kiểm chứng lại ngày giỗ vua Minh Mạng (28 tháng Chạp âm lịch / 20-01-1841 dương lịch; bản nháp đang ghi nhầm 20/8 âm lịch) và lệ mở cửa Bửu Thành."
+        }
+      ]
+    },
+    {
+      "id": "tu-duc",
+      "name": "Lăng Tự Đức",
+      "shortName": "Tự Đức",
+      "cols": 3,
+      "rows": 3,
+      "subtitle": "Hồ sen → tẩm điện → đồi thông",
+      "items": [
+        {
+          "id": "td-01",
+          "order": 1,
+          "title": "Vụ Khiêm",
+          "subtitle": "Cổng uốn cong giữa rừng thông",
+          "icon": "gate",
+          "spot": "Bước qua cổng Vụ Khiêm Môn, để ý ngay xem lối đi phía trong rẽ cong theo hướng nào thay vì đi thẳng tuột.",
+          "decode": "Khác trục thẳng Minh Mạng, Khiêm Lăng uốn mềm theo mặt hồ và đồi thông — phản chiếu tâm hồn thi sĩ chuộng thiên nhiên của vua Tự Đức.",
+          "answerKey": [
+            [
+              "Hướng lối đi",
+              "Uốn cong mềm mại ôm theo bờ hồ Lưu Khiêm"
+            ],
+            [
+              "Ý đồ bố cục",
+              "Phá bỏ trục thẳng cứng nhắc để giống hoa viên thơ mộng"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Cổng vào",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p2",
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "passed"
+            },
+            "notes": {
+              "p1": "",
+              "p2": "Qua cổng rẽ nhẹ ôm bờ hồ thay vì trục thẳng"
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "td-02",
+          "order": 2,
+          "title": "Lưu Khiêm",
+          "subtitle": "Hồ sen & đảo Tịnh Khiêm",
+          "icon": "lotus",
+          "spot": "Đứng bên bờ hồ Lưu Khiêm, tìm hòn đảo nhỏ ở giữa hồ và đếm số lối cầu nối sang đảo.",
+          "decode": "Đảo Tịnh Khiêm giữa hồ từng là nơi vua Tự Đức trồng hoa, nuôi thú quý và ngồi ngắm trăng để tạm quên gánh nặng triều chính giữa thời Pháp xâm lăng.",
+          "answerKey": [
+            [
+              "Đảo giữa hồ",
+              "Đảo Tịnh Khiêm (nơi nuôi thú quý, trồng hoa xưa)"
+            ],
+            [
+              "Bố trí lối sang",
+              "Nối với bờ bằng hệ cầu gỗ/đá uốn quanh mặt sen"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Hồ Lưu Khiêm",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p1",
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "passed",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "Hồ sen soi bóng thông, đảo nhỏ giữa hồ",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "td-03",
+          "order": 3,
+          "title": "Xung Khiêm Tạ",
+          "subtitle": "Nhà thủy tạ làm thơ",
+          "icon": "wood",
+          "spot": "Đứng trên sàn gỗ vươn ra mặt nước của Xung Khiêm Tạ, chú ý xem mái và lan can có mấy phía mở không vách.",
+          "decode": "Ba mặt mở hoàn toàn đón gió hồ giúp Xung Khiêm Tạ trở thành chốn đọc sách, làm thơ, câu cá lý tưởng khi vua còn tại vị (ông gọi nơi này là 'Vạn Niên Cơ').",
+          "answerKey": [
+            [
+              "Mặt mở không vách",
+              "3 mặt thoáng vươn hẳn ra mặt nước hồ"
+            ],
+            [
+              "Tên vua gọi xưa",
+              "Thuộc quần thể 'Vạn Niên Cơ' nơi vua nghỉ dưỡng"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Thủy tạ",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "failed",
+              "p2": "failed"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "td-04",
+          "order": 4,
+          "title": "Khiêm Cung Môn",
+          "subtitle": "Lầu cổng 2 tầng lên tẩm điện",
+          "icon": "roof",
+          "spot": "Đếm số bậc đá và tầng mái của Khiêm Cung Môn — chú ý chữ đầu tiên trên biển tên cổng.",
+          "decode": "Gần 50 hạng mục trong lăng đều mang chữ 'Khiêm' (khiêm nhường, tự xét mình trong Kinh Dịch) — nét nhận diện không trộn lẫn với bất kỳ lăng vua nào khác.",
+          "answerKey": [
+            [
+              "Cấu trúc lầu cổng",
+              "Kiểu vọng lâu 2 tầng mái rợp bóng cây cổ thụ"
+            ],
+            [
+              "Chữ lặp lại",
+              "Chữ 'Khiêm' — xuất hiện ở gần 50 công trình trong lăng"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Lối tẩm điện",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "td-05",
+          "order": 5,
+          "title": "Hòa Khiêm",
+          "subtitle": "Điện làm việc & nhà hát cổ",
+          "icon": "temple",
+          "spot": "Nhìn bên cạnh điện Hòa Khiêm tìm tòa nhà hát Minh Khiêm Đường và để ý kích thước sân khấu gỗ bên trong.",
+          "decode": "Khi còn sống, vua Tự Đức dùng khu này làm hành cung xử lý việc nước và nghe tuồng cổ, nhã nhạc tại Minh Khiêm Đường — một trong những nhà hát cổ hiếm hoi còn giữ lại.",
+          "answerKey": [
+            [
+              "Tên nhà hát cạnh bên",
+              "Minh Khiêm Đường (sân khấu gỗ cổ còn lưu giữ)"
+            ],
+            [
+              "Công năng kép",
+              "Vừa làm hành cung nghỉ ngơi, vừa là nơi tế tự sau này"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Hòa Khiêm",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "td-06",
+          "order": 6,
+          "title": "Bái Đình",
+          "subtitle": "Tượng quan đá thấp hơn vua",
+          "icon": "stele",
+          "spot": "Đứng ngang hàng với tượng quan văn võ ở Bái Đình, ước lượng chiều cao tượng so với vóc dáng một người trưởng thành.",
+          "decode": "Vì vua Tự Đức có vóc dáng khiêm tốn nên tượng quan chầu được tạc thấp hơn đầu vua theo đúng lễ chế — chi tiết thú vị ít du khách chú ý!",
+          "answerKey": [
+            [
+              "Tỉ lệ chiều cao",
+              "Thấp hơn hẳn tượng quan ở Lăng Khải Định (~1,3–1,5m)"
+            ],
+            [
+              "Lý do lịch sử",
+              "Phải tạc thấp hơn vóc dáng nhỏ nhắn của vua Tự Đức"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Sân chầu",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "td-07",
+          "order": 7,
+          "title": "Khiêm Cung Ký",
+          "subtitle": "Tấm bia lớn nhất Huế",
+          "icon": "poem",
+          "spot": "Bước vào Bi Đình nhìn mặt trước và mặt sau tấm bia đá hơn 20 tấn: chú ý xem chữ Hán được khắc dày tới tận đâu.",
+          "decode": "Vì không có con trai ruột nối dõi để viết bia, vua Tự Đức tự soạn bài 'Khiêm Cung Ký' dài 4.935 chữ kể lại cuộc đời, công lao và cả tự trách lỗi lầm — dài nhất Việt Nam thời đó.",
+          "answerKey": [
+            [
+              "Độ dày chữ khắc",
+              "Khắc kín cả 2 mặt bia (~4.935 chữ Hán)"
+            ],
+            [
+              "Người chấp bút",
+              "Chính vua Tự Đức tự viết vì không có con trai nối dõi"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Bi Đình",
+          "quiz": {
+            "q": "Ai là tác giả bài văn bia Khiêm Cung Ký dài 4.935 chữ?",
+            "options": [
+              "Minh Mạng",
+              "Chính vua Tự Đức",
+              "Khải Định"
+            ],
+            "answerIdx": 1,
+            "explain": "Tự Đức không có con nối dõi nên tự chấp bút viết bia."
+          },
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "td-08",
+          "order": 8,
+          "title": "Tiểu Khiêm Trì",
+          "subtitle": "Hồ bán nguyệt trữ nước mưa",
+          "icon": "river",
+          "spot": "Quan sát hình dáng chiếc hồ nhỏ ngay trước khu mộ trên đồi xem bờ hồ cong hay thẳng.",
+          "decode": "Tiểu Khiêm Trì hình bán nguyệt vừa tạo thế minh đường phong thủy trước mộ vua vừa làm bể gom nước mưa tự nhiên trên đồi.",
+          "answerKey": [
+            [
+              "Dáng bờ hồ",
+              "Cong hình bán nguyệt (nửa vầng trăng)"
+            ],
+            [
+              "Hai chức năng",
+              "Tạo minh đường phong thủy & trữ nước mưa trên đồi"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Trước mộ",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "td-09",
+          "order": 9,
+          "title": "Bửu Thành",
+          "subtitle": "Bí ẩn nơi yên nghỉ thật",
+          "icon": "tree",
+          "spot": "So sánh độ rộng lớn xa hoa của khu hồ – điện với kích thước khiêm tốn của ngôi mộ đá trắng bên trong tường thành.",
+          "decode": "Tương truyền để chống đào trộm, thi hài vua Tự Đức thực chất được chôn bí mật ở một vị trí khác (và 200 phu lính tham gia hạ huyệt đều bị giữ kín tung tích), đến nay vẫn chưa xác nhận chắc chắn.",
+          "answerKey": [
+            [
+              "Độ tương phản",
+              "Khu mộ nhỏ gọn, đơn sơ so với quần thể hồ điện rộng lớn"
+            ],
+            [
+              "Bí ẩn lịch sử",
+              "Tương truyền nơi chôn thật vẫn còn là ẩn số để tránh trộm mộ"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Bửu Thành",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": "Tách nhãn rõ phần truyền thuyết dân gian (Giai thoại) về nơi an táng vua Tự Đức khỏi phần sử liệu chính thống."
+        }
+      ]
+    },
+    {
+      "id": "khai-dinh",
+      "name": "Lăng Khải Định",
+      "shortName": "Khải Định",
+      "cols": 3,
+      "rows": 3,
+      "subtitle": "Leo 127 bậc thang → Thiên Định",
+      "items": [
+        {
+          "id": "kd-01",
+          "order": 1,
+          "title": "37 Bậc Đầu",
+          "subtitle": "Cổng Tam Quan bê tông Á – Âu",
+          "icon": "gate",
+          "spot": "Đếm thử chặng bậc đầu tiên kẹp giữa 2 lan can rồng và chạm mắt xem vật liệu bề mặt có khác gỗ lim ở các lăng trước không.",
+          "decode": "Xây suốt 11 năm (1920–1931), Ứng Lăng nhỏ nhất về diện tích nhưng tốn kém bậc nhất nhờ dùng bê tông cốt thép, sắt, gốm sứ nhập ngoại từ Pháp, Nhật, Trung Hoa.",
+          "answerKey": [
+            [
+              "Số bậc chặng đầu",
+              "Đúng 37 bậc dẫn lên tầng sân đầu tiên"
+            ],
+            [
+              "Vật liệu chính",
+              "Bê tông cốt thép & sắt nhập ngoại (thay gỗ lim xưa)"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Tầng 1",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p1",
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "passed",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "37 bậc bê tông xám rêu, rất dốc",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "kd-02",
+          "order": 2,
+          "title": "Trụ Biểu",
+          "subtitle": "Dáng tháp Ấn & cột Gothic",
+          "icon": "pillar",
+          "spot": "Ngước nhìn cặp trụ biểu cao vút ở tầng thứ nhất: nhận ra chóp tháp kiểu Ấn Độ và vòm nhọn kiểu nhà thờ châu Âu?",
+          "decode": "Sau chuyến sang Pháp dự Đấu xảo thuộc địa 1922, vua Khải Định đưa cả cảm hứng Ấn Độ giáo, Phật giáo, Roman và Gothic hòa vào bố cục lăng truyền thống Việt Nam.",
+          "answerKey": [
+            [
+              "Pha trộn Đông – Tây",
+              "Đỉnh chóp kiểu tháp Ấn Độ (Stupa), thân trụ cột Gothic"
+            ],
+            [
+              "Bối cảnh ra đời",
+              "Ảnh hưởng sau chuyến vua dự Đấu xảo tại Pháp năm 1922"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Trụ biểu",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p2",
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "passed"
+            },
+            "notes": {
+              "p1": "",
+              "p2": "Cột cao có vòm nhọn giống tháp Tây"
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "kd-03",
+          "order": 3,
+          "title": "Sân Chầu",
+          "subtitle": "Tượng quan tỉ lệ người thật",
+          "icon": "stele",
+          "spot": "Đứng cạnh một tượng quan văn võ ở sân Bái Đình, so sánh chiều cao và chi tiết râu tóc với tượng đá ở Lăng Minh Mạng / Tự Đức.",
+          "decode": "Tượng ở đây được tạc đúng tỉ lệ 1:1 với người thật, đường nét gương mặt, nếp áo và râu ria sống động chưa từng có ở các lăng trước.",
+          "answerKey": [
+            [
+              "Tỉ lệ tạc tượng",
+              "Gần đúng 1:1 với người thật"
+            ],
+            [
+              "Độ chi tiết",
+              "Râu, nếp áo và thần thái sinh động hơn hẳn các lăng trước"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Bái Đình",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p1",
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "passed",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "Tượng cao bằng người thật, nét mặt rõ",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "kd-04",
+          "order": 4,
+          "title": "Bi Đình",
+          "subtitle": "Lầu bát giác vòm bê tông",
+          "icon": "pagoda",
+          "spot": "Đi quanh nhà bia bát giác giữa sân chầu: đếm số mặt vòm cuốn và tìm hoa văn thánh giá/lá nho châu Âu xen lẫn rồng Việt.",
+          "decode": "Bi Đình đúc bê tông kết cấu vòm kiểu dinh thự Pháp; bia đá bên trong do vua Bảo Đại dựng ca ngợi công đức vua cha.",
+          "answerKey": [
+            [
+              "Cấu trúc nhà bia",
+              "Hình bát giác đúc bê tông, các ô vòm kiểu Pháp"
+            ],
+            [
+              "Người dựng bia",
+              "Vua Bảo Đại (con trai Khải Định)"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Bi Đình",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "kd-05",
+          "order": 5,
+          "title": "Bậc Rồng",
+          "subtitle": "Cặp rồng dài nhất Huế",
+          "icon": "dragon",
+          "spot": "Nhìn dọc tay vịn cầu thang dẫn lên Cung Thiên Định: để ý số đoạn uốn lượn của thân rồng nối từ dưới lên trên.",
+          "decode": "Tổng cộng 127 bậc thang đưa du khách leo thẳng lên đỉnh núi Châu Chữ; cặp rồng đắp dọc lan can tạo thế vươn lên đầy kịch tính.",
+          "answerKey": [
+            [
+              "Tổng bậc lên đỉnh",
+              "127 bậc thang từ cổng lên Cung Thiên Định"
+            ],
+            [
+              "Đặc điểm tay vịn",
+              "Cặp rồng uốn lượn dài nhất trong hệ thống lăng Huế"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "127 bậc",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "kd-06",
+          "order": 6,
+          "title": "Thiên Định",
+          "subtitle": "Mặt tiền xám tương phản",
+          "icon": "roof",
+          "spot": "Dừng 5 giây ngoài cửa nhìn sắc xám trầm của lớp vỏ bê tông trước khi bước hẳn qua bậc cửa vào gian chính.",
+          "decode": "Màu xám của bê tông phơi mưa nắng bên ngoài cố ý tạo độ tương phản thị giác choáng ngợp ngay khoảnh khắc du khách nhìn thấy nội thất rực sáng đá quý và sành sứ bên trong.",
+          "answerKey": [
+            [
+              "Hiệu ứng ngoài – trong",
+              "Vỏ bê tông xám trầm tương phản mạnh với ruột khảm rực rỡ"
+            ],
+            [
+              "Ý đồ thị giác",
+              "Tạo bất ngờ ngay khi du khách bước qua cửa chính"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Mặt tiền",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "kd-07",
+          "order": 7,
+          "title": "Khảm sành sứ",
+          "subtitle": "Mảnh chai Tây & bộ trà sứ",
+          "icon": "mosaic",
+          "spot": "Soi sát bức tường 15–20cm để phát hiện ít nhất 1 mảnh chai thủy tinh xanh, đĩa sứ châu Âu hay đồng hồ xưa khảm nổi.",
+          "decode": "Nghệ nhân Huế đập vỡ sành sứ, thủy tinh nhập ngoại theo sắc độ rồi ghép nổi thành bức tranh tùng – cúc – trúc – mai bền màu hơn 100 năm.",
+          "answerKey": [
+            [
+              "Vật liệu ghép nổi",
+              "Mảnh chai thủy tinh xanh, sứ châu Âu, bộ trà – đồng hồ cổ"
+            ],
+            [
+              "Đề tài chủ đạo",
+              "Tứ quý tùng – cúc – trúc – mai và tranh bát bửu"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Nội thất",
+          "quiz": {
+            "q": "Lăng Khải Định xây ròng rã trong bao lâu?",
+            "options": [
+              "5 năm",
+              "11 năm",
+              "20 năm"
+            ],
+            "answerIdx": 1,
+            "explain": "Khởi công năm 1920, hoàn thành năm 1931 dưới thời Bảo Đại (11 năm)."
+          },
+          "initial": {
+            "stampedBy": "p2",
+            "ratings": {},
+            "hasPhoto": true,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "passed"
+            },
+            "notes": {
+              "p1": "",
+              "p2": "Nhìn gần thấy cả mảnh chai bia cũ!"
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "kd-08",
+          "order": 8,
+          "title": "Cửu Long",
+          "subtitle": "Trần 9 rồng ẩn vân",
+          "icon": "dragon",
+          "spot": "Ngửa cổ nhìn thẳng lên trần nhà gian giữa: cố đếm đủ 9 con rồng ẩn hiện giữa các cuộn mây trắng xanh.",
+          "decode": "Bức tranh 'Cửu long ẩn vân' tương truyền do nghệ nhân Phan Văn Tánh vẽ ở thế nằm ngửa trên giàn giáo, dùng cả hai tay và hai chân phối màu trực tiếp lên trần bê tông.",
+          "answerKey": [
+            [
+              "Số rồng trên trần",
+              "Đúng 9 con rồng ẩn hiện trong mây trắng – xanh"
+            ],
+            [
+              "Giai thoại tác giả",
+              "Nghệ nhân Phan Văn Tánh vẽ nằm ngửa bằng cả tay và chân"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Trần điện",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "kd-09",
+          "order": 9,
+          "title": "Tượng đồng",
+          "subtitle": "Tượng đúc Pháp & bửu tán",
+          "icon": "seal",
+          "spot": "Nhìn lên bửu tán treo phía trên tượng đồng Khải Định: đoán xem vật liệu thật của tấm 'màn lụa' đó là gì.",
+          "decode": "Bức tượng đồng đúc tỉ lệ 1:1 tại Pháp rồi chở tàu thủy về Huế. Chiếc bửu tán phía trên nặng khoảng 1 tấn làm hoàn toàn bằng bê tông cốt thép nhưng nghệ nhân tạo nếp rủ mềm mại như lụa.",
+          "answerKey": [
+            [
+              "Vật liệu bửu tán",
+              "Bê tông cốt thép nặng ~1 tấn (nhìn mềm như vải lụa)"
+            ],
+            [
+              "Xuất xứ tượng vua",
+              "Đúc đồng tỉ lệ 1:1 tại Pháp rồi đưa về Huế"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Chánh tẩm",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        }
+      ]
+    },
+    {
+      "id": "thien-mu",
+      "name": "Chùa Thiên Mụ",
+      "shortName": "Thiên Mụ",
+      "cols": 2,
+      "rows": 3,
+      "subtitle": "Bến sông → tháp cổ → vườn thông",
+      "items": [
+        {
+          "id": "tm-01",
+          "order": 1,
+          "title": "Bến sông",
+          "subtitle": "4 trụ biểu nhìn sông Hương",
+          "icon": "river",
+          "spot": "Đứng dưới 4 trụ biểu trên đồi Hà Khê, quay mặt ra sông Hương để ý hướng khúc sông uốn quanh chân đồi.",
+          "decode": "Tương truyền năm 1601, chúa Tiên Nguyễn Hoàng nghe lời bà lão áo đỏ báo mộng dựng chùa tại vị trí tụ linh khí này bên dòng Hương.",
+          "answerKey": [
+            [
+              "Số trụ biểu",
+              "4 trụ gạch vôi cổ đứng quay thẳng ra bến sông Hương"
+            ],
+            [
+              "Dấu mốc dựng chùa",
+              "Năm 1601 bởi chúa Tiên Nguyễn Hoàng"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Hà Khê",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p2",
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "passed"
+            },
+            "notes": {
+              "p1": "",
+              "p2": "Sông uốn cong rộng ngay trước cổng đồi"
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "tm-02",
+          "order": 2,
+          "title": "Phước Duyên",
+          "subtitle": "Tháp bát giác 7 tầng",
+          "icon": "pagoda",
+          "spot": "Đếm số cạnh đáy và số tầng của tháp Phước Duyên, nhớ đối chiếu mốc 1601 (chùa) với 1844 (tháp).",
+          "decode": "Chùa ra đời năm 1601 nhưng tháp Phước Duyên 7 tầng cao 21m được vua Thiệu Trị cho dựng năm 1844 — mỗi tầng thờ một vị Phật, sớm trở thành biểu tượng của Huế.",
+          "answerKey": [
+            [
+              "Thông số tháp",
+              "Đáy bát giác (8 cạnh), 7 tầng, cao ~21m"
+            ],
+            [
+              "Mốc thời gian",
+              "Chùa lập 1601, còn tháp xây năm 1844 thời Thiệu Trị"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Tháp cổ",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p1",
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "passed",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "Đáy 8 cạnh, 7 tầng cao vút",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "tm-03",
+          "order": 3,
+          "title": "Hồng Chung",
+          "subtitle": "Chuông đồng 2 tấn (1710)",
+          "icon": "bell",
+          "spot": "Rẽ vào nhà bia cạnh tháp: tìm dòng năm đúc khắc trên thân quả Đại Hồng Chung và đếm các núm đánh chuông.",
+          "decode": "Đúc năm 1710 thời chúa Nguyễn Phúc Chu nặng hơn 2.000kg, tiếng chuông ngân xa ven sông đã đi vào ca dao Việt Nam.",
+          "answerKey": [
+            [
+              "Năm đúc chuông",
+              "Năm 1710 thời chúa Nguyễn Phúc Chu"
+            ],
+            [
+              "Trọng lượng",
+              "Hơn 2.000 kg (~2 tấn), khắc văn tự tinh xảo"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Nhà chuông",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "tm-04",
+          "order": 4,
+          "title": "Điện Đại Hùng",
+          "subtitle": "Kiến trúc gỗ & Hộ Pháp",
+          "icon": "temple",
+          "spot": "Qua cổng Tam Quan, đếm số pho tượng Hộ Pháp uy nghiêm đứng gác trước chính điện.",
+          "decode": "Điện gỗ lim truyền thống được trùng tu nhiều đợt nhưng vẫn giữ lối bài trí nghiêm cẩn và thanh tao đặc trưng chùa Huế.",
+          "answerKey": [
+            [
+              "Số tượng Hộ Pháp",
+              "2 pho lớn đứng gác hai bên cửa Tam Quan / chính điện"
+            ],
+            [
+              "Vật liệu điện chính",
+              "Gỗ lim truyền thống trùng tu nhiều đợt"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Chính điện",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "tm-05",
+          "order": 5,
+          "title": "Xe Austin",
+          "subtitle": "Di vật lịch sử năm 1963",
+          "icon": "car",
+          "spot": "Vòng ra sau điện Đại Hùng ghé nhà trưng bày chiếc xe xanh: chú ý biển số xe cũ và tấm ảnh tư liệu treo cạnh đó.",
+          "decode": "Chiếc Austin A95 Westminster này đã đưa Hòa thượng Thích Quảng Đức tới Sài Gòn năm 1963 — chứng tích xúc động gắn với lịch sử Phật giáo Việt Nam.",
+          "answerKey": [
+            [
+              "Dòng xe cổ",
+              "Austin A95 Westminster màu xanh xám"
+            ],
+            [
+              "Sự kiện lịch sử",
+              "Chở Hòa thượng Thích Quảng Đức tới Sài Gòn năm 1963"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Di vật",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "tm-06",
+          "order": 6,
+          "title": "Vườn thông",
+          "subtitle": "Tháp mộ phía sau chùa",
+          "icon": "tree",
+          "spot": "Đi tiếp ra sau cùng khu vườn thông: đếm số tầng của ngọn tháp mộ đặt giữa tán cây tĩnh mịch.",
+          "decode": "Hầu hết khách đoàn chỉ dừng ở tháp trước rồi quay ra; vườn thông hậu viện mới là nơi lưu giữ trọn vẹn nhịp chậm trầm lắng của chùa Huế.",
+          "answerKey": [
+            [
+              "Vị trí không gian",
+              "Vườn thông phía sau cùng điện Đại Hùng (rất yên vắng)"
+            ],
+            [
+              "Tháp mộ",
+              "Nơi đặt xá lợi cố Hòa thượng Thích Đôn Hậu"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Hậu viện",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        }
+      ]
+    }
+  ],
+  "extraCategories": {
+    "architecture": {
+      "id": "architecture",
+      "name": "Kiến trúc & Mỹ thuật",
+      "shortName": "Kiến trúc",
+      "cols": 3,
+      "rows": 4,
+      "subtitle": "Các quy luật cung đình gặp ở đâu đóng ấn ở đó",
+      "items": [
+        {
+          "id": "ar-01",
+          "order": 1,
+          "title": "Rồng 5 móng",
+          "subtitle": "Rồng hoàng đế vs rồng phủ",
+          "icon": "dragon",
+          "spot": "Đếm số móng chân của một con rồng ở Đại Nội và so với rồng trên mái chùa hoặc đền dân gian.",
+          "decode": "Rồng 5 móng độc quyền cho vua; quan lại, đền phủ bên ngoài chỉ được chạm rồng 4 móng.",
+          "answerKey": [
+            [
+              "Rồng Đại Nội (hoàng đế)",
+              "5 móng chân — độc quyền của Thiên tử"
+            ],
+            [
+              "Rồng đền phủ / chùa",
+              "4 móng chân (mãng/giao long)"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Quy chế",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p1",
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "passed",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "Thềm Điện Thái Hòa rõ 5 móng",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "ar-02",
+          "order": 2,
+          "title": "Ngói lưu ly",
+          "subtitle": "Hoàng & Thanh lưu ly",
+          "icon": "roof",
+          "spot": "So sánh màu ngói trên mái Điện Thái Hòa với hai dãy nhà Tả/Hữu Vu liền kề.",
+          "decode": "Hoàng lưu ly (vàng) dành cho điện trọng yếu của vua; Thanh lưu ly (xanh) cho công trình bậc dưới.",
+          "answerKey": [
+            [
+              "Ngói vàng (Hoàng lưu ly)",
+              "Lợp chính điện của vua & miếu thờ tối cao"
+            ],
+            [
+              "Ngói xanh (Thanh lưu ly)",
+              "Lợp dãy phụ, hành lang, Tả – Hữu Vu"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Ngói men",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p2",
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "passed"
+            },
+            "notes": {
+              "p1": "",
+              "p2": "Vàng chính điện, xanh hành lang phụ"
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "ar-03",
+          "order": 3,
+          "title": "Bình phong",
+          "subtitle": "Bình phong trấn yểm",
+          "icon": "wall",
+          "spot": "Tìm bức tường đứng chắn ngay sau cổng vào ở Đại Nội, lăng tẩm hoặc nhà vườn và xem cả 2 mặt có phù điêu không.",
+          "decode": "Chặn gió độc, uốn dòng sinh khí theo phong thủy đồng thời giữ sự kín đáo ý tứ kiểu Huế.",
+          "answerKey": [
+            [
+              "Vị trí đặt",
+              "Đứng chắn ngay trục sau cổng chính / trước sân nhà"
+            ],
+            [
+              "Trang trí 2 mặt",
+              "Thường đắp phù điêu cả 2 mặt (long mã, chữ Phúc/Thọ, non bộ)"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Phong thủy",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p1",
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "passed",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "Mặt trước đắp long mã, sau là chữ Hán",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "ar-04",
+          "order": 4,
+          "title": "Pháp lam",
+          "subtitle": "Nghệ thuật tráng men đồng",
+          "icon": "mosaic",
+          "spot": "Tìm một mảng hoa văn xanh – vàng – đỏ bóng loáng gắn trên đỉnh nóc điện hoặc cổng Đại Nội.",
+          "decode": "Kỹ thuật nung men thủy tinh trên cốt đồng giúp màu bền qua nắng mưa miền Trung, rực rỡ thời Minh Mạng.",
+          "answerKey": [
+            [
+              "Chất liệu gốc",
+              "Cốt đồng phủ men thủy tinh nung nhiều lửa"
+            ],
+            [
+              "Độ bền màu",
+              "Bóng mịn, ít phai dưới nắng mưa miền Trung"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Mỹ thuật",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "ar-05",
+          "order": 5,
+          "title": "Khảm sành",
+          "subtitle": "Kỹ nghệ khảm mảnh sứ",
+          "icon": "mosaic",
+          "spot": "Đứng sát một bức phù điêu ở cửa Hiển Nhơn hoặc Ứng Lăng, tìm mảnh đĩa/chai màu ghép thành cánh hoa.",
+          "decode": "Nghệ nhân Huế biến mảnh vỡ sành sứ thành tranh nổi 3D bền màu hơn 100 năm.",
+          "answerKey": [
+            [
+              "Nguyên liệu tạo hình",
+              "Mảnh bát đĩa, chai thủy tinh màu đập theo sắc độ"
+            ],
+            [
+              "Hiệu ứng bề mặt",
+              "Đắp nổi 3D bắt sáng, bền màu hơn trăm năm"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Mỹ thuật",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "ar-06",
+          "order": 6,
+          "title": "Nhất thi họa",
+          "subtitle": "Thơ tranh xen kẽ",
+          "icon": "poem",
+          "spot": "Tìm 1 cặp ô liền kề gồm chữ Hán và tranh phong cảnh trên cổ diềm gỗ.",
+          "decode": "Mỗi tòa điện gỗ vừa là nơi thiết triều vừa là bảo tàng thi ca triều Nguyễn.",
+          "answerKey": [
+            [
+              "Quy tắc xen kẽ",
+              "1 ô thơ chữ Hán đứng cạnh 1 ô tranh vẽ"
+            ],
+            [
+              "Nơi dễ gặp nhất",
+              "Cổ diềm mái Điện Thái Hòa và các cung điện lớn"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Cổ diềm",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "ar-07",
+          "order": 7,
+          "title": "Nhà rường",
+          "subtitle": "Khung gỗ không đinh sắt",
+          "icon": "wood",
+          "spot": "Ngửa nhìn chỗ giao giữa cột và kèo trong nhà vườn Kim Long xem có dùng đinh sắt không.",
+          "decode": "Hệ mộng gỗ ghép khít chịu bão gió tốt và dễ tháo rời lắp lại ở vị trí khác.",
+          "answerKey": [
+            [
+              "Dùng đinh sắt không?",
+              "Không — liên kết hoàn toàn bằng mộng gỗ chốt khít"
+            ],
+            [
+              "Ưu điểm kỹ thuật",
+              "Chịu gió bão tốt, có thể tháo lắp di chuyển nguyên căn"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Nhà vườn",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "ar-08",
+          "order": 8,
+          "title": "Chữ Thọ",
+          "subtitle": "Chữ Thọ & Bát Bửu",
+          "icon": "seal",
+          "spot": "Tìm chữ Thọ (壽) vẽ cách điệu tròn hoặc vuông trên ô cửa gỗ, gạch thông gió.",
+          "decode": "Người Huế thích gửi gắm lời chúc trường thọ, thanh cao qua các ký hiệu kiến trúc âm thầm.",
+          "answerKey": [
+            [
+              "Hình dáng chữ Thọ",
+              "Biến thể chữ Thọ tròn hoặc vuông cách điệu"
+            ],
+            [
+              "Đi kèm Bát Bửu",
+              "Quạt, bầu rượu, cuốn thư, sáo, đàn... chúc bình an trí tuệ"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Hoa văn",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "ar-09",
+          "order": 9,
+          "title": "Tứ Linh",
+          "subtitle": "Long · Lân · Quy · Phụng",
+          "icon": "dragon",
+          "spot": "Cố gắng chụp hoặc gọi tên đủ 4 linh vật trong cùng một khuôn viên di tích.",
+          "decode": "Bốn linh vật đại diện cho quyền uy, thái bình, trường thọ và phẩm hạnh cao quý.",
+          "answerKey": [
+            [
+              "Đủ bộ 4 linh vật",
+              "Long (rồng) · Lân (kỳ lân) · Quy (rùa) · Phụng (phượng)"
+            ],
+            [
+              "Ý nghĩa biểu trưng",
+              "Quyền uy, thái bình, trường thọ & phẩm hạnh cao quý"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Hoa văn",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "ar-10",
+          "order": 10,
+          "title": "Ngự Bình",
+          "subtitle": "Phong thủy Sông Hương",
+          "icon": "river",
+          "spot": "Đứng bờ Bắc nhìn sang ngọn núi đỉnh phẳng phía Nam: đoán xem trục Hoàng thành có quay thẳng về đó không.",
+          "decode": "Sông Hương làm minh đường, núi Ngự Bình làm tiền án, cồn Hến – Dã Viên làm tả hữu hộ vệ nên thành quay Đông Nam.",
+          "answerKey": [
+            [
+              "Hướng mặt Kinh thành",
+              "Quay Đông Nam thẳng về núi Ngự Bình (không phải chính Nam)"
+            ],
+            [
+              "Tứ thế phong thủy",
+              "Sông Hương minh đường · Ngự Bình tiền án · 2 cồn tả hữu"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Phong thủy",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "ar-11",
+          "order": 11,
+          "title": "Tam Quan",
+          "subtitle": "Nhịp 3 lối đi linh thiêng",
+          "icon": "gate",
+          "spot": "Đo bằng mắt tỷ lệ chiều rộng giữa cửa giữa và 2 cửa phụ ở cổng chùa hoặc nhà vườn.",
+          "decode": "Nhịp 3 lối tạo ranh giới tĩnh lặng trước khi bước từ phố ồn vào không gian thiêng.",
+          "answerKey": [
+            [
+              "Tỷ lệ cửa",
+              "Cửa giữa lớn & cao vượt trội so với 2 cửa phụ hai bên"
+            ],
+            [
+              "Ý nghĩa không gian",
+              "Tạo nhịp chuyển từ đời thường vào vùng tĩnh lặng"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Kiến trúc",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "ar-12",
+          "order": 12,
+          "title": "Đông – Tây",
+          "subtitle": "Giao thoa Á – Âu cuối Nguyễn",
+          "icon": "roof",
+          "spot": "So sánh một góc mái ngói cong Minh Mạng với mặt tiền Điện Kiến Trung hoặc Lăng Khải Định.",
+          "decode": "Cuộc đối thoại thú vị giữa gỗ – gốm Việt và kết cấu bê tông Pháp – Ý đầu thế kỷ 20.",
+          "answerKey": [
+            [
+              "Giai đoạn Minh Mạng",
+              "Gỗ lim, ngói lưu ly, đối xứng Nho giáo truyền thống"
+            ],
+            [
+              "Giai đoạn cuối Nguyễn",
+              "Bê tông, vòm cửa Pháp – Ý phối hợp khảm sành sứ Việt"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Kiến trúc",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        }
+      ]
+    },
+    "cuisine": {
+      "id": "cuisine",
+      "name": "Bản đồ Ẩm thực",
+      "shortName": "Ẩm thực",
+      "cols": 3,
+      "rows": 4,
+      "subtitle": "Ăn sâu hiểu vị · Chấm điểm riêng hai người",
+      "items": [
+        {
+          "id": "cu-01",
+          "order": 1,
+          "title": "Bún bò gốc",
+          "subtitle": "Bún bò Huế đúng điệu",
+          "icon": "bowl",
+          "spot": "Quan sát kích cỡ sợi bún và nếm thìa nước đầu tiên xem vị mắm ruốc – sả khác bản miền Nam chỗ nào.",
+          "decode": "Bún bò gốc Huế lấy vị mặn thanh từ mắm ruốc lắng kỹ, sả đập dập và cay thơm; kèm bắp chuối bào, rau răm.",
+          "answerKey": [
+            [
+              "Cỡ sợi bún gốc Huế",
+              "Sợi bún nhỏ (hoặc vừa), không to như bản miền Nam"
+            ],
+            [
+              "Nền vị nước dùng",
+              "Mặn thanh mùi mắm ruốc & sả đập dập (ít ngọt)"
+            ]
+          ],
+          "subTag": "mon-chinh",
+          "placeTag": "Món chính",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p1",
+            "ratings": {
+              "p1": 5,
+              "p2": 5
+            },
+            "hasPhoto": true,
+            "playerStatus": {
+              "p1": "passed",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "Sợi bún nhỏ, mùi ruốc thơm thanh!",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "cu-02",
+          "order": 2,
+          "title": "Cà phê muối",
+          "subtitle": "Cà phê muối Cố đô",
+          "icon": "coffee",
+          "spot": "Uống lớp kem mặn trước khi khuấy: mô tả xem độ đắng của cà phê phin dịu đi hay đậm hơn.",
+          "decode": "Ra đời ở Huế khoảng năm 2010: một chút muối khéo nâng vị béo ngọt và mở hương rang đậm.",
+          "answerKey": [
+            [
+              "Tác dụng lớp kem mặn",
+              "Làm dịu hẳn vị đắng gắt & tôn hương rang cà phê phin"
+            ],
+            [
+              "Mốc ra đời tại Huế",
+              "Khoảng năm 2010 tại một quán nhỏ đất Cố đô"
+            ]
+          ],
+          "subTag": "uong-chay",
+          "placeTag": "Thức uống",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p2",
+            "ratings": {
+              "p1": 4,
+              "p2": 5
+            },
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "passed"
+            },
+            "notes": {
+              "p1": "",
+              "p2": "An mê mẩn vị kem mặn"
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "cu-03",
+          "order": 3,
+          "title": "Bánh bèo",
+          "subtitle": "Chồng chén bánh bèo",
+          "icon": "dish",
+          "spot": "Đếm số chén sứ cạn hai bạn ăn hết và nhìn xem trên mặt bánh có lớp tóp da heo giòn không.",
+          "decode": "Đổ bột thật mỏng trong chén nhỏ thể hiện nếp ăn chậm rãi, thanh nhã của kinh kỳ xưa.",
+          "answerKey": [
+            [
+              "Nhận diện chuẩn Huế",
+              "Đổ bột mỏng trong chén sứ cạn, ăn theo từng chồng"
+            ],
+            [
+              "Topping đặc trưng",
+              "Tôm chấy cam mịn, mỡ hành & da heo chiên giòn"
+            ]
+          ],
+          "subTag": "banh-che",
+          "placeTag": "Bánh Huế",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p1",
+            "ratings": {
+              "p1": 5,
+              "p2": 4
+            },
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "passed",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "Chén nhỏ vừa ăn, tôm chấy mịn",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "cu-04",
+          "order": 4,
+          "title": "Nậm & Lọc",
+          "subtitle": "Phân biệt Nậm & Bột lọc",
+          "icon": "leaf",
+          "spot": "Mở song song 2 gói lá chuối: ghi nhanh màu sắc và độ dai của mỗi loại bột.",
+          "decode": "Bánh nậm dùng bột gạo xay mịn nên mềm tan; bánh bột lọc dùng tinh bột sắn nên trong veo dai sần sật thấy rõ tôm rim.",
+          "answerKey": [
+            [
+              "Bánh nậm",
+              "Bột gạo trắng sữa, tán mỏng mềm tan, nhân tôm thịt băm"
+            ],
+            [
+              "Bánh bột lọc",
+              "Bột sắn trong veo dai sần sật, lộ rõ con tôm rim đỏ"
+            ]
+          ],
+          "subTag": "banh-che",
+          "placeTag": "Bánh Huế",
+          "quiz": {
+            "q": "Bánh nậm và bánh bột lọc khác nhau ở loại bột nào?",
+            "options": [
+              "Nậm: bột gạo · Lọc: bột sắn/năng",
+              "Đều dùng bột nếp",
+              "Nậm: bột mì · Lọc: bột gạo"
+            ],
+            "answerIdx": 0,
+            "explain": "Bột gạo làm bánh nậm mềm mịn, tinh bột sắn tạo độ trong dai cho bánh lọc."
+          },
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "cu-05",
+          "order": 5,
+          "title": "Cơm hến",
+          "subtitle": "15 vị trong tô Cơm hến",
+          "icon": "bowl",
+          "spot": "Thử đếm xem trong tô cơm hến có ít nhất mấy loại topping và để ý nhiệt độ cơm so với chén nước hến.",
+          "decode": "Món bình dân vùng Cồn Hến kết hợp cơm nguội với nước hến nóng, cân đủ chua – cay – mặn – ngọt – bùi.",
+          "answerKey": [
+            [
+              "Chênh nhiệt độ",
+              "Cơm để nguội ăn kèm nước luộc hến bưng nóng hổi"
+            ],
+            [
+              "Số vị/topping",
+              "Hơn 10–15 thành phần: hến, tóp mỡ, khế, rau thơm, ruốc, ớt..."
+            ]
+          ],
+          "subTag": "mon-chinh",
+          "placeTag": "Cồn Hến",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "cu-06",
+          "order": 6,
+          "title": "Bánh khoái",
+          "subtitle": "Bánh khoái & Nước lèo",
+          "icon": "dish",
+          "spot": "Nhìn độ sánh của chén nước chấm và đoán 2 nguyên liệu tạo nên vị béo bùi khác nước mắm.",
+          "decode": "Khác bánh xèo vỏ mỏng chấm nước mắm, bánh khoái dày giòn đi kèm nước lèo gan heo – đậu phộng – mè rang.",
+          "answerKey": [
+            [
+              "Độ dày vỏ bánh",
+              "Dày, giòn và nhỏ gọn hơn bánh xèo miền Nam"
+            ],
+            [
+              "Bí quyết nước lèo",
+              "Sánh nâu béo bùi từ gan heo, đậu phộng, mè rang & tương"
+            ]
+          ],
+          "subTag": "banh-che",
+          "placeTag": "Bánh Huế",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "cu-07",
+          "order": 7,
+          "title": "Chè heo quay",
+          "subtitle": "Chè bột lọc heo quay",
+          "icon": "bowl",
+          "spot": "Cắn một viên bột lọc rồi nếm nước đường: tìm loại gia vị ấm giúp món không bị ngấy.",
+          "decode": "Nước đường phèn nấu cùng gừng tươi cắt lát khử hoàn toàn độ béo thịt quay, tạo cú chuyển vị mặn – ngọt – cay độc đáo.",
+          "answerKey": [
+            [
+              "Gia vị cân độ béo",
+              "Gừng tươi xắt lát nấu cùng nước đường phèn ấm"
+            ],
+            [
+              "Cấu trúc vị đặc trưng",
+              "Vỏ lọc dẻo ngọt ôm nhân thịt quay mặn giòn bì"
+            ]
+          ],
+          "subTag": "banh-che",
+          "placeTag": "Chè Huế",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "cu-08",
+          "order": 8,
+          "title": "Bánh ép",
+          "subtitle": "Bánh ép giòn vỉa hè",
+          "icon": "dish",
+          "spot": "Xem cô bán hàng ép bột trên khuôn gang nóng và đếm nguyên liệu kẹp bên trong.",
+          "decode": "Món ăn xế đặc trưng của giới trẻ Huế (nguồn từ vùng Thuận An), thường cuốn chung đồ chua và rau răm.",
+          "answerKey": [
+            [
+              "Cách chế biến",
+              "Ép dẹt bột lọc giữa 2 mặt khuôn gang nóng trên bếp"
+            ],
+            [
+              "Nhân & đồ cuốn",
+              "Trứng/thịt/pâté + cuốn cùng đồ chua, dưa leo, rau răm"
+            ]
+          ],
+          "subTag": "banh-che",
+          "placeTag": "Ăn vặt",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "cu-09",
+          "order": 9,
+          "title": "Bánh canh",
+          "subtitle": "Bánh canh Nam Phổ",
+          "icon": "bowl",
+          "spot": "Nhìn màu nước dùng đặc sánh và thử đoán sợi bánh được nấu bằng bột gì.",
+          "decode": "Đặc sản làng Nam Phổ có màu đỏ gạch tự nhiên từ tôm cua, sánh mịn nóng hổi rất hợp buổi chiều mát.",
+          "answerKey": [
+            [
+              "Màu nước dùng",
+              "Đỏ gạch cam tự nhiên từ tôm – cua giã nhuyễn"
+            ],
+            [
+              "Bột làm sợi",
+              "Pha bột gạo với bột lọc nên mềm mượt & hơi sánh"
+            ]
+          ],
+          "subTag": "mon-chinh",
+          "placeTag": "Nam Phổ",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "cu-10",
+          "order": 10,
+          "title": "Nem lụi",
+          "subtitle": "Nem lụi & Gỏi vả trộn",
+          "icon": "leaf",
+          "spot": "Tìm lát quả tròn xanh nhạt kẹp ăn cùng nem lụi thay cho dưa leo thông thường.",
+          "decode": "Đó là trái vả non — đặc sản xứ Huế có vị chát nhẹ, giòn bùi rất hợp để cân vị thịt nướng sả.",
+          "answerKey": [
+            [
+              "Tên loại quả đặc trưng",
+              "Trái vả non (họ sung, đặc sản xứ Huế)"
+            ],
+            [
+              "Vai trò vị giác",
+              "Chát nhẹ & giòn bùi, giúp cân vị béo thịt nướng sả"
+            ]
+          ],
+          "subTag": "mon-chinh",
+          "placeTag": "Món chính",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "cu-11",
+          "order": 11,
+          "title": "Đồ chay",
+          "subtitle": "Một bữa chay thanh tịnh",
+          "icon": "leaf",
+          "spot": "Chọn 1 món chay Huế và ghi lại nguyên liệu rau củ chính được biến tấu giống món nào.",
+          "decode": "Huế là trung tâm Phật giáo lớn nên văn hóa ẩm thực chay phát triển tinh tế, vừa đạm bạc vừa cầu kỳ.",
+          "answerKey": [
+            [
+              "Nền văn hóa",
+              "Gắn sâu với hàng trăm ngôi chùa & nếp ăn thanh đạm Huế"
+            ],
+            [
+              "Món nên thử",
+              "Mít non trộn, bún chay Huế, nem rán chay hoặc vả trộn"
+            ]
+          ],
+          "subTag": "uong-chay",
+          "placeTag": "Ẩm thực chay",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "cu-12",
+          "order": 12,
+          "title": "Mè xửng",
+          "subtitle": "Trà cung đình & Mè xửng",
+          "icon": "coffee",
+          "spot": "Thử ăn 1 miếng mè xửng rồi nhấp ngụm trà thảo mộc ấm ngay sau đó để so độ ngọt dẻo.",
+          "decode": "Thói quen ẩm trà giúp trung hòa vị mạch nha ngọt bùi của mè xửng — cặp bài trùng khi đãi khách ở Huế.",
+          "answerKey": [
+            [
+              "Tác dụng ngụm trà ấm",
+              "Cân lại độ ngọt dẻo mạch nha & mở hậu vị mè rang"
+            ],
+            [
+              "Cặp quà đặc trưng",
+              "Mè xửng dẻo/giòn + trà cung đình thảo mộc"
+            ]
+          ],
+          "subTag": "uong-chay",
+          "placeTag": "Trà & Quà",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        }
+      ]
+    },
+    "lifestyle": {
+      "id": "lifestyle",
+      "name": "Nhịp sống & Văn hóa",
+      "shortName": "Nhịp sống",
+      "cols": 2,
+      "rows": 3,
+      "subtitle": "Những lát cắt rất Huế ngoài sách vở",
+      "items": [
+        {
+          "id": "ls-01",
+          "order": 1,
+          "title": "Cầu gỗ lim",
+          "subtitle": "Hoàng hôn cầu gỗ lim",
+          "icon": "bridge",
+          "spot": "Đi dọc sàn gỗ lim bên bờ Nam sông Hương lúc xế chiều và đếm số nhịp vòm thép của cầu Trường Tiền phía trước.",
+          "decode": "Cầu Trường Tiền khánh thành năm 1899 gồm 6 vài, 12 nhịp vòm thép — góc nhìn từ cầu gỗ lim giúp bạn thấy trọn đường cong phản chiếu xuống dòng Hương.",
+          "answerKey": [
+            [
+              "Số vài & nhịp cầu",
+              "6 vài, 12 nhịp vòm thép (xây năm 1899)"
+            ],
+            [
+              "Góc ngắm đẹp nhất",
+              "Từ sàn gỗ lim bờ Nam hướng thẳng cầu lúc hoàng hôn"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Sông Hương",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p1",
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "passed",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "Đếm rõ 6 nhịp vòm thép đổi màu lúc chiều tối",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "ls-02",
+          "order": 2,
+          "title": "Chợ Đông Ba",
+          "subtitle": "Dạo chợ Đông Ba buổi sớm",
+          "icon": "shop",
+          "spot": "Ghé khu bán mắm ruốc, nón lá và quầy ăn sáng bên trong chợ: ghi lại 1 tên mắm hoặc chiếc nón lạ bạn bắt gặp.",
+          "decode": "Chợ Đông Ba lập từ thời vua Đồng Khánh (1887, dời ra vị trí hiện nay năm 1899) là đầu mối giao thương lớn nhất kinh kỳ, giữ trọn từ cách rao hàng nhẹ nhàng tới nghề làm nón bài thơ.",
+          "answerKey": [
+            [
+              "Mắm đặc sản tiêu biểu",
+              "Mắm ruốc, mắm tôm chua, mắm rò hoặc mắm nêm Huế"
+            ],
+            [
+              "Đặc sản nón & năm lập",
+              "Nón bài thơ (soi nắng thấy thơ/hình) · dời ra đây năm 1899"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Chợ Đông Ba",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "ls-03",
+          "order": 3,
+          "title": "Nhã nhạc",
+          "subtitle": "Ca Huế hoặc Nhã nhạc",
+          "icon": "music",
+          "spot": "Khi nghe một trích đoạn cổ, thử đếm xem dàn nhạc dùng nhạc cụ dây hay bộ gõ nào chiếm nhịp chính.",
+          "decode": "Nhã nhạc cung đình Huế (di sản phi vật thể UNESCO đầu tiên của Việt Nam, 2003) giữ nhịp phách chuẩn xác để phục vụ đại triều và tế lễ.",
+          "answerKey": [
+            [
+              "Nhạc cụ dẫn nhịp chính",
+              "Bộ gõ (trống chầu, phách) giữ nhịp cho dàn dây – kèn"
+            ],
+            [
+              "Mốc UNESCO",
+              "Di sản phi vật thể đầu tiên của VN được ghi danh (2003)"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Cung đình",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "ls-04",
+          "order": 4,
+          "title": "Nhà vườn",
+          "subtitle": "Trà chiều trong nhà vườn cổ",
+          "icon": "wood",
+          "spot": "Đếm số gian của ngôi nhà rường chính trong vườn và tìm vị trí bình phong – hòn non bộ trước sân.",
+          "decode": "Nhà vườn cổ Kim Long / An Hiên bố trí theo quy tắc 'nhà rường 3 gian 2 chái + sân bình phong + hồ nước' tạo vi khí hậu mát lành quanh năm.",
+          "answerKey": [
+            [
+              "Số gian điển hình",
+              "Nhà rường 3 gian 2 chái (cấu trúc gỗ truyền thống)"
+            ],
+            [
+              "Cặp phong thủy trước sân",
+              "Bình phong đá/gạch + hòn non bộ & hồ nước nhỏ"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Kim Long",
+          "quiz": null,
+          "initial": {
+            "stampedBy": "p2",
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "passed"
+            },
+            "notes": {
+              "p1": "",
+              "p2": "3 gian 2 chái gỗ lim, có bình phong đá trước hiên"
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "ls-05",
+          "order": 5,
+          "title": "Tiếng Huế",
+          "subtitle": "Học 3 từ địa phương Huế",
+          "icon": "poem",
+          "spot": "Hỏi chuyện một cô bán hàng và ghi lại nghĩa 2–3 từ địa phương bạn mới nghe lần đầu.",
+          "decode": "Giọng Huế giữ nhiều âm cổ và từ láy đặc trưng ('mô, tê, răng, rứa', 'bữa ni'); chữ 'dạ' nhẹ nhàng tạo nên nét giao tiếp ôn hòa khó lẫn.",
+          "answerKey": [
+            [
+              "Bộ 4 từ hỏi quen thuộc",
+              "Mô (đâu) · Tê (kia) · Răng (sao) · Rứa (vậy)"
+            ],
+            [
+              "Từ chỉ thời gian hay gặp",
+              "Bữa ni (hôm nay) · Bữa tê (hôm trước) · Dạ (tiếng thưa ôn hòa)"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Ngôn ngữ",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        },
+        {
+          "id": "ls-06",
+          "order": 6,
+          "title": "Làng nghề",
+          "subtitle": "Ghé làng nghề truyền thống",
+          "icon": "spark",
+          "spot": "Quan sát thợ làm chân hương Thủy Xuân, hoa giấy Thanh Tiên hoặc tranh làng Sình và đếm công đoạn hoàn thiện 1 sản phẩm.",
+          "decode": "Các làng nghề ven sông Hương hình thành hàng trăm năm để cung ứng lễ phẩm cho triều đình và sinh hoạt tâm linh dân gian.",
+          "answerKey": [
+            [
+              "3 làng nghề nổi tiếng",
+              "Hương Thủy Xuân · Hoa giấy Thanh Tiên · Tranh làng Sình"
+            ],
+            [
+              "Công đoạn cốt lõi",
+              "Chẻ tre – nhuộm màu tự nhiên – se/vẽ – phơi nắng thủ công"
+            ]
+          ],
+          "subTag": null,
+          "placeTag": "Làng nghề",
+          "quiz": null,
+          "initial": {
+            "stampedBy": null,
+            "ratings": {},
+            "hasPhoto": false,
+            "playerStatus": {
+              "p1": "pending",
+              "p2": "pending"
+            },
+            "notes": {
+              "p1": "",
+              "p2": ""
+            }
+          },
+          "factCheckStatus": "needs_verification",
+          "sources": [],
+          "factCheckTodo": ""
+        }
+      ]
+    }
+  },
+  "cuisineFilters": [
+    {
+      "id": "all",
+      "label": "Tất cả"
+    },
+    {
+      "id": "mon-chinh",
+      "label": "Món chính"
+    },
+    {
+      "id": "banh-che",
+      "label": "Bánh & Chè"
+    },
+    {
+      "id": "uong-chay",
+      "label": "Uống & Chay"
+    }
+  ],
+  "dictionaryTabs": {
+    "kientruc": {
+      "label": "Kiến trúc",
+      "entries": [
+        {
+          "term": "Trùng thiềm điệp ốc",
+          "desc": "Lối nối hai mái nhà trước – sau liền nhau tạo không gian sâu, mát (Điện Thái Hòa)."
+        },
+        {
+          "term": "Pháp lam",
+          "desc": "Tráng men thủy tinh lên cốt đồng rồi nung nhiều lửa, bền màu nắng mưa."
+        },
+        {
+          "term": "Cổ diềm",
+          "desc": "Dải ván gỗ giữa hai tầng mái nơi nghệ nhân bố trí 'nhất thi nhất họa'."
+        },
+        {
+          "term": "Bình phong",
+          "desc": "Bức tường chắn trước điện/nhà để giữ sinh khí phong thủy và tạo độ kín đáo."
+        }
+      ]
+    },
+    "banhhue": {
+      "label": "Bánh Huế",
+      "entries": [
+        {
+          "term": "Bánh bèo",
+          "desc": "Bột gạo đổ chén sứ mỏng mềm, phủ tôm chấy cam, da heo giòn và mỡ hành."
+        },
+        {
+          "term": "Bánh nậm",
+          "desc": "Bột gạo tán phẳng trên lá chuối, nhân tôm thịt băm mịn, dễ ăn thanh nhẹ."
+        },
+        {
+          "term": "Bánh bột lọc",
+          "desc": "Tinh bột sắn trong veo dai sần sật, ôm trọn con tôm rim đỏ hoặc thịt ba chỉ."
+        },
+        {
+          "term": "Bánh khoái",
+          "desc": "Bánh chiên dày giòn nhỏ vừa đĩa, ăn kèm trái vả và nước lèo gan – đậu phộng."
+        }
+      ]
+    },
+    "tienghue": {
+      "label": "Tiếng Huế",
+      "entries": [
+        {
+          "term": "Mô · Tê · Răng · Rứa",
+          "desc": "Lần lượt là Đâu · Kia/Đó · Sao/Thế nào · Thế/Vậy."
+        },
+        {
+          "term": "Rất chi là / Dễ ợt",
+          "desc": "Cách nhấn nhẹ câu nói và biểu thị sự thân thiện, khiêm tốn."
+        },
+        {
+          "term": "Bữa ni / Bữa tê",
+          "desc": "Hôm nay / Hôm trước — rất hay nghe ở chợ Đông Ba."
+        },
+        {
+          "term": "Dạ, có liền",
+          "desc": "Câu cửa miệng ôn hòa, chậm rãi làm nên ấn tượng rất riêng khi gọi món."
+        }
+      ]
+    }
+  }
+}

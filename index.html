@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huế 4N3Đ · Sổ Ấn Di Sản Cố Đô (v3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Spectral:ital,wght@0,500;0,600;0,700;1,500&subset=vietnamese&display=swap" rel="stylesheet" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Scoped Hue Modern Imperial design system — zero :root overrides */
+    .goshuin-phone {
+      position: relative;
+      overflow: hidden;
+      background-color: #F6F4EE;
+      color: #16212B;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ultra-subtle Dó paper grain overlay (3% opacity) */
+    .do-paper-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0.032;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+
+    /* Vietnamese-safe editorial serif (line-height >= 1.28 so stacked accents never clip) */
+    .hue-serif {
+      font-family: "Spectral", Georgia, "Times New Roman", serif;
+      line-height: 1.32;
+    }
+
+    /* Clean sans uppercase kicker (no monospace misalignment on Vietnamese diacritics) */
+    .hue-kicker {
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      line-height: 1.38;
+      text-transform: uppercase;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle antique brass inner accent only where heritage framing belongs */
+    .seal-frame-subtle {
+      position: relative;
+      border: 1px solid #DDD7C8;
+      box-shadow: inset 0 0 0 3px #FDFBF7, inset 0 0 0 4px rgba(179, 139, 63, 0.28);
+    }
+
+    /* Tactile seal stamp CTA button */
+    .stamp-cta {
+      color: #FDFBF7;
+      border-radius: 2px;
+      box-shadow: inset 0 0 0 3px rgba(253, 251, 247, 0.2);
+      transition: transform 0.14s ease, filter 0.15s ease;
+    }
+    .stamp-cta:hover {
+      filter: brightness(0.93);
+    }
+    .stamp-cta:active {
+      transform: translateY(1px);
+    }
+
+    .seal-ink {
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    @keyframes sealPress {
+      0% { transform: scale(1.28) rotate(calc(var(--seal-rot, -9deg) - 4deg)); opacity: 0.3; }
+      65% { transform: scale(0.95) rotate(var(--seal-rot, -9deg)); opacity: 0.96; }
+      100% { transform: scale(1) rotate(var(--seal-rot, -9deg)); opacity: 0.93; }
+    }
+    .seal-press-anim {
+      animation: sealPress 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Crisp minimal scrollbar */
+    .phone-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(22, 33, 43, 0.18) transparent;
+    }
+    .phone-scroll::-webkit-scrollbar { width: 3px; }
+    .phone-scroll::-webkit-scrollbar-thumb { background: rgba(22, 33, 43, 0.18); }
+    .no-scrollbar { scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+
+    /* Modal & Sheet transitions */
+    .overlay-wrap { transition: opacity 0.2s ease; }
+    .sheet-panel { transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+    .modal-card { transition: transform 0.2s ease-out; }
+    .overlay-hidden { opacity: 0; pointer-events: none; }
+    .overlay-hidden .sheet-panel { transform: translateY(104%); }
+    .overlay-hidden .modal-card { transform: scale(0.95); }
+
+    /* Flat printed journal underline input */
+    .journal-input {
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(22, 33, 43, 0.35);
+      border-radius: 0;
+      color: #16212B;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+    .journal-input:focus {
+      outline: none;
+      border-bottom-color: #1B4965;
+      border-bottom-width: 1.5px;
+    }
+    .journal-input::placeholder {
+      color: #77828C;
+    }
+
+    /* Specimen preview surface matching crisp Dó paper */
+    .specimen-paper {
+      background-color: #F6F4EE;
+      color: #16212B;
+      border: 1px solid #DDD7C8;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Delicate woodblock edge texture filter for traditional seal stamps -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="seal-rough" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="4" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.25" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+    <!-- Outer Studio Header -->
+    <header class="border-b border-[var(--border)] pb-3 space-y-1">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)]">
+          Huế 4N3Đ · Sổ Ấn Di Sản Cố Đô (v3)
+        </h1>
+        <span id="studioHeaderMeta" class="text-xs font-medium tabular-nums text-[var(--muted-foreground)]"></span>
+      </div>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+        Bản nâng cấp chuẩn tiếng Việt (<strong class="text-[var(--foreground)]">Spectral + Be Vietnam Pro</strong>), bảng màu giấy Dó sáng <code class="text-xs">#F6F4EE</code> · Pháp lam <code class="text-xs">#1B4965</code> · Đỏ son <code class="text-xs">#A42423</code> · Vàng đồng <code class="text-xs">#B38B3F</code>, ấn triện truyền thống &amp; luồng giải đố Quan sát → Mô tả → Đóng ấn → Mở giải mã.
+      </p>
+    </header>
+
+    <!-- Main 2-Column Studio Workspace -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left Column: Interactive Mobile Frame (~400px) -->
+      <section class="lg:col-span-5 flex flex-col items-center">
+        <div class="w-full max-w-[402px] p-1.5 sm:p-2 border border-[var(--border)] bg-[var(--card)] shadow-lg rounded-[20px]">
+          <div id="phoneViewport" class="goshuin-phone h-[716px] flex flex-col border rounded-[4px]" style="border-color:#DDD7C8;">
+            <div class="do-paper-grain" aria-hidden="true"></div>
+
+            <!-- Minimal Status Bar -->
+            <div class="relative z-10 shrink-0 flex items-center justify-between px-3.5 pt-2.5 pb-1.5 border-b" style="border-color:#DDD7C8;background:#F6F4EE;">
+              <span class="text-xs tabular-nums font-medium" style="color:#5A646E;">09:41</span>
+              <span class="hue-kicker text-xs" style="color:#16212B;">Sổ Ấn Huế</span>
+              <button type="button" id="btnPhonePersona" class="flex items-center gap-1.5 text-xs font-semibold cursor-pointer hover:underline" style="color:#1B4965;">
+                <span id="phoneTopLabel">Minh</span>
+                <span aria-hidden="true" style="color:#B38B3F;">·</span>
+                <span>Đổi</span>
+              </button>
+            </div>
+
+            <!-- Scrollable Body -->
+            <div id="phoneBody" class="relative z-10 phone-scroll flex-1 overflow-y-auto px-3 pt-2.5 pb-5 min-h-0"></div>
+
+            <!-- Crisp Status Toast -->
+            <div id="phoneToast" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute left-3 right-3 bottom-[66px] z-30 flex justify-center">
+              <div id="phoneToastInner" class="px-3 py-2 text-xs font-medium border rounded-[2px] text-center shadow-md" style="background:#16212B;color:#FDFBF7;border-color:#B38B3F;"></div>
+            </div>
+
+            <!-- Minimal Hairline Bottom Navigation (Hidden on Onboarding) -->
+            <nav id="phoneBottomNav" class="relative z-10 shrink-0 grid grid-cols-4 border-t" style="background:#FDFBF7;border-color:#16212B;"></nav>
+
+            <!-- Slide-Up Station Detail Puzzle Modal -->
+            <div id="detailSheet" class="overlay-wrap overlay-hidden absolute inset-0 z-40 flex flex-col justify-end">
+              <div id="sheetBackdrop" class="absolute inset-0" style="background:rgba(22,33,43,0.52);"></div>
+              <div class="sheet-panel relative max-h-[91%] flex flex-col border-t-2 rounded-none shadow-2xl" style="background:#FDFBF7;border-color:#1B4965;color:#16212B;">
+                <div class="do-paper-grain" aria-hidden="true"></div>
+                <div id="sheetContent" class="relative z-10 phone-scroll overflow-y-auto px-4 pt-4 pb-5 space-y-4"></div>
+              </div>
+            </div>
+
+            <!-- Sắc Phong Certificate Modal -->
+            <div id="diplomaModal" class="overlay-wrap overlay-hidden absolute inset-0 z-50 flex items-center justify-center p-4">
+              <div id="diplomaBackdrop" class="absolute inset-0" style="background:rgba(22,33,43,0.62);"></div>
+              <div id="diplomaCard" class="modal-card relative w-full max-w-[336px] seal-frame-subtle p-5 rounded-[2px] shadow-2xl text-center space-y-3" style="background:#FDFBF7;color:#16212B;"></div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-2 text-xs text-[var(--muted-foreground)] text-center">
+          Mở mặc định ở màn Home · Bấm <strong>"Đại Nội 4×4"</strong> hoặc <strong>"Modal Trạm 08 · Thế Miếu"</strong> bên phải để xem nhanh
+        </p>
+      </section>
+
+      <!-- Right Column: Controls, Seal Specimens & Screen Jump -->
+      <aside class="lg:col-span-7 space-y-4">
+        <!-- 2-Player Switcher -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 sm:p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[var(--foreground)]">Giả lập 2 điện thoại (người đang đóng ấn)</span>
+            <span id="syncStatus" class="text-xs font-medium tabular-nums text-[var(--muted-foreground)]">● Đã đồng bộ 2 máy</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btnSwitchP1" class="flex items-center gap-2 px-3 py-1.5 rounded border text-xs font-semibold cursor-pointer transition-colors"></button>
+            <button type="button" id="btnSwitchP2" class="flex items-center gap-2 px-3 py-1.5 rounded border text-xs font-semibold cursor-pointer transition-colors"></button>
+            <button type="button" id="btnResetDemo" class="ml-auto px-2.5 py-1.5 rounded border border-[var(--border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer transition-colors">
+              Reset mẫu
+            </button>
+          </div>
+        </div>
+
+        <!-- Traditional Vietnamese Seal Stamp Specimens -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 sm:p-4 space-y-2.5">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">Ấn triện truyền thống Huế (thay thế hoàn toàn dấu chân thú)</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">Minh: Đỏ son tròn · An: Pháp lam vuông</span>
+          </div>
+          <div id="stampSpecimenRow" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Quick-Jump Screens -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 sm:p-4 space-y-2.5">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">Nhảy nhanh tới các màn đã tinh chỉnh</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">Hoặc thao tác trực tiếp trên điện thoại</span>
+          </div>
+          <div id="screenJumpGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+        </div>
+
+        <!-- Summary of the 5 Refinements -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 sm:p-4 space-y-2">
+          <h2 class="text-sm font-semibold text-[var(--foreground)]">5 điểm đã chỉnh sửa</h2>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed list-disc pl-4">
+            <li><strong class="text-[var(--foreground)]">Chữ tiếng Việt sắc nét:</strong> Nạp Google Fonts <strong class="text-[var(--foreground)]">Spectral</strong> (tiêu đề, <code class="text-xs">line-height: 1.32</code>) và <strong class="text-[var(--foreground)]">Be Vietnam Pro</strong> (UI, nhãn hoa giãn chữ <code class="text-xs">0.06em</code>), bỏ hẳn monospace cho chữ có dấu.</li>
+            <li><strong class="text-[var(--foreground)]">Bảng màu giấy Dó sáng hiện đại:</strong> Nền <code class="text-xs">#F6F4EE</code>, bề mặt <code class="text-xs">#FDFBF7</code>, mực chàm than <code class="text-xs">#16212B</code>, nhấn chính Pháp lam <code class="text-xs">#1B4965</code>, đỏ son <code class="text-xs">#A42423</code> và vàng đồng <code class="text-xs">#B38B3F</code>.</li>
+            <li><strong class="text-[var(--foreground)]">Màn Home tinh gọn:</strong> Gỡ tọa độ GPS và chấm trang trí; minh họa Kỳ Đài gọn gàng; 1 thẻ tiêu điểm <em>Trạm kế tiếp</em> khớp tên 100% với bảng Bingo (<em>07 · Tả Hữu Vu</em>); 5 di tích chia 2 cột kèm thanh tiến độ nhỏ.</li>
+            <li><strong class="text-[var(--foreground)]">Lưới Bingo nổi bật đường thắng:</strong> Thay bằng ấn triện tròn đỏ son (Minh) &amp; vuông Pháp lam (An); hàng/cột thắng có nền vàng đồng nhẹ kèm <strong class="text-[var(--foreground)]">đường nối SVG liên tục</strong> qua các ô (VD: 01→02→03→04 ở Đại Nội); thanh chọn di tích gói gọn 1 hàng, tab ngắn <em>Bảng Bingo</em> / <em>Lộ trình</em>.</li>
+            <li><strong class="text-[var(--foreground)]">Luồng đối chiếu 2 người &amp; khóa ô Bingo:</strong> <strong>Quan sát → Mở đáp án đối chiếu → Đúng (Đóng ấn) hoặc Sai (Hủy đóng &amp; xác nhận không hoàn thành)</strong>. Nếu 1 người không đạt, người còn lại vẫn có 1 lượt cứu ô (đáp án khóa lại chống lộ). Nếu cả 2 cùng không đạt, ô bị khóa và mọi đường Bingo đi qua ô đó không thể hoàn thành. Xem thử: <strong>Trạm 08 · Thế Miếu</strong> (chưa mở), <strong>09 · Hiển Lâm Các</strong> (Minh trượt, chờ An cứu), và <strong>Lăng Tự Đức · 03 Xung Khiêm Tạ</strong> (cả 2 trượt, khóa hàng 1).</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ----------------------------------------------------------------
+         1. Traditional Vietnamese Seal Stamps (Circular Vermilion / Square Indigo)
+         ---------------------------------------------------------------- */
+      function sealDisplayText(rawName, fallback) {
+        const clean = (rawName || fallback).trim().toUpperCase();
+        if (!clean) return fallback;
+        if (clean.length <= 4) return clean;
+        return clean.charAt(0);
+      }
+
+      function sealFontSize(text) {
+        if (text.length <= 2) return 17;
+        if (text.length === 3) return 14;
+        return 12;
+      }
+
+      function renderSealStamp(slot, rawName, sizeClass = "w-11 h-11", options = {}) {
+        const rough = options.rough !== false;
+        const filterAttr = rough ? ' filter="url(#seal-rough)"' : "";
+        if (slot === "p1") {
+          // Minh: circular vermilion seal (#A42423) with minimal Huế lotus crest
+          const txt = sealDisplayText(rawName, "MINH");
+          const fs = sealFontSize(txt);
+          return `
+            <svg viewBox="0 0 64 64" class="${sizeClass} block" role="img" aria-label="Ấn triện tròn ${esc(txt)}">
+              <g${filterAttr}>
+                <circle cx="32" cy="32" r="27" fill="none" stroke="#A42423" stroke-width="3.2"/>
+                <circle cx="32" cy="32" r="22.5" fill="none" stroke="#A42423" stroke-width="0.9"/>
+                <!-- Minimal 3-petal lotus crest -->
+                <path d="M32 13.5C34 16 34 19 32 21C30 19 30 16 32 13.5Z" fill="#A42423"/>
+                <path d="M27.5 16C29.2 16.5 30.2 18.2 31 20.5C28.8 20.2 27.2 18.6 27.5 16Z" fill="#A42423"/>
+                <path d="M36.5 16C34.8 16.5 33.8 18.2 33 20.5C35.2 20.2 36.8 18.6 36.5 16Z" fill="#A42423"/>
+                <text x="32" y="37.5" text-anchor="middle" fill="#A42423" font-family="Spectral, Georgia, serif" font-size="${fs}" font-weight="700" letter-spacing="0.6">${esc(txt)}</text>
+                <rect x="29.8" y="43.5" width="4.4" height="4.4" transform="rotate(45 32 45.7)" fill="#A42423"/>
+              </g>
+            </svg>`;
+        }
+        // An: square Huế Pháp Lam indigo seal (#1B4965) with notched inner imperial frame
+        const txt = sealDisplayText(rawName, "AN");
+        const fs = sealFontSize(txt);
+        return `
+          <svg viewBox="0 0 64 64" class="${sizeClass} block" role="img" aria-label="Ấn triện vuông ${esc(txt)}">
+            <g${filterAttr}>
+              <rect x="7" y="7" width="50" height="50" fill="none" stroke="#1B4965" stroke-width="3.2"/>
+              <rect x="12" y="12" width="40" height="40" fill="none" stroke="#1B4965" stroke-width="1"/>
+              <path d="M12 18H18V12M46 12V18H52M52 46H46V52M18 52V46H12" fill="none" stroke="#1B4965" stroke-width="1.2"/>
+              <text x="32" y="37.5" text-anchor="middle" fill="#1B4965" font-family="Spectral, Georgia, serif" font-size="${fs}" font-weight="700" letter-spacing="0.8">${esc(txt)}</text>
+            </g>
+          </svg>`;
+      }
+
+      // Crisp 18–20px emblem for buttons (zero blur filter)
+      function renderButtonSealIcon(slot, color = "#FDFBF7") {
+        if (slot === "p1") {
+          return `
+            <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 block" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" fill="none" stroke="${color}" stroke-width="1.8"/>
+              <circle cx="12" cy="12" r="6.5" fill="none" stroke="${color}" stroke-width="0.9"/>
+              <path d="M12 7.5C13.3 9.5 13.3 12 12 13.5C10.7 12 10.7 9.5 12 7.5Z" fill="${color}"/>
+              <rect x="10.8" y="15.2" width="2.4" height="2.4" transform="rotate(45 12 16.4)" fill="${color}"/>
+            </svg>`;
+        }
+        return `
+          <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 block" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="17" height="17" fill="none" stroke="${color}" stroke-width="1.8"/>
+            <rect x="6.5" y="6.5" width="11" height="11" fill="none" stroke="${color}" stroke-width="0.9"/>
+            <rect x="10.4" y="10.4" width="3.2" height="3.2" fill="${color}"/>
+          </svg>`;
+      }
+
+      function topCornerFrets(color = "#B38B3F") {
+        return `
+          <svg class="pointer-events-none absolute top-0 left-0 w-3.5 h-3.5" viewBox="0 0 18 18" fill="none" stroke="${color}" stroke-width="1" opacity="0.7" aria-hidden="true">
+            <path d="M1 17V1h16M5 13V5h8"/>
+          </svg>
+          <svg class="pointer-events-none absolute top-0 right-0 w-3.5 h-3.5" viewBox="0 0 18 18" fill="none" stroke="${color}" stroke-width="1" opacity="0.7" aria-hidden="true">
+            <path d="M17 17V1H1M13 13V5H5"/>
+          </svg>
+        `;
+      }
+
+      const ICONS = {
+        gate: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 10h18M5 10v10M19 10v10M3 20h18M10 20v-4a2 2 0 0 1 4 0v4M7 10l5-5 5 5"/></svg>',
+        pillar: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v18M12 3l6 3-6 2M6 21h12M9 12h6"/></svg>',
+        bridge: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 15c3-5 15-5 18 0M3 18h18M6 15v3M18 15v3"/></svg>',
+        stele: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 20V8a5 5 0 0 1 10 0v12M5 20h14M10 11h4M10 15h4"/></svg>',
+        roof: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13c3-1 6-3 9-7 3 4 6 6 9 7M6 13v6h12v-6"/></svg>',
+        poem: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="4" width="16" height="16"/><path d="M8 9h8M8 13h5M8 17h3"/></svg>',
+        temple: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 11l8-6 8 6M5 11v8h14v-8M9 19v-5h6v5"/></svg>',
+        urn: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 8h10l-1 8H8L7 8zM6 8h12M9 16l-1 4M15 16l1 4M9 5h6"/></svg>',
+        pagoda: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2 4h-4l2-4zM8 10h8l-1-3H9l-1 3zM6 14h12l-1.5-4h-9L6 14zM5 19h14l-1.5-5h-11L5 19z"/></svg>',
+        lotus: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 5c2 3 3 6 0 11-3-5-2-8 0-11zM12 16c-3-1-6-3-7-7 3 0 5 2 7 4M12 16c3-1 6-3 7-7-3 0-5 2-7 4M5 19h14"/></svg>',
+        dragon: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 17c2-4 5-6 9-6 2 0 4-1 5-3-1-2-3-3-6-3-4 0-7 2-8 6M12 11v6"/></svg>',
+        mosaic: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l8 9-8 9-8-9 8-9zM12 8l3.5 4L12 16l-3.5-4L12 8z"/></svg>',
+        wall: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="18" height="10"/><path d="M3 12h18M9 7v5M15 12v5"/></svg>',
+        wood: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 11l9-6 9 6M5 11v9M19 11v9M9 11v9M15 11v9M3 20h18"/></svg>',
+        seal: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="4" width="16" height="16"/><path d="M8 8h8v8H8zM12 8v8M8 12h8"/></svg>',
+        bell: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 17h12l-1.5-5V9a4.5 4.5 0 0 0-9 0v3L6 17zM10 17a2 2 0 0 0 4 0"/></svg>',
+        car: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 14l2-5h10l2 5v4H5v-4zM3 14h18"/></svg>',
+        tree: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l5 7h-3l4 6H6l4-6H7l5-7zM12 16v5"/></svg>',
+        bowl: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12h16a8 8 0 0 1-16 0zM7 20h10M9 8c0-1.5 1-2 1-3M14 8c0-1.5 1-2 1-3"/></svg>',
+        coffee: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 10h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-6zM16 11h2a2.5 2.5 0 0 1 0 5h-2M8 6h5"/></svg>',
+        dish: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg>',
+        leaf: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 19c1-8 6-13 14-14-1 8-6 13-14 14zM5 19l8-8"/></svg>',
+        music: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/></svg>',
+        river: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13c3-2 5 2 8 0s5 2 10 0M3 18c3-2 5 2 8 0s5 2 10 0"/></svg>',
+        shop: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 9l1.5-4h13L20 9v2a2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0V9zM5 13v7h14v-7"/></svg>',
+        camera: '<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8h4l1.5-2h5L16 8h4v11H4V8z"/><circle cx="12" cy="13.5" r="3"/></svg>',
+        lock: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+        compass: '<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5l-1.5 5-5 1.5 1.5-5 5-1.5z"/></svg>',
+        book: '<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM8 7h7M8 11h5"/></svg>',
+        award: '<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5L16.5 21 15 13.5"/></svg>',
+        spark: '<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.2 6.8H21l-5.5 4 2.1 6.7L12 16.4l-5.6 4.1 2.1-6.7L3 9.8h6.8L12 3z"/></svg>',
+        check: '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5 9-10"/></svg>',
+        chevDown: '<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>'
+      };
+
+      /* Crisp, decluttered Kỳ Đài & Hoàng Thành silhouette for Home Hero (zero coords / dots) */
+      const HOME_HERO_SVG = `
+        <svg viewBox="0 0 360 102" class="w-full h-auto block" role="img" aria-label="Minh họa Kỳ Đài và Hoàng Thành Huế">
+          <rect width="360" height="102" fill="#F2EFE7"/>
+          <line x1="0" y1="90" x2="360" y2="90" stroke="#DDD7C8" stroke-width="1"/>
+          <!-- Soft antique gold sun behind palace -->
+          <circle cx="180" cy="60" r="34" fill="#E3C47D" opacity="0.58"/>
+          <!-- Subtle tree silhouettes -->
+          <path d="M110 78 Q122 52 140 62 Q148 48 160 66 L160 78 Z" fill="#466873" opacity="0.38"/>
+          <path d="M200 66 Q212 48 220 62 Q238 52 250 78 L200 78 Z" fill="#466873" opacity="0.38"/>
+          <!-- Tiered golden imperial roof -->
+          <path d="M148 64 L180 48 L212 64 Z" fill="#B38B3F"/>
+          <path d="M136 74 L180 58 L224 74 Z" fill="#9E7830"/>
+          <rect x="148" y="72" width="64" height="10" fill="#A42423"/>
+          <rect x="174" y="75" width="12" height="7" fill="#1B4965"/>
+          <!-- Bastion wall -->
+          <polygon points="94,78 266,78 292,102 68,102" fill="#1B4965"/>
+          <polygon points="128,78 232,78 248,92 112,92" fill="#2A5E7E"/>
+          <polygon points="154,72 206,72 214,82 146,82" fill="#16212B"/>
+          <!-- Central Kỳ Đài flagpole & flag -->
+          <line x1="180" y1="14" x2="180" y2="74" stroke="#16212B" stroke-width="1.6"/>
+          <path d="M180 17 Q195 14 207 19 L204 32 Q192 28 180 31 Z" fill="#A42423"/>
+          <circle cx="192" cy="23.5" r="2.2" fill="#E6C26E"/>
+          <!-- Subtle horizontal baseline rules -->
+          <line x1="20" y1="78" x2="88" y2="78" stroke="#B38B3F" stroke-width="0.9" opacity="0.65"/>
+          <line x1="272" y1="78" x2="340" y2="78" stroke="#B38B3F" stroke-width="0.9" opacity="0.65"/>
+        </svg>
+      `;
+
+      /* ----------------------------------------------------------------
+         2. 4 Selectable Huế Character Portraits (Onboarding / Seals / Recap)
+         ---------------------------------------------------------------- */
+      const CHARACTERS = [
+        {
+          id: "nam-nguthan", gender: "nam", title: "Công Tử Áo Ngũ Thân", subtitle: "Khăn đóng · Ấn tròn đỏ son",
+          svg: `<svg viewBox="0 0 64 64" class="w-full h-full block" role="img" aria-label="Công Tử Áo Ngũ Thân Huế"><rect width="64" height="64" fill="#ECEAE2"/><path d="M12 64 C13 49 20 43 32 43 C44 43 51 49 52 64 Z" fill="#1B4965"/><path d="M27 43 L32 47 L37 43 L37 46 L32 50 L27 46 Z" fill="#FDFBF7"/><path d="M32 48 L43 52 L43 64" fill="none" stroke="#B38B3F" stroke-width="1.4"/><circle cx="38.5" cy="51" r="1.4" fill="#D9B467"/><path d="M44 57 L55 47 A14 14 0 0 1 58 56 Z" fill="#FDFBF7" stroke="#A42423" stroke-width="1"/><rect x="28.5" y="38" width="7" height="7" fill="#E6C19D"/><ellipse cx="32" cy="30" rx="11" ry="12.5" fill="#F0D0B1"/><path d="M19 24 C19 13 45 13 45 24 C42 20 22 20 19 24 Z" fill="#16212B"/><circle cx="27.8" cy="30.5" r="1.35" fill="#16212B"/><circle cx="36.2" cy="30.5" r="1.35" fill="#16212B"/><path d="M29.2 35.8 Q32 37.6 34.8 35.8" stroke="#8A4B3C" stroke-width="1.2" fill="none"/></svg>`
+        },
+        {
+          id: "nam-nhosinh", gender: "nam", title: "Nho Sinh Triều Nguyễn", subtitle: "Mũ chữ nhân · Áo giao lĩnh",
+          svg: `<svg viewBox="0 0 64 64" class="w-full h-full block" role="img" aria-label="Nho Sinh Triều Nguyễn"><rect width="64" height="64" fill="#EFECE4"/><path d="M12 64 C13 49 20 43 32 43 C44 43 51 49 52 64 Z" fill="#722322"/><path d="M24 44 L36 60 L39 58 L28 43 Z" fill="#FDFBF7"/><path d="M40 44 L32 54 L29 51 L36 43 Z" fill="#C9A25E"/><rect x="44" y="45" width="7" height="16" transform="rotate(14 47 53)" fill="#FDFBF7" stroke="#B38B3F" stroke-width="1.2"/><rect x="28.5" y="38" width="7" height="7" fill="#E6C19D"/><ellipse cx="32" cy="30.5" rx="10.8" ry="12.2" fill="#F0D0B1"/><path d="M13 21 L22 20 L22 24 L13 23 ZM42 20 L51 21 L51 23 L42 24 Z" fill="#16212B"/><path d="M20 24 L21 15 Q32 10 43 15 L44 24 Q32 21 20 24 Z" fill="#1B252E"/><circle cx="32" cy="18.5" r="2" fill="#B38B3F"/><circle cx="27.8" cy="31" r="1.35" fill="#16212B"/><circle cx="36.2" cy="31" r="1.35" fill="#16212B"/><path d="M29.4 36.2 Q32 37.8 34.6 36.2" stroke="#8A4B3C" stroke-width="1.2" fill="none"/></svg>`
+        },
+        {
+          id: "nu-nonbaitho", gender: "nu", title: "Thiếu Nữ Nón Bài Thơ", subtitle: "Áo dài tím · Ấn vuông Pháp lam",
+          svg: `<svg viewBox="0 0 64 64" class="w-full h-full block" role="img" aria-label="Thiếu Nữ Nón Bài Thơ Huế"><rect width="64" height="64" fill="#EFECE5"/><path d="M19 25 Q16 42 20 56 L44 56 Q48 42 45 25 Z" fill="#232126"/><path d="M14 64 C16 50 22 44 32 44 C42 44 48 50 50 64 Z" fill="#5D4966"/><path d="M28 43 L32 47 L36 43 L36 46 L32 50 L28 46 Z" fill="#70597A"/><path d="M44 59 Q47 50 52 49 Q51 56 44 59 Z" fill="#C47482"/><rect x="29" y="39" width="6" height="6" fill="#EBC8AA"/><ellipse cx="32" cy="32" rx="10.2" ry="11.2" fill="#F5D7BC"/><path d="M7 26 L32 9 L57 26 Q32 30 7 26 Z" fill="#E3C78C" stroke="#B38B3F" stroke-width="1.1"/><path d="M21 27 Q23 41 28 45M43 27 Q41 41 36 45" stroke="#5D4966" stroke-width="1" fill="none"/><circle cx="28" cy="32.5" r="1.25" fill="#16212B"/><circle cx="36" cy="32.5" r="1.25" fill="#16212B"/><path d="M29.6 37.2 Q32 38.8 34.4 37.2" stroke="#9A4E52" stroke-width="1.2" fill="none"/></svg>`
+        },
+        {
+          id: "nu-nhatbinh", gender: "nu", title: "Công Nương Áo Nhật Bình", subtitle: "Khăn vành dây · Cổ áo ngũ sắc",
+          svg: `<svg viewBox="0 0 64 64" class="w-full h-full block" role="img" aria-label="Công Nương Áo Nhật Bình"><rect width="64" height="64" fill="#EEEBE3"/><path d="M10 64 C12 48 20 43 32 43 C44 43 52 48 54 64 Z" fill="#1B4965"/><path d="M23 44 L23 59 L41 59 L41 44" fill="none" stroke="#B38B3F" stroke-width="3.4"/><path d="M26 44 L26 56 L38 56 L38 44" fill="#FDFBF7"/><path d="M26 48 H38 M26 52 H38" stroke="#A42423" stroke-width="1"/><ellipse cx="32" cy="29" rx="12" ry="11" fill="#1E2126"/><rect x="29" y="39" width="6" height="6" fill="#EBC8AA"/><ellipse cx="32" cy="31" rx="10.2" ry="11.4" fill="#F5D7BC"/><path d="M15 24 Q32 10 49 24 Q32 18 15 24 Z" fill="#C9A25E" stroke="#8D6928" stroke-width="0.9"/><circle cx="32" cy="17.5" r="2" fill="#A42423"/><circle cx="28" cy="31.8" r="1.25" fill="#16212B"/><circle cx="36" cy="31.8" r="1.25" fill="#16212B"/><path d="M29.5 36.2 Q32 37.8 34.5 36.2" stroke="#9A4E52" stroke-width="1.2" fill="none"/></svg>`
+        }
+      ];
+
+      function getChar(id) {
+        return CHARACTERS.find((c) => c.id === id) || CHARACTERS[0];
+      }
+
+      /* ----------------------------------------------------------------
+         3. Unified 79-Item Huế Dataset (Concrete Observation → Direct Decode)
+         Every item uses canonical `title` & `subtitle` everywhere!
+         ---------------------------------------------------------------- */
+      function mk(id, order, title, subtitle, icon, spot, decode, extra = {}) {
+        return {
+          id, order, title, subtitle, icon, spot, decode,
+          answerKey: extra.answerKey || [],
+          subTag: extra.subTag || null,
+          placeTag: extra.placeTag || "",
+          quiz: extra.quiz || null,
+          initial: {
+            stampedBy: extra.by || null,
+            ratings: extra.ratings ? { ...extra.ratings } : {},
+            hasPhoto: Boolean(extra.hasPhoto),
+            playerStatus: {
+              p1: extra.p1Status || (extra.by === "p1" ? "passed" : "pending"),
+              p2: extra.p2Status || (extra.by === "p2" ? "passed" : "pending")
+            },
+            notes: {
+              p1: extra.by === "p1" ? (extra.note || "") : (extra.p1Note || ""),
+              p2: extra.by === "p2" ? (extra.note || "") : (extra.p2Note || "")
+            }
+          }
+        };
+      }
+
+      const HISTORICAL_SITES = [
+        {
+          id: "dai-noi",
+          name: "Đại Nội Huế",
+          shortName: "Đại Nội",
+          cols: 4, rows: 4,
+          subtitle: "Kỳ Đài → Ngọ Môn → Cửa Hiển Nhơn",
+          items: [
+            mk("dn-01", 1, "Kỳ Đài", "Cột cờ & Cửu Vị Thần Công", "pillar",
+              "Đứng trước mặt tiền Kỳ Đài, đếm xem có tổng cộng bao nhiêu tầng bệ gạch đá đỡ cột cờ và hai bên cửa Thể Nhơn – Quảng Đức bày bao nhiêu khẩu súng thần công.",
+              "Kỳ Đài xây năm 1807 gồm 3 tầng chóp cụt chồng lên nhau (cao hơn 17m). Hai bên đặt 9 khẩu Cửu Vị Thần Công đúc thời Gia Long (1803–1804) chia thành 4 mùa và 5 hành. Điều thú vị là cả 9 khẩu pháo chưa từng khai hỏa trong chiến trận mà được phong tước 'Thần oai vô địch' để trấn giữ kinh đô.",
+              { by: "p1", selfCheck: "match", note: "3 tầng bệ, 9 khẩu pháo chia 4 bên trái 5 bên phải", placeTag: "Cửa vào", answerKey: [["Số tầng bệ Kỳ Đài", "3 tầng chóp cụt chồng nhau (cao ~17,5m)"], ["Súng thần công", "9 khẩu — 4 khẩu (Tứ thời) và 5 khẩu (Ngũ hành)"]] }),
+            mk("dn-02", 2, "Ngọ Môn", "5 lối vòm & Lầu Ngũ Phụng", "gate",
+              "Đếm 5 lối vòm phía dưới cổng Ngọ Môn, chú ý màu viền/khung của cửa chính giữa và hình dáng khác biệt của 2 cửa ngoài cùng.",
+              "Xây năm 1833 đời Minh Mạng, 5 lối đi phân tầng lễ nghi nghiêm ngặt: cửa giữa (Ngọ Môn) viền vàng chỉ mở khi vua qua; 2 cửa thẳng kế bên (Tả/Hữu Giáp môn) dành cho quan văn võ; còn 2 cửa vòm cong uốn theo cánh chữ U ngoài cùng (Tả/Hữu Dịch môn) là lối binh lính, voi ngựa hộ giá.",
+              { by: "p2", selfCheck: "match", hasPhoto: true, note: "Cửa giữa viền vàng, 2 cửa ngoài uốn cong", placeTag: "Cổng chính", answerKey: [["Cửa chính giữa", "Viền khung vàng, dành riêng cho nhà vua"], ["2 cửa ngoài cùng", "Vòm cong đặt trên cánh chữ U, cho binh lính – voi ngựa"]], quiz: { q: "Hai cửa vòm cong ngoài cùng của Ngọ Môn xưa dành cho ai?", options: ["Quan văn võ", "Binh lính, voi và ngựa", "Hoàng hậu"], answerIdx: 1, explain: "5 cửa Ngọ Môn phân cấp nghiêm ngặt: giữa là vua, kế là quan văn võ, ngoài cùng là binh lính và voi ngựa." } }),
+            mk("dn-03", 3, "Trung Đạo", "Cầu đá giữa hồ Thái Dịch", "bridge",
+              "Đứng đầu cầu Trung Đạo, quan sát lan can đá và chiếc cổng tam quan bằng đồng/gạch đặt ở đầu cầu phía Điện Thái Hòa.",
+              "Cầu Trung Đạo chạy trên trục thần đạo nối thẳng Ngọ Môn tới Điện Thái Hòa. Ba nhịp vòm qua hồ Thái Dịch tạo khoảng dừng tĩnh lặng và tụ thủy phong thủy. Chiếc cổng đồng Đại Triều Nghi ở cuối cầu xưa được khảm vàng tinh xảo để nhắc quan lại chỉnh trang uy nghi trước sân chầu.",
+              { by: "p1", note: "Cầu thẳng trục 3 lối, nối thẳng tới cổng trước điện", placeTag: "Hồ Thái Dịch", answerKey: [["Trục & kết cấu cầu", "Cầu đá thẳng trục nối Ngọ Môn – Điện Thái Hòa"], ["Cổng cuối cầu", "Cổng Đại Triều Nghi làm bằng đồng – gạch, 3 lối"]] }),
+            mk("dn-04", 4, "Sân Đại Triều", "Bia đá Cửu Phẩm quan", "stele",
+              "Đếm số hàng bia đá cắm trên sân gạch Bát Tràng trước Điện Thái Hòa và đọc thử một dòng khắc phẩm hàm ở mặt bia.",
+              "Hai bên sân có hai dãy bia Cửu Phẩm Sơn Đá (bên Đông là quan văn, bên Tây là quan võ) đánh số từ Chánh/Tòng Nhất đến Cửu phẩm. Khi đại triều, mỗi vị quan phải đứng đúng sau tấm bia hàm của mình — chỉ bằng vị trí đá trên sân đã thể hiện trọn bậc thang quyền lực triều Nguyễn.",
+              { by: "p2", selfCheck: "match", note: "Bia đá xếp thành 2 dãy đối xứng văn – võ", placeTag: "Sân chầu", answerKey: [["Bố trí trên sân", "2 dãy đối xứng: bên Đông quan văn, bên Tây quan võ"], ["Nội dung khắc bia", "Ghi thứ bậc từ Chánh/Tòng Nhất đến Cửu phẩm"]] }),
+            mk("dn-05", 5, "Điện Thái Hòa", "Ngai vàng & 80 cột lim", "roof",
+              "Bước vào trong điện hoặc nhìn từ hiên, đếm xem tòa điện có mấy lớp mái chồng lên nhau và chú ý số lượng cột gỗ lim sơn son thếp vàng.",
+              "Hoàn thành năm 1805 đời Gia Long, Điện Thái Hòa theo lối 'trùng thiềm điệp ốc' (2 mái nối liền nhau) đỡ bởi 80 cột gỗ lim chạm rồng mây thếp vàng. Không gian mở rộng không vách ngăn giúp đón gió Nam từ sông Hương và khuếch đại oai nghiêm của ngai vàng giữa trục chính.",
+              { by: "p1", note: "2 tầng mái liền nhau, hàng cột lim vẽ rồng", placeTag: "Trung tâm", answerKey: [["Kiểu mái đặc trưng", "2 mái nối liền nhau ('trùng thiềm điệp ốc')"], ["Hệ cột chịu lực", "80 cột gỗ lim sơn son thếp vàng chạm rồng mây"]] }),
+            mk("dn-06", 6, "Nhất Thi Họa", "Thơ tranh trên cổ diềm", "poem",
+              "Ngước lên dải ván gỗ (cổ diềm) dưới mái hiên Điện Thái Hòa: đếm thử xem một ô khắc thơ chữ Hán nằm cạnh những ô hình gì.",
+              "Cổ diềm được chia thành hàng trăm ô hộc xen kẽ đều đặn: cứ 1 ô thơ chữ Hán ('nhất thi') lại cạnh 1 ô tranh phong cảnh hoặc bát bửu ('nhất họa'). Phát triển rực rỡ thời Minh Mạng – Thiệu Trị, lối trang trí này biến cả cung điện thành một tập thơ gỗ khổng lồ ca ngợi non sông Đại Nam.",
+              { by: "p2", note: "Cứ 1 ô thơ lại đặt cạnh 1 ô tranh gỗ", placeTag: "Cổ diềm", answerKey: [["Quy luật sắp xếp", "Xen kẽ 1 ô thơ chữ Hán cạnh 1 ô tranh vẽ"], ["Chủ đề ô tranh", "Phong cảnh thiên nhiên hoặc hoa văn Bát Bửu"]] }),
+            mk("dn-07", 7, "Tả Hữu Vu", "Nhà chuẩn bị lễ triều của quan văn võ", "temple",
+              "Bước qua sân sau Điện Thái Hòa, quan sát hai dãy nhà song song hai bên (Tả Vu và Hữu Vu) và so sánh màu ngói trên mái với Điện Thái Hòa.",
+              "Tả Vu (bên trái, phía Đông) dành cho quan văn; Hữu Vu (bên phải, phía Tây) dành cho quan võ chỉnh trang mũ áo, soạn sớ tấu và dự yến sau đại triều. Cả hai chỉ được lợp ngói Thanh Lưu Ly xanh thay vì ngói vàng Hoàng Lưu Ly — khẳng định cấp bậc dưới chính điện nơi vua ngự.",
+              { placeTag: "Sân sau", answerKey: [["Phân vai hai dãy", "Tả Vu (Đông): quan văn · Hữu Vu (Tây): quan võ"], ["Màu ngói so với chính điện", "Ngói xanh Thanh Lưu Ly (thấp bậc hơn ngói vàng)"]] }),
+            mk("dn-08", 8, "Thế Miếu", "Nơi thờ các vua triều Nguyễn", "temple",
+              "Đứng ở sân trước Thế Miếu, hãy đếm số gian chính ở mặt tiền và để ý xem trên mái điện có màu ngói gì khác với Điện Thái Hòa không. Mô tả nhanh chi tiết bạn thấy.",
+              "Thế Tổ Miếu (xây năm 1821–1822 thời Minh Mạng) gồm đúng 9 gian chính và 2 chái — tuân thủ quy chế số lẻ thuộc Dương, trong đó số 9 (Cửu) tượng trưng ngôi chí tôn để đặt 10 án thờ các vua Nguyễn theo thế thứ 'tả chiêu hữu mục' (án Gia Long ở gian giữa). Mái điện lợp ngói Hoàng Lưu Ly vàng giống Điện Thái Hòa để khẳng định cấp bậc tối cao của miếu thờ hoàng tộc, trong khi các dãy phụ Tả/Hữu Tùng Tự quanh sân chỉ được lợp ngói Thanh Lưu Ly xanh. Một chi tiết ít người biết: theo lệ triều Nguyễn, phụ nữ hoàng tộc kể cả Hoàng hậu cũng không được bước vào hành lễ bên trong chính điện Thế Miếu.",
+              { placeTag: "Khu miếu", answerKey: [["Số gian mặt tiền", "9 gian chính + 2 chái (số lẻ thuộc Dương)"], ["Màu ngói mái điện", "Ngói Hoàng Lưu Ly (vàng) — giống Điện Thái Hòa; chỉ dãy phụ quanh sân lợp ngói xanh"]] }),
+            mk("dn-09", 9, "Hiển Lâm Các", "Lầu 3 tầng cao nhất Hoàng thành", "pagoda",
+              "Đứng ở khoảng sân giữa Thế Miếu và Hiển Lâm Các, đếm số tầng mái của ngôi lầu gỗ và chú ý xem có công trình nào quanh đó cao hơn nó không.",
+              "Hoàn thành năm 1822, Hiển Lâm Các cao 17m với 3 tầng mái ngói vàng — giữ vị trí cao nhất trong Đại Nội theo quy chế xưa nhằm ghi công các vua và công thần nhà Nguyễn. Không tòa nhà nào khác trong Hoàng thành được phép xây cao vượt lầu tưởng niệm này.",
+              { placeTag: "Sân Thế Miếu", p1Status: "failed", answerKey: [["Số tầng mái", "3 tầng mái ngói vàng, cao ~17m"], ["Độ cao quanh khu", "Cao nhất trong Đại Nội theo quy chế triều Nguyễn"]] }),
+            mk("dn-10", 10, "Cửu Đỉnh", "9 đỉnh đồng khắc 153 hình tượng", "urn",
+              "Đi quanh 9 chiếc đỉnh đồng trước sân Hiển Lâm Các: so sánh vị trí đỉnh cao nhất và tìm tối thiểu 2 hình chạm nổi sông biển hoặc cây trái Việt Nam.",
+              "Đúc thời Minh Mạng (1835–1837), Cửu Đỉnh đặt đỉnh Cao Đỉnh (ứng với vua Gia Long) ở chính giữa, nhô cao hơn và tiến ra trước 3m so với các đỉnh khác. Mỗi đỉnh chạm đúng 17 hình tượng đặc trưng Đại Nam (9 × 17 = 153 hình) — được xem là 'bách khoa toàn thư bằng đồng' và là Di sản Tư liệu thế giới UNESCO.",
+              { placeTag: "Trước Thế Miếu", answerKey: [["Đỉnh cao & nhô nhất", "Cao Đỉnh (ứng vua Gia Long), đặt chính giữa"], ["Số hình chạm nổi", "17 hình/đỉnh — tổng cộng 153 hình sông núi, sản vật"]], quiz: { q: "Mỗi chiếc đỉnh trong bộ Cửu Đỉnh khắc bao nhiêu hình tượng?", options: ["12 hình", "17 hình", "24 hình"], answerIdx: 1, explain: "9 đỉnh × 17 hình = 153 hình tượng sông núi, sản vật Đại Nam." } }),
+            mk("dn-11", 11, "Diên Thọ", "Cung ở của Hoàng Thái Hậu", "wood",
+              "Khi bước vào Cung Diên Thọ, nhìn các dãy hành lang gỗ nối giữa những tòa nhà chính xem có điểm gì đặc biệt để đi lại trong ngày mưa Huế.",
+              "Hệ thống hành lang có mái che ('trường lang') nối kín mọi tòa nhà trong Cung Diên Thọ giúp Hoàng Thái Hậu (như Đức Từ Dụ) di chuyển quanh cung mà không bị nắng mưa miền Trung chạm tới. Đây là cụm kiến trúc cung đình lớn còn giữ được cấu trúc khá nguyên vẹn.",
+              { placeTag: "Phía Tây", answerKey: [["Điểm nối các tòa nhà", "Hệ trường lang gỗ có mái che chạy kín quanh cung"], ["Công dụng thực tế", "Giúp Hoàng Thái Hậu di chuyển không ướt mưa, tránh nắng"]] }),
+            mk("dn-12", 12, "Trường Sanh", "Hoa viên Thái Hoàng Thái Hậu", "lotus",
+              "Tìm con kênh nước chạy bao quanh khuôn viên Trường Sanh và để ý lối vào từ phía Diên Thọ sang có mấy cây cầu đá bắc qua.",
+              "Xây năm 1822, Cung Trường Sanh được bao trọn bởi một hào nước uốn quanh và non bộ mô phỏng thiên nhiên xứ Huế, giúp giảm nhiệt mùa hè tới 2–3°C. Đây là nơi nghỉ dưỡng tĩnh lặng dành riêng cho bậc mẫu hậu cao tuổi nhất triều đình.",
+              { placeTag: "Tây Bắc", answerKey: [["Địa hình bao quanh", "Hào nước/kênh uốn quanh kết hợp hòn non bộ"], ["Tác dụng vi khí hậu", "Giảm nhiệt mùa hè ~2–3°C, tạo không gian dưỡng lão"]] }),
+            mk("dn-13", 13, "Tử Cấm Thành", "Dấu tích hành lang sơn đỏ", "wall",
+              "Quan sát các mảng nền móng cũ xen kẽ với dãy hành lang sơn đỏ mới phục dựng: để ý chiều rộng lối đi và hướng chạy thẳng vào nội cung.",
+              "Tử Cấm Thành là khu vực sinh hoạt riêng tư của hoàng gia (vua, hậu phi, thái giám). Hệ hành lang dài sơn đỏ từng nối liền Điện Cần Chánh, Càn Thành, Khôn Thái — nơi vua làm việc hàng ngày và tránh cái nắng gay gắt đất thần kinh.",
+              { placeTag: "Nội cung", answerKey: [["Hướng chạy hành lang", "Chạy dọc bao quanh sân, nối thẳng vào khu nội cung"], ["Vai trò lịch sử", "Nối Điện Cần Chánh – Càn Thành, che nắng mưa cho vua quan"]] }),
+            mk("dn-14", 14, "Kiến Trung", "Điện phục dựng giao thoa Á – Âu", "roof",
+              "Đứng trước mặt tiền Điện Kiến Trung, tìm ít nhất 2 chi tiết mang phong cách châu Âu (vòm cửa, lan can) đặt cạnh 1 chi tiết truyền thống Việt Nam (rồng, ngói).",
+              "Hoàn thành năm 1923 đời Khải Định, là nơi ở của vua Bảo Đại – Nam Phương Hoàng hậu. Công trình trộn lẫn kiến trúc Ý (Phục Hưng), Pháp (Tân Cổ Điển) với mái rồng khảm gốm Việt. Sau khi bị phá hủy năm 1947, điện được phục dựng và mở cửa lại từ đầu năm 2024.",
+              { placeTag: "Cuối trục", answerKey: [["Nét châu Âu", "Vòm cửa cuốn kiểu Ý/Pháp, lan can con tiện, phù điêu đắp nổi"], ["Nét Việt Nam", "Mái ngói lưu ly, rồng chầu khảm sành sứ rực rỡ"]], quiz: { q: "Vị vua cuối cùng sống tại Điện Kiến Trung là ai?", options: ["Minh Mạng", "Tự Đức", "Bảo Đại"], answerIdx: 2, explain: "Điện Kiến Trung là nơi ở và làm việc của vua Bảo Đại trước năm 1945." } }),
+            mk("dn-15", 15, "Duyệt Thị Đường", "Nhà hát cổ nhất Việt Nam", "music",
+              "Ngước nhìn trần sân khấu Duyệt Thị Đường và các hàng cột gỗ hai bên khán phòng: chú ý màu sắc trang trí và số tầng khán đài.",
+              "Xây năm 1826, Duyệt Thị Đường là nhà hát cổ nhất Việt Nam còn lại. Trần vòm xanh điểm mây sao để tạo cảm giác bầu trời đêm khi diễn tuồng cổ và Nhã nhạc; phần gác phía trên dành cho các phi tần ngồi sau mành tre theo dõi mà không lộ diện.",
+              { placeTag: "Cánh Đông", answerKey: [["Màu sắc trần vòm", "Nền xanh điểm mây sao tạo không gian bầu trời đêm"], ["Bố trí khán đài", "2 tầng — gác trên cho phi tần ngồi sau mành tre"]] }),
+            mk("dn-16", 16, "Cửa Hiển Nhơn", "Cổng khảm sành sứ phía Đông", "mosaic",
+              "Bước ra khỏi Hoàng thành, quay lại nhìn các mảng khảm sành sứ trên đỉnh cổng Tam Quan cửa Hiển Nhơn và đếm xem có mấy mái cong.",
+              "Cửa Hiển Nhơn là lối ra truyền thống bên Đông dành cho quan lại và nam giới (đối xứng với cửa Chương Đức bên Tây cho nữ giới). Cổng được vua Khải Định cho trùng tu bằng kỹ thuật khảm sành sứ màu xanh – vàng – đỏ rực rỡ đầu thế kỷ 20.",
+              { placeTag: "Lối ra Đông", answerKey: [["Cấu trúc mái", "Cổng Tam Quan 3 tầng mái uốn cong khảm gốm"], ["Phân luồng xưa", "Bên Đông cho quan/nam giới (đối xứng Chương Đức bên Tây)"]] })
+          ]
+        },
+        {
+          id: "minh-mang",
+          name: "Lăng Minh Mạng",
+          shortName: "Minh Mạng",
+          cols: 3, rows: 3,
+          subtitle: "Trục Thần Đạo đối xứng tuyệt đối",
+          items: [
+            mk("mm-01", 1, "Đại Hồng Môn", "Cổng mở đúng một lần duy nhất", "gate",
+              "Đứng trước 3 lối cổng Đại Hồng Môn, kiểm tra xem lối nào đang khóa kín và khách tham quan phải đi qua lối nào.",
+              "Cửa chính giữa chỉ mở đúng 1 lần trong lịch sử khi đưa linh cữu vua Minh Mạng vào lăng năm 1841, sau đó đóng kín vĩnh viễn. Người đến viếng lẫn tế lễ đều phải đi hai cửa phụ Tả/Hữu Hồng Môn.",
+              { by: "p1", note: "Cửa giữa đóng kín, đi qua cổng phụ bên phải", placeTag: "Cổng chính", answerKey: [["Cửa khóa kín", "Cửa chính giữa (chỉ mở 1 lần năm 1841)"], ["Lối khách đi", "2 cửa phụ Tả Hồng Môn và Hữu Hồng Môn"]] }),
+            mk("mm-02", 2, "Bái Đình", "Tượng quan văn võ & voi ngựa", "stele",
+              "Đếm xem mỗi bên sân chầu có bao nhiêu tượng quan văn võ, voi và ngựa đứng đối xứng qua lối gạch giữa.",
+              "Quy chuẩn lăng Nguyễn xếp tượng quan chầu theo thứ bậc văn (bên trái) – võ (bên phải) cùng voi ngựa hộ giá. Riêng sân Bái Đình ở Hiếu Lăng nổi tiếng rộng thoáng và lát đá thanh cổ điển.",
+              { by: "p2", note: "Hai dãy tượng quan đối xứng đều tăm tắp", placeTag: "Sân chầu", answerKey: [["Trật tự đối xứng", "Quan văn – võ cùng voi, ngựa xếp đều 2 bên lối giữa"], ["Chất liệu mặt sân", "Lát đá thanh vuông cổ điển, rộng thoáng"]] }),
+            mk("mm-03", 3, "Bi Đình", "Bia Thánh Đức Thần Công", "poem",
+              "Nhìn vào trong nhà bia mái ngói: tìm tên vị vua đã viết bài văn bia và quan sát đế rùa/bệ đá đỡ tấm bia.",
+              "Tấm bia lớn do chính vua Thiệu Trị ngự chế để ca ngợi công nghiệp vua cha Minh Mạng — vị vua hoàn thiện hệ thống hành chính 30 tỉnh thành và đưa Đại Nam lên thời kỳ cực thịnh.",
+              { by: "p1", note: "Bia đá dựng giữa lầu vuông 4 hướng mở", placeTag: "Nhà bia", answerKey: [["Tác giả văn bia", "Vua Thiệu Trị (con trai vua Minh Mạng)"], ["Bệ đỡ & kiến trúc", "Đặt trên bệ đá vững trong lầu Bi Đình vuông 4 cửa vòm"]] }),
+            mk("mm-04", 4, "Hiển Đức Môn", "Cổng bước vào khu tẩm điện", "gate",
+              "Quan sát sự thay đổi độ cao nền đất khi bước qua Hiển Đức Môn từ sân chầu vào khu điện thờ.",
+              "Mỗi lớp cổng ở Hiếu Lăng lại nâng nền cao thêm vài bậc nhằm tạo nhịp chuyển không gian từ trần thế uy nghiêm sang chốn tĩnh lặng linh thiêng.",
+              { placeTag: "Cổng tẩm điện", answerKey: [["Thay đổi cao độ", "Nền khu tẩm điện nâng cao hơn hẳn sân Bái Đình"], ["Ý nghĩa thiết kế", "Chuyển nhịp không gian từ trần thế sang chốn linh thiêng"]] }),
+            mk("mm-05", 5, "Điện Sùng Ân", "Chính điện thờ vua & hoàng hậu", "temple",
+              "Đếm số gian mặt tiền Điện Sùng Ân và nhìn màu sắc sơn son bên trong so với không gian rừng thông bên ngoài.",
+              "Điện Sùng Ân thờ bài vị vua Minh Mạng và Hoàng hậu Tá Thiên Nhân — đặt đúng tâm điểm trục Thần Đạo với tỷ lệ gỗ lim vuông vức, nghiêm cẩn đúng tính cách trọng Nho giáo của nhà vua.",
+              { placeTag: "Tẩm điện", answerKey: [["Vị trí bố cục", "Nằm đúng tâm điểm trục Thần Đạo"], ["Thẩm mỹ đối lập", "Nội thất sơn son ấm nóng nổi bật giữa rừng thông trầm tĩnh"]] }),
+            mk("mm-06", 6, "Hoằng Trạch", "3 cầu đá qua hồ Trừng Minh", "bridge",
+              "Bước ra sau điện tới cổng Hoằng Trạch: nhìn xem có mấy cây cầu đá bắc song song qua hồ Trừng Minh và cây cầu nào đặt ở giữa.",
+              "Ba cây cầu (Trung Đạo, Tả Phù, Hữu Bật) tượng trưng sự cân bằng Thiên – Địa – Nhân; cầu giữa chỉ dành riêng cho nghi thức rước bài vị vua trong ngày giỗ.",
+              { placeTag: "Hồ Trừng Minh", answerKey: [["Số cầu đá", "3 cầu song song: Trung Đạo (giữa), Tả Phù, Hữu Bật"], ["Quy tắc đi lại", "Cầu giữa chỉ dùng khi rước bài vị vua ngày giỗ"]] }),
+            mk("mm-07", 7, "Minh Lâu", "Lầu sáng 8 mái đồi Tam Tài", "pagoda",
+              "Leo lên tầng trên Minh Lâu, nhìn thẳng về hướng trước và hướng sau để kiểm chứng các cổng có nằm cùng một đường thẳng không.",
+              "Nằm trên đồi Tam Tài, Minh Lâu là vị trí duy nhất thu trọn toàn bộ trục Thần Đạo dài gần 700m — minh chứng đỉnh cao cho quy hoạch đối xứng nghiêm cẩn nhất trong các lăng Huế.",
+              { placeTag: "Đồi Tam Tài", answerKey: [["Kiểm chứng trục", "Tất cả cổng, điện và hồ thẳng hàng tuyệt đối (~700m)"], ["Ý nghĩa đồi Tam Tài", "Tượng trưng Thiên – Địa – Nhân giao hòa"]] }),
+            mk("mm-08", 8, "Cầu Thông Minh", "Hồ Tân Nguyệt hình trăng khuyết", "lotus",
+              "Nhìn hình dáng mặt hồ ngay trước tường thành cuối cùng xem giống hình gì khi nhìn từ trên bậc cầu đá.",
+              "Hồ Tân Nguyệt uốn cong như vầng trăng non ôm lấy Bửu Thành tròn đầy — gửi gắm triết lý âm dương viên mãn và nước bao bọc đất lành.",
+              { placeTag: "Hồ cuối", answerKey: [["Hình dáng hồ", "Uốn cong hình vầng trăng khuyết (Tân Nguyệt)"], ["Triết lý phong thủy", "Ôm lấy Bửu Thành tròn — tượng trưng âm dương viên mãn"]] }),
+            mk("mm-09", 9, "Bửu Thành", "Đồi Khải Trạch khóa quanh năm", "tree",
+              "Quan sát bức tường tròn bao quanh ngọn đồi thông phía sau và tìm vị trí cánh cửa đồng dẫn vào khu mộ.",
+              "Bửu Thành xây khép kín bao quanh huyền cung vua Minh Mạng. Cánh cửa đồng phía trước chỉ mở đúng một lần mỗi năm vào ngày giỗ vua (20/8 âm lịch) để làm lễ.",
+              { placeTag: "Huyền cung", answerKey: [["Hình khối tường thành", "Tường tròn xây kín ôm trọn đồi thông Khải Trạch"], ["Lịch mở cửa đồng", "Chỉ mở 1 lần/năm vào ngày giỗ vua (20/8 âm lịch)"]] })
+          ]
+        },
+        {
+          id: "tu-duc",
+          name: "Lăng Tự Đức",
+          shortName: "Tự Đức",
+          cols: 3, rows: 3,
+          subtitle: "Hồ sen → tẩm điện → đồi thông",
+          items: [
+            mk("td-01", 1, "Vụ Khiêm", "Cổng uốn cong giữa rừng thông", "gate",
+              "Bước qua cổng Vụ Khiêm Môn, để ý ngay xem lối đi phía trong rẽ cong theo hướng nào thay vì đi thẳng tuột.",
+              "Khác trục thẳng Minh Mạng, Khiêm Lăng uốn mềm theo mặt hồ và đồi thông — phản chiếu tâm hồn thi sĩ chuộng thiên nhiên của vua Tự Đức.",
+              { by: "p2", note: "Qua cổng rẽ nhẹ ôm bờ hồ thay vì trục thẳng", placeTag: "Cổng vào", answerKey: [["Hướng lối đi", "Uốn cong mềm mại ôm theo bờ hồ Lưu Khiêm"], ["Ý đồ bố cục", "Phá bỏ trục thẳng cứng nhắc để giống hoa viên thơ mộng"]] }),
+            mk("td-02", 2, "Lưu Khiêm", "Hồ sen & đảo Tịnh Khiêm", "lotus",
+              "Đứng bên bờ hồ Lưu Khiêm, tìm hòn đảo nhỏ ở giữa hồ và đếm số lối cầu nối sang đảo.",
+              "Đảo Tịnh Khiêm giữa hồ từng là nơi vua Tự Đức trồng hoa, nuôi thú quý và ngồi ngắm trăng để tạm quên gánh nặng triều chính giữa thời Pháp xâm lăng.",
+              { by: "p1", note: "Hồ sen soi bóng thông, đảo nhỏ giữa hồ", placeTag: "Hồ Lưu Khiêm", answerKey: [["Đảo giữa hồ", "Đảo Tịnh Khiêm (nơi nuôi thú quý, trồng hoa xưa)"], ["Bố trí lối sang", "Nối với bờ bằng hệ cầu gỗ/đá uốn quanh mặt sen"]] }),
+            mk("td-03", 3, "Xung Khiêm Tạ", "Nhà thủy tạ làm thơ", "wood",
+              "Đứng trên sàn gỗ vươn ra mặt nước của Xung Khiêm Tạ, chú ý xem mái và lan can có mấy phía mở không vách.",
+              "Ba mặt mở hoàn toàn đón gió hồ giúp Xung Khiêm Tạ trở thành chốn đọc sách, làm thơ, câu cá lý tưởng khi vua còn tại vị (ông gọi nơi này là 'Vạn Niên Cơ').",
+              { placeTag: "Thủy tạ", p1Status: "failed", p2Status: "failed", answerKey: [["Mặt mở không vách", "3 mặt thoáng vươn hẳn ra mặt nước hồ"], ["Tên vua gọi xưa", "Thuộc quần thể 'Vạn Niên Cơ' nơi vua nghỉ dưỡng"]] }),
+            mk("td-04", 4, "Khiêm Cung Môn", "Lầu cổng 2 tầng lên tẩm điện", "roof",
+              "Đếm số bậc đá và tầng mái của Khiêm Cung Môn — chú ý chữ đầu tiên trên biển tên cổng.",
+              "Gần 50 hạng mục trong lăng đều mang chữ 'Khiêm' (khiêm nhường, tự xét mình trong Kinh Dịch) — nét nhận diện không trộn lẫn với bất kỳ lăng vua nào khác.",
+              { placeTag: "Lối tẩm điện", answerKey: [["Cấu trúc lầu cổng", "Kiểu vọng lâu 2 tầng mái rợp bóng cây cổ thụ"], ["Chữ lặp lại", "Chữ 'Khiêm' — xuất hiện ở gần 50 công trình trong lăng"]] }),
+            mk("td-05", 5, "Hòa Khiêm", "Điện làm việc & nhà hát cổ", "temple",
+              "Nhìn bên cạnh điện Hòa Khiêm tìm tòa nhà hát Minh Khiêm Đường và để ý kích thước sân khấu gỗ bên trong.",
+              "Khi còn sống, vua Tự Đức dùng khu này làm hành cung xử lý việc nước và nghe tuồng cổ, nhã nhạc tại Minh Khiêm Đường — một trong những nhà hát cổ hiếm hoi còn giữ lại.",
+              { placeTag: "Hòa Khiêm", answerKey: [["Tên nhà hát cạnh bên", "Minh Khiêm Đường (sân khấu gỗ cổ còn lưu giữ)"], ["Công năng kép", "Vừa làm hành cung nghỉ ngơi, vừa là nơi tế tự sau này"]] }),
+            mk("td-06", 6, "Bái Đình", "Tượng quan đá thấp hơn vua", "stele",
+              "Đứng ngang hàng với tượng quan văn võ ở Bái Đình, ước lượng chiều cao tượng so với vóc dáng một người trưởng thành.",
+              "Vì vua Tự Đức có vóc dáng khiêm tốn nên tượng quan chầu được tạc thấp hơn đầu vua theo đúng lễ chế — chi tiết thú vị ít du khách chú ý!",
+              { placeTag: "Sân chầu", answerKey: [["Tỉ lệ chiều cao", "Thấp hơn hẳn tượng quan ở Lăng Khải Định (~1,3–1,5m)"], ["Lý do lịch sử", "Phải tạc thấp hơn vóc dáng nhỏ nhắn của vua Tự Đức"]] }),
+            mk("td-07", 7, "Khiêm Cung Ký", "Tấm bia lớn nhất Huế", "poem",
+              "Bước vào Bi Đình nhìn mặt trước và mặt sau tấm bia đá hơn 20 tấn: chú ý xem chữ Hán được khắc dày tới tận đâu.",
+              "Vì không có con trai ruột nối dõi để viết bia, vua Tự Đức tự soạn bài 'Khiêm Cung Ký' dài 4.935 chữ kể lại cuộc đời, công lao và cả tự trách lỗi lầm — dài nhất Việt Nam thời đó.",
+              { placeTag: "Bi Đình", answerKey: [["Độ dày chữ khắc", "Khắc kín cả 2 mặt bia (~4.935 chữ Hán)"], ["Người chấp bút", "Chính vua Tự Đức tự viết vì không có con trai nối dõi"]], quiz: { q: "Ai là tác giả bài văn bia Khiêm Cung Ký dài 4.935 chữ?", options: ["Minh Mạng", "Chính vua Tự Đức", "Khải Định"], answerIdx: 1, explain: "Tự Đức không có con nối dõi nên tự chấp bút viết bia." } }),
+            mk("td-08", 8, "Tiểu Khiêm Trì", "Hồ bán nguyệt trữ nước mưa", "river",
+              "Quan sát hình dáng chiếc hồ nhỏ ngay trước khu mộ trên đồi xem bờ hồ cong hay thẳng.",
+              "Tiểu Khiêm Trì hình bán nguyệt vừa tạo thế minh đường phong thủy trước mộ vua vừa làm bể gom nước mưa tự nhiên trên đồi.",
+              { placeTag: "Trước mộ", answerKey: [["Dáng bờ hồ", "Cong hình bán nguyệt (nửa vầng trăng)"], ["Hai chức năng", "Tạo minh đường phong thủy & trữ nước mưa trên đồi"]] }),
+            mk("td-09", 9, "Bửu Thành", "Bí ẩn nơi yên nghỉ thật", "tree",
+              "So sánh độ rộng lớn xa hoa của khu hồ – điện với kích thước khiêm tốn của ngôi mộ đá trắng bên trong tường thành.",
+              "Tương truyền để chống đào trộm, thi hài vua Tự Đức thực chất được chôn bí mật ở một vị trí khác (và 200 phu lính tham gia hạ huyệt đều bị giữ kín tung tích), đến nay vẫn chưa xác nhận chắc chắn.",
+              { placeTag: "Bửu Thành", answerKey: [["Độ tương phản", "Khu mộ nhỏ gọn, đơn sơ so với quần thể hồ điện rộng lớn"], ["Bí ẩn lịch sử", "Tương truyền nơi chôn thật vẫn còn là ẩn số để tránh trộm mộ"]] })
+          ]
+        },
+        {
+          id: "khai-dinh",
+          name: "Lăng Khải Định",
+          shortName: "Khải Định",
+          cols: 3, rows: 3,
+          subtitle: "Leo 127 bậc thang → Thiên Định",
+          items: [
+            mk("kd-01", 1, "37 Bậc Đầu", "Cổng Tam Quan bê tông Á – Âu", "gate",
+              "Đếm thử chặng bậc đầu tiên kẹp giữa 2 lan can rồng và chạm mắt xem vật liệu bề mặt có khác gỗ lim ở các lăng trước không.",
+              "Xây suốt 11 năm (1920–1931), Ứng Lăng nhỏ nhất về diện tích nhưng tốn kém bậc nhất nhờ dùng bê tông cốt thép, sắt, gốm sứ nhập ngoại từ Pháp, Nhật, Trung Hoa.",
+              { by: "p1", note: "37 bậc bê tông xám rêu, rất dốc", placeTag: "Tầng 1", answerKey: [["Số bậc chặng đầu", "Đúng 37 bậc dẫn lên tầng sân đầu tiên"], ["Vật liệu chính", "Bê tông cốt thép & sắt nhập ngoại (thay gỗ lim xưa)"]] }),
+            mk("kd-02", 2, "Trụ Biểu", "Dáng tháp Ấn & cột Gothic", "pillar",
+              "Ngước nhìn cặp trụ biểu cao vút ở tầng thứ nhất: nhận ra chóp tháp kiểu Ấn Độ và vòm nhọn kiểu nhà thờ châu Âu?",
+              "Sau chuyến sang Pháp dự Đấu xảo thuộc địa 1922, vua Khải Định đưa cả cảm hứng Ấn Độ giáo, Phật giáo, Roman và Gothic hòa vào bố cục lăng truyền thống Việt Nam.",
+              { by: "p2", note: "Cột cao có vòm nhọn giống tháp Tây", placeTag: "Trụ biểu", answerKey: [["Pha trộn Đông – Tây", "Đỉnh chóp kiểu tháp Ấn Độ (Stupa), thân trụ cột Gothic"], ["Bối cảnh ra đời", "Ảnh hưởng sau chuyến vua dự Đấu xảo tại Pháp năm 1922"]] }),
+            mk("kd-03", 3, "Sân Chầu", "Tượng quan tỉ lệ người thật", "stele",
+              "Đứng cạnh một tượng quan văn võ ở sân Bái Đình, so sánh chiều cao và chi tiết râu tóc với tượng đá ở Lăng Minh Mạng / Tự Đức.",
+              "Tượng ở đây được tạc đúng tỉ lệ 1:1 với người thật, đường nét gương mặt, nếp áo và râu ria sống động chưa từng có ở các lăng trước.",
+              { by: "p1", note: "Tượng cao bằng người thật, nét mặt rõ", placeTag: "Bái Đình", answerKey: [["Tỉ lệ tạc tượng", "Gần đúng 1:1 với người thật"], ["Độ chi tiết", "Râu, nếp áo và thần thái sinh động hơn hẳn các lăng trước"]] }),
+            mk("kd-04", 4, "Bi Đình", "Lầu bát giác vòm bê tông", "pagoda",
+              "Đi quanh nhà bia bát giác giữa sân chầu: đếm số mặt vòm cuốn và tìm hoa văn thánh giá/lá nho châu Âu xen lẫn rồng Việt.",
+              "Bi Đình đúc bê tông kết cấu vòm kiểu dinh thự Pháp; bia đá bên trong do vua Bảo Đại dựng ca ngợi công đức vua cha.",
+              { placeTag: "Bi Đình", answerKey: [["Cấu trúc nhà bia", "Hình bát giác đúc bê tông, các ô vòm kiểu Pháp"], ["Người dựng bia", "Vua Bảo Đại (con trai Khải Định)"]] }),
+            mk("kd-05", 5, "Bậc Rồng", "Cặp rồng dài nhất Huế", "dragon",
+              "Nhìn dọc tay vịn cầu thang dẫn lên Cung Thiên Định: để ý số đoạn uốn lượn của thân rồng nối từ dưới lên trên.",
+              "Tổng cộng 127 bậc thang đưa du khách leo thẳng lên đỉnh núi Châu Chữ; cặp rồng đắp dọc lan can tạo thế vươn lên đầy kịch tính.",
+              { placeTag: "127 bậc", answerKey: [["Tổng bậc lên đỉnh", "127 bậc thang từ cổng lên Cung Thiên Định"], ["Đặc điểm tay vịn", "Cặp rồng uốn lượn dài nhất trong hệ thống lăng Huế"]] }),
+            mk("kd-06", 6, "Thiên Định", "Mặt tiền xám tương phản", "roof",
+              "Dừng 5 giây ngoài cửa nhìn sắc xám trầm của lớp vỏ bê tông trước khi bước hẳn qua bậc cửa vào gian chính.",
+              "Màu xám của bê tông phơi mưa nắng bên ngoài cố ý tạo độ tương phản thị giác choáng ngợp ngay khoảnh khắc du khách nhìn thấy nội thất rực sáng đá quý và sành sứ bên trong.",
+              { placeTag: "Mặt tiền", answerKey: [["Hiệu ứng ngoài – trong", "Vỏ bê tông xám trầm tương phản mạnh với ruột khảm rực rỡ"], ["Ý đồ thị giác", "Tạo bất ngờ ngay khi du khách bước qua cửa chính"]] }),
+            mk("kd-07", 7, "Khảm sành sứ", "Mảnh chai Tây & bộ trà sứ", "mosaic",
+              "Soi sát bức tường 15–20cm để phát hiện ít nhất 1 mảnh chai thủy tinh xanh, đĩa sứ châu Âu hay đồng hồ xưa khảm nổi.",
+              "Nghệ nhân Huế đập vỡ sành sứ, thủy tinh nhập ngoại theo sắc độ rồi ghép nổi thành bức tranh tùng – cúc – trúc – mai bền màu hơn 100 năm.",
+              { by: "p2", selfCheck: "match", hasPhoto: true, note: "Nhìn gần thấy cả mảnh chai bia cũ!", placeTag: "Nội thất", answerKey: [["Vật liệu ghép nổi", "Mảnh chai thủy tinh xanh, sứ châu Âu, bộ trà – đồng hồ cổ"], ["Đề tài chủ đạo", "Tứ quý tùng – cúc – trúc – mai và tranh bát bửu"]], quiz: { q: "Lăng Khải Định xây ròng rã trong bao lâu?", options: ["5 năm", "11 năm", "20 năm"], answerIdx: 1, explain: "Khởi công năm 1920, hoàn thành năm 1931 dưới thời Bảo Đại (11 năm)." } }),
+            mk("kd-08", 8, "Cửu Long", "Trần 9 rồng ẩn vân", "dragon",
+              "Ngửa cổ nhìn thẳng lên trần nhà gian giữa: cố đếm đủ 9 con rồng ẩn hiện giữa các cuộn mây trắng xanh.",
+              "Bức tranh 'Cửu long ẩn vân' tương truyền do nghệ nhân Phan Văn Tánh vẽ ở thế nằm ngửa trên giàn giáo, dùng cả hai tay và hai chân phối màu trực tiếp lên trần bê tông.",
+              { placeTag: "Trần điện", answerKey: [["Số rồng trên trần", "Đúng 9 con rồng ẩn hiện trong mây trắng – xanh"], ["Giai thoại tác giả", "Nghệ nhân Phan Văn Tánh vẽ nằm ngửa bằng cả tay và chân"]] }),
+            mk("kd-09", 9, "Tượng đồng", "Tượng đúc Pháp & bửu tán", "seal",
+              "Nhìn lên bửu tán treo phía trên tượng đồng Khải Định: đoán xem vật liệu thật của tấm 'màn lụa' đó là gì.",
+              "Bức tượng đồng đúc tỉ lệ 1:1 tại Pháp rồi chở tàu thủy về Huế. Chiếc bửu tán phía trên nặng khoảng 1 tấn làm hoàn toàn bằng bê tông cốt thép nhưng nghệ nhân tạo nếp rủ mềm mại như lụa.",
+              { placeTag: "Chánh tẩm", answerKey: [["Vật liệu bửu tán", "Bê tông cốt thép nặng ~1 tấn (nhìn mềm như vải lụa)"], ["Xuất xứ tượng vua", "Đúc đồng tỉ lệ 1:1 tại Pháp rồi đưa về Huế"]] })
+          ]
+        },
+        {
+          id: "thien-mu",
+          name: "Chùa Thiên Mụ",
+          shortName: "Thiên Mụ",
+          cols: 2, rows: 3,
+          subtitle: "Bến sông → tháp cổ → vườn thông",
+          items: [
+            mk("tm-01", 1, "Bến sông", "4 trụ biểu nhìn sông Hương", "river",
+              "Đứng dưới 4 trụ biểu trên đồi Hà Khê, quay mặt ra sông Hương để ý hướng khúc sông uốn quanh chân đồi.",
+              "Tương truyền năm 1601, chúa Tiên Nguyễn Hoàng nghe lời bà lão áo đỏ báo mộng dựng chùa tại vị trí tụ linh khí này bên dòng Hương.",
+              { by: "p2", note: "Sông uốn cong rộng ngay trước cổng đồi", placeTag: "Hà Khê", answerKey: [["Số trụ biểu", "4 trụ gạch vôi cổ đứng quay thẳng ra bến sông Hương"], ["Dấu mốc dựng chùa", "Năm 1601 bởi chúa Tiên Nguyễn Hoàng"]] }),
+            mk("tm-02", 2, "Phước Duyên", "Tháp bát giác 7 tầng", "pagoda",
+              "Đếm số cạnh đáy và số tầng của tháp Phước Duyên, nhớ đối chiếu mốc 1601 (chùa) với 1844 (tháp).",
+              "Chùa ra đời năm 1601 nhưng tháp Phước Duyên 7 tầng cao 21m được vua Thiệu Trị cho dựng năm 1844 — mỗi tầng thờ một vị Phật, sớm trở thành biểu tượng của Huế.",
+              { by: "p1", note: "Đáy 8 cạnh, 7 tầng cao vút", placeTag: "Tháp cổ", answerKey: [["Thông số tháp", "Đáy bát giác (8 cạnh), 7 tầng, cao ~21m"], ["Mốc thời gian", "Chùa lập 1601, còn tháp xây năm 1844 thời Thiệu Trị"]] }),
+            mk("tm-03", 3, "Hồng Chung", "Chuông đồng 2 tấn (1710)", "bell",
+              "Rẽ vào nhà bia cạnh tháp: tìm dòng năm đúc khắc trên thân quả Đại Hồng Chung và đếm các núm đánh chuông.",
+              "Đúc năm 1710 thời chúa Nguyễn Phúc Chu nặng hơn 2.000kg, tiếng chuông ngân xa ven sông đã đi vào ca dao Việt Nam.",
+              { placeTag: "Nhà chuông", answerKey: [["Năm đúc chuông", "Năm 1710 thời chúa Nguyễn Phúc Chu"], ["Trọng lượng", "Hơn 2.000 kg (~2 tấn), khắc văn tự tinh xảo"]] }),
+            mk("tm-04", 4, "Điện Đại Hùng", "Kiến trúc gỗ & Hộ Pháp", "temple",
+              "Qua cổng Tam Quan, đếm số pho tượng Hộ Pháp uy nghiêm đứng gác trước chính điện.",
+              "Điện gỗ lim truyền thống được trùng tu nhiều đợt nhưng vẫn giữ lối bài trí nghiêm cẩn và thanh tao đặc trưng chùa Huế.",
+              { placeTag: "Chính điện", answerKey: [["Số tượng Hộ Pháp", "2 pho lớn đứng gác hai bên cửa Tam Quan / chính điện"], ["Vật liệu điện chính", "Gỗ lim truyền thống trùng tu nhiều đợt"]] }),
+            mk("tm-05", 5, "Xe Austin", "Di vật lịch sử năm 1963", "car",
+              "Vòng ra sau điện Đại Hùng ghé nhà trưng bày chiếc xe xanh: chú ý biển số xe cũ và tấm ảnh tư liệu treo cạnh đó.",
+              "Chiếc Austin A95 Westminster này đã đưa Hòa thượng Thích Quảng Đức tới Sài Gòn năm 1963 — chứng tích xúc động gắn với lịch sử Phật giáo Việt Nam.",
+              { placeTag: "Di vật", answerKey: [["Dòng xe cổ", "Austin A95 Westminster màu xanh xám"], ["Sự kiện lịch sử", "Chở Hòa thượng Thích Quảng Đức tới Sài Gòn năm 1963"]] }),
+            mk("tm-06", 6, "Vườn thông", "Tháp mộ phía sau chùa", "tree",
+              "Đi tiếp ra sau cùng khu vườn thông: đếm số tầng của ngọn tháp mộ đặt giữa tán cây tĩnh mịch.",
+              "Hầu hết khách đoàn chỉ dừng ở tháp trước rồi quay ra; vườn thông hậu viện mới là nơi lưu giữ trọn vẹn nhịp chậm trầm lắng của chùa Huế.",
+              { placeTag: "Hậu viện", answerKey: [["Vị trí không gian", "Vườn thông phía sau cùng điện Đại Hùng (rất yên vắng)"], ["Tháp mộ", "Nơi đặt xá lợi cố Hòa thượng Thích Đôn Hậu"]] })
+          ]
+        }
+      ];
+
+      const EXTRA_CATEGORIES = {
+        architecture: {
+          id: "architecture", name: "Kiến trúc & Mỹ thuật", shortName: "Kiến trúc",
+          cols: 3, rows: 4, subtitle: "Các quy luật cung đình gặp ở đâu đóng ấn ở đó",
+          items: [
+            mk("ar-01", 1, "Rồng 5 móng", "Rồng hoàng đế vs rồng phủ", "dragon", "Đếm số móng chân của một con rồng ở Đại Nội và so với rồng trên mái chùa hoặc đền dân gian.", "Rồng 5 móng độc quyền cho vua; quan lại, đền phủ bên ngoài chỉ được chạm rồng 4 móng.", { by: "p1", note: "Thềm Điện Thái Hòa rõ 5 móng", placeTag: "Quy chế", answerKey: [["Rồng Đại Nội (hoàng đế)", "5 móng chân — độc quyền của Thiên tử"], ["Rồng đền phủ / chùa", "4 móng chân (mãng/giao long)"]] }),
+            mk("ar-02", 2, "Ngói lưu ly", "Hoàng & Thanh lưu ly", "roof", "So sánh màu ngói trên mái Điện Thái Hòa với hai dãy nhà Tả/Hữu Vu liền kề.", "Hoàng lưu ly (vàng) dành cho điện trọng yếu của vua; Thanh lưu ly (xanh) cho công trình bậc dưới.", { by: "p2", note: "Vàng chính điện, xanh hành lang phụ", placeTag: "Ngói men", answerKey: [["Ngói vàng (Hoàng lưu ly)", "Lợp chính điện của vua & miếu thờ tối cao"], ["Ngói xanh (Thanh lưu ly)", "Lợp dãy phụ, hành lang, Tả – Hữu Vu"]] }),
+            mk("ar-03", 3, "Bình phong", "Bình phong trấn yểm", "wall", "Tìm bức tường đứng chắn ngay sau cổng vào ở Đại Nội, lăng tẩm hoặc nhà vườn và xem cả 2 mặt có phù điêu không.", "Chặn gió độc, uốn dòng sinh khí theo phong thủy đồng thời giữ sự kín đáo ý tứ kiểu Huế.", { by: "p1", note: "Mặt trước đắp long mã, sau là chữ Hán", placeTag: "Phong thủy", answerKey: [["Vị trí đặt", "Đứng chắn ngay trục sau cổng chính / trước sân nhà"], ["Trang trí 2 mặt", "Thường đắp phù điêu cả 2 mặt (long mã, chữ Phúc/Thọ, non bộ)"]] }),
+            mk("ar-04", 4, "Pháp lam", "Nghệ thuật tráng men đồng", "mosaic", "Tìm một mảng hoa văn xanh – vàng – đỏ bóng loáng gắn trên đỉnh nóc điện hoặc cổng Đại Nội.", "Kỹ thuật nung men thủy tinh trên cốt đồng giúp màu bền qua nắng mưa miền Trung, rực rỡ thời Minh Mạng.", { placeTag: "Mỹ thuật", answerKey: [["Chất liệu gốc", "Cốt đồng phủ men thủy tinh nung nhiều lửa"], ["Độ bền màu", "Bóng mịn, ít phai dưới nắng mưa miền Trung"]] }),
+            mk("ar-05", 5, "Khảm sành", "Kỹ nghệ khảm mảnh sứ", "mosaic", "Đứng sát một bức phù điêu ở cửa Hiển Nhơn hoặc Ứng Lăng, tìm mảnh đĩa/chai màu ghép thành cánh hoa.", "Nghệ nhân Huế biến mảnh vỡ sành sứ thành tranh nổi 3D bền màu hơn 100 năm.", { placeTag: "Mỹ thuật", answerKey: [["Nguyên liệu tạo hình", "Mảnh bát đĩa, chai thủy tinh màu đập theo sắc độ"], ["Hiệu ứng bề mặt", "Đắp nổi 3D bắt sáng, bền màu hơn trăm năm"]] }),
+            mk("ar-06", 6, "Nhất thi họa", "Thơ tranh xen kẽ", "poem", "Tìm 1 cặp ô liền kề gồm chữ Hán và tranh phong cảnh trên cổ diềm gỗ.", "Mỗi tòa điện gỗ vừa là nơi thiết triều vừa là bảo tàng thi ca triều Nguyễn.", { placeTag: "Cổ diềm", answerKey: [["Quy tắc xen kẽ", "1 ô thơ chữ Hán đứng cạnh 1 ô tranh vẽ"], ["Nơi dễ gặp nhất", "Cổ diềm mái Điện Thái Hòa và các cung điện lớn"]] }),
+            mk("ar-07", 7, "Nhà rường", "Khung gỗ không đinh sắt", "wood", "Ngửa nhìn chỗ giao giữa cột và kèo trong nhà vườn Kim Long xem có dùng đinh sắt không.", "Hệ mộng gỗ ghép khít chịu bão gió tốt và dễ tháo rời lắp lại ở vị trí khác.", { placeTag: "Nhà vườn", answerKey: [["Dùng đinh sắt không?", "Không — liên kết hoàn toàn bằng mộng gỗ chốt khít"], ["Ưu điểm kỹ thuật", "Chịu gió bão tốt, có thể tháo lắp di chuyển nguyên căn"]] }),
+            mk("ar-08", 8, "Chữ Thọ", "Chữ Thọ & Bát Bửu", "seal", "Tìm chữ Thọ (壽) vẽ cách điệu tròn hoặc vuông trên ô cửa gỗ, gạch thông gió.", "Người Huế thích gửi gắm lời chúc trường thọ, thanh cao qua các ký hiệu kiến trúc âm thầm.", { placeTag: "Hoa văn", answerKey: [["Hình dáng chữ Thọ", "Biến thể chữ Thọ tròn hoặc vuông cách điệu"], ["Đi kèm Bát Bửu", "Quạt, bầu rượu, cuốn thư, sáo, đàn... chúc bình an trí tuệ"]] }),
+            mk("ar-09", 9, "Tứ Linh", "Long · Lân · Quy · Phụng", "dragon", "Cố gắng chụp hoặc gọi tên đủ 4 linh vật trong cùng một khuôn viên di tích.", "Bốn linh vật đại diện cho quyền uy, thái bình, trường thọ và phẩm hạnh cao quý.", { placeTag: "Hoa văn", answerKey: [["Đủ bộ 4 linh vật", "Long (rồng) · Lân (kỳ lân) · Quy (rùa) · Phụng (phượng)"], ["Ý nghĩa biểu trưng", "Quyền uy, thái bình, trường thọ & phẩm hạnh cao quý"]] }),
+            mk("ar-10", 10, "Ngự Bình", "Phong thủy Sông Hương", "river", "Đứng bờ Bắc nhìn sang ngọn núi đỉnh phẳng phía Nam: đoán xem trục Hoàng thành có quay thẳng về đó không.", "Sông Hương làm minh đường, núi Ngự Bình làm tiền án, cồn Hến – Dã Viên làm tả hữu hộ vệ nên thành quay Đông Nam.", { placeTag: "Phong thủy", answerKey: [["Hướng mặt Kinh thành", "Quay Đông Nam thẳng về núi Ngự Bình (không phải chính Nam)"], ["Tứ thế phong thủy", "Sông Hương minh đường · Ngự Bình tiền án · 2 cồn tả hữu"]] }),
+            mk("ar-11", 11, "Tam Quan", "Nhịp 3 lối đi linh thiêng", "gate", "Đo bằng mắt tỷ lệ chiều rộng giữa cửa giữa và 2 cửa phụ ở cổng chùa hoặc nhà vườn.", "Nhịp 3 lối tạo ranh giới tĩnh lặng trước khi bước từ phố ồn vào không gian thiêng.", { placeTag: "Kiến trúc", answerKey: [["Tỷ lệ cửa", "Cửa giữa lớn & cao vượt trội so với 2 cửa phụ hai bên"], ["Ý nghĩa không gian", "Tạo nhịp chuyển từ đời thường vào vùng tĩnh lặng"]] }),
+            mk("ar-12", 12, "Đông – Tây", "Giao thoa Á – Âu cuối Nguyễn", "roof", "So sánh một góc mái ngói cong Minh Mạng với mặt tiền Điện Kiến Trung hoặc Lăng Khải Định.", "Cuộc đối thoại thú vị giữa gỗ – gốm Việt và kết cấu bê tông Pháp – Ý đầu thế kỷ 20.", { placeTag: "Kiến trúc", answerKey: [["Giai đoạn Minh Mạng", "Gỗ lim, ngói lưu ly, đối xứng Nho giáo truyền thống"], ["Giai đoạn cuối Nguyễn", "Bê tông, vòm cửa Pháp – Ý phối hợp khảm sành sứ Việt"]] })
+          ]
+        },
+        cuisine: {
+          id: "cuisine", name: "Bản đồ Ẩm thực", shortName: "Ẩm thực",
+          cols: 3, rows: 4, subtitle: "Ăn sâu hiểu vị · Chấm điểm riêng hai người",
+          items: [
+            mk("cu-01", 1, "Bún bò gốc", "Bún bò Huế đúng điệu", "bowl", "Quan sát kích cỡ sợi bún và nếm thìa nước đầu tiên xem vị mắm ruốc – sả khác bản miền Nam chỗ nào.", "Bún bò gốc Huế lấy vị mặn thanh từ mắm ruốc lắng kỹ, sả đập dập và cay thơm; kèm bắp chuối bào, rau răm.", { subTag: "mon-chinh", by: "p1", selfCheck: "match", hasPhoto: true, ratings: { p1: 5, p2: 5 }, note: "Sợi bún nhỏ, mùi ruốc thơm thanh!", placeTag: "Món chính", answerKey: [["Cỡ sợi bún gốc Huế", "Sợi bún nhỏ (hoặc vừa), không to như bản miền Nam"], ["Nền vị nước dùng", "Mặn thanh mùi mắm ruốc & sả đập dập (ít ngọt)"]] }),
+            mk("cu-02", 2, "Cà phê muối", "Cà phê muối Cố đô", "coffee", "Uống lớp kem mặn trước khi khuấy: mô tả xem độ đắng của cà phê phin dịu đi hay đậm hơn.", "Ra đời ở Huế khoảng năm 2010: một chút muối khéo nâng vị béo ngọt và mở hương rang đậm.", { subTag: "uong-chay", by: "p2", ratings: { p1: 4, p2: 5 }, note: "An mê mẩn vị kem mặn", placeTag: "Thức uống", answerKey: [["Tác dụng lớp kem mặn", "Làm dịu hẳn vị đắng gắt & tôn hương rang cà phê phin"], ["Mốc ra đời tại Huế", "Khoảng năm 2010 tại một quán nhỏ đất Cố đô"]] }),
+            mk("cu-03", 3, "Bánh bèo", "Chồng chén bánh bèo", "dish", "Đếm số chén sứ cạn hai bạn ăn hết và nhìn xem trên mặt bánh có lớp tóp da heo giòn không.", "Đổ bột thật mỏng trong chén nhỏ thể hiện nếp ăn chậm rãi, thanh nhã của kinh kỳ xưa.", { subTag: "banh-che", by: "p1", ratings: { p1: 5, p2: 4 }, note: "Chén nhỏ vừa ăn, tôm chấy mịn", placeTag: "Bánh Huế", answerKey: [["Nhận diện chuẩn Huế", "Đổ bột mỏng trong chén sứ cạn, ăn theo từng chồng"], ["Topping đặc trưng", "Tôm chấy cam mịn, mỡ hành & da heo chiên giòn"]] }),
+            mk("cu-04", 4, "Nậm & Lọc", "Phân biệt Nậm & Bột lọc", "leaf", "Mở song song 2 gói lá chuối: ghi nhanh màu sắc và độ dai của mỗi loại bột.", "Bánh nậm dùng bột gạo xay mịn nên mềm tan; bánh bột lọc dùng tinh bột sắn nên trong veo dai sần sật thấy rõ tôm rim.", { subTag: "banh-che", placeTag: "Bánh Huế", answerKey: [["Bánh nậm", "Bột gạo trắng sữa, tán mỏng mềm tan, nhân tôm thịt băm"], ["Bánh bột lọc", "Bột sắn trong veo dai sần sật, lộ rõ con tôm rim đỏ"]], quiz: { q: "Bánh nậm và bánh bột lọc khác nhau ở loại bột nào?", options: ["Nậm: bột gạo · Lọc: bột sắn/năng", "Đều dùng bột nếp", "Nậm: bột mì · Lọc: bột gạo"], answerIdx: 0, explain: "Bột gạo làm bánh nậm mềm mịn, tinh bột sắn tạo độ trong dai cho bánh lọc." } }),
+            mk("cu-05", 5, "Cơm hến", "15 vị trong tô Cơm hến", "bowl", "Thử đếm xem trong tô cơm hến có ít nhất mấy loại topping và để ý nhiệt độ cơm so với chén nước hến.", "Món bình dân vùng Cồn Hến kết hợp cơm nguội với nước hến nóng, cân đủ chua – cay – mặn – ngọt – bùi.", { subTag: "mon-chinh", placeTag: "Cồn Hến", answerKey: [["Chênh nhiệt độ", "Cơm để nguội ăn kèm nước luộc hến bưng nóng hổi"], ["Số vị/topping", "Hơn 10–15 thành phần: hến, tóp mỡ, khế, rau thơm, ruốc, ớt..."]] }),
+            mk("cu-06", 6, "Bánh khoái", "Bánh khoái & Nước lèo", "dish", "Nhìn độ sánh của chén nước chấm và đoán 2 nguyên liệu tạo nên vị béo bùi khác nước mắm.", "Khác bánh xèo vỏ mỏng chấm nước mắm, bánh khoái dày giòn đi kèm nước lèo gan heo – đậu phộng – mè rang.", { subTag: "banh-che", placeTag: "Bánh Huế", answerKey: [["Độ dày vỏ bánh", "Dày, giòn và nhỏ gọn hơn bánh xèo miền Nam"], ["Bí quyết nước lèo", "Sánh nâu béo bùi từ gan heo, đậu phộng, mè rang & tương"]] }),
+            mk("cu-07", 7, "Chè heo quay", "Chè bột lọc heo quay", "bowl", "Cắn một viên bột lọc rồi nếm nước đường: tìm loại gia vị ấm giúp món không bị ngấy.", "Nước đường phèn nấu cùng gừng tươi cắt lát khử hoàn toàn độ béo thịt quay, tạo cú chuyển vị mặn – ngọt – cay độc đáo.", { subTag: "banh-che", placeTag: "Chè Huế", answerKey: [["Gia vị cân độ béo", "Gừng tươi xắt lát nấu cùng nước đường phèn ấm"], ["Cấu trúc vị đặc trưng", "Vỏ lọc dẻo ngọt ôm nhân thịt quay mặn giòn bì"]] }),
+            mk("cu-08", 8, "Bánh ép", "Bánh ép giòn vỉa hè", "dish", "Xem cô bán hàng ép bột trên khuôn gang nóng và đếm nguyên liệu kẹp bên trong.", "Món ăn xế đặc trưng của giới trẻ Huế (nguồn từ vùng Thuận An), thường cuốn chung đồ chua và rau răm.", { subTag: "banh-che", placeTag: "Ăn vặt", answerKey: [["Cách chế biến", "Ép dẹt bột lọc giữa 2 mặt khuôn gang nóng trên bếp"], ["Nhân & đồ cuốn", "Trứng/thịt/pâté + cuốn cùng đồ chua, dưa leo, rau răm"]] }),
+            mk("cu-09", 9, "Bánh canh", "Bánh canh Nam Phổ", "bowl", "Nhìn màu nước dùng đặc sánh và thử đoán sợi bánh được nấu bằng bột gì.", "Đặc sản làng Nam Phổ có màu đỏ gạch tự nhiên từ tôm cua, sánh mịn nóng hổi rất hợp buổi chiều mát.", { subTag: "mon-chinh", placeTag: "Nam Phổ", answerKey: [["Màu nước dùng", "Đỏ gạch cam tự nhiên từ tôm – cua giã nhuyễn"], ["Bột làm sợi", "Pha bột gạo với bột lọc nên mềm mượt & hơi sánh"]] }),
+            mk("cu-10", 10, "Nem lụi", "Nem lụi & Gỏi vả trộn", "leaf", "Tìm lát quả tròn xanh nhạt kẹp ăn cùng nem lụi thay cho dưa leo thông thường.", "Đó là trái vả non — đặc sản xứ Huế có vị chát nhẹ, giòn bùi rất hợp để cân vị thịt nướng sả.", { subTag: "mon-chinh", placeTag: "Món chính", answerKey: [["Tên loại quả đặc trưng", "Trái vả non (họ sung, đặc sản xứ Huế)"], ["Vai trò vị giác", "Chát nhẹ & giòn bùi, giúp cân vị béo thịt nướng sả"]] }),
+            mk("cu-11", 11, "Đồ chay", "Một bữa chay thanh tịnh", "leaf", "Chọn 1 món chay Huế và ghi lại nguyên liệu rau củ chính được biến tấu giống món nào.", "Huế là trung tâm Phật giáo lớn nên văn hóa ẩm thực chay phát triển tinh tế, vừa đạm bạc vừa cầu kỳ.", { subTag: "uong-chay", placeTag: "Ẩm thực chay", answerKey: [["Nền văn hóa", "Gắn sâu với hàng trăm ngôi chùa & nếp ăn thanh đạm Huế"], ["Món nên thử", "Mít non trộn, bún chay Huế, nem rán chay hoặc vả trộn"]] }),
+            mk("cu-12", 12, "Mè xửng", "Trà cung đình & Mè xửng", "coffee", "Thử ăn 1 miếng mè xửng rồi nhấp ngụm trà thảo mộc ấm ngay sau đó để so độ ngọt dẻo.", "Thói quen ẩm trà giúp trung hòa vị mạch nha ngọt bùi của mè xửng — cặp bài trùng khi đãi khách ở Huế.", { subTag: "uong-chay", placeTag: "Trà & Quà", answerKey: [["Tác dụng ngụm trà ấm", "Cân lại độ ngọt dẻo mạch nha & mở hậu vị mè rang"], ["Cặp quà đặc trưng", "Mè xửng dẻo/giòn + trà cung đình thảo mộc"]] })
+          ]
+        },
+        lifestyle: {
+          id: "lifestyle", name: "Nhịp sống & Văn hóa", shortName: "Nhịp sống",
+          cols: 2, rows: 3, subtitle: "Những lát cắt rất Huế ngoài sách vở",
+          items: [
+            mk("ls-01", 1, "Cầu gỗ lim", "Hoàng hôn cầu gỗ lim", "bridge", "Đi dọc sàn gỗ lim bên bờ Nam sông Hương lúc xế chiều và đếm số nhịp vòm thép của cầu Trường Tiền phía trước.", "Cầu Trường Tiền khánh thành năm 1899 gồm 6 vài, 12 nhịp vòm thép — góc nhìn từ cầu gỗ lim giúp bạn thấy trọn đường cong phản chiếu xuống dòng Hương.", { by: "p1", selfCheck: "match", note: "Đếm rõ 6 nhịp vòm thép đổi màu lúc chiều tối", placeTag: "Sông Hương", answerKey: [["Số vài & nhịp cầu", "6 vài, 12 nhịp vòm thép (xây năm 1899)"], ["Góc ngắm đẹp nhất", "Từ sàn gỗ lim bờ Nam hướng thẳng cầu lúc hoàng hôn"]] }),
+            mk("ls-02", 2, "Chợ Đông Ba", "Dạo chợ Đông Ba buổi sớm", "shop", "Ghé khu bán mắm ruốc, nón lá và quầy ăn sáng bên trong chợ: ghi lại 1 tên mắm hoặc chiếc nón lạ bạn bắt gặp.", "Chợ Đông Ba lập từ thời vua Đồng Khánh (1887, dời ra vị trí hiện nay năm 1899) là đầu mối giao thương lớn nhất kinh kỳ, giữ trọn từ cách rao hàng nhẹ nhàng tới nghề làm nón bài thơ.", { placeTag: "Chợ Đông Ba", answerKey: [["Mắm đặc sản tiêu biểu", "Mắm ruốc, mắm tôm chua, mắm rò hoặc mắm nêm Huế"], ["Đặc sản nón & năm lập", "Nón bài thơ (soi nắng thấy thơ/hình) · dời ra đây năm 1899"]] }),
+            mk("ls-03", 3, "Nhã nhạc", "Ca Huế hoặc Nhã nhạc", "music", "Khi nghe một trích đoạn cổ, thử đếm xem dàn nhạc dùng nhạc cụ dây hay bộ gõ nào chiếm nhịp chính.", "Nhã nhạc cung đình Huế (di sản phi vật thể UNESCO đầu tiên của Việt Nam, 2003) giữ nhịp phách chuẩn xác để phục vụ đại triều và tế lễ.", { placeTag: "Cung đình", answerKey: [["Nhạc cụ dẫn nhịp chính", "Bộ gõ (trống chầu, phách) giữ nhịp cho dàn dây – kèn"], ["Mốc UNESCO", "Di sản phi vật thể đầu tiên của VN được ghi danh (2003)"]] }),
+            mk("ls-04", 4, "Nhà vườn", "Trà chiều trong nhà vườn cổ", "wood", "Đếm số gian của ngôi nhà rường chính trong vườn và tìm vị trí bình phong – hòn non bộ trước sân.", "Nhà vườn cổ Kim Long / An Hiên bố trí theo quy tắc 'nhà rường 3 gian 2 chái + sân bình phong + hồ nước' tạo vi khí hậu mát lành quanh năm.", { by: "p2", note: "3 gian 2 chái gỗ lim, có bình phong đá trước hiên", placeTag: "Kim Long", answerKey: [["Số gian điển hình", "Nhà rường 3 gian 2 chái (cấu trúc gỗ truyền thống)"], ["Cặp phong thủy trước sân", "Bình phong đá/gạch + hòn non bộ & hồ nước nhỏ"]] }),
+            mk("ls-05", 5, "Tiếng Huế", "Học 3 từ địa phương Huế", "poem", "Hỏi chuyện một cô bán hàng và ghi lại nghĩa 2–3 từ địa phương bạn mới nghe lần đầu.", "Giọng Huế giữ nhiều âm cổ và từ láy đặc trưng ('mô, tê, răng, rứa', 'bữa ni'); chữ 'dạ' nhẹ nhàng tạo nên nét giao tiếp ôn hòa khó lẫn.", { placeTag: "Ngôn ngữ", answerKey: [["Bộ 4 từ hỏi quen thuộc", "Mô (đâu) · Tê (kia) · Răng (sao) · Rứa (vậy)"], ["Từ chỉ thời gian hay gặp", "Bữa ni (hôm nay) · Bữa tê (hôm trước) · Dạ (tiếng thưa ôn hòa)"]] }),
+            mk("ls-06", 6, "Làng nghề", "Ghé làng nghề truyền thống", "spark", "Quan sát thợ làm chân hương Thủy Xuân, hoa giấy Thanh Tiên hoặc tranh làng Sình và đếm công đoạn hoàn thiện 1 sản phẩm.", "Các làng nghề ven sông Hương hình thành hàng trăm năm để cung ứng lễ phẩm cho triều đình và sinh hoạt tâm linh dân gian.", { placeTag: "Làng nghề", answerKey: [["3 làng nghề nổi tiếng", "Hương Thủy Xuân · Hoa giấy Thanh Tiên · Tranh làng Sình"], ["Công đoạn cốt lõi", "Chẻ tre – nhuộm màu tự nhiên – se/vẽ – phơi nắng thủ công"]] })
+          ]
+        }
+      };
+
+      const CUISINE_FILTERS = [
+        { id: "all", label: "Tất cả" },
+        { id: "mon-chinh", label: "Món chính" },
+        { id: "banh-che", label: "Bánh & Chè" },
+        { id: "uong-chay", label: "Uống & Chay" }
+      ];
+
+      const DICTIONARY_TABS = {
+        kientruc: {
+          label: "Kiến trúc",
+          entries: [
+            { term: "Trùng thiềm điệp ốc", desc: "Lối nối hai mái nhà trước – sau liền nhau tạo không gian sâu, mát (Điện Thái Hòa)." },
+            { term: "Pháp lam", desc: "Tráng men thủy tinh lên cốt đồng rồi nung nhiều lửa, bền màu nắng mưa." },
+            { term: "Cổ diềm", desc: "Dải ván gỗ giữa hai tầng mái nơi nghệ nhân bố trí 'nhất thi nhất họa'." },
+            { term: "Bình phong", desc: "Bức tường chắn trước điện/nhà để giữ sinh khí phong thủy và tạo độ kín đáo." }
+          ]
+        },
+        banhhue: {
+          label: "Bánh Huế",
+          entries: [
+            { term: "Bánh bèo", desc: "Bột gạo đổ chén sứ mỏng mềm, phủ tôm chấy cam, da heo giòn và mỡ hành." },
+            { term: "Bánh nậm", desc: "Bột gạo tán phẳng trên lá chuối, nhân tôm thịt băm mịn, dễ ăn thanh nhẹ." },
+            { term: "Bánh bột lọc", desc: "Tinh bột sắn trong veo dai sần sật, ôm trọn con tôm rim đỏ hoặc thịt ba chỉ." },
+            { term: "Bánh khoái", desc: "Bánh chiên dày giòn nhỏ vừa đĩa, ăn kèm trái vả và nước lèo gan – đậu phộng." }
+          ]
+        },
+        tienghue: {
+          label: "Tiếng Huế",
+          entries: [
+            { term: "Mô · Tê · Răng · Rứa", desc: "Lần lượt là Đâu · Kia/Đó · Sao/Thế nào · Thế/Vậy." },
+            { term: "Rất chi là / Dễ ợt", desc: "Cách nhấn nhẹ câu nói và biểu thị sự thân thiện, khiêm tốn." },
+            { term: "Bữa ni / Bữa tê", desc: "Hôm nay / Hôm trước — rất hay nghe ở chợ Đông Ba." },
+            { term: "Dạ, có liền", desc: "Câu cửa miệng ôn hòa, chậm rãi làm nên ấn tượng rất riêng khi gọi món." }
+          ]
+        }
+      };
+
+      const SCREEN_LIST = [
+        { key: "home", label: "1. Home (Cổng Khám Phá tinh gọn)", desc: "25/79 ấn · 6 Bingo · Trạm 07 Tả Hữu Vu" },
+        { key: "dai-noi", label: "2. Bingo Đại Nội 4×4 (01→04 sáng vàng)", desc: "Đường thắng nối liền & ấn triện mới" },
+        { key: "sheet-the-mieu", label: "3. Modal Trạm 08 · Thế Miếu", desc: "Quan sát → Đối chiếu → Đóng ấn / Hủy đóng" },
+        { key: "khai-dinh-route", label: "4. Lộ trình Khải Định (Timeline)", desc: "9 trạm dọc 127 bậc thang" },
+        { key: "cuisine", label: "5. Ẩm thực 3×4 (Chấm sao 2 người)", desc: "Lọc món & so gu ăn" },
+        { key: "lifestyle", label: "6. Nhịp sống 2×3 (Chợ Đông Ba)", desc: "Đang mở sẵn cả 2 kiểu ấn triện" },
+        { key: "onboarding", label: "7. Chọn nhân vật (Nam / Nữ Huế)", desc: "4 chân dung khung chữ nhật cổ" },
+        { key: "codex-seals-recap", label: "8. Sổ tay · Sắc phong · Hồi ký", desc: "Bấm lần lượt để xoay 3 màn" }
+      ];
+
+      /* ----------------------------------------------------------------
+         4. State & Core Logic
+         ---------------------------------------------------------------- */
+      const ALL_ITEMS = [];
+      HISTORICAL_SITES.forEach((s) => s.items.forEach((i) => ALL_ITEMS.push({ item: i, groupType: "history", groupId: s.id, groupName: s.shortName })));
+      Object.values(EXTRA_CATEGORIES).forEach((c) => c.items.forEach((i) => ALL_ITEMS.push({ item: i, groupType: c.id, groupId: c.id, groupName: c.shortName })));
+
+      let state = {
+        screen: "home",           // Start cleanly on refined decluttered Home!
+        activeSection: "history",
+        activeSiteId: "dai-noi",
+        historyViewMode: "bingo",
+        dropdownOpen: false,
+        cuisineFilter: "all",
+        activePlayer: "p1",
+        editingSlot: "p1",
+        genderFilter: "all",
+        players: {
+          p1: { name: "Minh", charId: "nam-nguthan" },
+          p2: { name: "An", charId: "nu-nonbaitho" }
+        },
+        dictTab: "kientruc",
+        openItemId: null,
+        openDiplomaId: null,
+        editingNoteId: null,
+        pendingFailConfirm: null,
+        draftObs: {},
+        quizAnswers: {},
+        prevBingoCountMap: {},
+        entries: {}
+      };
+
+      let syncTimer = null;
+      let toastTimer = null;
+
+      function initEntries() {
+        const map = {};
+        ALL_ITEMS.forEach(({ item }) => {
+          map[item.id] = {
+            stampedBy: item.initial.stampedBy,
+            playerStatus: { ...item.initial.playerStatus },
+            notes: { ...item.initial.notes },
+            ratings: { ...item.initial.ratings },
+            hasPhoto: item.initial.hasPhoto
+          };
+        });
+        return map;
+      }
+
+      function pInfo(slot) {
+        const p = state.players[slot];
+        const ch = getChar(p.charId);
+        return {
+          slot,
+          name: (p.name || (slot === "p1" ? "Minh" : "An")).trim() || (slot === "p1" ? "Minh" : "An"),
+          char: ch,
+          color: slot === "p1" ? "#A42423" : "#1B4965",
+          soft: slot === "p1" ? "#F8ECEB" : "#EBF2F6",
+          border: slot === "p1" ? "#D5A1A0" : "#9BB5C6"
+        };
+      }
+
+      function findMeta(itemId) {
+        return ALL_ITEMS.find((x) => x.item.id === itemId);
+      }
+
+      function getCurrentBoardConfig() {
+        if (state.activeSection === "history") {
+          const site = HISTORICAL_SITES.find((s) => s.id === state.activeSiteId) || HISTORICAL_SITES[0];
+          return { key: `site:${site.id}`, isHistory: true, site, name: site.name, shortName: site.shortName, cols: site.cols, rows: site.rows, subtitle: site.subtitle, items: site.items };
+        }
+        const cat = EXTRA_CATEGORIES[state.activeSection];
+        return { key: `cat:${cat.id}`, isHistory: false, cat, name: cat.name, shortName: cat.shortName, cols: cat.cols, rows: cat.rows, subtitle: cat.subtitle, items: cat.items };
+      }
+
+      function otherSlot(slot) {
+        return slot === "p1" ? "p2" : "p1";
+      }
+
+      function isTileComplete(e) {
+        return Boolean(e && e.stampedBy);
+      }
+
+      function isTileBothFailed(e) {
+        return Boolean(e && !e.stampedBy && e.playerStatus.p1 === "failed" && e.playerStatus.p2 === "failed");
+      }
+
+      function isTileOneFailed(e) {
+        return Boolean(e && !e.stampedBy && ((e.playerStatus.p1 === "failed") !== (e.playerStatus.p2 === "failed")));
+      }
+
+      function isTileResolved(e) {
+        return isTileComplete(e) || isTileBothFailed(e);
+      }
+
+      function renderFailedStampSvg(sizeClass = "w-9 h-9") {
+        return `<svg viewBox="0 0 40 40" class="${sizeClass} block" aria-hidden="true">
+          <rect x="4" y="4" width="32" height="32" rx="1" fill="none" stroke="#5A646E" stroke-width="2" stroke-dasharray="3 2" opacity="0.82"/>
+          <path d="M13 13 L27 27 M27 13 L13 27" stroke="#5A646E" stroke-width="2.6" stroke-linecap="square" opacity="0.88"/>
+        </svg>`;
+      }
+
+      function buildCandidateLines(items, cols, rows) {
+        const candidates = [];
+        for (let r = 0; r < rows; r++) {
+          const rowItems = items.slice(r * cols, r * cols + cols);
+          if (rowItems.length === cols) {
+            const first = String(rowItems[0].order).padStart(2, "0");
+            const last = String(rowItems[rowItems.length - 1].order).padStart(2, "0");
+            candidates.push({ type: "row", idx: r, label: `Hàng ${r + 1}`, range: `${first}→${last}`, items: rowItems, ids: rowItems.map((i) => i.id) });
+          }
+        }
+        for (let c = 0; c < cols; c++) {
+          const colItems = [];
+          for (let r = 0; r < rows; r++) {
+            const it = items[r * cols + c];
+            if (it) colItems.push(it);
+          }
+          if (colItems.length === rows) {
+            candidates.push({ type: "col", idx: c, label: `Cột ${c + 1}`, range: `Cột ${c + 1}`, items: colItems, ids: colItems.map((i) => i.id) });
+          }
+        }
+        if (cols === rows) {
+          const d1 = [];
+          const d2 = [];
+          for (let k = 0; k < cols; k++) {
+            d1.push(items[k * cols + k]);
+            d2.push(items[k * cols + (cols - 1 - k)]);
+          }
+          candidates.push({ type: "d1", idx: 0, label: "Chéo chính", range: "Chéo chính", items: d1, ids: d1.map((i) => i.id) });
+          candidates.push({ type: "d2", idx: 0, label: "Chéo phụ", range: "Chéo phụ", items: d2, ids: d2.map((i) => i.id) });
+        }
+        return candidates;
+      }
+
+      function getAffectedLinesForItem(items, cols, rows, itemId) {
+        return buildCandidateLines(items, cols, rows)
+          .filter((ln) => ln.ids.includes(itemId))
+          .map((ln) => ln.label);
+      }
+
+      function computeGridBingos(items, cols, rows) {
+        const candidates = buildCandidateLines(items, cols, rows);
+        const lines = [];
+        const cellSet = new Set();
+        const blockedLines = [];
+        const blockedCellSet = new Set();
+
+        candidates.forEach((ln) => {
+          const metaLine = { type: ln.type, idx: ln.idx, label: ln.label, range: ln.range, ids: ln.ids };
+          if (ln.items.every((i) => isTileComplete(state.entries[i.id]))) {
+            lines.push(metaLine);
+            ln.ids.forEach((id) => cellSet.add(id));
+          } else if (ln.items.some((i) => isTileBothFailed(state.entries[i.id]))) {
+            blockedLines.push(metaLine);
+            ln.ids.forEach((id) => blockedCellSet.add(id));
+          }
+        });
+
+        const failedCount = items.filter((i) => isTileBothFailed(state.entries[i.id])).length;
+        const totalPossibleLines = rows + cols + (cols === rows ? 2 : 0);
+        return { lines, cellSet, blockedLines, blockedCellSet, failedCount, totalPossibleLines };
+      }
+
+      /* Continuous antique-brass SVG line connecting winning Bingo cells */
+      function renderBingoOverlaySvg(lines, cols, rows) {
+        if (!lines.length) return "";
+        const segs = lines.map((ln) => {
+          if (ln.type === "row") {
+            const x1 = (0.5 / cols) * 100;
+            const x2 = ((cols - 0.5) / cols) * 100;
+            const y = ((ln.idx + 0.90) / rows) * 100;
+            return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#B38B3F" stroke-width="2.6" opacity="0.88" vector-effect="non-scaling-stroke"/>`;
+          }
+          if (ln.type === "col") {
+            const x = ((ln.idx + 0.09) / cols) * 100;
+            const y1 = (0.5 / rows) * 100;
+            const y2 = ((rows - 0.5) / rows) * 100;
+            return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#B38B3F" stroke-width="2.6" opacity="0.88" vector-effect="non-scaling-stroke"/>`;
+          }
+          if (ln.type === "d1") {
+            return `<line x1="${(0.5 / cols) * 100}" y1="${(0.5 / rows) * 100}" x2="${((cols - 0.5) / cols) * 100}" y2="${((rows - 0.5) / rows) * 100}" stroke="#B38B3F" stroke-width="2.6" stroke-dasharray="4 3" opacity="0.55" vector-effect="non-scaling-stroke"/>`;
+          }
+          return `<line x1="${((cols - 0.5) / cols) * 100}" y1="${(0.5 / rows) * 100}" x2="${(0.5 / cols) * 100}" y2="${((rows - 0.5) / rows) * 100}" stroke="#B38B3F" stroke-width="2.6" stroke-dasharray="4 3" opacity="0.55" vector-effect="non-scaling-stroke"/>`;
+        }).join("");
+
+        return `<svg class="pointer-events-none absolute inset-0 w-full h-full z-20" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${segs}</svg>`;
+      }
+
+      function snapshotAllBingoCounts() {
+        const res = {};
+        HISTORICAL_SITES.forEach((s) => { res[`site:${s.id}`] = computeGridBingos(s.items, s.cols, s.rows).lines.length; });
+        Object.values(EXTRA_CATEGORIES).forEach((c) => { res[`cat:${c.id}`] = computeGridBingos(c.items, c.cols, c.rows).lines.length; });
+        return res;
+      }
+
+      function getTotals() {
+        let total = ALL_ITEMS.length;
+        let done = 0;
+        let p1 = 0;
+        let p2 = 0;
+        let photoCount = 0;
+        let failedBoth = 0;
+        let p1Failed = 0;
+        let p2Failed = 0;
+        ALL_ITEMS.forEach(({ item }) => {
+          const e = state.entries[item.id];
+          if (e.stampedBy) {
+            done++;
+            if (e.stampedBy === "p1") p1++;
+            else p2++;
+          } else if (isTileBothFailed(e)) {
+            failedBoth++;
+          }
+          if (!e.stampedBy && e.playerStatus.p1 === "failed") p1Failed++;
+          if (!e.stampedBy && e.playerStatus.p2 === "failed") p2Failed++;
+          if (e.hasPhoto) photoCount++;
+        });
+        const bingoMap = snapshotAllBingoCounts();
+        const totalBingos = Object.values(bingoMap).reduce((a, b) => a + b, 0);
+        return { total, done, p1, p2, photoCount, failedBoth, p1Failed, p2Failed, totalBingos, bingoMap };
+      }
+
+      function getNextSequentialStop(site) {
+        return site.items.find((i) => !isTileResolved(state.entries[i.id])) || null;
+      }
+
+      function getDiplomas() {
+        const dnDone = HISTORICAL_SITES[0].items.filter((i) => state.entries[i.id].stampedBy).length;
+        const tombsDone = ["minh-mang", "tu-duc", "khai-dinh"].filter((sid) => HISTORICAL_SITES.find((x) => x.id === sid).items.filter((i) => state.entries[i.id].stampedBy).length >= 3).length;
+        const arDone = EXTRA_CATEGORIES.architecture.items.filter((i) => state.entries[i.id].stampedBy).length;
+        const cuDone = EXTRA_CATEGORIES.cuisine.items.filter((i) => state.entries[i.id].stampedBy).length;
+        const lsDone = EXTRA_CATEGORIES.lifestyle.items.filter((i) => state.entries[i.id].stampedBy).length;
+        const totals = getTotals();
+
+        return [
+          { id: "khai-mo", title: "Khai Mở Cố Đô", rank: "Chiếu sắc bậc nhất", req: "Đạt 1 đường Bingo hoặc 5 ấn", unlocked: totals.totalBingos >= 1 || totals.done >= 5, desc: "Đã bắt đầu đọc được quy luật kiến trúc và lịch sử kinh thành Huế." },
+          { id: "noi-cung", title: "Học Sĩ Nội Các", rank: "Quốc Sử Quán", req: "Đóng ấn ≥ 6/16 trạm Đại Nội", unlocked: dnDone >= 6, desc: "Thạo trình tự triều nghi từ Kỳ Đài, Ngọ Môn tới Điện Thái Hòa." },
+          { id: "tam-lang", title: "Thông Hiểu Tam Lăng", rank: "Khâm Thiên Giám", req: "≥ 2 lăng có ít nhất 3 ấn", unlocked: tombsDone >= 2, desc: "Phân biệt rõ dấu ấn Minh Mạng, Tự Đức và Khải Định." },
+          { id: "cong-bo", title: "Công Bộ Thị Lang", rank: "Mỹ thuật cung đình", req: "Đóng ấn ≥ 4/12 ô Kiến trúc", unlocked: arDone >= 4, desc: "Tinh mắt nhận diện rồng 5 móng, lưu ly, bình phong, pháp lam." },
+          { id: "ngu-thien", title: "Ngự Thiện Giám", rank: "Ẩm thực kinh kỳ", req: "Đóng ấn ≥ 3/12 món Huế", unlocked: cuDone >= 3, desc: "Hiểu chiều sâu mắm ruốc, bánh nhỏ chén cạn và cách cân vị Huế." },
+          { id: "tri-ky", title: "Tri Kỷ Cố Đô", rank: "Hồng ân song hành", req: "≥ 10 điểm & ≥ 1 ô Nhịp sống", unlocked: totals.done >= 10 && lsDone >= 1, desc: "Hai người đồng hành chậm rãi qua 4 ngày 3 đêm bên dòng Hương." }
+        ];
+      }
+
+      function esc(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function showToast(msg) {
+        const wrap = document.getElementById("phoneToast");
+        const inner = document.getElementById("phoneToastInner");
+        if (!wrap || !inner) return;
+        inner.textContent = msg;
+        wrap.classList.remove("opacity-0");
+        wrap.classList.add("opacity-100");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          wrap.classList.remove("opacity-100");
+          wrap.classList.add("opacity-0");
+        }, 2300);
+      }
+
+      function flashSync(msg) {
+        const el = document.getElementById("syncStatus");
+        if (el) {
+          el.textContent = "↻ Đang đồng bộ...";
+          el.style.color = "#B38B3F";
+        }
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(() => {
+          if (el) {
+            el.textContent = "✓ Đã đồng bộ 2 máy";
+            el.style.color = "";
+          }
+        }, 420);
+        if (msg) showToast(msg);
+      }
+
+      function revealAnswerForPlayer(itemId) {
+        const e = state.entries[itemId];
+        const meta = findMeta(itemId);
+        if (!e || !meta || isTileComplete(e) || isTileBothFailed(e)) return;
+        const cur = state.activePlayer;
+        const dk = `${itemId}:${cur}`;
+        if (state.draftObs[dk] !== undefined) {
+          e.notes[cur] = state.draftObs[dk].trim();
+          delete state.draftObs[dk];
+        }
+        e.playerStatus[cur] = "reviewing";
+        state.pendingFailConfirm = null;
+        state.editingNoteId = null;
+        if (state.openItemId === itemId) renderSheetContent(itemId);
+      }
+
+      function confirmPassAndStamp(itemId) {
+        const e = state.entries[itemId];
+        const meta = findMeta(itemId);
+        if (!e || !meta) return;
+        const cur = state.activePlayer;
+        const curInf = pInfo(cur);
+        const dk = `${itemId}:${cur}`;
+        if (state.draftObs[dk] !== undefined) {
+          e.notes[cur] = state.draftObs[dk].trim();
+          delete state.draftObs[dk];
+        }
+        e.playerStatus[cur] = "passed";
+        e.stampedBy = e.stampedBy || cur;
+        state.pendingFailConfirm = null;
+        state.editingNoteId = null;
+
+        const newCounts = snapshotAllBingoCounts();
+        let bingoAlert = null;
+        Object.keys(newCounts).forEach((k) => {
+          if (newCounts[k] > (state.prevBingoCountMap[k] || 0)) {
+            const label = k.startsWith("site:")
+              ? HISTORICAL_SITES.find((s) => `site:${s.id}` === k).shortName
+              : EXTRA_CATEGORIES[k.replace("cat:", "")].shortName;
+            bingoAlert = `Đạt đường Bingo mới tại ${label} (${newCounts[k]} đường)`;
+          }
+        });
+        state.prevBingoCountMap = newCounts;
+
+        if (bingoAlert) flashSync(bingoAlert);
+        else flashSync(`${curInf.name} đã đóng ấn "${meta.item.title}"`);
+
+        renderAll();
+        if (state.openItemId === itemId) renderSheetContent(itemId);
+      }
+
+      function confirmFailForPlayer(itemId) {
+        const e = state.entries[itemId];
+        const meta = findMeta(itemId);
+        if (!e || !meta || isTileComplete(e)) return;
+        const cur = state.activePlayer;
+        const curInf = pInfo(cur);
+        const otherInf = pInfo(otherSlot(cur));
+        const dk = `${itemId}:${cur}`;
+        if (state.draftObs[dk] !== undefined) {
+          e.notes[cur] = state.draftObs[dk].trim();
+          delete state.draftObs[dk];
+        }
+        e.playerStatus[cur] = "failed";
+        state.pendingFailConfirm = null;
+        state.editingNoteId = null;
+
+        if (isTileBothFailed(e)) {
+          flashSync("Cả 2 không hoàn thành — ô này đã bị khóa Bingo");
+        } else {
+          flashSync(`${curInf.name} không hoàn thành — chờ ${otherInf.name} cứu ô`);
+        }
+
+        renderAll();
+        if (state.openItemId === itemId) renderSheetContent(itemId);
+      }
+
+      function resetTileState(itemId) {
+        const e = state.entries[itemId];
+        const meta = findMeta(itemId);
+        if (!e || !meta) return;
+        e.stampedBy = null;
+        e.playerStatus = { p1: "pending", p2: "pending" };
+        delete state.draftObs[`${itemId}:p1`];
+        delete state.draftObs[`${itemId}:p2`];
+        state.pendingFailConfirm = null;
+        state.editingNoteId = null;
+        state.prevBingoCountMap = snapshotAllBingoCounts();
+        flashSync("Đã đặt lại trạng thái ô");
+        renderAll();
+        if (state.openItemId === itemId) renderSheetContent(itemId);
+      }
+
+      function resetDemo() {
+        state.entries = initEntries();
+        state.players = { p1: { name: "Minh", charId: "nam-nguthan" }, p2: { name: "An", charId: "nu-nonbaitho" } };
+        state.activePlayer = "p1";
+        state.editingSlot = "p1";
+        state.genderFilter = "all";
+        state.cuisineFilter = "all";
+        state.dropdownOpen = false;
+        state.editingNoteId = null;
+        state.pendingFailConfirm = null;
+        state.draftObs = {};
+        state.quizAnswers = {};
+        state.prevBingoCountMap = snapshotAllBingoCounts();
+        closeSheet();
+        closeDiploma();
+        flashSync("Đã khôi phục dữ liệu mẫu");
+        renderAll();
+      }
+
+      /* ----------------------------------------------------------------
+         5. Mobile Screens (Home, Bingo Board, Onboarding, Codex, Seals, Recap)
+         ---------------------------------------------------------------- */
+
+      // Screen: Decluttered Home
+      function renderHome() {
+        const totals = getTotals();
+        const overallPct = Math.round((totals.done / totals.total) * 100);
+        const activeSite = HISTORICAL_SITES.find((s) => s.id === state.activeSiteId) || HISTORICAL_SITES[0];
+        const nextStop = getNextSequentialStop(activeSite);
+        const histTotal = HISTORICAL_SITES.reduce((sum, s) => sum + s.items.length, 0);
+        const histDone = HISTORICAL_SITES.reduce((sum, s) => sum + s.items.filter((i) => state.entries[i.id].stampedBy).length, 0);
+
+        return `
+          <div class="space-y-4 pb-2">
+            <!-- Compact Hero Card (Zero coords, zero floating dots) -->
+            <div class="border rounded-[2px] overflow-hidden" style="background:#FDFBF7;border-color:#DDD7C8;">
+              ${HOME_HERO_SVG}
+              <div class="px-3.5 py-3 space-y-2">
+                <h2 class="hue-serif text-xl font-bold" style="color:#16212B;">HUẾ — Kinh Đô Xưa</h2>
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-xs tabular-nums" style="color:#5A646E;">
+                    <span><strong style="color:#16212B;">${totals.done}/${totals.total} ấn</strong> · <strong style="color:#B38B3F;">${totals.totalBingos} đường Bingo</strong>${totals.failedBoth > 0 ? ` · <strong style="color:#5A646E;">${totals.failedBoth} ô khóa</strong>` : ""}</span>
+                    <span>${overallPct}%</span>
+                  </div>
+                  <div class="h-[3px]" style="background:#E6E1D5;">
+                    <div class="h-full transition-all" style="width:${overallPct}%;background:#1B4965;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Single Clear Focal Card: Trạm kế tiếp (100% synced title with Bingo board) -->
+            ${nextStop ? (() => {
+              const ne = state.entries[nextStop.id];
+              const oneFail = isTileOneFailed(ne);
+              const failedSlot = ne.playerStatus.p1 === "failed" ? "p1" : "p2";
+              const failedInf = pInfo(failedSlot);
+              const rescueInf = pInfo(otherSlot(failedSlot));
+              return `
+              <button type="button" data-open-item="${nextStop.id}" class="w-full text-left px-3.5 py-3 border border-l-[3px] rounded-[2px] flex items-center justify-between gap-3 cursor-pointer" style="background:${oneFail ? "#FAF5EB" : "#FDFBF7"};border-color:#DDD7C8;border-left-color:${oneFail ? "#B38B3F" : "#1B4965"};">
+                <div class="min-w-0 space-y-0.5">
+                  <div class="hue-kicker text-xs" style="color:${oneFail ? "#8D6822" : "#1B4965"};">Trạm kế tiếp · ${activeSite.shortName}</div>
+                  <div class="hue-serif text-base font-bold truncate" style="color:#16212B;">${String(nextStop.order).padStart(2, "0")} · ${nextStop.title}</div>
+                  <div class="text-xs truncate" style="color:${oneFail ? "#8D6822" : "#5A646E"};">${oneFail ? `${esc(failedInf.name)} chưa đạt · Chờ ${esc(rescueInf.name)} cứu ô` : nextStop.subtitle}</div>
+                </div>
+                <span class="text-xs font-semibold shrink-0 px-2.5 py-1.5 border rounded-[2px]" style="border-color:${oneFail ? "#B38B3F" : "#1B4965"};color:${oneFail ? "#8D6822" : "#1B4965"};">Mở →</span>
+              </button>
+              `;
+            })() : ""}
+
+            <!-- 01 / Di tích & Lịch sử — Clean 2-Column Compact Monument Cards -->
+            <section class="space-y-2 pt-1">
+              <div class="flex items-baseline justify-between gap-2 pb-1 border-b" style="border-color:#DDD7C8;">
+                <button type="button" data-open-section="history" class="hue-kicker text-xs cursor-pointer hover:underline" style="color:#B38B3F;">01 / Di tích &amp; Lịch sử</button>
+                <span class="text-xs tabular-nums font-medium" style="color:#1B4965;">${histDone}/${histTotal}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                ${HISTORICAL_SITES.map((s, idx) => {
+                  const sd = s.items.filter((i) => state.entries[i.id].stampedBy).length;
+                  const sFailed = s.items.filter((i) => isTileBothFailed(state.entries[i.id])).length;
+                  const sp = Math.round((sd / s.items.length) * 100);
+                  const sb = totals.bingoMap[`site:${s.id}`] || 0;
+                  const spanClass = idx === HISTORICAL_SITES.length - 1 && HISTORICAL_SITES.length % 2 === 1 ? "col-span-2" : "";
+                  return `
+                    <button type="button" data-jump-site="${s.id}" class="${spanClass} text-left px-3 py-2.5 border rounded-[2px] space-y-1.5 cursor-pointer transition-colors" style="background:#FDFBF7;border-color:#DDD7C8;">
+                      <div class="flex items-baseline justify-between gap-1.5">
+                        <span class="hue-serif text-sm font-bold truncate" style="color:#16212B;">${s.name}</span>
+                        <span class="text-xs tabular-nums font-semibold shrink-0" style="color:#1B4965;">${sd}/${s.items.length}</span>
+                      </div>
+                      <div class="h-[2px]" style="background:#E6E1D5;">
+                        <div class="h-full" style="width:${sp}%;background:${sb > 0 ? "#B38B3F" : "#1B4965"};"></div>
+                      </div>
+                      <div class="flex items-center justify-between text-xs" style="color:#5A646E;">
+                        <span>${s.cols}×${s.rows}</span>
+                        <span style="color:${sb > 0 ? "#B38B3F" : "#5A646E"};font-weight:${sb > 0 || sFailed > 0 ? "600" : "400"};">${sb > 0 ? `${sb} Bingo` : (sFailed > 0 ? `${sFailed} ô khóa` : "Chưa Bingo")}</span>
+                      </div>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+
+            <!-- 02, 03, 04 Categories — Crisp 1px Hairline Rows -->
+            <section class="divide-y border-t border-b" style="border-color:#DDD7C8;">
+              ${[
+                { id: "architecture", num: "02" },
+                { id: "cuisine", num: "03" },
+                { id: "lifestyle", num: "04" }
+              ].map(({ id, num }) => {
+                const cat = EXTRA_CATEGORIES[id];
+                const d = cat.items.filter((i) => state.entries[i.id].stampedBy).length;
+                const p = Math.round((d / cat.items.length) * 100);
+                const b = totals.bingoMap[`cat:${id}`] || 0;
+                return `
+                  <button type="button" data-open-section="${id}" class="w-full text-left py-3 space-y-1.5 cursor-pointer">
+                    <div class="flex items-baseline justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="hue-kicker text-xs" style="color:#B38B3F;">${num} / ${cat.shortName} · ${cat.cols}×${cat.rows}</div>
+                        <div class="hue-serif text-base font-bold mt-0.5" style="color:#16212B;">${cat.name}</div>
+                      </div>
+                      <div class="text-right shrink-0">
+                        <div class="text-xs tabular-nums font-semibold" style="color:#1B4965;">${d}/${cat.items.length}</div>
+                        ${b > 0 ? `<div class="text-xs font-medium" style="color:#B38B3F;">${b} Bingo</div>` : ""}
+                      </div>
+                    </div>
+                    <div class="h-[2px]" style="background:#E6E1D5;">
+                      <div class="h-full" style="width:${p}%;background:${b > 0 ? "#B38B3F" : "#1B4965"};"></div>
+                    </div>
+                  </button>
+                `;
+              }).join("")}
+            </section>
+          </div>
+        `;
+      }
+
+      // Screen: Refined Bingo Board & Sequential Walking Route
+      function renderBoard() {
+        const cfg = getCurrentBoardConfig();
+        const { lines, cellSet, blockedLines, failedCount, totalPossibleLines } = computeGridBingos(cfg.items, cfg.cols, cfg.rows);
+        const doneCount = cfg.items.filter((i) => state.entries[i.id].stampedBy).length;
+        const nextStop = cfg.isHistory ? getNextSequentialStop(cfg.site) : null;
+        const gridColClass = cfg.cols === 4 ? "grid-cols-4" : (cfg.cols === 3 ? "grid-cols-3" : "grid-cols-2");
+
+        // Slim compressed top row (no GPS coordinates)
+        let html = `
+          <div class="space-y-2.5 pb-2">
+            <div class="flex items-center justify-between gap-2 pb-1.5 border-b" style="border-color:#DDD7C8;">
+              <button type="button" id="btnBackToHome" class="text-xs font-semibold cursor-pointer hover:underline shrink-0" style="color:#1B4965;">
+                ← 4 Mục
+              </button>
+              <h2 class="hue-serif text-base font-bold truncate text-center" style="color:#16212B;">
+                ${cfg.shortName} · <span class="tabular-nums font-sans text-sm font-semibold" style="color:#1B4965;">${doneCount}/${cfg.items.length}</span>
+              </h2>
+              <span class="text-xs tabular-nums font-semibold shrink-0" style="color:${lines.length > 0 ? "#B38B3F" : "#5A646E"};">
+                ${lines.length > 0 ? `${lines.length} Bingo` : `${cfg.cols}×${cfg.rows}`}
+              </span>
+            </div>
+        `;
+
+        // Historical site: SINGLE slim 1-row selector + shortened 1-line tabs
+        if (cfg.isHistory) {
+          html += `
+            <div class="relative z-20">
+              <button type="button" id="btnSiteDropdown" class="w-full flex items-center justify-between gap-2 px-3 py-2 border rounded-[2px] text-left cursor-pointer" style="background:#FDFBF7;border-color:#1B4965;color:#16212B;">
+                <span class="hue-serif text-sm font-bold truncate">${cfg.site.name} <span class="font-sans text-xs font-medium tabular-nums" style="color:#5A646E;">(${cfg.cols}×${cfg.rows} · ${doneCount}/${cfg.items.length})</span></span>
+                <span class="shrink-0" style="color:#1B4965;">${ICONS.chevDown}</span>
+              </button>
+              ${state.dropdownOpen ? `
+                <div class="absolute left-0 right-0 border-x border-b shadow-xl z-30 divide-y" style="background:#FDFBF7;border-color:#1B4965;">
+                  ${HISTORICAL_SITES.map((s) => {
+                    const sd = s.items.filter((i) => state.entries[i.id].stampedBy).length;
+                    const active = s.id === cfg.site.id;
+                    return `
+                      <button type="button" data-select-site="${s.id}" class="w-full px-3 py-2 text-left flex items-center justify-between gap-2 cursor-pointer" style="background:${active ? "#EBF2F6" : "#FDFBF7"};border-color:#DDD7C8;border-left:${active ? "3px solid #1B4965" : "3px solid transparent"};">
+                        <span class="hue-serif text-sm font-semibold truncate" style="color:#16212B;">${s.name}</span>
+                        <span class="text-xs tabular-nums shrink-0" style="color:#1B4965;">${s.cols}×${s.rows} · ${sd}/${s.items.length}</span>
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+              ` : ""}
+            </div>
+
+            <div class="flex items-center gap-6 border-b whitespace-nowrap" style="border-color:#DDD7C8;">
+              <button type="button" data-history-mode="bingo" class="text-xs font-semibold pb-1.5 cursor-pointer" style="color:${state.historyViewMode === "bingo" ? "#1B4965" : "#5A646E"};border-bottom:${state.historyViewMode === "bingo" ? "2px solid #1B4965" : "2px solid transparent"};">
+                Bảng Bingo
+              </button>
+              <button type="button" data-history-mode="route" class="text-xs font-semibold pb-1.5 cursor-pointer" style="color:${state.historyViewMode === "route" ? "#1B4965" : "#5A646E"};border-bottom:${state.historyViewMode === "route" ? "2px solid #1B4965" : "2px solid transparent"};">
+                Lộ trình
+              </button>
+            </div>
+          `;
+        } else if (state.activeSection === "cuisine") {
+          html += `
+            <div class="flex items-center gap-4 overflow-x-auto no-scrollbar border-b whitespace-nowrap" style="border-color:#DDD7C8;">
+              ${CUISINE_FILTERS.map((f) => {
+                const act = state.cuisineFilter === f.id;
+                return `
+                  <button type="button" data-cuisine-filter="${f.id}" class="text-xs font-semibold pb-1.5 cursor-pointer shrink-0" style="color:${act ? "#1B4965" : "#5A646E"};border-bottom:${act ? "2px solid #1B4965" : "2px solid transparent"};">
+                    ${f.label}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          `;
+        }
+
+        // Winning Bingo Banner (obvious at a glance)
+        if (lines.length > 0 && (!cfg.isHistory || state.historyViewMode === "bingo")) {
+          html += `
+            <div class="flex items-center justify-between gap-2 px-3 py-1.5 border-l-[3px] text-xs" style="background:#F5EBD6;border-left-color:#B38B3F;color:#16212B;">
+              <span class="hue-kicker">BINGO · ${lines.map((l) => `${l.label} (${l.range})`).join(" · ")}</span>
+              <span class="tabular-nums font-bold shrink-0" style="color:#A42423;">+${lines.length}</span>
+            </div>
+          `;
+        }
+
+        // Blocked Bingo Lines Bar (when any tile has failed for both players)
+        if (failedCount > 0 && (!cfg.isHistory || state.historyViewMode === "bingo")) {
+          html += `
+            <div class="flex items-center justify-between gap-2 px-3 py-1.5 border-l-[3px] text-xs" style="background:#ECE8DF;border-left-color:#5A646E;color:#16212B;">
+              <span class="font-medium">✕ ${failedCount} ô không hoàn thành · ${blockedLines.length}/${totalPossibleLines} đường Bingo bị khóa</span>
+            </div>
+          `;
+        }
+
+        // Content: Walking Route Timeline OR Winning-Line Bingo Grid
+        if (cfg.isHistory && state.historyViewMode === "route") {
+          html += `
+            <div class="divide-y border-t border-b" style="border-color:#DDD7C8;">
+              ${cfg.items.map((item) => {
+                const e = state.entries[item.id];
+                const stamped = isTileComplete(e);
+                const bothFailed = isTileBothFailed(e);
+                const oneFailed = isTileOneFailed(e);
+                const inf = stamped ? pInfo(e.stampedBy) : null;
+                const failedSlot = oneFailed ? (e.playerStatus.p1 === "failed" ? "p1" : "p2") : null;
+                const failedInf = failedSlot ? pInfo(failedSlot) : null;
+                const rescueInf = failedSlot ? pInfo(otherSlot(failedSlot)) : null;
+                const isNext = nextStop && nextStop.id === item.id;
+                let statusText = isNext ? "Trạm kế tiếp · Chạm mở" : "Chưa đối chiếu";
+                let statusColor = isNext ? "#1B4965" : "#5A646E";
+                if (stamped) {
+                  statusText = `Đã đóng ấn · ${esc(inf.name)}`;
+                  statusColor = inf.color;
+                } else if (bothFailed) {
+                  statusText = "Không hoàn thành (2/2) · Khóa ô";
+                  statusColor = "#5A646E";
+                } else if (oneFailed) {
+                  statusText = `${esc(failedInf.name)} chưa đạt · Chờ ${esc(rescueInf.name)}`;
+                  statusColor = "#8D6822";
+                }
+                return `
+                  <div class="py-3 flex items-start gap-3">
+                    <div class="w-7 shrink-0 text-center">
+                      <div class="text-xs tabular-nums font-bold" style="color:${bothFailed ? "#5A646E" : (isNext ? "#1B4965" : "#B38B3F")};">${String(item.order).padStart(2, "0")}</div>
+                    </div>
+                    <button type="button" data-open-item="${item.id}" class="flex-1 text-left min-w-0 cursor-pointer space-y-1 pr-1">
+                      <div class="hue-serif text-sm font-bold" style="color:${bothFailed ? "#5A646E" : "#16212B"};">${item.title}</div>
+                      <div class="text-xs" style="color:#5A646E;">${item.subtitle}</div>
+                      <div class="hue-kicker text-xs" style="color:${statusColor};">${statusText}</div>
+                    </button>
+                    <button type="button" data-open-item="${item.id}" aria-label="Mở đối chiếu ${item.title}" class="shrink-0 w-10 h-10 flex items-center justify-center border rounded-[2px] cursor-pointer" style="border-color:${stamped || bothFailed ? "transparent" : (oneFailed ? "#B38B3F" : "#DDD7C8")};background:${stamped || bothFailed ? "transparent" : (oneFailed ? "#FAF5EB" : "#FDFBF7")};">
+                      ${stamped
+                        ? `<span class="seal-ink" style="transform:rotate(${inf.slot === "p1" ? "-9deg" : "7deg"});">${renderSealStamp(inf.slot, inf.name, "w-9 h-9")}</span>`
+                        : (bothFailed
+                            ? renderFailedStampSvg("w-8 h-8")
+                            : (oneFailed
+                                ? `<span class="text-xs font-bold tabular-nums" style="color:#8D6822;">1/2</span>`
+                                : `<span class="text-xs font-semibold" style="color:${isNext ? "#1B4965" : "#B38B3F"};">${isNext ? "→" : "+"}</span>`))
+                      }
+                    </button>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        } else {
+          // Crisp 1px Hairline Bingo Grid + Continuous Winning SVG Connecting Line
+          const minH = cfg.cols === 4 ? "min-h-[96px]" : (cfg.cols === 3 ? "min-h-[106px]" : "min-h-[118px]");
+          html += `
+            <div class="relative border rounded-[2px]" style="border-color:${lines.length ? "#B38B3F" : "#DDD7C8"};background:#DDD7C8;">
+              <div class="grid ${gridColClass} gap-px">
+                ${cfg.items.map((item, idx) => {
+                  const e = state.entries[item.id];
+                  const stamped = isTileComplete(e);
+                  const bothFailed = isTileBothFailed(e);
+                  const oneFailed = isTileOneFailed(e);
+                  const inf = stamped ? pInfo(e.stampedBy) : null;
+                  const failedSlot = oneFailed ? (e.playerStatus.p1 === "failed" ? "p1" : "p2") : null;
+                  const failedInf = failedSlot ? pInfo(failedSlot) : null;
+                  const rescueInf = failedSlot ? pInfo(otherSlot(failedSlot)) : null;
+                  const inBingo = cellSet.has(item.id);
+                  const isNext = cfg.isHistory && nextStop && nextStop.id === item.id;
+                  const dimmed = state.activeSection === "cuisine" && state.cuisineFilter !== "all" && item.subTag !== state.cuisineFilter;
+                  const seqNum = String(item.order || idx + 1).padStart(2, "0");
+
+                  let cellBg = "#FDFBF7";
+                  let extraBgStyle = "";
+                  if (inBingo) cellBg = "#F5EBD6";
+                  else if (bothFailed) {
+                    cellBg = "#EAE6DC";
+                    extraBgStyle = "background-image:repeating-linear-gradient(-45deg, transparent, transparent 5px, rgba(90,100,110,0.08) 5px, rgba(90,100,110,0.08) 6px);";
+                  } else if (oneFailed) cellBg = "#FAF5EB";
+                  else if (isNext) cellBg = "#EBF2F6";
+
+                  const rot = inf && inf.slot === "p1" ? "-9deg" : "7deg";
+
+                  return `
+                    <button
+                      type="button"
+                      data-open-item="${item.id}"
+                      class="relative ${minH} p-2 flex flex-col justify-between text-left cursor-pointer transition-colors min-w-0 overflow-hidden"
+                      style="background-color:${cellBg};${extraBgStyle}opacity:${dimmed ? "0.3" : "1"};"
+                    >
+                      <!-- Top Row: Step Number + Status Cue -->
+                      <div class="flex items-start justify-between gap-1 relative z-10">
+                        <span class="text-xs tabular-nums leading-none font-semibold" style="color:${bothFailed ? "#5A646E" : (inBingo || oneFailed ? "#8D6822" : (isNext ? "#1B4965" : "#B38B3F"))};">${seqNum}</span>
+                        ${!stamped && !bothFailed && !oneFailed ? `<span style="color:#1B4965;opacity:0.75;">${ICONS[item.icon]}</span>` : ""}
+                        ${oneFailed ? `<span class="text-xs leading-none font-semibold" style="color:#8D6822;">✕</span>` : ""}
+                      </div>
+
+                      <!-- Traditional Vietnamese Seal Stamp OR Muted Failed Stamp -->
+                      ${stamped ? `
+                        <span class="seal-ink seal-press-anim absolute top-0.5 right-0.5 z-20" style="--seal-rot:${rot};transform:rotate(${rot});">
+                          ${renderSealStamp(inf.slot, inf.name, cfg.cols === 4 ? "w-9 h-9" : "w-11 h-11")}
+                        </span>
+                      ` : (bothFailed ? `
+                        <span class="absolute top-1 right-1 z-20 pointer-events-none" style="transform:rotate(-8deg);opacity:0.78;">
+                          ${renderFailedStampSvg(cfg.cols === 4 ? "w-8 h-8" : "w-9 h-9")}
+                        </span>
+                      ` : "")}
+
+                      <!-- Unified Title & Meta -->
+                      <div class="relative z-10 space-y-1 mt-3 pb-1">
+                        <div class="hue-serif ${cfg.cols === 4 ? "text-xs leading-[1.28]" : "text-sm leading-[1.28]"} font-bold break-words" style="color:${bothFailed ? "#5A646E" : "#16212B"};">
+                          ${item.title}
+                        </div>
+                        <div class="text-xs leading-none truncate font-medium" style="color:${stamped ? inf.color : (bothFailed ? "#5A646E" : (oneFailed ? "#8D6822" : (isNext ? "#1B4965" : "#5A646E")))};">
+                          ${stamped
+                            ? (state.activeSection === "cuisine" && (e.ratings.p1 || e.ratings.p2)
+                                ? `${e.ratings.p1 || "–"}★ / ${e.ratings.p2 || "–"}★`
+                                : (inBingo ? "Bingo" : esc(inf.name)))
+                            : (bothFailed
+                                ? "Không đạt"
+                                : (oneFailed ? `Chờ ${esc(rescueInf.name)}` : (isNext ? "Kế tiếp" : "")))}
+                        </div>
+                      </div>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+              ${renderBingoOverlaySvg(lines, cfg.cols, cfg.rows)}
+            </div>
+          `;
+        }
+
+        // Minimal Stamp Legend
+        const p1 = pInfo("p1");
+        const p2 = pInfo("p2");
+        html += `
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t text-xs" style="border-color:#DDD7C8;color:#5A646E;">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="flex items-center gap-1.5"><span class="seal-ink">${renderSealStamp("p1", p1.name, "w-5 h-5", { rough: false })}</span>${esc(p1.name)}</span>
+                <span class="flex items-center gap-1.5"><span class="seal-ink">${renderSealStamp("p2", p2.name, "w-5 h-5", { rough: false })}</span>${esc(p2.name)}</span>
+                <span class="flex items-center gap-1" style="color:#5A646E;">✕ = Khóa ô</span>
+              </div>
+              <span class="font-medium" style="color:#B38B3F;">Nối vàng = Bingo</span>
+            </div>
+          </div>
+        `;
+        return html;
+      }
+
+      // Screen: Onboarding (4 Huế Nam/Nữ Characters)
+      function renderOnboarding() {
+        const slot = state.editingSlot;
+        const p1 = pInfo("p1");
+        const p2 = pInfo("p2");
+        const curP = state.players[slot];
+        const filteredChars = CHARACTERS.filter((c) => state.genderFilter === "all" || c.gender === state.genderFilter);
+
+        return `
+          <div class="space-y-4 pb-2">
+            <div class="seal-frame-subtle p-4 text-center space-y-1 rounded-[2px]" style="background:#FDFBF7;">
+              ${topCornerFrets()}
+              <div class="hue-kicker text-xs" style="color:#B38B3F;">Hồ sơ hành trình · 4N3Đ</div>
+              <h2 class="hue-serif text-xl font-bold" style="color:#16212B;">Chọn Nhân Vật Xứ Huế</h2>
+              <p class="text-xs" style="color:#5A646E;">Mỗi người mang một dấu triện riêng</p>
+            </div>
+
+            <div class="grid grid-cols-2 border-t border-b" style="border-color:#DDD7C8;">
+              ${["p1", "p2"].map((sl, idx) => {
+                const inf = pInfo(sl);
+                const act = slot === sl;
+                return `
+                  <button type="button" data-edit-slot="${sl}" class="py-2.5 px-2 flex items-center gap-2 text-left cursor-pointer ${idx === 0 ? "border-r" : ""}" style="border-color:#DDD7C8;border-bottom:${act ? `2px solid ${inf.color}` : "2px solid transparent"};">
+                    <span class="w-9 h-9 border shrink-0 overflow-hidden" style="border-color:${inf.color};">${inf.char.svg}</span>
+                    <div class="min-w-0">
+                      <div class="hue-kicker text-xs" style="color:${inf.color};">${sl === "p1" ? "Người 01" : "Người 02"}</div>
+                      <div class="hue-serif text-sm font-bold truncate" style="color:#16212B;">${esc(inf.name)}</div>
+                    </div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="space-y-1">
+              <label for="charNameInput" class="hue-kicker text-xs block" style="color:#B38B3F;">Tên ${slot === "p1" ? "người 01" : "người 02"}</label>
+              <input id="charNameInput" type="text" maxlength="14" value="${esc(curP.name)}" class="journal-input w-full py-1.5 text-sm font-medium" />
+            </div>
+
+            <div class="flex items-center gap-5 border-b" style="border-color:#DDD7C8;">
+              ${[{ id: "all", l: "Tất cả" }, { id: "nam", l: "Nam (2)" }, { id: "nu", l: "Nữ (2)" }].map((g) => {
+                const act = state.genderFilter === g.id;
+                return `
+                  <button type="button" data-gender-filter="${g.id}" class="text-xs font-semibold pb-1.5 cursor-pointer" style="color:${act ? "#1B4965" : "#5A646E"};border-bottom:${act ? "2px solid #1B4965" : "2px solid transparent"};">
+                    ${g.l}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="grid grid-cols-2 gap-px border" style="background:#DDD7C8;border-color:#DDD7C8;">
+              ${filteredChars.map((ch) => {
+                const sel = curP.charId === ch.id;
+                const inf = pInfo(slot);
+                return `
+                  <button type="button" data-pick-char="${ch.id}" class="relative p-3 text-left cursor-pointer space-y-2" style="background:${sel ? inf.soft : "#FDFBF7"};">
+                    ${sel ? `<div class="absolute top-1.5 right-1.5 seal-ink">${renderSealStamp(slot, curP.name, "w-7 h-7", { rough: false })}</div>` : ""}
+                    <div class="w-14 h-14 border overflow-hidden" style="border-color:${sel ? inf.color : "#DDD7C8"};">${ch.svg}</div>
+                    <div>
+                      <div class="hue-serif text-sm font-bold leading-snug" style="color:#16212B;">${ch.title}</div>
+                      <div class="text-xs mt-0.5 leading-snug" style="color:#5A646E;">${ch.subtitle}</div>
+                    </div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <button type="button" id="btnEnterHome" class="w-full py-3 rounded-[2px] border text-xs font-semibold tracking-[0.06em] uppercase cursor-pointer" style="background:#1B4965;color:#FDFBF7;border-color:#1B4965;">
+              Mở sổ ấn (${esc(p1.name)} &amp; ${esc(p2.name)}) →
+            </button>
+          </div>
+        `;
+      }
+
+      // Screen: Codex (Sổ Tay Cố Đô)
+      function renderCodex() {
+        const kings = [
+          { sid: "minh-mang", name: "Minh Mạng", tomb: "Hiếu Lăng · 1843", trait: "Trục Thần Đạo đối xứng tuyệt đối trái – phải, rừng thông và hồ Tân Nguyệt bao bọc uy nghiêm." },
+          { sid: "tu-duc", name: "Tự Đức", tomb: "Khiêm Lăng · 1867", trait: "Đường cong ôm hồ sen như công viên thiền; gần 50 công trình đều mang chữ 'Khiêm'." },
+          { sid: "khai-dinh", name: "Khải Định", tomb: "Ứng Lăng · 1931", trait: "Bê tông cốt thép châu Âu bên ngoài nhưng nội thất khảm sành sứ rực rỡ suốt 11 năm." }
+        ];
+        const curDict = DICTIONARY_TABS[state.dictTab];
+
+        return `
+          <div class="space-y-4 pb-2">
+            <div class="pb-2 border-b" style="border-color:#16212B;">
+              <div class="hue-kicker text-xs" style="color:#B38B3F;">Tư liệu lữ hành</div>
+              <h2 class="hue-serif text-xl font-bold" style="color:#16212B;">Sổ Tay Cố Đô</h2>
+            </div>
+
+            <div class="divide-y border-b" style="border-color:#DDD7C8;">
+              ${kings.map((k, idx) => {
+                const s = HISTORICAL_SITES.find((x) => x.id === k.sid);
+                const done = s.items.filter((i) => state.entries[i.id].stampedBy).length;
+                return `
+                  <button type="button" data-jump-site="${k.sid}" class="w-full text-left py-3 cursor-pointer space-y-1">
+                    <div class="flex items-baseline justify-between gap-2">
+                      <span class="hue-kicker text-xs" style="color:#B38B3F;">0${idx + 1} / ${k.tomb}</span>
+                      <span class="text-xs tabular-nums font-semibold" style="color:#1B4965;">${done}/${s.items.length}</span>
+                    </div>
+                    <div class="hue-serif text-base font-bold" style="color:#16212B;">Vua ${k.name}</div>
+                    <p class="text-xs leading-relaxed" style="color:#5A646E;">${done >= 1 ? k.trait : "Đóng ấn ít nhất 1 trạm để mở ghi chép này."}</p>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="hue-kicker text-xs" style="color:#B38B3F;">Từ điển nhanh nét Huế</div>
+              <div class="flex items-center gap-5 border-b" style="border-color:#DDD7C8;">
+                ${Object.entries(DICTIONARY_TABS).map(([dk, dv]) => {
+                  const act = state.dictTab === dk;
+                  return `<button type="button" data-dict-tab="${dk}" class="text-xs font-semibold pb-1.5 cursor-pointer" style="color:${act ? "#1B4965" : "#5A646E"};border-bottom:${act ? "2px solid #1B4965" : "2px solid transparent"};">${dv.label}</button>`;
+                }).join("")}
+              </div>
+              <div class="divide-y" style="border-color:#DDD7C8;">
+                ${curDict.entries.map((en) => `
+                  <div class="py-2.5 space-y-0.5">
+                    <div class="hue-serif text-sm font-bold" style="color:#16212B;">${en.term}</div>
+                    <p class="text-xs leading-relaxed" style="color:#5A646E;">${en.desc}</p>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Screen: Seals & Sắc Phong
+      function renderSeals() {
+        const totals = getTotals();
+        const p1 = pInfo("p1");
+        const p2 = pInfo("p2");
+        const diplomas = getDiplomas();
+
+        const breakdown = [
+          { label: "Di tích (5 điểm)", items: HISTORICAL_SITES.flatMap((s) => s.items) },
+          { label: "Kiến trúc", items: EXTRA_CATEGORIES.architecture.items },
+          { label: "Ẩm thực", items: EXTRA_CATEGORIES.cuisine.items },
+          { label: "Nhịp sống", items: EXTRA_CATEGORIES.lifestyle.items }
+        ];
+
+        return `
+          <div class="space-y-4 pb-2">
+            <div class="seal-frame-subtle p-3.5 space-y-3 rounded-[2px]" style="background:#FDFBF7;">
+              ${topCornerFrets()}
+              <div class="text-center">
+                <div class="hue-kicker text-xs" style="color:#B38B3F;">Ấn triện song hành</div>
+                <h2 class="hue-serif text-lg font-bold mt-0.5" style="color:#16212B;">Sắc Phong 2 Người</h2>
+              </div>
+              <div class="grid grid-cols-2 divide-x border-t pt-3" style="border-color:#DDD7C8;">
+                ${[p1, p2].map((inf) => {
+                  const failCount = inf.slot === "p1" ? totals.p1Failed : totals.p2Failed;
+                  return `
+                  <div class="px-2 flex flex-col items-center text-center gap-1.5" style="border-color:#DDD7C8;">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-10 h-10 border overflow-hidden" style="border-color:${inf.color};">${inf.char.svg}</span>
+                      <span class="seal-ink" style="transform:rotate(${inf.slot === "p1" ? "-9deg" : "7deg"});">${renderSealStamp(inf.slot, inf.name, "w-9 h-9")}</span>
+                    </div>
+                    <div class="hue-serif text-sm font-bold" style="color:#16212B;">${esc(inf.name)}</div>
+                    <div class="text-xs tabular-nums font-medium" style="color:${inf.color};">${inf.slot === "p1" ? totals.p1 : totals.p2} ấn · ${failCount} chưa đạt</div>
+                  </div>
+                `;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="space-y-2 pb-2 border-b" style="border-color:#DDD7C8;">
+              <div class="hue-kicker text-xs" style="color:#B38B3F;">Tiến độ theo mảng</div>
+              ${breakdown.map((b) => {
+                const c = b.items.filter((i) => state.entries[i.id].stampedBy).length;
+                const w = Math.round((c / b.items.length) * 100);
+                return `
+                  <div class="space-y-1">
+                    <div class="flex justify-between text-xs"><span style="color:#16212B;">${b.label}</span><span class="tabular-nums" style="color:#5A646E;">${c}/${b.items.length}</span></div>
+                    <div class="h-[3px]" style="background:#E6E1D5;"><div class="h-full" style="width:${w}%;background:#1B4965;"></div></div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex items-baseline justify-between">
+                <span class="hue-kicker text-xs" style="color:#B38B3F;">06 Sắc phong danh hiệu</span>
+                <span class="text-xs tabular-nums font-semibold" style="color:#1B4965;">${diplomas.filter((d) => d.unlocked).length}/6</span>
+              </div>
+              <div class="divide-y border-t border-b" style="border-color:#DDD7C8;">
+                ${diplomas.map((d) => `
+                  <button type="button" data-open-diploma="${d.id}" class="w-full py-2.5 text-left flex items-center justify-between gap-2 cursor-pointer">
+                    <div class="min-w-0">
+                      <div class="hue-serif text-sm font-bold" style="color:${d.unlocked ? "#16212B" : "#5A646E"};">${d.title}</div>
+                      <div class="text-xs truncate" style="color:#5A646E;">${d.unlocked ? d.rank : d.req}</div>
+                    </div>
+                    ${d.unlocked
+                      ? `<span class="seal-ink -rotate-6 shrink-0">${renderSealStamp("p1", "ĐẠT", "w-8 h-8")}</span>`
+                      : `<span class="hue-kicker text-xs shrink-0" style="color:#B38B3F;">Khóa</span>`
+                    }
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Screen: Recap (Hồi Ký 4N3Đ)
+      function renderRecap() {
+        const totals = getTotals();
+        const p1 = pInfo("p1");
+        const p2 = pInfo("p2");
+        const topFood = EXTRA_CATEGORIES.cuisine.items
+          .map((i) => {
+            const e = state.entries[i.id];
+            const vs = [e.ratings.p1, e.ratings.p2].filter(Boolean);
+            return { item: i, avg: vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : 0 };
+          })
+          .filter((x) => x.avg > 0)
+          .sort((a, b) => b.avg - a.avg);
+
+        return `
+          <div class="space-y-4 pb-2">
+            <div class="seal-frame-subtle p-4 text-center space-y-2.5 rounded-[2px]" style="background:#FDFBF7;">
+              ${topCornerFrets()}
+              <div class="hue-kicker text-xs" style="color:#B38B3F;">Hồi ký Cố đô · 4N3Đ</div>
+              <h2 class="hue-serif text-xl font-bold" style="color:#16212B;">${esc(p1.name)} &amp; ${esc(p2.name)} ở Huế</h2>
+              <div class="grid grid-cols-3 border-t border-b py-2 text-xs divide-x" style="border-color:#DDD7C8;">
+                <div style="border-color:#DDD7C8;"><div class="tabular-nums font-bold text-sm" style="color:#16212B;">${totals.done}/${totals.total}</div><div style="color:#5A646E;">Dấu ấn</div></div>
+                <div style="border-color:#DDD7C8;"><div class="tabular-nums font-bold text-sm" style="color:#B38B3F;">${totals.totalBingos}</div><div style="color:#5A646E;">Bingo</div></div>
+                <div style="border-color:#DDD7C8;"><div class="tabular-nums font-bold text-sm" style="color:#1B4965;">${totals.photoCount}</div><div style="color:#5A646E;">Ảnh ghim</div></div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="hue-kicker text-xs" style="color:#B38B3F;">Bưu thiếp kỷ niệm</div>
+              <div class="grid grid-cols-2 gap-px border" style="background:#DDD7C8;border-color:#DDD7C8;">
+                <button type="button" data-open-item="dn-02" class="cursor-pointer block" style="background:#FDFBF7;">
+                  <svg viewBox="0 0 180 96" class="w-full h-24 block" role="img" aria-label="Bưu thiếp Ngọ Môn">
+                    <rect width="180" height="96" fill="#F2EFE7"/>
+                    <circle cx="142" cy="24" r="12" fill="#D4B06A"/>
+                    <rect y="72" width="180" height="24" fill="#1B4965"/>
+                    <path d="M22 72 L22 48 L158 48 L158 72 Z" fill="#A42423"/>
+                    <path d="M12 50 L90 27 L168 50 Z" fill="#B38B3F"/>
+                    <path d="M78 72 V59 a12 12 0 0 1 24 0 V72 Z" fill="#16212B"/>
+                    <text x="10" y="88" fill="#FDFBF7" font-size="12" font-family="Spectral, Georgia, serif">Ngọ Môn · Đại Nội</text>
+                  </svg>
+                </button>
+                <button type="button" data-open-item="cu-01" class="cursor-pointer block" style="background:#FDFBF7;">
+                  <svg viewBox="0 0 180 96" class="w-full h-24 block" role="img" aria-label="Bưu thiếp Bún bò Huế">
+                    <rect width="180" height="96" fill="#F2EFE7"/>
+                    <path d="M36 44 Q90 88 144 44 Z" fill="#1B4965"/>
+                    <ellipse cx="90" cy="44" rx="54" ry="14" fill="#FDFBF7"/>
+                    <ellipse cx="90" cy="44" rx="46" ry="10" fill="#B6552A"/>
+                    <circle cx="72" cy="43" r="6" fill="#D4B06A"/>
+                    <circle cx="106" cy="42" r="5.5" fill="#466873"/>
+                    <text x="10" y="88" fill="#16212B" font-size="12" font-family="Spectral, Georgia, serif">Bún bò Huế · 5★</text>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="hue-kicker text-xs" style="color:#B38B3F;">Vị Huế được chấm cao</div>
+              <div class="divide-y border-t border-b" style="border-color:#DDD7C8;">
+                ${topFood.slice(0, 3).map((x, idx) => `
+                  <div class="py-2 flex items-center justify-between text-xs">
+                    <span class="hue-serif font-bold" style="color:#16212B;">0${idx + 1}. ${x.item.title}</span>
+                    <span class="tabular-nums font-semibold" style="color:#1B4965;">${x.avg.toFixed(1)}★</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <button type="button" id="btnSavePostcard" class="w-full py-2.5 border rounded-[2px] text-xs font-semibold tracking-[0.06em] uppercase cursor-pointer" style="background:#1B4965;color:#FDFBF7;border-color:#1B4965;">
+              Lưu bưu thiếp Hồi ký
+            </button>
+          </div>
+        `;
+      }
+
+      /* ----------------------------------------------------------------
+         6. Station Detail Puzzle Modal (Observe → Compare → Seal / Fail)
+         ---------------------------------------------------------------- */
+      function openSheet(itemId) {
+        state.openItemId = itemId;
+        state.editingNoteId = null;
+        state.pendingFailConfirm = null;
+        renderSheetContent(itemId);
+        document.getElementById("detailSheet").classList.remove("overlay-hidden");
+      }
+
+      function closeSheet() {
+        state.openItemId = null;
+        state.editingNoteId = null;
+        state.pendingFailConfirm = null;
+        document.getElementById("detailSheet").classList.add("overlay-hidden");
+      }
+
+      function renderSheetContent(itemId) {
+        const meta = findMeta(itemId);
+        const e = state.entries[itemId];
+        if (!meta || !e) return;
+        const { item, groupType, groupId, groupName } = meta;
+        const isSite = groupType === "history";
+        const site = isSite ? HISTORICAL_SITES.find((s) => s.id === groupId) : null;
+        const boardObj = isSite ? site : EXTRA_CATEGORIES[groupId];
+        const affectedLabels = getAffectedLinesForItem(boardObj.items, boardObj.cols, boardObj.rows, itemId).join(", ");
+        const nextInSite = site ? site.items.find((x) => x.order === item.order + 1) : null;
+
+        const cur = state.activePlayer;
+        const other = otherSlot(cur);
+        const curInf = pInfo(cur);
+        const otherInf = pInfo(other);
+        const stamped = isTileComplete(e);
+        const bothFailed = isTileBothFailed(e);
+        const inf = stamped ? pInfo(e.stampedBy) : null;
+        const curStatus = e.playerStatus[cur];
+        const otherStatus = e.playerStatus[other];
+        const isReviewing = !stamped && !bothFailed && curStatus === "reviewing";
+        const isCurFailed = !stamped && curStatus === "failed";
+        const isPendingConfirmFail = state.pendingFailConfirm === `${itemId}:${cur}`;
+
+        const noteSlot = stamped ? e.stampedBy : cur;
+        const draftKey = `${itemId}:${noteSlot}`;
+        const savedNote = e.notes[noteSlot] || "";
+        const draftVal = state.draftObs[draftKey] !== undefined ? state.draftObs[draftKey] : savedNote;
+        const chosenQuiz = state.quizAnswers[itemId];
+
+        const microHeader = isSite
+          ? `${groupName} · Trạm ${String(item.order).padStart(2, "0")} / ${String(site.items.length).padStart(2, "0")}`
+          : groupName;
+
+        const rot = inf && inf.slot === "p1" ? "-9deg" : "7deg";
+
+        let badgeText = "Chưa đối chiếu";
+        let badgeStyle = "color:#5A646E;border-color:#DDD7C8;background:#F6F4EE;";
+        if (stamped) {
+          badgeText = `Đã đóng ấn · ${esc(inf.name)}`;
+          badgeStyle = `color:${inf.color};border-color:${inf.border};background:${inf.soft};`;
+        } else if (bothFailed) {
+          badgeText = "Không hoàn thành · Khóa ô";
+          badgeStyle = "color:#5A646E;border-color:#C9C4B8;background:#ECE8DF;";
+        } else if (isCurFailed) {
+          badgeText = `${esc(curInf.name)} chưa đạt · Chờ ${esc(otherInf.name)}`;
+          badgeStyle = "color:#8D6822;border-color:#D6BC87;background:#FAF5EB;";
+        } else if (isReviewing) {
+          badgeText = `Đang đối chiếu · ${esc(curInf.name)}`;
+          badgeStyle = "color:#1B4965;border-color:#9BB5C6;background:#EBF2F6;";
+        } else if (otherStatus === "failed") {
+          badgeText = `Lượt cứu ô · Chờ ${esc(curInf.name)}`;
+          badgeStyle = "color:#8D6822;border-color:#D6BC87;background:#FAF5EB;";
+        }
+
+        const renderAnswerKeyList = () => `
+          <ul class="space-y-1.5 pt-1.5 border-t" style="border-color:#DDD7C8;">
+            ${(item.answerKey || []).map(([label, val]) => `
+              <li class="flex items-start gap-2 text-xs leading-relaxed" style="color:#16212B;">
+                <span class="shrink-0 mt-0.5" style="color:#1B4965;">${ICONS.check}</span>
+                <span><strong>${esc(label)}:</strong> ${esc(val)}</span>
+              </li>
+            `).join("")}
+          </ul>
+        `;
+
+        const renderNoteRow = (allowEdit) => {
+          if (allowEdit && state.editingNoteId === itemId) {
+            return `
+              <div class="space-y-1.5">
+                <input id="sheetObsInput" type="text" value="${esc(draftVal)}" placeholder="Ghi nhanh điều bạn thấy..." class="journal-input w-full py-1 text-xs" />
+                <div class="flex justify-end gap-2">
+                  <button type="button" id="btnCancelEditNote" class="text-xs px-2 py-1 cursor-pointer" style="color:#5A646E;">Hủy</button>
+                  <button type="button" id="btnSaveEditedNote" class="text-xs font-semibold px-2.5 py-1 border rounded-[2px] cursor-pointer" style="border-color:#1B4965;color:#1B4965;background:#FDFBF7;">Lưu ghi chú</button>
+                </div>
+              </div>
+            `;
+          }
+          const ownerLabel = stamped ? esc(inf.name) : esc(curInf.name);
+          return `
+            <div class="flex items-start justify-between gap-2 text-xs leading-relaxed">
+              <span style="color:#16212B;">
+                ${savedNote
+                  ? `<span class="font-semibold" style="color:#5A646E;">${stamped ? `${ownerLabel} đã ghi:` : `Bạn (${ownerLabel}) đã ghi:`}</span> “${esc(savedNote)}”`
+                  : `<span style="color:#5A646E;">${stamped ? "Không có ghi chú — đã đối chiếu trực tiếp tại chỗ." : `Đối chiếu với đáp án bạn (${ownerLabel}) vừa nghĩ trong đầu:`}</span>`
+                }
+              </span>
+              ${allowEdit ? `<button type="button" id="btnEditNote" class="text-xs font-medium underline shrink-0 cursor-pointer" style="color:#1B4965;">${savedNote ? "Sửa" : "Thêm ghi chú"}</button>` : ""}
+            </div>
+          `;
+        };
+
+        let step02Html = "";
+        if (stamped) {
+          step02Html = `
+            <div class="px-3 py-2.5 space-y-2" style="background:#F6F4EE;border-left:3px solid #1B4965;">
+              <div class="hue-kicker text-xs" style="color:#1B4965;">Đáp án chuẩn tại hiện trường</div>
+              ${renderNoteRow(e.stampedBy === cur)}
+              ${renderAnswerKeyList()}
+            </div>
+            <div>
+              ${e.stampedBy === cur ? `
+                <button type="button" data-action="reset-tile" class="w-full py-2 px-4 border rounded-[2px] flex items-center justify-center gap-2 cursor-pointer" style="background:transparent;border-color:#DDD7C8;color:#5A646E;">
+                  ${renderButtonSealIcon(inf.slot, inf.color)}
+                  <span class="text-xs font-medium">Gỡ ấn &amp; đặt lại ô</span>
+                </button>
+              ` : `
+                <div class="py-2 px-3 border rounded-[2px] text-center text-xs" style="border-color:#DDD7C8;color:#5A646E;background:#F6F4EE;">
+                  ${esc(inf.name)} đã đóng ấn hoàn thành ô này
+                </div>
+              `}
+            </div>
+          `;
+        } else if (isReviewing) {
+          step02Html = `
+            <div class="px-3 py-2.5 space-y-2" style="background:#F6F4EE;border-left:3px solid #1B4965;">
+              <div class="hue-kicker text-xs" style="color:#1B4965;">Đáp án chuẩn tại hiện trường</div>
+              ${renderNoteRow(true)}
+              ${renderAnswerKeyList()}
+            </div>
+
+            ${!isPendingConfirmFail ? `
+              <div class="space-y-2 pt-1">
+                <button type="button" data-action="confirm-pass" class="stamp-cta w-full py-3 px-4 flex items-center justify-center gap-2 cursor-pointer" style="background:${curInf.color};border-color:${curInf.color};">
+                  ${renderButtonSealIcon(curInf.slot, "#FDFBF7")}
+                  <span class="text-xs font-semibold tracking-[0.04em]">Đúng rồi · Đóng ấn (${esc(curInf.name)})</span>
+                </button>
+                <button type="button" data-action="request-fail" class="w-full py-2.5 px-4 border rounded-[2px] text-xs font-semibold cursor-pointer" style="background:transparent;border-color:#8E959C;color:#4A535C;">
+                  ✕ Sai rồi · Hủy đóng ấn (Không hoàn thành)
+                </button>
+              </div>
+            ` : `
+              <div class="p-3 space-y-2.5 rounded-[2px]" style="background:#F8ECEB;border:1px solid #A42423;">
+                <div class="hue-serif text-sm font-bold" style="color:#A42423;">Xác nhận ${esc(curInf.name)} không hoàn thành ô này?</div>
+                <p class="text-xs leading-relaxed" style="color:#16212B;">
+                  ${otherStatus === "failed"
+                    ? `Cả ${esc(otherInf.name)} và ${esc(curInf.name)} đều không hoàn thành. Ô này sẽ bị khóa và các đường Bingo đi qua ô này (${esc(affectedLabels)}) không thể hoàn thành.`
+                    : `${esc(curInf.name)} sẽ hủy đóng ấn và đánh dấu không hoàn thành. ${esc(otherInf.name)} vẫn còn 1 lượt để cứu ô Bingo này.`
+                  }
+                </p>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" data-action="confirm-fail" class="py-2 px-2.5 rounded-[2px] text-xs font-semibold cursor-pointer" style="background:#16212B;color:#FDFBF7;">
+                    Xác nhận không hoàn thành
+                  </button>
+                  <button type="button" data-action="cancel-fail" class="py-2 px-2.5 border rounded-[2px] text-xs font-semibold cursor-pointer" style="background:#FDFBF7;border-color:#DDD7C8;color:#16212B;">
+                    Quay lại đối chiếu
+                  </button>
+                </div>
+              </div>
+            `}
+          `;
+        } else if (isCurFailed || bothFailed) {
+          step02Html = `
+            ${bothFailed ? `
+              <div class="px-3 py-2.5 space-y-1" style="background:#ECE8DF;border-left:3px solid #5A646E;">
+                <div class="hue-serif text-sm font-bold" style="color:#16212B;">Ô Bingo không hoàn thành (Cả 2 không đạt)</div>
+                <p class="text-xs leading-relaxed" style="color:#5A646E;">
+                  Cả ${esc(pInfo("p1").name)} và ${esc(pInfo("p2").name)} đều đã hủy đóng ấn. Ô này đã bị khóa — các đường Bingo đi qua ô này (${esc(affectedLabels)}) không thể hoàn thành.
+                </p>
+              </div>
+            ` : `
+              <div class="px-3 py-2.5 space-y-2" style="background:#F5EBD6;border-left:3px solid #B38B3F;">
+                <div class="hue-serif text-sm font-bold" style="color:#16212B;">${esc(curInf.name)} đã hủy đóng ấn (Không hoàn thành)</div>
+                <p class="text-xs leading-relaxed" style="color:#5A646E;">
+                  ${esc(otherInf.name)} vẫn còn 1 lượt quan sát &amp; đối chiếu để cứu ô Bingo này.
+                </p>
+                <button type="button" data-action="switch-to-other" class="w-full py-2 px-3 border rounded-[2px] text-xs font-semibold cursor-pointer" style="border-color:#1B4965;color:#1B4965;background:#FDFBF7;">
+                  Chuyển sang máy ${esc(otherInf.name)} để cứu ô này →
+                </button>
+              </div>
+            `}
+            <div class="px-3 py-2.5 space-y-2" style="background:#F6F4EE;border-left:3px solid #1B4965;">
+              <div class="hue-kicker text-xs" style="color:#1B4965;">Đáp án chuẩn tại hiện trường</div>
+              ${renderNoteRow(false)}
+              ${renderAnswerKeyList()}
+            </div>
+            <button type="button" data-action="reset-tile" class="w-full py-2 px-3 border rounded-[2px] text-xs font-medium cursor-pointer" style="background:transparent;border-color:#DDD7C8;color:#5A646E;">
+              Đặt lại ô này
+            </button>
+          `;
+        } else {
+          // STRICT ANTI-SPOILER LOCK: pending player sees neither answerKey nor decode!
+          step02Html = `
+            <div class="border-l-2 pl-3 py-1 flex items-start gap-2 text-xs leading-relaxed" style="border-color:#DDD7C8;color:#5A646E;">
+              ${ICONS.lock}
+              <span>Quan sát tại hiện trường (ghi nhanh hoặc giữ đáp án trong đầu), sau đó bấm Mở đáp án để tự đối chiếu.</span>
+            </div>
+          `;
+        }
+
+        const showDecode = stamped || isCurFailed || bothFailed;
+        const content = document.getElementById("sheetContent");
+        content.innerHTML = `
+          <!-- Clean Editorial Header -->
+          <div class="relative pb-3 pr-10 border-b space-y-1.5" style="border-color:#DDD7C8;">
+            ${topCornerFrets("#B38B3F")}
+            <button type="button" id="btnCloseSheet" aria-label="Đóng thẻ" class="absolute top-0 right-0 w-7 h-7 border rounded-[2px] flex items-center justify-center text-xs cursor-pointer" style="background:#F6F4EE;border-color:#DDD7C8;color:#16212B;z-index:25;">
+              ✕
+            </button>
+            <div class="flex flex-wrap items-center gap-2 pt-1 pl-2">
+              <span class="hue-kicker text-xs" style="color:#B38B3F;">${microHeader}</span>
+              <span class="hue-kicker text-xs px-1.5 py-0.5 border rounded-[2px]" style="${badgeStyle}">
+                ${badgeText}
+              </span>
+            </div>
+            <h3 class="hue-serif text-xl font-bold pl-2" style="color:#16212B;">
+              ${item.title}
+            </h3>
+            <p class="text-xs pl-2" style="color:#5A646E;">${item.subtitle}</p>
+            ${stamped ? `
+              <span class="seal-ink seal-press-anim absolute bottom-1.5 right-9 z-20" style="--seal-rot:${rot};transform:rotate(${rot});">
+                ${renderSealStamp(inf.slot, inf.name, "w-12 h-12")}
+              </span>
+            ` : (bothFailed ? `
+              <span class="absolute bottom-1.5 right-9 z-20 pointer-events-none" style="transform:rotate(-8deg);opacity:0.78;">
+                ${renderFailedStampSvg("w-11 h-11")}
+              </span>
+            ` : "")}
+          </div>
+
+          <!-- Step 01: Observation Puzzle -->
+          <section class="space-y-2.5">
+            <div class="hue-kicker text-xs" style="color:#1B4965;">01 / Nhiệm vụ quan sát</div>
+            <p class="text-sm leading-relaxed" style="color:#16212B;">${item.spot}</p>
+
+            ${!stamped && !bothFailed && curStatus === "pending" ? `
+              ${otherStatus === "failed" ? `
+                <div class="px-3 py-2 text-xs leading-relaxed" style="background:#F5EBD6;border-left:3px solid #B38B3F;color:#16212B;">
+                  Lượt cứu ô: <strong>${esc(otherInf.name)}</strong> chưa hoàn thành — nếu <strong>${esc(curInf.name)}</strong> quan sát đúng và đóng ấn, ô Bingo này vẫn được tính.
+                </div>
+              ` : ""}
+              <input id="sheetObsInput" type="text" value="${esc(draftVal)}" placeholder="Ghi nhanh điều bạn thấy (hoặc giữ đáp án trong đầu)..." class="journal-input w-full py-1.5 text-sm" />
+              <button type="button" data-action="reveal-answer" class="w-full py-3 px-4 rounded-[2px] border text-xs font-semibold tracking-[0.04em] cursor-pointer" style="background:#1B4965;border-color:#1B4965;color:#FDFBF7;">
+                Mở đáp án để đối chiếu (${esc(curInf.name)})
+              </button>
+            ` : ""}
+          </section>
+
+          <!-- Step 02: Compare & Verdict (STRICTLY LOCKED while pending) -->
+          <section class="pt-3 border-t space-y-2.5" style="border-color:#DDD7C8;">
+            <div class="hue-kicker text-xs" style="color:${stamped || isReviewing ? "#1B4965" : (isCurFailed || bothFailed ? "#8D6822" : "#5A646E")};">02 / Đối chiếu đáp án &amp; Xác nhận</div>
+            ${step02Html}
+          </section>
+
+          <!-- Step 03: Historical Decode (ONLY after stamped or failed — NEVER during pending/reviewing!) -->
+          ${showDecode ? `
+            <section class="pt-3 border-t space-y-2" style="border-color:#DDD7C8;">
+              <div class="hue-kicker text-xs" style="color:#B38B3F;">03 / Giải mã lịch sử</div>
+              <div class="space-y-1">
+                <div class="text-xs font-semibold" style="color:#8D6822;">Vì sao lại như vậy?</div>
+                <p class="text-sm leading-relaxed border-l-2 pl-3" style="color:#16212B;border-color:#B38B3F;">${item.decode}</p>
+              </div>
+              ${stamped && item.quiz ? `
+                <div class="pt-2.5 border-t space-y-2" style="border-color:#DDD7C8;">
+                  <div class="flex items-center justify-between">
+                    <span class="hue-kicker text-xs" style="color:#1B4965;">Câu hỏi nhanh 2 người</span>
+                    ${chosenQuiz !== undefined ? `<button type="button" id="btnRetryQuiz" class="text-xs underline cursor-pointer" style="color:#5A646E;">Thử lại</button>` : ""}
+                  </div>
+                  <p class="text-xs font-medium leading-relaxed" style="color:#16212B;">${item.quiz.q}</p>
+                  <div class="divide-y border-t border-b" style="border-color:#DDD7C8;">
+                    ${item.quiz.options.map((opt, idx) => {
+                      let st = "color:#16212B;background:transparent;";
+                      if (chosenQuiz !== undefined) {
+                        st = idx === item.quiz.answerIdx
+                          ? "color:#16212B;background:#EBF2F6;font-weight:600;"
+                          : (idx === chosenQuiz ? "color:#5A646E;background:#F4ECEB;text-decoration:line-through;" : "color:#5A646E;background:transparent;");
+                      }
+                      return `<button type="button" data-quiz-choice="${idx}" class="w-full text-left py-2 px-2 text-xs cursor-pointer" style="${st}">${opt}</button>`;
+                    }).join("")}
+                  </div>
+                  ${chosenQuiz !== undefined ? `<p class="text-xs leading-relaxed" style="color:#5A646E;"><strong>${chosenQuiz === item.quiz.answerIdx ? "Chính xác:" : "Đáp án đúng:"}</strong> ${item.quiz.explain}</p>` : ""}
+                </div>
+              ` : ""}
+            </section>
+          ` : ""}
+
+          <!-- Cuisine Independent Dual Star Ratings -->
+          ${groupType === "cuisine" ? `
+            <section class="pt-3 border-t space-y-2.5" style="border-color:#DDD7C8;">
+              <div class="hue-kicker text-xs" style="color:#B38B3F;">Chấm vị riêng 2 người</div>
+              ${["p1", "p2"].map((sl) => {
+                const info = pInfo(sl);
+                const val = e.ratings[sl] || 0;
+                return `
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold" style="color:${state.activePlayer === sl ? info.color : "#5A646E"};">${esc(info.name)}</span>
+                    <div class="flex items-center gap-1">
+                      ${[1, 2, 3, 4, 5].map((s) => `
+                        <button type="button" data-rate-slot="${sl}" data-rate-star="${s}" class="w-7 h-7 border rounded-[2px] text-xs cursor-pointer" style="${s <= val ? `background:${info.color};border-color:${info.color};color:#FDFBF7;` : "background:transparent;border-color:#DDD7C8;color:#77828C;"}">★</button>
+                      `).join("")}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </section>
+          ` : ""}
+
+          <!-- Step 04: Subtle Memory Photo Pin -->
+          <section class="pt-3 border-t space-y-1.5" style="border-color:#DDD7C8;">
+            <div class="hue-kicker text-xs" style="color:#5A646E;">04 / Lưu giữ kỷ niệm</div>
+            <button type="button" id="btnTogglePhoto" class="w-full py-2 border-b flex items-center justify-between gap-2 text-xs cursor-pointer" style="border-color:#DDD7C8;color:${e.hasPhoto ? "#1B4965" : "#16212B"};">
+              <span class="flex items-center gap-2 font-medium">
+                ${ICONS.camera}
+                <span>${e.hasPhoto ? "✓ Đã ghim ảnh vào Hồi ký" : "+ Ghim ảnh kỷ niệm"}</span>
+              </span>
+              <span class="text-xs font-semibold" style="color:#B38B3F;">${e.hasPhoto ? "Gỡ" : "Chọn"}</span>
+            </button>
+          </section>
+
+          ${nextInSite ? `
+            <button type="button" id="btnNextStop" class="w-full py-2.5 border rounded-[2px] text-xs font-semibold cursor-pointer" style="border-color:#1B4965;color:#1B4965;background:transparent;">
+              Trạm tiếp theo · ${String(nextInSite.order).padStart(2, "0")} ${nextInSite.title} →
+            </button>
+          ` : ""}
+        `;
+
+        document.getElementById("btnCloseSheet").addEventListener("click", closeSheet);
+        const obsInput = document.getElementById("sheetObsInput");
+        if (obsInput) {
+          obsInput.addEventListener("input", (ev) => { state.draftObs[draftKey] = ev.target.value; });
+          obsInput.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter" && (stamped || isReviewing)) {
+              e.notes[noteSlot] = obsInput.value.trim();
+              delete state.draftObs[draftKey];
+              state.editingNoteId = null;
+              flashSync("Đã cập nhật ghi chú quan sát");
+              renderAll();
+              renderSheetContent(itemId);
+            }
+          });
+        }
+        const btnSaveEdited = document.getElementById("btnSaveEditedNote");
+        if (btnSaveEdited && obsInput) {
+          btnSaveEdited.addEventListener("click", () => {
+            e.notes[noteSlot] = obsInput.value.trim();
+            delete state.draftObs[draftKey];
+            state.editingNoteId = null;
+            flashSync("Đã cập nhật ghi chú quan sát");
+            renderAll();
+            renderSheetContent(itemId);
+          });
+        }
+        const btnCancelEditNote = document.getElementById("btnCancelEditNote");
+        if (btnCancelEditNote) {
+          btnCancelEditNote.addEventListener("click", () => {
+            delete state.draftObs[draftKey];
+            state.editingNoteId = null;
+            renderSheetContent(itemId);
+          });
+        }
+        const btnEditNote = document.getElementById("btnEditNote");
+        if (btnEditNote) {
+          btnEditNote.addEventListener("click", () => {
+            state.editingNoteId = itemId;
+            state.draftObs[draftKey] = e.notes[noteSlot] || "";
+            renderSheetContent(itemId);
+            const nextInput = document.getElementById("sheetObsInput");
+            if (nextInput) nextInput.focus();
+          });
+        }
+
+        content.querySelectorAll("[data-action]").forEach((btn) => btn.addEventListener("click", () => {
+          const act = btn.dataset.action;
+          if (act === "reveal-answer") {
+            revealAnswerForPlayer(itemId);
+          } else if (act === "confirm-pass") {
+            confirmPassAndStamp(itemId);
+          } else if (act === "request-fail") {
+            state.pendingFailConfirm = `${itemId}:${cur}`;
+            renderSheetContent(itemId);
+          } else if (act === "cancel-fail") {
+            state.pendingFailConfirm = null;
+            renderSheetContent(itemId);
+          } else if (act === "confirm-fail") {
+            confirmFailForPlayer(itemId);
+          } else if (act === "reset-tile") {
+            resetTileState(itemId);
+          } else if (act === "switch-to-other") {
+            state.activePlayer = other;
+            state.pendingFailConfirm = null;
+            state.editingNoteId = null;
+            renderAll();
+            renderSheetContent(itemId);
+            showToast(`Đang cầm máy: ${pInfo(other).name}`);
+          }
+        }));
+
+        content.querySelectorAll("[data-quiz-choice]").forEach((btn) => btn.addEventListener("click", () => { state.quizAnswers[itemId] = Number(btn.dataset.quizChoice); renderSheetContent(itemId); }));
+        const btnRetry = document.getElementById("btnRetryQuiz");
+        if (btnRetry) btnRetry.addEventListener("click", () => { delete state.quizAnswers[itemId]; renderSheetContent(itemId); });
+        content.querySelectorAll("[data-rate-slot]").forEach((btn) => btn.addEventListener("click", () => {
+          const sl = btn.dataset.rateSlot;
+          const s = Number(btn.dataset.rateStar);
+          e.ratings[sl] = e.ratings[sl] === s ? undefined : s;
+          flashSync(`${pInfo(sl).name} chấm ${s}★`);
+          renderAll();
+          renderSheetContent(itemId);
+        }));
+        document.getElementById("btnTogglePhoto").addEventListener("click", () => {
+          e.hasPhoto = !e.hasPhoto;
+          flashSync(e.hasPhoto ? "Đã ghim ảnh vào Hồi ký" : "Đã gỡ ảnh khỏi Hồi ký");
+          renderAll();
+          renderSheetContent(itemId);
+        });
+        const btnNext = document.getElementById("btnNextStop");
+        if (btnNext && nextInSite) btnNext.addEventListener("click", () => openSheet(nextInSite.id));
+      }
+
+      function openDiploma(id) {
+        const d = getDiplomas().find((x) => x.id === id);
+        if (!d) return;
+        state.openDiplomaId = id;
+        const p1 = pInfo("p1");
+        const p2 = pInfo("p2");
+        document.getElementById("diplomaCard").innerHTML = `
+          ${topCornerFrets("#B38B3F")}
+          <div class="hue-kicker text-xs" style="color:#B38B3F;">${d.rank}</div>
+          <h3 class="hue-serif text-xl font-bold" style="color:#16212B;">${d.title}</h3>
+          <div class="h-px w-16 mx-auto" style="background:#DDD7C8;"></div>
+          <p class="text-xs leading-relaxed" style="color:#5A646E;">
+            ${d.unlocked ? `Chuẩn ban cho <strong>${esc(p1.name)}</strong> &amp; <strong>${esc(p2.name)}</strong> — ${d.desc}` : `Điều kiện mở khóa: <strong>${d.req}</strong>.`}
+          </p>
+          <div class="flex justify-center pt-1">
+            ${d.unlocked ? `<span class="seal-ink -rotate-6">${renderSealStamp("p1", "ĐẠT", "w-14 h-14")}</span>` : `<span class="hue-kicker text-xs" style="color:#B38B3F;">Chưa đạt ấn</span>`}
+          </div>
+          <button type="button" id="btnCloseDiploma" class="w-full py-2 border rounded-[2px] text-xs font-semibold cursor-pointer" style="border-color:#16212B;color:#16212B;background:transparent;">
+            Đóng sắc phong
+          </button>
+        `;
+        document.getElementById("btnCloseDiploma").addEventListener("click", closeDiploma);
+        document.getElementById("diplomaModal").classList.remove("overlay-hidden");
+      }
+
+      function closeDiploma() {
+        state.openDiplomaId = null;
+        document.getElementById("diplomaModal").classList.add("overlay-hidden");
+      }
+
+      /* ----------------------------------------------------------------
+         7. Outer Studio Controls & Event Orchestration
+         ---------------------------------------------------------------- */
+      function renderOuterControls() {
+        const totals = getTotals();
+        const p1 = pInfo("p1");
+        const p2 = pInfo("p2");
+
+        document.getElementById("studioHeaderMeta").textContent = `${totals.done}/${totals.total} ấn · ${totals.totalBingos} đường Bingo`;
+        document.getElementById("phoneTopLabel").textContent = pInfo(state.activePlayer).name;
+
+        const b1 = document.getElementById("btnSwitchP1");
+        const b2 = document.getElementById("btnSwitchP2");
+        b1.innerHTML = `${renderButtonSealIcon("p1", state.activePlayer === "p1" ? "#FDFBF7" : "#A42423")}<span>${esc(p1.name)} (Ấn tròn đỏ son)</span>`;
+        b2.innerHTML = `${renderButtonSealIcon("p2", state.activePlayer === "p2" ? "#FDFBF7" : "#1B4965")}<span>${esc(p2.name)} (Ấn vuông Pháp lam)</span>`;
+        b1.style.cssText = state.activePlayer === "p1" ? "background:#A42423;color:#FDFBF7;border-color:#A42423;" : "background:transparent;color:var(--foreground);border-color:var(--border);";
+        b2.style.cssText = state.activePlayer === "p2" ? "background:#1B4965;color:#FDFBF7;border-color:#1B4965;" : "background:transparent;color:var(--foreground);border-color:var(--border);";
+
+        document.getElementById("stampSpecimenRow").innerHTML = [
+          { slot: "p1", name: p1.name, title: `${esc(p1.name)} · Ấn tròn đỏ son`, desc: "Sắc #A42423, viền kép & đài sen Huế tối giản, xoay nghiêng -9° trên góc ô." },
+          { slot: "p2", name: p2.name, title: `${esc(p2.name)} · Ấn vuông Pháp lam`, desc: "Sắc #1B4965, khung triện góc khuyết cổ điển, xoay nghiêng +7° trên góc ô." }
+        ].map((sp) => `
+          <div class="specimen-paper p-3 flex items-center gap-3 rounded">
+            <span class="seal-ink shrink-0" style="transform:rotate(${sp.slot === "p1" ? "-9deg" : "7deg"});">
+              ${renderSealStamp(sp.slot, sp.name, "w-14 h-14")}
+            </span>
+            <div class="min-w-0 space-y-0.5">
+              <div class="text-xs font-bold" style="color:#16212B;">${sp.title}</div>
+              <p class="text-xs leading-snug" style="color:#5A646E;">${sp.desc}</p>
+            </div>
+          </div>
+        `).join("");
+
+        document.getElementById("screenJumpGrid").innerHTML = SCREEN_LIST.map((sc) => {
+          const highlight = (sc.key === "sheet-the-mieu" && state.openItemId === "dn-08")
+            || (sc.key === "home" && !state.openItemId && state.screen === "home")
+            || (sc.key === "dai-noi" && !state.openItemId && state.screen === "board" && state.activeSection === "history" && state.activeSiteId === "dai-noi" && state.historyViewMode === "bingo")
+            || (sc.key === "khai-dinh-route" && !state.openItemId && state.screen === "board" && state.activeSection === "history" && state.activeSiteId === "khai-dinh")
+            || (sc.key === "cuisine" && !state.openItemId && state.screen === "board" && state.activeSection === "cuisine")
+            || (sc.key === "lifestyle" && !state.openItemId && state.screen === "board" && state.activeSection === "lifestyle")
+            || (sc.key === "onboarding" && !state.openItemId && state.screen === "onboarding")
+            || (sc.key === "codex-seals-recap" && !state.openItemId && ["codex", "seals", "recap"].includes(state.screen));
+          return `
+            <button type="button" data-jump-screen="${sc.key}" class="text-left px-3 py-2 rounded border transition-colors cursor-pointer ${highlight ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]"}">
+              <div class="text-xs font-semibold">${sc.label}</div>
+              <div class="text-xs ${highlight ? "opacity-90" : "text-[var(--muted-foreground)]"}">${sc.desc}</div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      function renderPhone() {
+        const body = document.getElementById("phoneBody");
+        const nav = document.getElementById("phoneBottomNav");
+
+        if (state.screen === "onboarding") {
+          body.innerHTML = renderOnboarding();
+          nav.classList.add("hidden");
+        } else {
+          nav.classList.remove("hidden");
+          if (state.screen === "home") body.innerHTML = renderHome();
+          else if (state.screen === "board") body.innerHTML = renderBoard();
+          else if (state.screen === "codex") body.innerHTML = renderCodex();
+          else if (state.screen === "seals") body.innerHTML = renderSeals();
+          else body.innerHTML = renderRecap();
+
+          const navItems = [
+            { id: "home", label: "Khám phá", icon: ICONS.compass, active: state.screen === "home" || state.screen === "board" },
+            { id: "codex", label: "Sổ tay", icon: ICONS.book, active: state.screen === "codex" },
+            { id: "seals", label: "Sắc phong", icon: ICONS.award, active: state.screen === "seals" },
+            { id: "recap", label: "Hồi ký", icon: ICONS.spark, active: state.screen === "recap" }
+          ];
+          nav.innerHTML = navItems.map((n) => `
+            <button type="button" data-phone-nav="${n.id}" class="flex flex-col items-center justify-center gap-0.5 py-2 cursor-pointer" style="color:${n.active ? "#1B4965" : "#5A646E"};border-top:${n.active ? "2px solid #1B4965" : "2px solid transparent"};font-weight:${n.active ? "600" : "400"};">
+              ${n.icon}
+              <span class="text-xs leading-none">${n.label}</span>
+            </button>
+          `).join("");
+        }
+
+        bindPhoneEvents();
+      }
+
+      function bindPhoneEvents() {
+        const body = document.getElementById("phoneBody");
+        const nav = document.getElementById("phoneBottomNav");
+
+        body.querySelectorAll("[data-edit-slot]").forEach((btn) => btn.addEventListener("click", () => { state.editingSlot = btn.dataset.editSlot; renderPhone(); }));
+        body.querySelectorAll("[data-gender-filter]").forEach((btn) => btn.addEventListener("click", () => { state.genderFilter = btn.dataset.genderFilter; renderPhone(); }));
+        body.querySelectorAll("[data-pick-char]").forEach((btn) => btn.addEventListener("click", () => {
+          state.players[state.editingSlot].charId = btn.dataset.pickChar;
+          renderAll();
+          showToast(`Đã chọn ${getChar(btn.dataset.pickChar).title}`);
+        }));
+        const nameInput = document.getElementById("charNameInput");
+        if (nameInput) nameInput.addEventListener("input", (ev) => { state.players[state.editingSlot].name = ev.target.value; renderOuterControls(); });
+        const btnEnter = document.getElementById("btnEnterHome");
+        if (btnEnter) btnEnter.addEventListener("click", () => { state.screen = "home"; body.scrollTop = 0; renderAll(); });
+
+        body.querySelectorAll("[data-open-section]").forEach((btn) => btn.addEventListener("click", () => {
+          state.activeSection = btn.dataset.openSection;
+          state.dropdownOpen = false;
+          state.screen = "board";
+          body.scrollTop = 0;
+          renderAll();
+        }));
+        body.querySelectorAll("[data-jump-site]").forEach((btn) => btn.addEventListener("click", () => {
+          state.activeSection = "history";
+          state.activeSiteId = btn.dataset.jumpSite;
+          state.dropdownOpen = false;
+          state.screen = "board";
+          body.scrollTop = 0;
+          renderAll();
+        }));
+        const btnBack = document.getElementById("btnBackToHome");
+        if (btnBack) btnBack.addEventListener("click", () => { state.dropdownOpen = false; state.screen = "home"; body.scrollTop = 0; renderAll(); });
+        const btnDrop = document.getElementById("btnSiteDropdown");
+        if (btnDrop) btnDrop.addEventListener("click", () => { state.dropdownOpen = !state.dropdownOpen; renderPhone(); });
+        body.querySelectorAll("[data-select-site]").forEach((btn) => btn.addEventListener("click", () => { state.activeSiteId = btn.dataset.selectSite; state.dropdownOpen = false; body.scrollTop = 0; renderAll(); }));
+        body.querySelectorAll("[data-history-mode]").forEach((btn) => btn.addEventListener("click", () => { state.historyViewMode = btn.dataset.historyMode; body.scrollTop = 0; renderAll(); }));
+        body.querySelectorAll("[data-cuisine-filter]").forEach((btn) => btn.addEventListener("click", () => { state.cuisineFilter = btn.dataset.cuisineFilter; renderPhone(); }));
+        body.querySelectorAll("[data-open-item]").forEach((btn) => btn.addEventListener("click", () => openSheet(btn.dataset.openItem)));
+        body.querySelectorAll("[data-dict-tab]").forEach((btn) => btn.addEventListener("click", () => { state.dictTab = btn.dataset.dictTab; renderPhone(); }));
+        body.querySelectorAll("[data-open-diploma]").forEach((btn) => btn.addEventListener("click", () => openDiploma(btn.dataset.openDiploma)));
+        const btnSavePostcard = document.getElementById("btnSavePostcard");
+        if (btnSavePostcard) btnSavePostcard.addEventListener("click", () => showToast("Đã lưu bưu thiếp Hồi ký"));
+
+        nav.querySelectorAll("[data-phone-nav]").forEach((btn) => btn.addEventListener("click", () => {
+          state.dropdownOpen = false;
+          state.screen = btn.dataset.phoneNav;
+          body.scrollTop = 0;
+          renderAll();
+        }));
+      }
+
+      function renderAll() {
+        renderOuterControls();
+        renderPhone();
+        document.querySelectorAll("[data-jump-screen]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const k = btn.dataset.jumpScreen;
+            const body = document.getElementById("phoneBody");
+            state.dropdownOpen = false;
+            closeDiploma();
+            if (k === "sheet-the-mieu") {
+              state.activeSection = "history";
+              state.activeSiteId = "dai-noi";
+              state.historyViewMode = "bingo";
+              state.screen = "board";
+              renderAll();
+              openSheet("dn-08");
+              return;
+            }
+            closeSheet();
+            if (k === "home") state.screen = "home";
+            else if (k === "dai-noi") { state.activeSection = "history"; state.activeSiteId = "dai-noi"; state.historyViewMode = "bingo"; state.screen = "board"; }
+            else if (k === "khai-dinh-route") { state.activeSection = "history"; state.activeSiteId = "khai-dinh"; state.historyViewMode = "route"; state.screen = "board"; }
+            else if (k === "cuisine") { state.activeSection = "cuisine"; state.cuisineFilter = "all"; state.screen = "board"; }
+            else if (k === "lifestyle") { state.activeSection = "lifestyle"; state.screen = "board"; }
+            else if (k === "onboarding") state.screen = "onboarding";
+            else if (k === "codex-seals-recap") {
+              const order = ["codex", "seals", "recap"];
+              const idx = order.indexOf(state.screen);
+              state.screen = order[(idx + 1) % order.length];
+            }
+            body.scrollTop = 0;
+            renderAll();
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------
+         8. Init & Global Events
+         ---------------------------------------------------------------- */
+      document.getElementById("btnSwitchP1").addEventListener("click", () => {
+        state.activePlayer = "p1";
+        state.pendingFailConfirm = null;
+        state.editingNoteId = null;
+        renderAll();
+        if (state.openItemId) renderSheetContent(state.openItemId);
+        showToast(`Đang cầm máy: ${pInfo("p1").name}`);
+      });
+      document.getElementById("btnSwitchP2").addEventListener("click", () => {
+        state.activePlayer = "p2";
+        state.pendingFailConfirm = null;
+        state.editingNoteId = null;
+        renderAll();
+        if (state.openItemId) renderSheetContent(state.openItemId);
+        showToast(`Đang cầm máy: ${pInfo("p2").name}`);
+      });
+      document.getElementById("btnResetDemo").addEventListener("click", resetDemo);
+      document.getElementById("btnPhonePersona").addEventListener("click", () => {
+        closeSheet();
+        state.screen = "onboarding";
+        document.getElementById("phoneBody").scrollTop = 0;
+        renderAll();
+      });
+      document.getElementById("sheetBackdrop").addEventListener("click", closeSheet);
+      document.getElementById("diplomaBackdrop").addEventListener("click", closeDiploma);
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape") {
+          if (state.openDiplomaId) closeDiploma();
+          else if (state.openItemId) closeSheet();
+        }
+      });
+
+      state.entries = initEntries();
+      state.prevBingoCountMap = snapshotAllBingoCounts();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
