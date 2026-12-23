@@ -45,7 +45,7 @@ export function usePhotos(enabled: boolean) {
   const [pending, setPending] = useState<Waiting[]>([]);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  const running = useRef(false);
+  const running = useRef(Promise.resolve());
   const call = useCallback(
     async <T,>(body: object): Promise<T> => {
       const r = await fetch("/api/photos", {
@@ -62,48 +62,49 @@ export function usePhotos(enabled: boolean) {
   );
   const sync = useCallback(
     async (change?: () => Promise<void>) => {
-      if (!enabled || running.current) return;
-      running.current = true;
-      setBusy(true);
-      setMessage("");
-      try {
-        const db = await queue();
+      if (!enabled) return;
+      running.current = running.current.then(async () => {
+        setBusy(true);
+        setMessage("");
         try {
-          await change?.();
-          const read = async () => {
-            const list: Waiting[] = await db.getAllFromIndex(
-              "uploads",
-              "owner",
-              owner,
-            );
-            setPending(list);
-            return list;
-          };
-          const list = await read();
-          if (!navigator.onLine) {
-            setMessage("Ngoại tuyến · Ảnh chờ sẽ gửi khi có mạng.");
-            return;
-          }
-          for (const { id, station, jpeg } of list) {
-            try {
-              await call({ op: "put", id, station, jpeg });
-              await db.delete("uploads", id);
-              await read();
-            } catch (e) {
-              setMessage((e as Error).message);
-              if (!navigator.onLine) break;
+          const db = await queue();
+          try {
+            await change?.();
+            const read = async () => {
+              const list: Waiting[] = await db.getAllFromIndex(
+                "uploads",
+                "owner",
+                owner,
+              );
+              setPending(list);
+              return list;
+            };
+            const list = await read();
+            if (!navigator.onLine) {
+              setMessage("Ngoại tuyến · Ảnh chờ sẽ gửi khi có mạng.");
+              return;
             }
+            for (const { id, station, jpeg } of list) {
+              try {
+                await call({ op: "put", id, station, jpeg });
+                await db.delete("uploads", id);
+                await read();
+              } catch (e) {
+                setMessage((e as Error).message);
+                if (!navigator.onLine) break;
+              }
+            }
+            setPins(await call<Pin[]>({ op: "list" }));
+          } finally {
+            db.close();
           }
-          setPins(await call<Pin[]>({ op: "list" }));
+        } catch (e) {
+          setMessage((e as Error).message || "Không thể tải ảnh.");
         } finally {
-          db.close();
+          setBusy(false);
         }
-      } catch (e) {
-        setMessage((e as Error).message || "Không thể tải ảnh.");
-      } finally {
-        running.current = false;
-        setBusy(false);
-      }
+      });
+      return running.current;
     },
     [enabled, owner, call],
   );
