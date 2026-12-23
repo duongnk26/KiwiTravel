@@ -78,3 +78,10 @@ Theo [Vercel Hobby](https://vercel.com/docs/plans/hobby) và [điều khoản Ho
 - [ ] Ghi lại bản triển khai ổn định. Chỉ thêm cột tương thích trước chuyến đi. Khi lỗi, quay lại bản Vercel đã thử, giữ dữ liệu và hàng đợi. Kiểm tra cả hai máy nhận đúng bản sau khi mở lại.
 - [ ] Nếu đồng bộ lỗi kéo dài, chọn một máy làm sổ chung tạm thời, ghi lại người chơi từng lượt để đối soát. Không xóa dữ liệu trình duyệt hoặc cài lại khi còn thao tác chờ.
 - [ ] Khóa phiên bản trước chuyến đi 48 giờ. Nếu thiếu thời gian, hoãn ảnh và trang trí tổng kết. Giữ kiểm thử hai máy, bảo vệ lượt, kiểm duyệt nội dung và khả năng chơi ngoại tuyến.
+
+## Kiến trúc P1 · v0.4.0
+
+- React dùng Context và reducer cho phiên đang mở. Bộ luật trong `shared/game.ts` nhận trạng thái, người chơi và hành động. API P2 sẽ tự xác định người chơi và dùng cùng hàm chuyển trạng thái. Lọc dữ liệu hiển thị theo người xem trước khi dựng DOM.
+- Nội dung `0.3.2` giữ 79 trạm. Riêng mm-09 dùng số bậc cấp theo [Cổng du lịch Huế](https://huetourism.gov.vn/Net-kien-truc-lam-me-hoac-long-nguoi-cua-lang-Minh-Mang.html/?pid=MTkyMzN8Y3NkbGRs0) và ngày an táng theo [Trung tâm Bảo tồn Di tích Cố đô Huế](https://vdt.hueworldheritage.org.vn/diem-den/lang-minh-mang). Bỏ lịch mở cửa chưa xác thực.
+- IndexedDB `kiwitravel-p1`, store `trips`, khóa `trial` lưu phiên bản schema 1. Ghi tuần tự từng bản trạng thái, hiển thị nháp ngay khi gõ. Trạng thái xác nhận trượt chỉ nằm trong giao diện. Ghi lỗi giữ bản cần thử lại trong bộ nhớ. Đọc lỗi hoặc khác phiên bản yêu cầu xác nhận trước khi thay thế.
+- P2 tạo chuyến thật riêng. Không tự nhập dữ liệu thử. Để nghiệm thu trên điện thoại, mở cùng URL Preview, thử trượt, đổi người, cứu ô, đóng và mở lại, kiểm tra chủ ấn, ghi chú và các đường đạt hoặc bị khóa.

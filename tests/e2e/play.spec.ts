@@ -56,3 +56,29 @@ test("production full board", async ({ page }) => {
   }
   await expect(page.getByText(/9\/9 ấn · 8\/8 Bingo/)).toBeVisible();
 });
+test("profile, two misses and persistent center lock", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("input").fill("Bình");
+  await page.locator(".character").nth(1).click();
+  await page.getByText("Mở sổ ấn").click();
+  await page.getByText("Mở bảng Bingo").click();
+  await page.locator(".tile").nth(4).click();
+  for (const player of ["Bình", "An"]) {
+    await page.getByText("Mở đáp án để đối chiếu (" + player + ")").click();
+    await page.getByText("Chưa đúng").click();
+    await page.getByText("Xác nhận không hoàn thành").click();
+    if (player === "Bình") await page.getByText("Chuyển cho An").click();
+  }
+  await page.getByText("✕ Không đạt").waitFor();
+  await page.reload();
+  await page.getByRole("button", { name: "Đóng", exact: true }).click();
+  await expect(page.locator(".locked")).toHaveCount(1);
+  await expect(
+    page.getByText(/Đường khóa · Hàng 2, Cột 2, Chéo chính, Chéo phụ/),
+  ).toBeVisible();
+  await expect(page.locator(".person").first()).toContainText("Bình");
+  await expect(page.locator(".person svg").first()).toHaveAttribute(
+    "aria-label",
+    /Nho Sinh/i,
+  );
+});
