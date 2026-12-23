@@ -5,7 +5,7 @@ Dự án web app mobile-first dạng **Bingo & Sổ đóng ấn** khám phá l�
 ## Cấu trúc thư mục
 
 ```text
-hue-travel-bingo/
+KiwiTravel/
 ├── index.html                           # Prototype v3 mới nhất (mở xem & giả lập 2 máy)
 ├── data/
 │   └── hue-stations.json                # Dữ liệu 79 trạm tách riêng (kèm cờ fact-check)
@@ -44,11 +44,11 @@ npm run extract-data
 ## Mở dự án bằng Antigravity trên macOS
 
 1. Cài **Antigravity App** (hoặc **Antigravity IDE** / CLI `agy`) từ https://antigravity.google/download/ (yêu cầu **macOS 13 Ventura** trở lên, Apple Silicon hoặc Intel).
-2. Chọn 1 trong 2 cách mở thư mục `hue-travel-bingo`:
-   - **Antigravity App / IDE:** chọn **New Project → Add Folder** (chọn thư mục `hue-travel-bingo`), hoặc nếu đã đẩy lên GitHub thì mở **This Computer → Clone from Remote**.
+2. Chọn 1 trong 2 cách mở thư mục `KiwiTravel`:
+   - **Antigravity App / IDE:** chọn **New Project → Add Folder** (chọn thư mục `KiwiTravel`), hoặc nếu đã đẩy lên GitHub thì mở **This Computer → Clone from Remote**.
    - **Antigravity CLI:** mở Terminal và chạy:
      ```bash
-     cd hue-travel-bingo && agy
+     cd KiwiTravel && agy
      ```
 3. Antigravity sẽ **tự động đọc `AGENTS.md` và `.agents/skills/hue-fact-check/SKILL.md`** ở ngay lượt chat đầu tiên, giữ nguyên toàn bộ quy tắc màu sắc, font chữ tiếng Việt, ấn triện truyền thống và logic khóa Bingo 2 người. Nếu bạn có sẵn skill cá nhân trên Mac (như `kiwiapp`), chế độ Local sẽ tự động nhận lại.
 
