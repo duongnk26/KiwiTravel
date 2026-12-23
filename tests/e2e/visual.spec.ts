@@ -42,12 +42,17 @@ test("P0 phone parity", async ({ page, context }, info) => {
   await ref.route(base + "original", (r) =>
     r.fulfill({ contentType: "text/html", body: html }),
   );
-  await ref.setViewportSize({ width: 1200, height: 960 });
+  await ref.setViewportSize({ width: 390, height: 740 });
   await page.setViewportSize({ width: 390, height: 740 });
   await ref.goto(base + "original");
-  await ref.addStyleTag({
-    content:
-      "#phoneViewport{position:fixed!important;left:0;top:0;width:390px;z-index:1000}",
+  // Keep both phone canvases at the same viewport origin and compositing layer.
+  await ref.evaluate(() => {
+    const phone = document.getElementById("phoneViewport")!;
+    document.body.prepend(phone);
+    for (const el of Array.from(document.body.children))
+      if (el !== phone) (el as HTMLElement).hidden = true;
+    document.body.style.padding = "0";
+    document.body.style.margin = "0";
   });
   await page.goto(base);
   for (const p of [ref, page]) {
@@ -75,6 +80,40 @@ test("P0 phone parity", async ({ page, context }, info) => {
       threshold: 0.1,
     });
     console.log(name, count);
+    if (count && name === "home") {
+      const layout = await Promise.all(
+        [ref, page].map((p) =>
+          p.locator("#phoneViewport").evaluate((root) =>
+            Array.from(root.querySelectorAll("*"))
+              .filter(
+                (e) => e.getBoundingClientRect().width && e.tagName !== "path",
+              )
+              .map((e) => {
+                const { x, y, width, height } = e.getBoundingClientRect(),
+                  cs = getComputedStyle(e);
+                return [
+                  e.tagName,
+                  e.id,
+                  e.textContent?.trim().slice(0, 10),
+                  x,
+                  y,
+                  width,
+                  height,
+                  cs.fontFamily,
+                  cs.fontWeight,
+                  cs.lineHeight,
+                ].join("|");
+              }),
+          ),
+        ),
+      );
+      console.log(
+        "Layout differences",
+        layout.map((list, i) =>
+          list.filter((x) => !layout[1 - i].includes(x)).slice(0, 12),
+        ),
+      );
+    }
     if (count > 0)
       for (const [idx, x] of shots.entries())
         await info.attach(name + idx, { body: x, contentType: "image/png" });
