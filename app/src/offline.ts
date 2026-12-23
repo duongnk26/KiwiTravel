@@ -72,25 +72,22 @@ export function project({ base: s, pending }: Journal) {
   return entries;
 }
 export function exportQueue(j: Journal) {
+  downloadJson(
+    {
+      contentVersion: version,
+      tripId: j.base.tripId,
+      active: j.base.active,
+      pending: j.pending,
+    },
+    "so-an-cho-dong-bo.json",
+  );
+}
+export function downloadJson(value: unknown, filename: string) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(
-    new Blob(
-      [
-        JSON.stringify(
-          {
-            contentVersion: version,
-            tripId: j.base.tripId,
-            active: j.base.active,
-            pending: j.pending,
-          },
-          null,
-          2,
-        ),
-      ],
-      { type: "application/json" },
-    ),
+    new Blob([JSON.stringify(value)], { type: "application/json" }),
   );
-  a.download = "so-an-cho-dong-bo.json";
+  a.download = filename;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }

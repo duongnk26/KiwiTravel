@@ -1,3 +1,4 @@
+import { action } from "../shared/action.js";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { randomBytes, createHash } from "node:crypto";
 import pg from "pg";
@@ -20,29 +21,6 @@ const profile = z.strictObject({
   name: z.string().trim().min(1).max(14),
   char: z.string().refine((c) => portraits.some((p) => p.id === c)),
 });
-const categories = data.extraCategories;
-const stations = new Set(
-  [...data.historicalSites, ...Object.values(categories)].flatMap((b) =>
-    b.items.map((i) => i.id),
-  ),
-);
-const base = {
-  operationId: z.uuid(),
-  stationId: z.string().refine((id) => stations.has(id)),
-};
-const action = z.discriminatedUnion("action", [
-  z.strictObject({ ...base, action: z.enum(["reveal", "pass", "fail"]) }),
-  z.strictObject({
-    ...base,
-    action: z.literal("save_note"),
-    value: z.string().max(1000),
-  }),
-  z.strictObject({
-    ...base,
-    action: z.literal("rate_food"),
-    value: z.number().int().min(1).max(5),
-  }),
-]);
 class Failure extends Error {
   constructor(
     public code: number,
@@ -325,11 +303,6 @@ export default async function handler(req: Request, res: ServerResponse) {
           return { revision: old.revision };
         }
         if (a.action === "save_note" || a.action === "rate_food") {
-          if (
-            a.action === "rate_food" &&
-            !categories.cuisine.items.some((i) => i.id === s)
-          )
-            fail(400, "Chỉ chấm sao món ăn.");
           const col = a.action === "save_note" ? "note" : "rating";
           await rows(
             `INSERT INTO player_entries(trip,slot,station,${col}) VALUES($1,$2,$3,$4) ON CONFLICT(trip,slot,station) DO UPDATE SET ${col}=excluded.${col}`,

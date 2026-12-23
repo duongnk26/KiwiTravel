@@ -40,10 +40,12 @@ const Panel = memo(
 
 export function Phone({
   online = false,
+  readOnly = false,
   manage,
   send,
 }: {
   online?: boolean;
+  readOnly?: boolean;
   manage: () => void;
   send?: (station: string, action: string, value?: number | string) => void;
 }) {
@@ -85,6 +87,14 @@ export function Phone({
     draftObs: {},
     canSwitch: canSwitch && !online,
     online,
+  });
+  useEffect(() => {
+    if (readOnly)
+      document
+        .querySelectorAll<HTMLInputElement | HTMLButtonElement>(
+          "#sheetContent input,#sheetContent [data-action],#sheetContent [data-rate-slot],#btnEditNote",
+        )
+        .forEach((el) => (el.disabled = true));
   });
   function navigate(patch: Partial<Trip>) {
     drop(false);
@@ -284,7 +294,9 @@ export function Phone({
         style={{ borderBottom: "2px solid var(--vien)" }}
         inert={!!open || !!diploma}
       >
-        <span className="hue-kicker text-xs">Sổ Ấn Huế</span>
+        <span className="hue-kicker text-xs">
+          {readOnly ? "Bản sao · Chỉ xem" : "Sổ Ấn Huế"}
+        </span>
         <button
           id="btnPhonePersona"
           className="flex items-center gap-1.5 text-xs font-bold cursor-pointer hover:underline"
@@ -294,7 +306,7 @@ export function Phone({
           <span aria-hidden="true" style={{ color: "var(--muc-phu)" }}>
             ·
           </span>
-          Đổi
+          {readOnly ? "Đóng" : "Đổi"}
         </button>
       </div>
       <div className="contents" inert={!!open || !!diploma}>

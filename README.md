@@ -102,3 +102,7 @@ Bộ nhớ đệm chỉ chứa giao diện và tài nguyên tĩnh theo phiên b�
 - Ghi chú riêng nằm cuối Hồi ký sau khi có nội dung. Chạm ghi chú để mở lại trạm. Có thể sửa cả khi ô đã khóa hoặc bạn đồng hành đã đóng ấn.
 - Nút **Lưu bưu thiếp Hồi ký** tạo PNG 1080 × 1440 trên máy, gồm tên hai người, số ấn, số Bingo và tiến độ 8 bảng. Ảnh không chứa ghi chú, đáp án hay mã chuyến. Khi đang ngoại tuyến, số liệu phản ánh tiến độ tạm trên máy, nên đợi đồng bộ xong để lưu bản cuối.
 - Nghiệm thu hai máy cùng chấm Bún bò gốc 5 và 2 sao, kiểm tra 3,5 sao trên cả hai máy. Đổi 5 thành 4, kiểm tra trung bình còn 3 và điểm 2 vẫn giữ nguyên. Mỗi máy ghi một câu khác nhau rồi tải lại và kiểm tra quyền riêng tư.
+
+## Phase 5 · Diễn tập và phục hồi
+
+Xem [checklist diễn tập trên hai máy và cách quay lại bản ổn định](docs/dien-tap-p5.md). Bản sao cá nhân bao gồm tiến độ 79 trạm và hàng đợi. Tệp mở ở chế độ chỉ xem, không thay sổ hiện tại. Phục hồi hàng đợi cần phiên hợp lệ và xác nhận riêng.

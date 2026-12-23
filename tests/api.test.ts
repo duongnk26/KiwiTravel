@@ -138,6 +138,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
   await device()("trips", profile, 429);
   await db.query("delete from rate_limits");
   console.log("API OK");
+  const inFlight = new Set<Promise<void>>();
   const vite = await viteServer({
     configFile: false,
     build: { outDir: "dist" },
@@ -146,9 +147,12 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
       {
         name: "pair-test",
         configurePreviewServer(v) {
-          v.middlewares.use((req, res, next) =>
-            req.url?.startsWith("/api/") ? void handler(req, res) : next(),
-          );
+          v.middlewares.use((req, res, next) => {
+            if (!req.url?.startsWith("/api/")) return next();
+            const request = handler(req, res);
+            inFlight.add(request);
+            void request.finally(() => inFlight.delete(request));
+          });
         },
       },
     ],
@@ -256,18 +260,82 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     await b.context().setOffline(false);
     await expect(b.getByText(/Xung đột/)).toBeVisible({ timeout: 25000 });
     await b.getByText("Đã hiểu").click();
+    await expect(b.getByText("Đã hiểu")).toHaveCount(0);
     for (const page of [a, b])
       await expect(page.locator(".bingo-cell").nth(index)).toContainText(
         winner,
       );
   }
-  console.log("Chromium + WebKit OK");
+  // Rehearse losing local storage on a test device. The replacement starts
+  // with the authenticated session only, never with a copied IndexedDB.
+  const original = left.context().pages()[0];
+  await original.reload();
+  await original
+    .locator("[data-online=true] [data-jump-site=minh-mang]")
+    .waitFor();
+  await original.locator("#btnPhonePersona").click();
+  await expect(original.getByText(/Sẵn sàng ngoại tuyến/)).toBeVisible();
+  await original.getByText("Quay lại", { exact: true }).click();
+  await original.context().setOffline(true);
+  await original.locator("[data-jump-site=minh-mang]").click();
+  await original.locator(".bingo-cell").nth(3).click();
+  await original.locator("#sheetObsInput").fill("Nhật ký ngoại tuyến");
+  await expect(original.locator(".sync-chip")).toContainText("đồng bộ · 1");
+  await original.locator(".sync-chip").click();
+  await original.locator("summary").click();
+  const download = original.waitForEvent("download");
+  await original.getByText("Xuất bản sao cá nhân").click();
+  const buffer = await readFile(await (await download).path());
+  const backup = JSON.parse(buffer.toString());
+  assert.equal(Object.keys(backup.trip.entries).length, 79);
+  assert.equal(backup.pending.length, 1);
+  assert.deepEqual(Object.keys(backup).sort(), [
+    "created",
+    "format",
+    "pending",
+    "revision",
+    "trip",
+  ]);
+  const clean = await browser.newContext({
+    storageState: { cookies: await original.context().cookies(), origins: [] },
+  });
+  await original.close();
+  const replacement = await clean.newPage();
+  await replacement.goto(vite.resolvedUrls!.local[0]);
+  await replacement.locator("[data-online=true] #btnPhonePersona").click();
+  async function loadBackup() {
+    await replacement.locator("summary").click();
+    await replacement.locator("input[type=file]").setInputFiles({
+      name: "backup.json",
+      mimeType: "application/json",
+      buffer,
+    });
+  }
+  await loadBackup();
+  await replacement.getByText("Mở bản sao riêng").click();
+  await expect(replacement.getByText("Nhật ký ngoại tuyến")).toBeVisible();
+  await replacement.locator("#btnPhonePersona").click();
+  await loadBackup();
+  replacement.once("dialog", (dialog) => dialog.accept());
+  await replacement.getByText("Phục hồi thao tác chờ").click();
+  await expect(replacement.getByRole("dialog")).toHaveCount(0, {
+    timeout: 15000,
+  });
+  await expect(replacement.locator(".sync-chip")).toHaveCount(0, {
+    timeout: 15000,
+  });
+  await replacement.reload();
+  await replacement
+    .locator("[data-online=true] [data-phone-nav=recap]")
+    .click();
+  await expect(replacement.getByText("Nhật ký ngoại tuyến")).toBeVisible();
+  // Stop background polling before the temporary schema is dropped.
+  await Promise.all([browser.close(), second.close()]);
+  await Promise.allSettled(inFlight);
+  console.log("Chromium + WebKit + backup restore OK");
   if (process.env.PAIR_LOAD !== "1") return;
   // Complete the set of ten active trips, resetting only this test schema's IP counter.
   const pairs: ReturnType<typeof device>[][] = [];
-  // Start fresh to keep the UI clients out of this timing measurement.
-  await browser.close();
-  await second.close();
   await db.query("UPDATE trips SET status='archived' WHERE status='active'");
 
   for (let i = 0; i < 10; i++) {

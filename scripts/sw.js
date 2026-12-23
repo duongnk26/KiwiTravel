@@ -32,3 +32,17 @@ self.addEventListener("fetch", (event) => {
       .then(async (cache) => (await cache.match(path)) || fetch(req)),
   );
 });
+
+// Inspect the controlling build, not a new worker still waiting to activate.
+self.addEventListener("message", event => {
+  if (event.data !== "check-offline" || !event.ports[0]) return;
+  event.waitUntil((async () => {
+    const cache = await caches.open(version);
+    const present = new Set((await cache.keys()).map(r => new URL(r.url).pathname));
+    event.ports[0].postMessage({
+      build: version.slice(-10),
+      complete: paths.every(path => present.has(path)),
+      scripts: paths.filter(path => path.endsWith(".js")),
+    });
+  })());
+});

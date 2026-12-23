@@ -1,3 +1,6 @@
+import { BackupPanel } from "./BackupPanel";
+import { Readiness } from "./Readiness";
+import { resume, type Backup } from "./backup";
 import {
   type Journal,
   readJournal,
@@ -103,19 +106,14 @@ export function Pair() {
   const journal = useRef<Journal | undefined>(undefined);
   const [saved, report] = useState<Journal>();
   const [offlineMode, disconnect] = useState(!navigator.onLine);
-  const [ready, cached] = useState(false);
+  const [copy, view] = useState<Trip>();
   const edits = useRef(0);
   const epoch = useRef(0);
   useEffect(() => {
-    let mounted = true;
-    navigator.serviceWorker?.ready.then(() => {
-      if (mounted) cached(true);
-    });
     const change = () => disconnect(!navigator.onLine);
     window.addEventListener("offline", change);
     window.addEventListener("online", change);
     return () => {
-      mounted = false;
       window.removeEventListener("offline", change);
       window.removeEventListener("online", change);
     };
@@ -356,6 +354,7 @@ export function Pair() {
         location.pathname + location.search,
       );
       const request = ++sequence;
+      view(undefined);
       setInvitation(token);
       inviteBy("");
       warn("");
@@ -518,6 +517,23 @@ export function Pair() {
     enable(true);
     await refresh(true);
   }
+  async function restorePending(b: Backup) {
+    if (!navigator.onLine)
+      throw Error("Cần mạng để kiểm tra tiến độ trước khi phục hồi.");
+    await refresh(true);
+    const id = identity();
+    if (!id || edits.current) throw Error("Hãy mở lại chuyến và đợi lưu xong.");
+    const j = await editJournal(id, (prev) => {
+      if (!prev || id !== identity()) throw Error("Phiên đã thay đổi.");
+      return resume(prev, b);
+    });
+    if (j && identity() === id) {
+      display(j);
+      show("");
+      tell("Đã nhập thao tác chờ. Kiểm tra đồng bộ trước khi đi.");
+      retry();
+    }
+  }
   const title = {
     menu: "Chơi hai máy",
     create: "Tạo chuyến mới",
@@ -530,6 +546,28 @@ export function Pair() {
   };
   const page = mode || (waiting && !browsing ? "wait" : "");
   const blocked = !!page || !!(online && !t);
+  if (copy && !page)
+    return (
+      <Context.Provider
+        value={{ t: copy, update: (patch) => view({ ...copy, ...patch }) }}
+      >
+        <Phone
+          key="backup"
+          online
+          readOnly
+          manage={() => {
+            view(undefined);
+            show("menu");
+          }}
+          send={() => tell("Bản sao chỉ để xem.")}
+        />
+        {notice && (
+          <div role="status" className="pair-status">
+            {notice}
+          </div>
+        )}
+      </Context.Provider>
+    );
   return (
     <>
       <div className="contents" inert={blocked}>
@@ -560,12 +598,15 @@ export function Pair() {
             <fieldset disabled={busy}>
               {page === "menu" && (
                 <>
-                  <p>
-                    {ready
-                      ? "Đã lưu ứng dụng ngoại tuyến"
-                      : "Chưa lưu ứng dụng ngoại tuyến"}{" "}
-                    · Nội dung {trial.contentVersion}
-                  </p>
+                  <Readiness journal={saved} content={trial.contentVersion} />
+                  <BackupPanel
+                    saved={saved}
+                    view={(b) => {
+                      view(b.trip);
+                      show("");
+                    }}
+                    restore={restorePending}
+                  />
                   {saved && (
                     <>
                       <p>

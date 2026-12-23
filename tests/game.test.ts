@@ -61,3 +61,54 @@ it("mm-09 asks about observable steps", () => {
   expect(last.answerKey[0][1]).toBe("33 bậc");
   expect(JSON.stringify(last)).not.toContain("20/8 âm lịch");
 });
+
+it("backs up only the current player and refuses unsafe replays", async () => {
+  const { fresh } = await import("../app/src/storage");
+  const { makeBackup, readBackup, resume } = await import("../app/src/backup");
+  const t = fresh();
+  const operation = {
+    operationId: crypto.randomUUID(),
+    action: "save_note",
+    value: "cá nhân",
+    stationId: "mm-01",
+  };
+  const base = {
+    ...t,
+    revision: 3,
+    personal: null,
+    status: "active",
+    poll: 4000,
+    idle: 30000,
+    token: "SECRET",
+  };
+  base.entries["mm-01"].notes.p2 = "không xuất";
+  const j = { base, lastSync: Date.now(), conflicts: [], pending: [operation] };
+  const b = makeBackup(j);
+  const text = JSON.stringify(b);
+  expect(text).not.toMatch(/SECRET|không xuất/);
+  const result = await readBackup(new File([text], "test.json"));
+  expect(result.trip.entries["mm-01"].notes).toEqual({ p1: "cá nhân" });
+  const clean = { ...j, pending: [] };
+  expect(resume(clean, result).pending).toEqual([operation]);
+  expect(() => resume(j, result)).toThrow(/còn thao tác/);
+  for (const patch of [
+    { active: "p2" as const },
+    { tripId: "khác" },
+    { revision: 4 },
+    { status: "waiting" },
+  ]) {
+    expect(() =>
+      resume({ ...clean, base: { ...base, ...patch } }, result),
+    ).toThrow();
+  }
+  for (const pending of [
+    [operation, operation],
+    [{ ...operation, action: "rate_food", value: 2 }],
+    [{ ...operation, stationId: "foo" }],
+    [{ ...operation, playerId: "p2" }],
+  ]) {
+    await expect(
+      readBackup(new File([JSON.stringify({ ...b, pending })], "test.json")),
+    ).rejects.toThrow();
+  }
+});
