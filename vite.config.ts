@@ -1,0 +1,15 @@
+import {defineConfig} from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwind from '@tailwindcss/vite'
+import {readFileSync} from 'node:fs'
+const files=['manifest.webmanifest',...[32,180,192,512].map(n=>'icons/icon-'+n+'.png')]
+export default defineConfig({root:'app',build:{outDir:'../dist',emptyOutDir:true},plugins:[react(),tailwind(),{
+ name:'shared-assets',
+ configureServer(server){server.middlewares.use((req,res,next)=>{
+ const path=req.url?.slice(1)
+ if(!path||!files.includes(path))return next()
+ res.setHeader('Content-Type',path.endsWith('png')?'image/png':'application/manifest+json')
+ res.end(readFileSync(path))
+ })},
+ generateBundle(){for(const fileName of files)this.emitFile({type:'asset',fileName,source:readFileSync(fileName)})}
+}]})
