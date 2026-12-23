@@ -9,5 +9,5 @@
     "resolveJsonModule": true,
     "types": ["vite/client", "node"]
   },
-  "include": ["app", "shared", "tests", "*.ts"]
+  "include": ["api", "server", "app", "shared", "tests", "*.ts"]
 }
