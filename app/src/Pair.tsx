@@ -16,8 +16,6 @@ if (import.meta.env.PROD && location.protocol === "https:")
       },
     ],
   });
-const invitation = new URLSearchParams(location.hash.slice(1)).get("invite");
-if (invitation) history.replaceState(null, "", location.pathname);
 type Snapshot = Pick<Trip, "tripId" | "active" | "entries" | "profiles"> & {
   revision: number;
   poll: number;
@@ -67,6 +65,9 @@ async function api<T = unknown>(
 const marker = "soan-online";
 export function Pair() {
   const trial = useTrip().t;
+  const [invitation, setInvitation] = useState(() =>
+    new URLSearchParams(location.hash.slice(1)).get("invite"),
+  );
   const [t, set] = useState<Trip | null>(null);
   const [mode, show] = useState<Mode>(invitation ? "join" : "");
   const [name, rename] = useState(invitation ? "An" : trial.profiles.p1.name);
@@ -272,10 +273,39 @@ export function Pair() {
     }
   }, [notice]);
   useEffect(() => {
-    if (invitation)
-      api<{ name: string }>("invites/preview", { token: invitation })
-        .then((v) => inviteBy(v.name))
-        .catch(problem);
+    // A QR opened in the existing tab changes only the fragment.
+    let sequence = 0;
+    function receive() {
+      const token = new URLSearchParams(location.hash.slice(1)).get("invite");
+      if (!token) return;
+      history.replaceState(
+        history.state,
+        "",
+        location.pathname + location.search,
+      );
+      const request = ++sequence;
+      setInvitation(token);
+      inviteBy("");
+      warn("");
+      rename("An");
+      pick(portraits[2].id);
+      show("join");
+      api<{ name: string }>("invites/preview", { token })
+        .then((v) => {
+          if (sequence === request) inviteBy(v.name);
+        })
+        .catch((e) => {
+          if (sequence === request) problem(e);
+        });
+    }
+    window.addEventListener("hashchange", receive);
+    window.addEventListener("pageshow", receive);
+    receive();
+    return () => {
+      sequence++;
+      window.removeEventListener("hashchange", receive);
+      window.removeEventListener("pageshow", receive);
+    };
   }, []);
   useEffect(() => {
     if (!online) return;

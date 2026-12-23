@@ -162,7 +162,13 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
   await left.getByText("Tạo chuyến mới").click();
   await left.getByRole("button", { name: "Tạo chuyến", exact: true }).click();
   await left.getByText("Tôi đã lưu mã").click();
+  await right.goto(vite.resolvedUrls!.local[0]);
+  await right.locator("#btnPhonePersona").waitFor();
+  const documentBeforeInvite = await right.evaluateHandle(() => document);
   await right.goto(await left.getByLabel("Liên kết mời").inputValue());
+  await right.getByText("Minh mời bạn cùng khám phá Huế.").waitFor();
+  assert(await documentBeforeInvite.evaluate((doc) => doc === document));
+  assert.equal(new URL(right.url()).hash, "");
   await right.getByRole("button", { name: "Tham gia", exact: true }).click();
   await right.getByText("Tôi đã lưu mã").click();
   for (const page of [left, right]) {
