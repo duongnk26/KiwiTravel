@@ -2,7 +2,7 @@
   "meta": {
     "name": "Sổ Ấn Kinh Kỳ — Huế Travel Bingo",
     "tripProfile": "4N3Đ · 2 người (lịch sử, kiến trúc, ẩm thực, nhịp sống)",
-    "version": "0.3.1",
+    "version": "0.3.2",
     "factCheckNote": "Đã kiểm chứng hoàn tất 79/79 trạm (gồm 61 trạm từ cum-1..cum-5.json, 8 trạm bổ sung gồm dn-03 và 7 trạm độc lập, cùng 10 trạm đồng bộ nguồn từ trạm ghép cặp).",
     "counts": {
       "totalItems": 79,
@@ -775,18 +775,18 @@
           "id": "mm-09",
           "order": 9,
           "title": "Bửu Thành",
-          "subtitle": "Đồi Khải Trạch khóa quanh năm",
+          "subtitle": "Lối lên Bửu Thành",
           "icon": "tree",
-          "spot": "Quan sát bức tường thành hình tròn bao kín ngọn đồi thông Khải Trạch Sơn phía sau hồ Tân Nguyệt và vị trí cánh cửa đồng Bửu Thành Môn.",
-          "decode": "Bửu Thành là vòng tường gạch hình tròn bao kín đồi thông Khải Trạch Sơn ở cuối trục thần đạo, có cánh cửa đồng Bửu Thành Môn làm lối vào duy nhất phía sau cầu đá Thông Minh Chính Trực. Bên trong vòng thành là huyền cung an táng vua Minh Mạng (nhà vua băng hà ngày 28 tháng Chạp năm Canh Tý, tức 20/01/1841 dương lịch, và an táng tháng 7 năm Tân Sửu / 20/08/1841). Cánh cửa đồng thường ngày luôn khóa kín giữ sự tôn nghiêm tuyệt đối, khác với cửa giữa Đại Hồng Môn ngoài cùng chỉ mở một lần khi đưa tang.",
+          "spot": "Từ chân đồi Khải Trạch Sơn, đếm xem có bao nhiêu bậc cấp dẫn lên cổng Bửu Thành.",
+          "decode": "Vòng tường tròn Bửu Thành bao quanh nơi an nghỉ của vua Minh Mạng trên đồi Khải Trạch Sơn. Trong bố cục lăng, Bửu Thành tượng trưng cho mặt trời, còn hồ Tân Nguyệt cong như vầng trăng non. Vua băng hà vào tháng 1 năm 1841 và được an táng tại đây ngày 20/8/1841.",
           "answerKey": [
             [
-              "Hình khối tường thành",
-              "Tường tròn xây kín ôm trọn đồi thông Khải Trạch"
+              "Số bậc cấp",
+              "33 bậc"
             ],
             [
-              "Lịch mở cửa đồng",
-              "Chỉ mở 1 lần/năm vào ngày giỗ vua (20/8 âm lịch)"
+              "Đoạn cần đếm",
+              "Từ chân đồi đến cổng Bửu Thành"
             ]
           ],
           "subTag": null,
@@ -794,7 +794,8 @@
           "quiz": null,
           "factCheckStatus": "verified",
           "sources": [
-            "https://eticket.hueworldheritage.org.vn/diem-den/lang-minh-mang"
+            "https://vdt.hueworldheritage.org.vn/diem-den/lang-minh-mang",
+            "https://huetourism.gov.vn/Net-kien-truc-lam-me-hoac-long-nguoi-cua-lang-Minh-Mang.html/?pid=MTkyMzN8Y3NkbGRs0"
           ],
           "factCheckTodo": "",
           "infoType": "su_kien"
