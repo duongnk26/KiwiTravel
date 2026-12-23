@@ -37,7 +37,16 @@ const Panel = memo(
       b.html.includes('id="' + document.activeElement.id + '"')),
 );
 
-export function Phone() {
+export function Phone({
+  online = false,
+  manage,
+  send,
+}: {
+  online?: boolean;
+  manage: () => void;
+  send?: (station: string, action: string, value?: number | string) => void;
+}) {
+  const [settings, settingsOpen] = useState(false);
   const { t, update } = useTrip();
   const { profiles, active, open, entries } = t;
   const [slot, edit] = useState(active);
@@ -73,7 +82,8 @@ export function Phone() {
     editingNoteId: editing ? open : null,
     pendingFailConfirm: confirming ? open + ":" + active : null,
     draftObs: {},
-    canSwitch,
+    canSwitch: canSwitch && !online,
+    online,
   });
   function navigate(patch: Partial<Trip>) {
     drop(false);
@@ -116,6 +126,7 @@ export function Phone() {
     );
   }
   function note(value: string, draft = false) {
+    if (open && send) return send(open, "save_note", value);
     if (open && entry)
       update(
         {
@@ -167,6 +178,8 @@ export function Phone() {
           update(fresh());
         return;
       case "btnPhonePersona":
+        if (online) return manage();
+        settingsOpen(true);
         edit(active);
         return navigate({ screen: "setup" });
       case "btnEnterHome":
@@ -206,6 +219,10 @@ export function Phone() {
     if (!open || !entry) return;
     if (d.quizChoice || el.id === "btnRetryQuiz")
       return answer(d.quizChoice ? { [open]: Number(d.quizChoice) } : {});
+    if (send && d.rateSlot && d.rateStar)
+      return d.rateSlot === active
+        ? send(open, "rate_food", Number(d.rateStar))
+        : undefined;
     if (d.rateSlot && d.rateStar)
       return update({
         entries: {
@@ -225,6 +242,7 @@ export function Phone() {
       case "cancel-fail":
         return ask(false);
       case "reset-tile":
+        if (online) return;
         if (confirm("Đặt lại lượt của cả hai người tại trạm này?"))
           navigate({ entries: { ...entries, [open]: fresh().entries[open] } });
         return;
@@ -238,6 +256,10 @@ export function Phone() {
             : d.action === "confirm-pass"
               ? "pass"
               : "fail";
+        if (send) {
+          ask(false);
+          return send(open, action);
+        }
         const changed = applyGameAction(entry, active, action);
         navigate({ entries: { ...entries, [open]: { ...entry, ...changed } } });
       }
@@ -246,6 +268,7 @@ export function Phone() {
   return (
     <div
       id="phoneViewport"
+      data-online={online}
       className="goshuin-phone w-full flex flex-col"
       onClick={click}
       onInput={input}
@@ -269,6 +292,11 @@ export function Phone() {
         </button>
       </div>
       <div className="contents" inert={!!open || !!diploma}>
+        {settings && !online && t.screen === "setup" && (
+          <button className="pair-entry" onClick={manage}>
+            Chơi hai máy
+          </button>
+        )}
         <Panel
           id="phoneBody"
           className="relative z-10 phone-scroll flex-1 overflow-y-auto px-3 pt-3 pb-5 min-h-0"

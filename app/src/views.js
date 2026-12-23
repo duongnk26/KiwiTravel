@@ -1370,7 +1370,7 @@ export function renderPages(state) {
       if (allowEdit && state.editingNoteId === itemId) {
         return `
               <div class="space-y-1.5">
-                <input id="sheetObsInput" type="text" value="${esc(draftVal)}" placeholder="Ghi nhanh điều bạn thấy..." class="journal-input w-full py-1 text-xs" />
+                <input id="sheetObsInput" maxlength="1000" type="text" value="${esc(draftVal)}" placeholder="Ghi nhanh điều bạn thấy..." class="journal-input w-full py-1 text-xs" />
                 <div class="flex justify-end gap-2">
                   <button type="button" id="btnCancelEditNote" class="text-xs px-2 py-1 cursor-pointer" style="color:var(--muc-phu);">Hủy</button>
                   <button type="button" id="btnSaveEditedNote" class="text-xs font-bold px-2.5 py-1 rounded-[6px] cursor-pointer" style="border:2px solid var(--lam);color:var(--lam);background:var(--the);">Lưu ghi chú</button>
@@ -1405,7 +1405,7 @@ export function renderPages(state) {
             </div>
             <div>
               ${
-                e.stampedBy === cur
+                e.stampedBy === cur && !state.online
                   ? `
                 <button type="button" data-action="reset-tile" class="w-full py-2 px-4 rounded-[6px] flex items-center justify-center gap-2 cursor-pointer" style="background:var(--the);border:2px solid var(--vien);color:var(--muc-phu);">
                   ${renderButtonSealIcon(inf.slot, inf.color)}
@@ -1496,9 +1496,9 @@ export function renderPages(state) {
               ${renderNoteRow(false)}
               ${renderAnswerKeyList()}
             </div>
-            <button type="button" data-action="reset-tile" class="w-full py-2 px-3 rounded-[6px] text-xs font-bold cursor-pointer" style="background:var(--the);border:2px solid var(--vien);color:var(--muc-phu);">
+            ${state.online?"":`<button type="button" data-action="reset-tile" class="w-full py-2 px-3 rounded-[6px] text-xs font-bold cursor-pointer" style="background:var(--the);border:2px solid var(--vien);color:var(--muc-phu);">
               Đặt lại ô này
-            </button>
+            </button>`}
           `;
     } else {
       // STRICT ANTI-SPOILER LOCK: pending player sees neither answerKey nor decode!
@@ -1561,7 +1561,7 @@ export function renderPages(state) {
               `
                   : ""
               }
-              <input id="sheetObsInput" type="text" value="${esc(draftVal)}" placeholder="Ghi nhanh điều bạn thấy (hoặc giữ đáp án trong đầu)..." class="journal-input w-full py-1.5 text-sm" />
+              <input id="sheetObsInput" maxlength="1000" type="text" value="${esc(draftVal)}" placeholder="Ghi nhanh điều bạn thấy (hoặc giữ đáp án trong đầu)..." class="journal-input w-full py-1.5 text-sm" />
               <button type="button" data-action="reveal-answer" class="w-full py-3 px-4 rounded-[6px] text-xs font-bold cursor-pointer" style="background:var(--lam);border:2px solid var(--lam);color:var(--the);">
                 Mở đáp án để đối chiếu (${esc(curInf.name)})
               </button>
@@ -1639,7 +1639,7 @@ export function renderPages(state) {
                       ${[1, 2, 3, 4, 5]
                         .map(
                           (s) => `
-                        <button type="button" data-rate-slot="${sl}" data-rate-star="${s}" class="w-7 h-7 rounded-[6px] text-xs font-bold cursor-pointer" style="${s <= val ? `background:${info.color};border:2px solid ${info.color};color:var(--the);` : "background:var(--the);border:2px solid var(--vien);color:var(--muc-phu);"}">★</button>
+                        <button type="button" ${state.online && sl!==state.activePlayer?"disabled":""} data-rate-slot="${sl}" data-rate-star="${s}" class="w-7 h-7 rounded-[6px] text-xs font-bold cursor-pointer" style="${s <= val ? `background:${info.color};border:2px solid ${info.color};color:var(--the);` : "background:var(--the);border:2px solid var(--vien);color:var(--muc-phu);"}">★</button>
                       `,
                         )
                         .join("")}

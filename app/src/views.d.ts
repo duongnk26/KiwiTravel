@@ -18,5 +18,6 @@ export function renderPages(state: {
   editingNoteId: string | null;
   pendingFailConfirm: string | null;
   draftObs: Record<string, string>;
+  online: boolean;
   canSwitch: boolean;
 }): { body: string; nav: string; sheet: string; diploma: string };

@@ -24,7 +24,13 @@ export default defineConfig({
     tailwind(),
     {
       name: "shared-assets",
-      configureServer(server) {
+      async configureServer(server) {
+        if (process.env.DATABASE_URL) {
+          const { default: handler } = await import("./server/handler.js");
+          server.middlewares.use((req, res, next) =>
+            req.url?.startsWith("/api/") ? void handler(req, res) : next(),
+          );
+        }
         server.middlewares.use((req, res, next) => {
           const path = req.url?.slice(1);
           if (!path || !files.includes(path)) return next();

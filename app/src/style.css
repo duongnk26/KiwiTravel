@@ -353,3 +353,88 @@ body {
 .divide-x > * + * {
   border-inline-start-width: 1px;
 }
+[data-online="true"] [data-action="reset-tile"] {
+  display: none;
+}
+.pair-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  background: rgb(20 40 58 / 58%);
+}
+.pair-box {
+  width: min(100%, 430px);
+  max-height: 94dvh;
+  overflow: auto;
+  background: var(--the);
+  color: var(--muc);
+  border: 2px solid var(--vien);
+  border-radius: 6px 6px 0 0;
+  padding: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.pair-box fieldset {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+.pair-entry,
+.pair-box button {
+  color: white;
+  background: var(--lam);
+  font-weight: 700;
+  padding: 10px;
+  border: 2px solid var(--lam);
+  border-radius: 6px;
+}
+.pair-entry {
+  margin: 8px 12px 0;
+  font-size: 13px;
+}
+.pair-box button.secondary,
+.pair-box button[aria-pressed] {
+  color: var(--lam);
+  background: white;
+  border-color: var(--vien);
+}
+.pair-box button[aria-pressed] {
+  padding: 2px;
+}
+.pair-box button[aria-pressed="true"] {
+  border-color: var(--lam);
+}
+.pair-box button:disabled {
+  opacity: 0.5;
+}
+.pair-box input {
+  width: 100%;
+  padding: 8px;
+  border-bottom: 2px solid var(--lam);
+  font-size: 16px;
+}
+.pair-box img {
+  margin: auto;
+  width: min(100%, 240px);
+}
+.pair-status {
+  position: fixed;
+  z-index: 70;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 12px;
+  width: min(92%, 380px);
+  padding: 12px;
+  background: var(--muc);
+  color: white;
+  font-size: 14px;
+  border-radius: 6px;
+}
+.pair-status button {
+  font-weight: bold;
+  text-decoration: underline;
+}

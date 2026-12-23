@@ -2,7 +2,7 @@ import { createRoot } from "react-dom/client";
 import { useRef, useState, useReducer, useEffect } from "react";
 import { fresh, load, save, type Trip } from "./storage";
 import { Context } from "./session";
-import { Phone } from "./Phone";
+import { Pair } from "./Pair";
 import "@fontsource-variable/source-serif-4";
 import "@fontsource/be-vietnam-pro/400.css";
 import "@fontsource/be-vietnam-pro/500.css";
@@ -80,7 +80,7 @@ export function App() {
             update: (patch, draft) => commit({ ...t, ...patch }, draft),
           }}
         >
-          <Phone key={t.tripId} />
+          <Pair />
         </Context.Provider>
       ) : (
         <p>Đang mở sổ…</p>
