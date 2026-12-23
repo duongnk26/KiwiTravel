@@ -1,0 +1,1038 @@
+{
+  "dn-01": {
+    "stampedBy": "p1",
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "passed",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "3 tầng bệ, 9 khẩu pháo chia 4 bên trái 5 bên phải",
+      "p2": ""
+    }
+  },
+  "dn-02": {
+    "stampedBy": "p2",
+    "ratings": {},
+    "hasPhoto": true,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "passed"
+    },
+    "notes": {
+      "p1": "",
+      "p2": "Cửa giữa viền vàng, 2 cửa ngoài uốn cong"
+    }
+  },
+  "dn-03": {
+    "stampedBy": "p1",
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "passed",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "Cầu thẳng trục 3 lối, nối thẳng tới cổng trước điện",
+      "p2": ""
+    }
+  },
+  "dn-04": {
+    "stampedBy": "p2",
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "passed"
+    },
+    "notes": {
+      "p1": "",
+      "p2": "Bia đá xếp thành 2 dãy đối xứng văn – võ"
+    }
+  },
+  "dn-05": {
+    "stampedBy": "p1",
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "passed",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "2 tầng mái liền nhau, hàng cột lim vẽ rồng",
+      "p2": ""
+    }
+  },
+  "dn-06": {
+    "stampedBy": "p2",
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "passed"
+    },
+    "notes": {
+      "p1": "",
+      "p2": "Cứ 1 ô thơ lại đặt cạnh 1 ô tranh gỗ"
+    }
+  },
+  "dn-07": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "dn-08": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "dn-09": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "failed",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "dn-10": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "dn-11": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "dn-12": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "dn-13": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "dn-14": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "dn-15": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "dn-16": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "mm-01": {
+    "stampedBy": "p1",
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "passed",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "Cửa giữa đóng kín, đi qua cổng phụ bên phải",
+      "p2": ""
+    }
+  },
+  "mm-02": {
+    "stampedBy": "p2",
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "passed"
+    },
+    "notes": {
+      "p1": "",
+      "p2": "Hai dãy tượng quan đối xứng đều tăm tắp"
+    }
+  },
+  "mm-03": {
+    "stampedBy": "p1",
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "passed",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "Bia đá dựng giữa lầu vuông 4 hướng mở",
+      "p2": ""
+    }
+  },
+  "mm-04": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "mm-05": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "mm-06": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "mm-07": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "mm-08": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "mm-09": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "td-01": {
+    "stampedBy": "p2",
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "passed"
+    },
+    "notes": {
+      "p1": "",
+      "p2": "Qua cổng rẽ nhẹ ôm bờ hồ thay vì trục thẳng"
+    }
+  },
+  "td-02": {
+    "stampedBy": "p1",
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "passed",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "Hồ sen soi bóng thông, đảo nhỏ giữa hồ",
+      "p2": ""
+    }
+  },
+  "td-03": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "failed",
+      "p2": "failed"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "td-04": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "td-05": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "td-06": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "td-07": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "td-08": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "td-09": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "kd-01": {
+    "stampedBy": "p1",
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "passed",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "37 bậc bê tông xám rêu, rất dốc",
+      "p2": ""
+    }
+  },
+  "kd-02": {
+    "stampedBy": "p2",
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "passed"
+    },
+    "notes": {
+      "p1": "",
+      "p2": "Cột cao có vòm nhọn giống tháp Tây"
+    }
+  },
+  "kd-03": {
+    "stampedBy": "p1",
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "passed",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "Tượng cao bằng người thật, nét mặt rõ",
+      "p2": ""
+    }
+  },
+  "kd-04": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "kd-05": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "kd-06": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "kd-07": {
+    "stampedBy": "p2",
+    "ratings": {},
+    "hasPhoto": true,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "passed"
+    },
+    "notes": {
+      "p1": "",
+      "p2": "Nhìn gần thấy cả mảnh chai bia cũ!"
+    }
+  },
+  "kd-08": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "kd-09": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "tm-01": {
+    "stampedBy": "p2",
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "passed"
+    },
+    "notes": {
+      "p1": "",
+      "p2": "Sông uốn cong rộng ngay trước cổng đồi"
+    }
+  },
+  "tm-02": {
+    "stampedBy": "p1",
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "passed",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "Đáy 8 cạnh, 7 tầng cao vút",
+      "p2": ""
+    }
+  },
+  "tm-03": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "tm-04": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "tm-05": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "tm-06": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "ar-01": {
+    "stampedBy": "p1",
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "passed",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "Thềm Điện Thái Hòa rõ 5 móng",
+      "p2": ""
+    }
+  },
+  "ar-02": {
+    "stampedBy": "p2",
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "passed"
+    },
+    "notes": {
+      "p1": "",
+      "p2": "Vàng chính điện, xanh hành lang phụ"
+    }
+  },
+  "ar-03": {
+    "stampedBy": "p1",
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "passed",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "Mặt trước đắp long mã, sau là chữ Hán",
+      "p2": ""
+    }
+  },
+  "ar-04": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "ar-05": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "ar-06": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "ar-07": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "ar-08": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "ar-09": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "ar-10": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "ar-11": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "ar-12": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "cu-01": {
+    "stampedBy": "p1",
+    "ratings": {
+      "p1": 5,
+      "p2": 5
+    },
+    "hasPhoto": true,
+    "playerStatus": {
+      "p1": "passed",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "Sợi bún nhỏ, mùi ruốc thơm thanh!",
+      "p2": ""
+    }
+  },
+  "cu-02": {
+    "stampedBy": "p2",
+    "ratings": {
+      "p1": 4,
+      "p2": 5
+    },
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "passed"
+    },
+    "notes": {
+      "p1": "",
+      "p2": "An mê mẩn vị kem mặn"
+    }
+  },
+  "cu-03": {
+    "stampedBy": "p1",
+    "ratings": {
+      "p1": 5,
+      "p2": 4
+    },
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "passed",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "Chén nhỏ vừa ăn, tôm chấy mịn",
+      "p2": ""
+    }
+  },
+  "cu-04": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "cu-05": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "cu-06": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "cu-07": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "cu-08": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "cu-09": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "cu-10": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "cu-11": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "cu-12": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "ls-01": {
+    "stampedBy": "p1",
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "passed",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "Đếm rõ 6 nhịp vòm thép đổi màu lúc chiều tối",
+      "p2": ""
+    }
+  },
+  "ls-02": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "ls-03": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "ls-04": {
+    "stampedBy": "p2",
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "passed"
+    },
+    "notes": {
+      "p1": "",
+      "p2": "3 gian 2 chái gỗ lim, có bình phong đá trước hiên"
+    }
+  },
+  "ls-05": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "ls-06": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  }
+}

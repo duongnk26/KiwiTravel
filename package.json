@@ -1,12 +1,18 @@
 {
   "name": "kiwi-travel",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "type": "module",
   "description": "Sổ Ấn Kinh Kỳ — Ứng dụng Bingo & Sổ đóng ấn khám phá văn hóa Huế 4N3Đ cho 2 người",
   "scripts": {
     "dev": "python3 -m http.server 5173",
     "extract-data": "node scripts/extract-data.mjs",
-    "test": "node scripts/verify.mjs"
+    "test": "node scripts/verify.mjs",
+    "test:data": "node scripts/verify-data.mjs",
+    "test:design": "node scripts/verify-design.mjs",
+    "test:gameplay": "node scripts/verify-gameplay.mjs",
+    "test:assets": "node scripts/verify-assets.mjs",
+    "sync:data": "node scripts/sync-prototype.mjs",
+    "check:sync": "node scripts/sync-prototype.mjs --check"
   }
 }

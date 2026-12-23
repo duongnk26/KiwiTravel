@@ -66,15 +66,8 @@ Mỗi trạm đi qua đúng 3 bước chặt chẽ:
 
 ## 4. Chất lượng dữ liệu & lộ trình phát triển tiếp trên Mac
 
-- **Lưu ý dữ liệu hiện tại:** Toàn bộ 79 trạm trong `data/hue-stations.json` đang gắn `factCheckStatus: "needs_verification"` (nội dung nháp phục vụ dựng giao diện). Trước khi mang đi thực địa Huế, hãy dùng workspace skill `.agents/skills/hue-fact-check/SKILL.md` để kiểm chứng từng trạm với nguồn chính thống (`hueworldheritage.org.vn`, hồ sơ UNESCO, sách khảo cứu Huế học). 4 trạm đã được gắn sẵn `factCheckTodo`: `mm-09`, `dn-03`, `dn-04`, `td-09`.
-- **File chính trong repo:**
-  - `index.html`: Prototype v3 hoàn chỉnh (tự chạy offline, có bảng điều khiển giả lập 2 máy).
-  - `data/hue-stations.json`: Dữ liệu 79 trạm đã tách cấu trúc để dễ fact-check & nạp vào app thật.
-  - `scripts/extract-data.mjs`: Trích xuất dữ liệu từ `index.html` ra JSON.
-  - `scripts/verify.mjs`: Kiểm tra schema JSON, luật thiết kế tĩnh và luồng 2 người (`npm test`).
-  - `prototypes/`: Lịch sử các bản thiết kế (`hue_ui_options.html`, `hue_ui_v2.html`, `hue_ui_v3.html`).
-  - `docs/references/`: Ảnh tham khảo gốc (`photo-1.jpg`, `photo-2.jpg`).
-- **Lộ trình gợi ý khi làm tiếp ở local:**
-  1. Fact-check & cập nhật `data/hue-stations.json` theo hiện trạng trùng tu mới nhất.
-  2. Chuyển prototype `index.html` thành **PWA mobile-first** (Vite + React + TypeScript + Tailwind) đọc trực tiếp từ `data/hue-stations.json`.
-  3. Gắn đồng bộ 2 máy thời gian thực (Firestore hoặc Supabase), upload ảnh kỷ niệm thật và chế độ **offline cache** cho khu vực lăng tẩm sóng yếu.
+- **v0.3.1** có 79/79 trạm verified, gồm 7 mục có giai thoại. Giữ nguyên nguồn và nhãn. Dùng skill `.agents/skills/hue-fact-check/SKILL.md` khi cập nhật sử liệu.
+- Chỉ sửa trạm tại `data/hue-stations.json`. Năm file cụm lưu hồ sơ kiểm chứng đợt đầu. Tiến độ giả lập nằm trong `fixtures/demo-progress.json`.
+- Chạy `npm run sync:data` rồi `npm test`. Không chỉnh trực tiếp vùng BEGIN STATIONS đến END STATIONS trong HTML.
+- Prototype cho phép mở file trực tiếp và giả lập hai người. Font và Tailwind vẫn dùng CDN. Giữ nguyên các bản mẫu trong `prototypes/` và ảnh tham khảo trong `docs/references/`.
+- Phase 1 chuyển sang React, Vite, TypeScript và Tailwind. Phase 2 dùng Vercel Functions và Neon Postgres cho hai máy. Phase 3 bổ sung cache offline. Xem `docs/ke-hoach-trien-khai.md`.

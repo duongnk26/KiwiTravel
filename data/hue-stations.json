@@ -2,7 +2,7 @@
   "meta": {
     "name": "Sổ Ấn Kinh Kỳ — Huế Travel Bingo",
     "tripProfile": "4N3Đ · 2 người (lịch sử, kiến trúc, ẩm thực, nhịp sống)",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "factCheckNote": "Đã kiểm chứng hoàn tất 79/79 trạm (gồm 61 trạm từ cum-1..cum-5.json, 8 trạm bổ sung gồm dn-03 và 7 trạm độc lập, cùng 10 trạm đồng bộ nguồn từ trạm ghép cặp).",
     "counts": {
       "totalItems": 79,
@@ -74,19 +74,6 @@
           "subTag": null,
           "placeTag": "Cửa vào",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p1",
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "passed",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "3 tầng bệ, 9 khẩu pháo chia 4 bên trái 5 bên phải",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://www.vietnamplus.vn/cuu-vi-than-cong-tuyet-tac-nghe-thuat-duc-dong-cua-trieu-nguyen-post1080836.vnp"
@@ -124,19 +111,6 @@
             "answerIdx": 1,
             "explain": "5 cửa Ngọ Môn phân cấp nghiêm ngặt: giữa là vua, kế là quan văn võ, ngoài cùng là binh lính và voi ngựa."
           },
-          "initial": {
-            "stampedBy": "p2",
-            "ratings": {},
-            "hasPhoto": true,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "passed"
-            },
-            "notes": {
-              "p1": "",
-              "p2": "Cửa giữa viền vàng, 2 cửa ngoài uốn cong"
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Ngo-Mon-546198"
@@ -165,19 +139,6 @@
           "subTag": null,
           "placeTag": "Hồ Thái Dịch",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p1",
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "passed",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "Cầu thẳng trục 3 lối, nối thẳng tới cổng trước điện",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://redsvn.net/chum-anh-cap-cong-dong-nguyen-khoi-tuyet-my-cua-hoang-thanh-hue2/",
@@ -207,19 +168,6 @@
           "subTag": null,
           "placeTag": "Sân chầu",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p2",
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "passed"
-            },
-            "notes": {
-              "p1": "",
-              "p2": "Bia đá xếp thành 2 dãy đối xứng văn – võ"
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://visithue.vn/quy-dinh-ta-van-huu-vo-co-tu-khi-nao/?pid=MjI2MDJ8Y3NkbGRs0"
@@ -248,19 +196,6 @@
           "subTag": null,
           "placeTag": "Trung tâm",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p1",
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "passed",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "2 tầng mái liền nhau, hàng cột lim vẽ rồng",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://baovanhoa.vn/mo-cua-don-khach-tham-quan-dien-thai-hoa-sau-3-nam-trung-tu-112720.html"
@@ -289,19 +224,6 @@
           "subTag": null,
           "placeTag": "Cổ diềm",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p2",
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "passed"
-            },
-            "notes": {
-              "p1": "",
-              "p2": "Cứ 1 ô thơ lại đặt cạnh 1 ô tranh gỗ"
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Hồ sơ UNESCO Memory of the World Committee for Asia and the Pacific (MOWCAP, 5/2016) — Royal Literature on Hue Royal Architecture (1802–1945)"
@@ -330,19 +252,6 @@
           "subTag": null,
           "placeTag": "Sân sau",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://thanhnien.vn/phuc-hoi-trang-tri-noi-that-ta-vu-dai-noi-hue-185282447.htm"
@@ -371,19 +280,6 @@
           "subTag": null,
           "placeTag": "Khu miếu",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/The-Mieu-The-To-Mieu-746295"
@@ -412,19 +308,6 @@
           "subTag": null,
           "placeTag": "Sân Thế Miếu",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "failed",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://visithue.vn/Hue%5D-Hien-Lam-Cac-%E2%80%93-dinh-cao-cua-nghe-thuat-kien-truc-Viet.html/?pid=MjAyOTN8Y3NkbGRs0"
@@ -462,19 +345,6 @@
             "answerIdx": 1,
             "explain": "9 đỉnh × 17 hình = 153 hình tượng sông núi, sản vật Đại Nam."
           },
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://vietnamtourism.gov.vn/post/56218",
@@ -504,19 +374,6 @@
           "subTag": null,
           "placeTag": "Phía Tây",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Cung-Truong-Sanh-Cung-Truong-Sinh-177274"
@@ -545,19 +402,6 @@
           "subTag": null,
           "placeTag": "Tây Bắc",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Cung-Truong-Sanh-Cung-Truong-Sinh-177274"
@@ -586,19 +430,6 @@
           "subTag": null,
           "placeTag": "Nội cung",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://www.archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/tu-cam-thanh-qua-chau-ban-trieu-nguyen.htm",
@@ -637,19 +468,6 @@
             "answerIdx": 2,
             "explain": "Điện Kiến Trung là nơi ở và làm việc của vua Bảo Đại trước năm 1945."
           },
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://baochinhphu.vn/dau-tu-hon-123-ty-dong-phuc-hoi-di-tich-dien-kien-trung-102252080.htm"
@@ -678,19 +496,6 @@
           "subTag": null,
           "placeTag": "Cánh Đông",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Duyet-Thi-Duong-532516"
@@ -719,19 +524,6 @@
           "subTag": null,
           "placeTag": "Lối ra Đông",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://vov.vn/van-hoa/di-san/chiem-nguong-4-cong-vao-hoang-thanh-hue-post1114709.vov"
@@ -770,19 +562,6 @@
           "subTag": null,
           "placeTag": "Cổng chính",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p1",
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "passed",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "Cửa giữa đóng kín, đi qua cổng phụ bên phải",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng (Hiếu Lăng)",
@@ -812,19 +591,6 @@
           "subTag": null,
           "placeTag": "Sân chầu",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p2",
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "passed"
-            },
-            "notes": {
-              "p1": "",
-              "p2": "Hai dãy tượng quan đối xứng đều tăm tắp"
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng (Hiếu Lăng)"
@@ -853,19 +619,6 @@
           "subTag": null,
           "placeTag": "Nhà bia",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p1",
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "passed",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "Bia đá dựng giữa lầu vuông 4 hướng mở",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://vnexpress.net/lang-mo-vi-hoang-de-nhieu-con-nhat-su-viet-4444531.html"
@@ -894,19 +647,6 @@
           "subTag": null,
           "placeTag": "Cổng tẩm điện",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng",
@@ -936,19 +676,6 @@
           "subTag": null,
           "placeTag": "Tẩm điện",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng",
@@ -978,19 +705,6 @@
           "subTag": null,
           "placeTag": "Hồ Trừng Minh",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng (Hiếu Lăng)",
@@ -1020,19 +734,6 @@
           "subTag": null,
           "placeTag": "Đồi Tam Tài",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng",
@@ -1062,19 +763,6 @@
           "subTag": null,
           "placeTag": "Hồ cuối",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng",
@@ -1104,19 +792,6 @@
           "subTag": null,
           "placeTag": "Huyền cung",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://eticket.hueworldheritage.org.vn/diem-den/lang-minh-mang"
@@ -1155,19 +830,6 @@
           "subTag": null,
           "placeTag": "Cổng vào",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p2",
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "passed"
-            },
-            "notes": {
-              "p1": "",
-              "p2": "Qua cổng rẽ nhẹ ôm bờ hồ thay vì trục thẳng"
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Tự Đức (Khiêm Lăng)"
@@ -1196,19 +858,6 @@
           "subTag": null,
           "placeTag": "Hồ Lưu Khiêm",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p1",
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "passed",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "Hồ sen soi bóng thông, đảo nhỏ giữa hồ",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Tự Đức (Khiêm Lăng)"
@@ -1237,19 +886,6 @@
           "subTag": null,
           "placeTag": "Thủy tạ",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "failed",
-              "p2": "failed"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Tự Đức",
@@ -1279,19 +915,6 @@
           "subTag": null,
           "placeTag": "Lối tẩm điện",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Tự Đức (Khiêm Lăng)"
@@ -1320,19 +943,6 @@
           "subTag": null,
           "placeTag": "Hòa Khiêm",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Tự Đức (Khiêm Lăng)"
@@ -1361,19 +971,6 @@
           "subTag": null,
           "placeTag": "Sân chầu",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://eticket.hueworldheritage.org.vn/diem-den/lang-tu-duc"
@@ -1411,19 +1008,6 @@
             "answerIdx": 1,
             "explain": "Tự Đức không có con nối dõi nên tự chấp bút viết bia."
           },
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn)",
@@ -1454,19 +1038,6 @@
           "subTag": null,
           "placeTag": "Trước mộ",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Đại Nam thực lục",
@@ -1496,19 +1067,6 @@
           "subTag": null,
           "placeTag": "Bửu Thành",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Đại Nam thực lục",
@@ -1548,19 +1106,6 @@
           "subTag": null,
           "placeTag": "Tầng 1",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p1",
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "passed",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "37 bậc bê tông xám rêu, rất dốc",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn — bài giới thiệu Lăng vua Khải Định / Ứng Lăng) và hồ sơ UNESCO Quần thể Di tích Cố đô Huế (whc.unesco.org, hợp phần 678-011)."
@@ -1589,19 +1134,6 @@
           "subTag": null,
           "placeTag": "Trụ biểu",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p2",
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "passed"
-            },
-            "notes": {
-              "p1": "",
-              "p2": "Cột cao có vòm nhọn giống tháp Tây"
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn — xác nhận trụ biểu dạng stoupa, ảnh hưởng Ấn Độ giáo, Phật giáo, Roman và Gothique tại Lăng Khải Định)."
@@ -1630,19 +1162,6 @@
           "subTag": null,
           "placeTag": "Bái Đình",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p1",
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "passed",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "Tượng cao bằng người thật, nét mặt rõ",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://vietnamtourism.vn/index.php/tourism/items/462/6"
@@ -1671,19 +1190,6 @@
           "subTag": null,
           "placeTag": "Bi Đình",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Lang-Khai-Dinh-Ung-Lang-206773"
@@ -1712,19 +1218,6 @@
           "subTag": null,
           "placeTag": "127 bậc",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn — bài giới thiệu Lăng vua Khải Định / Ứng Lăng) và hồ sơ UNESCO Quần thể Di tích Cố đô Huế (whc.unesco.org, hợp phần 678-011)."
@@ -1753,19 +1246,6 @@
           "subTag": null,
           "placeTag": "Mặt tiền",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://huongan.hue.gov.vn/Du-khach-old/Thong-tin-du-khach/Thong-tin-can-biet/%C4%90iem-tham-quan-vui-choi-cua-Phuong/tb/Lang-Khai-Dinh-Ung-Lang-849101"
@@ -1803,19 +1283,6 @@
             "answerIdx": 1,
             "explain": "Khởi công năm 1920, hoàn thành năm 1931 dưới thời Bảo Đại (11 năm)."
           },
-          "initial": {
-            "stampedBy": "p2",
-            "ratings": {},
-            "hasPhoto": true,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "passed"
-            },
-            "notes": {
-              "p1": "",
-              "p2": "Nhìn gần thấy cả mảnh chai bia cũ!"
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn — xác nhận nghệ nhân Phan Văn Tánh, Nguyễn Văn Khả và kỹ thuật khảm sành sứ, thủy tinh màu tại Lăng Khải Định) và Cổng TTĐT Thừa Thiên Huế (hue.gov.vn)."
@@ -1844,19 +1311,6 @@
           "subTag": null,
           "placeTag": "Trần điện",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn — xác nhận tác giả Phan Văn Tánh vẽ 'Cửu Long Ẩn Vân')",
@@ -1886,19 +1340,6 @@
           "subTag": null,
           "placeTag": "Chánh tẩm",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://visithue.vn/Lang-vua-Khai-Dinh.html/?pid=MTkyMjh8Y3NkbGRs0"
@@ -1937,19 +1378,6 @@
           "subTag": null,
           "placeTag": "Hà Khê",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p2",
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "passed"
-            },
-            "notes": {
-              "p1": "",
-              "p2": "Sông uốn cong rộng ngay trước cổng đồi"
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Đại Nam thực lục (Tiền biên, quyển 1 — mốc năm 1601), Đại Nam nhất thống chí (chép truyền thuyết bà lão áo đỏ trên đồi Hà Khê) và hồ sơ UNESCO Quần thể Di tích Cố đô Huế (whc.unesco.org, hợp phần 678-002)."
@@ -1978,19 +1406,6 @@
           "subTag": null,
           "placeTag": "Tháp cổ",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p1",
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "passed",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "Đáy 8 cạnh, 7 tầng cao vút",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Đại Nam thực lục (mốc năm 1844 thời vua Thiệu Trị), Cổng TTĐT Thừa Thiên Huế (hue.gov.vn) và hồ sơ UNESCO Quần thể Di tích Cố đô Huế (whc.unesco.org, hợp phần 678-002)."
@@ -2019,19 +1434,6 @@
           "subTag": null,
           "placeTag": "Nhà chuông",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Cục Di sản văn hóa (dsvh.gov.vn — hồ sơ Bảo vật quốc gia Đại hồng chung chùa Thiên Mụ, QĐ 2599/QĐ-TTg ngày 30/12/2013) và Đại Nam thực lục (mốc đúc năm 1710 thời chúa Nguyễn Phúc Chu)."
@@ -2060,19 +1462,6 @@
           "subTag": null,
           "placeTag": "Chính điện",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://hue.gov.vn/Du-dia-chi/tb/Chua-Thien-Mu-485886"
@@ -2101,19 +1490,6 @@
           "subTag": null,
           "placeTag": "Di vật",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://vnexpress.net/di-vat-cua-bo-tat-thich-quang-duc-trong-chua-thien-mu-4882979.html"
@@ -2142,19 +1518,6 @@
           "subTag": null,
           "placeTag": "Hậu viện",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://vnexpress.net/chua-hon-400-nam-tuoi-o-hue-luu-giu-hai-bao-vat-quoc-gia-5151342.html"
@@ -2195,19 +1558,6 @@
           "subTag": null,
           "placeTag": "Quy chế",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p1",
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "passed",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "Thềm Điện Thái Hòa rõ 5 móng",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Khâm định Đại Nam hội điển sự lệ (quy chế ngũ trảo long và mãng bào/giao long thời Nguyễn)",
@@ -2237,19 +1587,6 @@
           "subTag": null,
           "placeTag": "Ngói men",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p2",
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "passed"
-            },
-            "notes": {
-              "p1": "",
-              "p2": "Vàng chính điện, xanh hành lang phụ"
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://vietnam.vnanet.vn/vietnamese/printlr/nghe-lam-gach-ngoi-hoang-cung-hue-331134.html"
@@ -2278,19 +1615,6 @@
           "subTag": null,
           "placeTag": "Phong thủy",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p1",
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "passed",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "Mặt trước đắp long mã, sau là chữ Hán",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Phan Thuận An (Kinh thành Huế",
@@ -2320,19 +1644,6 @@
           "subTag": null,
           "placeTag": "Mỹ thuật",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Đại Nam thực lục (tháng 11 năm Đinh Hợi, 1827 — năm Minh Mạng thứ 8, việc lập Pháp Lam tượng cục)",
@@ -2362,19 +1673,6 @@
           "subTag": null,
           "placeTag": "Mỹ thuật",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn — xác nhận nghệ nhân Phan Văn Tánh, Nguyễn Văn Khả và kỹ thuật khảm sành sứ, thủy tinh màu tại Lăng Khải Định) và Cổng TTĐT Thừa Thiên Huế (hue.gov.vn)."
@@ -2403,19 +1701,6 @@
           "subTag": null,
           "placeTag": "Cổ diềm",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Hồ sơ UNESCO Memory of the World Committee for Asia and the Pacific (MOWCAP, 5/2016) — Royal Literature on Hue Royal Architecture (1802–1945)"
@@ -2444,19 +1729,6 @@
           "subTag": null,
           "placeTag": "Nhà vườn",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Phan Thuận An (tài liệu nghiên cứu kiến trúc nhà vườn – phủ đệ Huế, tiêu biểu Phủ thờ Công chúa Ngọc Sơn xây năm 1921)"
@@ -2485,19 +1757,6 @@
           "subTag": null,
           "placeTag": "Hoa văn",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://dsvh.gov.vn/Upload/files/Tap%20chi%20DSVH/So%2048/4810_Doi%20net%20ve%20binh%20phong%20ngoai%20an%20thoi%20Nguyen.pdf"
@@ -2526,19 +1785,6 @@
           "subTag": null,
           "placeTag": "Hoa văn",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://dsvh.gov.vn/Upload/files/Tap%20chi%20DSVH/So%2048/4810_Doi%20net%20ve%20binh%20phong%20ngoai%20an%20thoi%20Nguyen.pdf"
@@ -2567,19 +1813,6 @@
           "subTag": null,
           "placeTag": "Phong thủy",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://hue.gov.vn/Du-dia-chi/tb/Nui-Ngu-Binh-335434",
@@ -2609,19 +1842,6 @@
           "subTag": null,
           "placeTag": "Kiến trúc",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://giacngo.vn/tam-quan-chua-hue-post875.html"
@@ -2650,19 +1870,6 @@
           "subTag": null,
           "placeTag": "Kiến trúc",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://baochinhphu.vn/dau-tu-hon-123-ty-dong-phuc-hoi-di-tich-dien-kien-trung-102252080.htm"
@@ -2701,22 +1908,6 @@
           "subTag": "mon-chinh",
           "placeTag": "Món chính",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p1",
-            "ratings": {
-              "p1": 5,
-              "p2": 5
-            },
-            "hasPhoto": true,
-            "playerStatus": {
-              "p1": "passed",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "Sợi bún nhỏ, mùi ruốc thơm thanh!",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Trần Đức Anh Sơn, sách 'Kiểu Huế' (2016) và bài nghiên cứu 'Ăn ngon thì đến Huế' (2019, lưu trữ học thuật ResearchGate)",
@@ -2746,22 +1937,6 @@
           "subTag": "uong-chay",
           "placeTag": "Thức uống",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p2",
-            "ratings": {
-              "p1": 4,
-              "p2": 5
-            },
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "passed"
-            },
-            "notes": {
-              "p1": "",
-              "p2": "An mê mẩn vị kem mặn"
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://vnexpress.net/ca-phe-muoi-xu-hue-4149177.html"
@@ -2790,22 +1965,6 @@
           "subTag": "banh-che",
           "placeTag": "Bánh Huế",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p1",
-            "ratings": {
-              "p1": 5,
-              "p2": 4
-            },
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "passed",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "Chén nhỏ vừa ăn, tôm chấy mịn",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://vnexpress.net/cac-mon-an-duong-pho-viet-trong-top-ngon-nhat-dong-nam-a-4853187.html"
@@ -2843,19 +2002,6 @@
             "answerIdx": 0,
             "explain": "Bột gạo làm bánh nậm mềm mịn, tinh bột sắn tạo độ trong dai cho bánh lọc."
           },
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Lang-nghe-banh-beo-nam-loc-Duc-Buu-phuong-Huong-An-830679"
@@ -2884,19 +2030,6 @@
           "subTag": "mon-chinh",
           "placeTag": "Cồn Hến",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://vnexpress.net/hon-hue-tu-phan-com-nguoi-4054735.html"
@@ -2925,19 +2058,6 @@
           "subTag": "banh-che",
           "placeTag": "Bánh Huế",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://vnexpress.net/quan-banh-khoai-26-nam-o-hue-5132915.html",
@@ -2967,19 +2087,6 @@
           "subTag": "banh-che",
           "placeTag": "Chè Huế",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://tuoitre.vn/dulichtphcm/che-bot-loc-heo-quay-dac-san-co-mot-khong-hai-o-xu-hue-10753664.htm"
@@ -3008,19 +2115,6 @@
           "subTag": "banh-che",
           "placeTag": "Ăn vặt",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://vnexpress.net/banh-ep-gia-di-tu-mon-vat-den-dac-san-hue-suot-40-nam-4956746.html"
@@ -3049,19 +2143,6 @@
           "subTag": "mon-chinh",
           "placeTag": "Nam Phổ",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://tuoitre.vn/nld/cuoc-thi-tu-hao-hang-viet-ve-xu-mong-mo-ghe-hang-banh-canh-nam-pho-196240821102510909.htm"
@@ -3090,19 +2171,6 @@
           "subTag": "mon-chinh",
           "placeTag": "Món chính",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://vnexpress.net/quan-banh-khoai-26-nam-o-hue-5132915.html",
@@ -3132,19 +2200,6 @@
           "subTag": "uong-chay",
           "placeTag": "Ẩm thực chay",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://www.vietnamplus.vn/am-thuc-chay-net-van-hoa-dac-sac-cua-vung-dat-co-do-hue-post958880.vnp",
@@ -3174,19 +2229,6 @@
           "subTag": "uong-chay",
           "placeTag": "Trà & Quà",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://khamphahue.com.vn/Du-lich/Ban-can-biet/Chi-tiet/tid/Me-xung-Hue.html/pid/16206/cid/313",
@@ -3226,19 +2268,6 @@
           "subTag": null,
           "placeTag": "Sông Hương",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p1",
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "passed",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "Đếm rõ 6 nhịp vòm thép đổi màu lúc chiều tối",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://vnexpress.net/cau-di-bo-lot-san-go-lim-tren-song-huong-hut-khach-tham-quan-3870661.html"
@@ -3267,19 +2296,6 @@
           "subTag": null,
           "placeTag": "Chợ Đông Ba",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Thong-tin-can-biet/tb/Cho-ong-Ba-824899",
@@ -3309,19 +2325,6 @@
           "subTag": null,
           "placeTag": "Cung đình",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://ich.unesco.org/en/RL/nha-nhac-00074"
@@ -3350,19 +2353,6 @@
           "subTag": null,
           "placeTag": "Kim Long",
           "quiz": null,
-          "initial": {
-            "stampedBy": "p2",
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "passed"
-            },
-            "notes": {
-              "p1": "",
-              "p2": "3 gian 2 chái gỗ lim, có bình phong đá trước hiên"
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "Phan Thuận An (tài liệu nghiên cứu kiến trúc nhà vườn – phủ đệ Huế, tiêu biểu Phủ thờ Công chúa Ngọc Sơn xây năm 1921)"
@@ -3391,19 +2381,6 @@
           "subTag": null,
           "placeTag": "Ngôn ngữ",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://vov2.vov.vn/giao-duc-dao-tao/gia-tri-cua-tu-dem-phuong-ngu-mo-te-rang-rua-61252.vov2",
@@ -3433,19 +2410,6 @@
           "subTag": null,
           "placeTag": "Làng nghề",
           "quiz": null,
-          "initial": {
-            "stampedBy": null,
-            "ratings": {},
-            "hasPhoto": false,
-            "playerStatus": {
-              "p1": "pending",
-              "p2": "pending"
-            },
-            "notes": {
-              "p1": "",
-              "p2": ""
-            }
-          },
           "factCheckStatus": "verified",
           "sources": [
             "https://www.vietnamplus.vn/lang-huong-thuy-xuan-dua-nghe-truyen-thong-di-xa-hon-tren-khong-gian-so-post1130472.vnp"
