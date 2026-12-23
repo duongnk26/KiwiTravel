@@ -14,7 +14,7 @@ Prototype giả lập hai người đã đồng bộ 79 trạm từ JSON. Dữ l
 |---|---:|---|---|
 | P0 · Hoàn thành | 1–2 ngày | Đồng bộ một chiều từ JSON, tách tiến độ mẫu và kiểm thử. | Đủ 79 trạm, 58 đường Bingo, kiểm thử đạt. |
 | P1 · Chơi trên một máy | 2–3 ngày | Dựng Vite + React + TypeScript + Tailwind. Tách luật chơi thành hàm thuần dùng chung giữa giao diện và API. Dựng bảng Minh Mạng, chọn nhân vật, đóng ấn, xác nhận trượt, cứu ô và lưu cục bộ. Giữ giả lập đổi người ở môi trường dev. | Tải lại giữa lượt vẫn đúng trạng thái. Kiểm thử DOM và các đường Bingo cho cả bốn kích thước bảng. Có bản Vercel Preview để thử trên điện thoại. |
-| P2 · Ghép và đồng bộ hai máy | 3–4 ngày | Thêm Vercel Functions, migration Neon, phòng riêng hai chỗ, QR mời một lần, khôi phục phiên, ghi theo giao dịch và đọc thay đổi theo phiên bản. | Hai máy thật chơi hết Minh Mạng. Máy thứ ba bị từ chối. Gửi trùng, tranh ấn, trượt đồng thời đều cho kết quả hợp lệ. Đo 95% thay đổi hiện trên máy kia trong 5 giây khi cả hai đang chơi, mạng ổn định và DB đã hoạt động. |
+| P2 · Ghép và đồng bộ hai máy | 5–6 ngày | Thêm Vercel Functions, migration Neon, phòng riêng hai chỗ, QR mời một lần, khôi phục phiên, ghi theo giao dịch và đọc thay đổi theo phiên bản. | Hai máy thật chơi hết Minh Mạng. Máy thứ ba bị từ chối. Gửi trùng, tranh ấn, trượt đồng thời đều cho kết quả hợp lệ. Đo 95% thay đổi hiện trên máy kia trong 5 giây khi cả hai đang chơi, mạng ổn định và DB đã hoạt động. |
 | P3 · Chơi ngoại tuyến | 2–3 ngày | Cài PWA, lưu giao diện, font, biểu tượng và gói nội dung theo phiên bản. Lưu trạng thái cùng hàng đợi trong IndexedDB. Hiện số thao tác chờ, lần đồng bộ cuối và nút thử lại. | Bật chế độ máy bay 30 phút, đóng và mở lại cả hai máy, tiếp tục chơi, nối mạng theo hai thứ tự. Hai máy khớp với máy chủ, mọi thao tác được xác nhận hoặc báo xung đột rõ ràng. |
 | P4 · Hoàn thiện toàn bộ sổ | 2–3 ngày | Nạp đủ 5 di tích và 3 bảng chủ đề, 4 chân dung, ấn theo người, 12 món chấm sao độc lập, ghi chú và tổng kết. Rà lại giao diện men lam trên màn hình nhỏ. | Đủ 8 bảng, 49 trạm di tích và 30 mục chủ đề. Đúng thứ tự tham quan. Mỗi người chấm cùng một món mà vẫn giữ hai điểm riêng. Nội dung vượt qua kiểm duyệt bên dưới. |
 | P5 · Diễn tập và phát hành | 2 ngày | Thử trên đúng hai điện thoại sẽ mang đi. Kiểm tra mạng yếu, mở lại sau khi DB ngủ, khôi phục thiết bị, xuất và phục hồi bản sao, rollback. Tạo chuyến thật tách khỏi dữ liệu diễn tập. | Đạt toàn bộ checklist xuất phát. Cả hai máy báo sẵn sàng ngoại tuyến trên cùng phiên bản. |
@@ -31,7 +31,7 @@ Trước khi phát hành, thay câu hỏi thiếu căn cứ bằng một chi ti�
 - **Vercel** phục vụ bản build tĩnh của PWA và các hàm Node.js dưới `/api` cùng tên miền. Dùng một repo, dùng chung kiểu dữ liệu và bộ luật. Chỉ triển khai thư mục build và API, giữ prototype cùng tài liệu ngoài thư mục công khai.
 - **Neon Postgres** lưu chuyến đi, thành viên, tiến độ và các thao tác đã xử lý. Dùng `pg` với kết nối pooled cho API, kết nối trực tiếp cho migration. Đặt hai dịch vụ gần nhau nếu có thể. Tách nhánh dữ liệu thử nghiệm khỏi production, tách biến môi trường. Chỉ phía máy chủ giữ chuỗi kết nối. [Hướng dẫn kết nối Neon](https://neon.com/docs/connect/connection-pooling)
 - **Nội dung** đóng gói JSON tĩnh theo `contentVersion` và ghim phiên bản khi tạo chuyến. Giữ tệp phiên bản cũ trong thời gian chuyến đi. Chỉ cache tài nguyên tĩnh qua service worker. Dữ liệu riêng trong IndexedDB tách theo chuyến và người chơi.
-- **Phiên cá nhân** dùng hai chỗ cố định. Chủ chuyến tạo phòng bằng quyền riêng của chủ app. QR chứa mã mời ngẫu nhiên dùng một lần, hết hạn sau 10 phút. Mỗi máy có cookie phiên HttpOnly, Secure, SameSite. API kiểm tra nguồn yêu cầu, thành viên và quyền từng hành động, suy ra người chơi từ phiên. Giới hạn thử mã. Giữ mã phục hồi riêng để cấp lại phiên và thu hồi máy cũ. Không ghi mã mời hay nội dung ghi chú vào log.
+- **Phiên cá nhân** dùng hai chỗ cố định. Ai cũng có thể tạo chuyến riêng mà không cần tài khoản. Giới hạn tần suất, xác minh trình duyệt và kiểm tra quyền theo từng chuyến. QR chứa mã mời ngẫu nhiên dùng một lần, hết hạn sau 10 phút. Mỗi máy có cookie phiên HttpOnly, Secure, SameSite. API kiểm tra nguồn yêu cầu, thành viên và quyền từng hành động, suy ra người chơi từ phiên. Giới hạn thử mã. Giữ mã phục hồi riêng để cấp lại phiên và thu hồi máy cũ. Không ghi mã mời hay nội dung ghi chú vào log.
 
 ### Mô hình dữ liệu tối thiểu
 
@@ -44,6 +44,8 @@ Trước khi phát hành, thay câu hỏi thiếu căn cứ bằng một chi ti�
 | `operations` | Khóa duy nhất theo chuyến, thành viên và UUID thao tác. Lưu kết quả và phiên bản đã áp dụng để gửi lại an toàn. |
 
 ### Đồng bộ khi có sóng và mất sóng
+
+P2 chỉ giữ thao tác chờ trong bộ nhớ. Lưu hàng đợi bền vững, xuất hàng đợi và chơi ngoại tuyến thuộc P3. Xem README để chạy P2 và nghiệm thu trên hai điện thoại.
 
 1. Máy lưu thao tác và trạng thái tạm trong cùng giao dịch IndexedDB trước khi phản hồi thành công cục bộ. Khi có mạng gửi ngay `POST /api/actions`. Khi mất sóng hiện “Chờ đồng bộ”.
 2. Máy chủ khóa dòng chuyến trong giao dịch ngắn, kiểm tra mã thao tác, đọc trạng thái mới nhất, áp dụng luật và tăng phiên bản nếu có thay đổi. Gửi lại cùng UUID nhận lại kết quả đã ghi. Với hai người, tuần tự hóa theo chuyến giúp tránh tranh chấp.

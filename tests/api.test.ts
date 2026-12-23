@@ -1,0 +1,237 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import pg from "pg";
+import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import { chromium, webkit, expect } from "@playwright/test";
+import { createServer as viteServer } from "vite";
+
+test("paired trips, private notes, races, recovery and browser sync", async (ctx) => {
+  const url = new URL(process.env.DATABASE_URL_UNPOOLED!);
+  const schema = "test_" + crypto.randomUUID().replaceAll("-", "");
+  const db = new pg.Client({ connectionString: url.href });
+  await db.connect();
+  await db.query("CREATE SCHEMA " + schema);
+  ctx.after(async () => {
+    await db.query("DROP SCHEMA " + schema + " CASCADE");
+    await db.end();
+  });
+  await db.query("SET search_path TO " + schema);
+  await db.query(await readFile("migrations/001.sql", "utf8"));
+  url.searchParams.set("options", "-c search_path=" + schema);
+  process.env.DATABASE_URL = url.href;
+  const { default: handler } = await import("../server/handler.js");
+  const server = createServer(handler);
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  ctx.after(() => {
+    server.close();
+  });
+  const addr = server.address();
+  assert(addr && typeof addr !== "string");
+  const origin = "http://127.0.0.1:" + addr.port;
+  function device() {
+    let cookie = "",
+      identity = "";
+    async function call(path: string, payload?: object, status = 200) {
+      const response = await fetch(origin + "/api/" + path, {
+        method: payload ? "POST" : "GET",
+        headers: {
+          cookie,
+          origin,
+          "x-trip": identity,
+          "content-type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+      const c = response.headers.get("set-cookie");
+      if (c) cookie = c.split(";")[0];
+      assert.equal(response.status, status, path + " " + response.status);
+      if (status === 204) return;
+      const value = await response.json();
+      if (value.tripId) identity = value.tripId + ":" + value.active;
+      return value;
+    }
+    return call;
+  }
+  const profile = { name: "Minh", char: "nam-nguthan" };
+  const a = device(),
+    b = device(),
+    c = device();
+  const { code } = await a("trips", profile);
+  const { tripId } = await a("session");
+  const first = await a("invites", {});
+  const invite = await a("invites", {});
+  await b("join", { ...first, profile }, 403);
+  await b("join", { ...invite, profile });
+  await b("session");
+  await c("join", { ...invite, profile }, 403);
+  await c("session", undefined, 401);
+  const op = (
+    action: string,
+    stationId = "mm-01",
+    value?: string | number,
+  ) => ({ operationId: crypto.randomUUID(), action, stationId, value });
+  await a("actions", { ...op("pass"), playerId: "p2" }, 400);
+  await a("actions", op("pass"), 409);
+  const note = op("save_note", "mm-01", "riêng tư");
+  assert.deepEqual(await a("actions", note), await a("actions", note));
+  assert(!JSON.stringify(await b("session")).includes("riêng tư"));
+  await Promise.all([
+    a("actions", op("rate_food", "cu-01", 5)),
+    b("actions", op("rate_food", "cu-01", 2)),
+  ]);
+  assert.deepEqual(
+    (await b("session")).personal
+      .map((p: { rating: number }) => p.rating)
+      .sort(),
+    [2, 5],
+  );
+  for (const id of ["mm-01", "mm-02"]) {
+    await Promise.all([
+      a("actions", op("reveal", id)),
+      b("actions", op("reveal", id)),
+    ]);
+    if (id === "mm-01") {
+      const r = await Promise.allSettled([
+        a("actions", op("pass")),
+        b("actions", op("pass")),
+      ]);
+      assert.equal(r.filter((v) => v.status === "fulfilled").length, 1);
+      assert(r.some((v) => v.status === "rejected" && v.reason.actual === 409));
+    } else
+      await Promise.all([
+        a("actions", op("fail", id)),
+        b("actions", op("fail", id)),
+      ]);
+  }
+  const state = await b("session");
+  assert.deepEqual(state.entries["mm-02"].playerStatus, {
+    p1: "failed",
+    p2: "failed",
+  });
+  await b(
+    "state?trip=" + tripId + "&slot=p2&since=" + state.revision,
+    undefined,
+    204,
+  );
+  await c("recover", { code });
+  await a("session", undefined, 401);
+  await a("recover", { code }, 403);
+  assert.equal((await c("session")).tripId, tripId);
+  await a("trips", profile);
+  assert.equal((await a("session")).entries, null);
+  const expired = await a("invites", {});
+  await db.query("update invites set expires=now()-interval '1 minute'");
+  await device()("join", { ...expired, profile }, 403);
+  await device()("trips", profile);
+  await device()("trips", profile, 429);
+  await db.query("delete from rate_limits");
+  console.log("API OK");
+  const vite = await viteServer({
+    configFile: false,
+    root: "dist",
+    server: { port: 5197, host: "127.0.0.1" },
+    plugins: [
+      {
+        name: "pair-test",
+        configureServer(v) {
+          v.middlewares.use((req, res, next) =>
+            req.url?.startsWith("/api/") ? void handler(req, res) : next(),
+          );
+        },
+      },
+    ],
+  });
+  await vite.listen();
+  ctx.after(() => vite.close());
+  const browser = await chromium.launch(),
+    second = await webkit.launch();
+  ctx.after(async () => {
+    await browser.close();
+    await second.close();
+  });
+  const left = await browser.newPage({ viewport: { width: 320, height: 740 } }),
+    right = await second.newPage({ viewport: { width: 390, height: 740 } });
+  for (const page of [left, right]) {
+    page.setDefaultTimeout(12000);
+    page.on("pageerror", (e) => console.log(e.message));
+  }
+  await left.goto(vite.resolvedUrls!.local[0]);
+  await left.locator("#btnPhonePersona").click();
+  await left.getByText("Chơi hai máy").click();
+  await left.getByText("Tạo chuyến mới").click();
+  await left.getByRole("button", { name: "Tạo chuyến", exact: true }).click();
+  await left.getByText("Tôi đã lưu mã").click();
+  await right.goto(await left.getByLabel("Liên kết mời").inputValue());
+  await right.getByRole("button", { name: "Tham gia", exact: true }).click();
+  await right.getByText("Tôi đã lưu mã").click();
+  for (const page of [left, right]) {
+    await page.locator("[data-online=true] [data-jump-site=minh-mang]").click();
+    await page.locator(".bingo-cell").first().click();
+  }
+  await left.locator("#sheetObsInput").fill("Ghi chú của Minh");
+  await left.locator("[data-action=reveal-answer]").click();
+  await left.getByText("Chưa đúng").click();
+  await left.getByText("Xác nhận không hoàn thành").click();
+  await expect(right.locator("#sheetContent")).toContainText("Lượt cứu ô", {
+    timeout: 10000,
+  });
+  await expect(right.locator("#sheetObsInput")).toHaveValue("");
+  await expect(right.getByText("Đáp án chuẩn tại hiện trường")).toHaveCount(0);
+  await right.locator("[data-action=reveal-answer]").click();
+  await right.locator("[data-action=confirm-pass]").click();
+  await expect(left.locator("#sheetContent")).toContainText("An", {
+    timeout: 10000,
+  });
+  await right.reload();
+  await right.locator("[data-online=true] [data-jump-site=minh-mang]").click();
+  await expect(right.locator(".bingo-cell").first()).toContainText("An");
+  console.log("Chromium + WebKit OK");
+  if (process.env.PAIR_LOAD !== "1") return;
+  // Complete the set of ten active trips, resetting only this test schema's IP counter.
+  const pairs: ReturnType<typeof device>[][] = [];
+  // Start fresh to keep the UI clients out of this timing measurement.
+  await browser.close();
+  await second.close();
+  await db.query("UPDATE trips SET status='archived' WHERE status='active'");
+
+  for (let i = 0; i < 10; i++) {
+    await db.query("DELETE FROM rate_limits");
+    const x = device(),
+      y = device();
+    await x("trips", profile);
+    await x("session");
+    await y("join", { ...(await x("invites", {})), profile });
+    await y("session");
+    pairs.push([x, y]);
+  }
+  await device()("trips", profile, 503);
+  const samples: number[] = [];
+  for (let turn = 0; turn < 10; turn++) {
+    await Promise.all(
+      pairs.map(async (pair, i) => {
+        const [writer, reader] = turn % 2 ? pair : [pair[1], pair[0]];
+        const active = turn % 2 ? "p1" : "p2";
+        const rating = 1 + ((turn + i) % 5);
+        const start = performance.now();
+        const write = writer("actions", op("rate_food", "cu-01", rating));
+        await new Promise((r) => setTimeout(r, 4000));
+        const state = await reader("state");
+        const { revision } = await write;
+        assert.equal(state.revision, revision);
+        assert.equal(
+          state.personal.find((p: { slot: string }) => p.slot === active)
+            .rating,
+          rating,
+        );
+        samples.push(performance.now() - start);
+      }),
+    );
+  }
+  samples.sort((a, b) => a - b);
+  console.log(
+    "100 operations across 10 trips. p95 (ms)",
+    Math.round(samples[94]),
+  );
+  assert(samples[94] < 5000);
+});
