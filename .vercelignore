@@ -1,0 +1,11 @@
+.agents
+.github
+docs
+prototypes
+fixtures
+/index.html
+data/cum-*.json
+icons/original.png
+test-results
+playwright-report
+.env*
