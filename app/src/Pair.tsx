@@ -1,3 +1,11 @@
+import {
+  type Journal,
+  readJournal,
+  editJournal,
+  exportQueue,
+  project,
+  keyFor,
+} from "./offline";
 import { useState, useRef, useEffect } from "react";
 import { initBotId } from "botid/client/core";
 import { Context, useTrip } from "./session";
@@ -16,7 +24,10 @@ if (import.meta.env.PROD && location.protocol === "https:")
       },
     ],
   });
-type Snapshot = Pick<Trip, "tripId" | "active" | "entries" | "profiles"> & {
+export type Snapshot = Pick<
+  Trip,
+  "tripId" | "active" | "entries" | "profiles"
+> & {
   revision: number;
   poll: number;
   idle: number;
@@ -32,7 +43,7 @@ type Snapshot = Pick<Trip, "tripId" | "active" | "entries" | "profiles"> & {
 };
 type Mode =
   "menu" | "create" | "join" | "recover" | "profile" | "code" | "wait" | "";
-type Op = {
+export type Op = {
   stationId: string;
   action: string;
   value?: string | number;
@@ -42,6 +53,7 @@ class RemoteError extends Error {
   constructor(
     public status: number,
     msg: string,
+    public reason?: string,
   ) {
     super(msg);
   }
@@ -59,7 +71,7 @@ async function api<T = unknown>(
   });
   if (r.status === 204) return null as T;
   const result = await r.json();
-  if (!r.ok) throw new RemoteError(r.status, result.error);
+  if (!r.ok) throw new RemoteError(r.status, result.error, result.reason);
   return result;
 }
 const marker = "soan-online";
@@ -88,10 +100,26 @@ export function Pair() {
   );
   const snapshot = useRef<Snapshot | null>(null);
   const syncing = useRef<Promise<void> | null>(null);
-  const drafts = useRef(new Map<string, string>());
-  const queue = useRef<Op[]>([]);
-  const writing = useRef(false);
-  const [retry, failed] = useState(false);
+  const journal = useRef<Journal | undefined>(undefined);
+  const [saved, report] = useState<Journal>();
+  const [offlineMode, disconnect] = useState(!navigator.onLine);
+  const [ready, cached] = useState(false);
+  const edits = useRef(0);
+  const epoch = useRef(0);
+  useEffect(() => {
+    let mounted = true;
+    navigator.serviceWorker?.ready.then(() => {
+      if (mounted) cached(true);
+    });
+    const change = () => disconnect(!navigator.onLine);
+    window.addEventListener("offline", change);
+    window.addEventListener("online", change);
+    return () => {
+      mounted = false;
+      window.removeEventListener("offline", change);
+      window.removeEventListener("online", change);
+    };
+  }, []);
   const timer = useRef<number>(0);
   function identity() {
     const s = snapshot.current;
@@ -107,9 +135,10 @@ export function Pair() {
     clearTimeout(timer.current);
     share("");
     image("");
-    drafts.current.clear();
-    queue.current = [];
-    failed(false);
+    epoch.current++;
+    journal.current = undefined;
+    report(undefined);
+    localStorage.removeItem("soan-current");
   }
   function problem(e: unknown) {
     if (e instanceof RemoteError && e.status === 401) {
@@ -122,12 +151,50 @@ export function Pair() {
         : "Kết nối gián đoạn. Hãy kiểm tra mạng và thử lại.",
     );
   }
-  async function refresh(force = false) {
-    if (syncing.current) {
-      await syncing.current;
-      if (!force) return;
+  function display(j: Journal) {
+    const s = j.base,
+      old = snapshot.current;
+    if (old && keyFor(old) !== keyFor(s)) return;
+    const entries = project(j);
+    if (old && old.revision < s.revision) {
+      const other = s.active === "p1" ? "p2" : "p1";
+      for (const e of Object.values(s.entries ?? {})) {
+        const before = old.entries?.[e.stationId];
+        if (e.stampedBy === other && !before?.stampedBy)
+          tell(s.profiles[other].name + " đã đóng ấn.");
+        else if (
+          e.playerStatus[other] === "failed" &&
+          before?.playerStatus[other] !== "failed"
+        )
+          tell(
+            e.playerStatus[s.active] === "failed"
+              ? "Ô đã bị khóa."
+              : "Đến lượt bạn cứu ô.",
+          );
+      }
     }
-    const task = async () => {
+    snapshot.current = s;
+    journal.current = j;
+    report(j);
+    wait(s.status === "waiting");
+    if (s.status === "active") show((m) => (m === "wait" ? "" : m));
+    const blank = fresh();
+    set((prev) => ({
+      ...(prev ?? blank),
+      screen: prev?.screen ?? "home",
+      tripId: s.tripId,
+      active: s.active,
+      profiles: { ...blank.profiles, ...s.profiles },
+      entries,
+    }));
+  }
+  async function refresh(force = false) {
+    while (syncing.current) {
+      if (!force) return syncing.current;
+      await syncing.current.catch(() => {});
+    }
+    const generation = epoch.current;
+    async function sync() {
       const old = snapshot.current;
       const s = await api<Snapshot | null>(
         old && !force
@@ -139,132 +206,137 @@ export function Pair() {
               old.active
           : "session",
       );
-      if (!s || old !== snapshot.current) return;
-      if (old && (old.tripId !== s.tripId || old.active !== s.active)) {
+      if (generation !== epoch.current) return;
+      const base = s ?? old;
+      if (!base) return;
+      const id = keyFor(base);
+      if (old && id !== keyFor(old)) {
+        localStorage.removeItem("soan-current");
         location.reload();
         return;
       }
-      if (old && old.revision > s.revision) return;
-      const blank = fresh();
-      const entries = { ...blank.entries, ...s.entries };
-      for (const a of s.personal ?? []) {
-        const e = entries[a.station];
-        if (a.note !== null && a.slot === s.active) e.notes[s.active] = a.note;
-        if (a.rating) (e.ratings ??= {})[a.slot] = a.rating;
-      }
-      for (const [id, v] of drafts.current) entries[id].notes[s.active] = v;
-      if (old) {
-        const changed = Object.values(entries).find((e) => {
-          const before = old.entries?.[e.stationId];
-          return (
-            (e.stampedBy && e.stampedBy !== s.active && !before?.stampedBy) ||
-            (["p1", "p2"] as const).some(
-              (p) =>
-                p !== s.active &&
-                e.playerStatus[p] === "failed" &&
-                before?.playerStatus[p] !== "failed",
-            )
-          );
-        });
-        if (changed)
-          tell(
-            changed.stampedBy
-              ? s.profiles[changed.stampedBy].name + " đã đóng ấn."
-              : changed.playerStatus[s.active] === "failed"
-                ? "Ô đã bị khóa."
-                : "Đến lượt bạn cứu ô.",
-          );
-      }
-      snapshot.current = s;
-      wait(s.status === "waiting");
-      if (s.status === "active") show((m) => (m === "wait" ? "" : m));
-      set((prev) => ({
-        ...(prev ?? blank),
-        screen: prev?.screen ?? "home",
-        tripId: s.tripId,
-        active: s.active,
-        profiles: { ...blank.profiles, ...s.profiles },
-        entries,
-      }));
-    };
-    const pending = task();
-    syncing.current = pending;
-    try {
-      await pending;
-    } finally {
-      if (syncing.current === pending) syncing.current = null;
-    }
-  }
-  async function flush() {
-    if (writing.current || !snapshot.current) return;
-    clearTimeout(timer.current);
-    writing.current = true;
-    failed(false);
-    let interrupted = false;
-    try {
-      while (queue.current.length) {
-        const op = queue.current[0];
-        try {
-          await api("actions", op, identity());
-        } catch (e) {
-          if (
-            !(e instanceof RemoteError) ||
-            e.status >= 500 ||
-            e.status === 401 ||
-            e.status === 429
-          )
-            throw e;
-          tell(e.message);
-        }
-        if (queue.current[0] !== op) return;
-        queue.current.shift();
+      // A quiet poll need not rewrite all 79 stations.
+      if (!s && journal.current && !journal.current.pending.length) {
+        const current = await readJournal(id);
+        if (generation !== epoch.current) return;
         if (
-          op.action === "save_note" &&
-          !queue.current.some(
-            (q) => q.stationId === op.stationId && q.action === "save_note",
-          )
-        )
-          drafts.current.delete(op.stationId);
+          current &&
+          !current.pending.length &&
+          current.base.revision === old?.revision
+        ) {
+          journal.current = { ...current, lastSync: Date.now() };
+          report(journal.current);
+          return;
+        }
       }
-      await refresh(true);
-    } catch (e) {
-      interrupted = true;
-      failed(true);
-      problem(e);
+      const j = await editJournal(id, (prev) => ({
+        base: prev && prev.base.revision > base.revision ? prev.base : base,
+        pending: prev?.pending ?? [],
+        conflicts: prev?.conflicts ?? [],
+        lastSync: Date.now(),
+      }));
+      if (!j || generation !== epoch.current) return;
+      localStorage.setItem("soan-current", id);
+      if (
+        s ||
+        j.pending.length ||
+        journal.current?.pending.length ||
+        j.base.revision !== old?.revision
+      )
+        display(j);
+      else {
+        journal.current = j;
+        report(j);
+      }
+      if (!j.pending.length) return;
+      const done = new Set<string>(),
+        issues: string[] = [];
+      for (const op of j.pending.slice(0, 10)) {
+        if (generation !== epoch.current) return;
+        try {
+          await api("actions", op, id);
+        } catch (e) {
+          if (!(
+            e instanceof RemoteError &&
+            e.status === 409 &&
+            e.reason === "station_conflict"
+          ))
+            throw e;
+          issues.push(op.stationId + " · " + e.message);
+        }
+        done.add(op.operationId);
+      }
+      const latest = await api<Snapshot>("session");
+      if (generation !== epoch.current || keyFor(latest) !== id) return;
+      const next = await editJournal(
+        id,
+        (prev) =>
+          prev && {
+            base: prev.base.revision > latest.revision ? prev.base : latest,
+            pending: prev.pending.filter((op) => !done.has(op.operationId)),
+            conflicts: [...new Set([...prev.conflicts, ...issues])],
+            lastSync: Date.now(),
+          },
+      );
+      if (next && generation === epoch.current) {
+        display(next);
+        if (next.pending.length && navigator.onLine && !document.hidden) {
+          clearTimeout(timer.current);
+          timer.current = window.setTimeout(retry, 100);
+        }
+      }
+    }
+    const request = sync();
+    syncing.current = request;
+    try {
+      await request;
     } finally {
-      writing.current = false;
-      if (!interrupted && queue.current.length && navigator.onLine)
-        timer.current = window.setTimeout(() => {
-          if (!document.hidden) void flush();
-        }, 5000);
+      if (syncing.current === request) syncing.current = null;
     }
   }
-  function send(stationId: string, action: string, value?: string | number) {
+  function retry() {
+    warn("");
+    if (online && !syncing.current) void refresh(true).catch(problem);
+  }
+  async function send(
+    stationId: string,
+    action: string,
+    value?: string | number,
+  ) {
     if (snapshot.current?.status !== "active") {
       tell("Chờ người đồng hành tham gia để bắt đầu chơi.");
       return;
     }
-    const note = action === "save_note";
-    if (note) {
-      drafts.current.set(stationId, String(value));
-      const last = queue.current.at(-1);
-      if (
-        last?.stationId === stationId &&
-        last.action === action &&
-        !writing.current &&
-        !retry
-      )
-        queue.current.pop();
+    const id = identity();
+    const op = { stationId, action, value, operationId: crypto.randomUUID() };
+    edits.current++;
+    try {
+      const j = await editJournal(id, (prev) => {
+        if (!prev) return;
+        const last = prev.pending.at(-1);
+        if (
+          action === "save_note" &&
+          last?.stationId === stationId &&
+          last.action === action
+        )
+          prev.pending.pop();
+        prev.pending.push(op);
+        return prev;
+      });
+      if (id !== identity()) return;
+      if (!j) throw Error();
+      display(j);
+      clearTimeout(timer.current);
+      if (navigator.onLine)
+        timer.current = window.setTimeout(
+          retry,
+          action === "save_note" ? 550 : 0,
+        );
+    } catch {
+      warn("Không lưu được trên máy. Kiểm tra dung lượng rồi thực hiện lại.");
+    } finally {
+      edits.current--;
     }
-    queue.current.push({
-      stationId,
-      action,
-      value,
-      operationId: crypto.randomUUID(),
-    });
-    clearTimeout(timer.current);
-    if (note) timer.current = window.setTimeout(flush, 550);
-    else void flush();
   }
   useEffect(() => {
     if (notice) {
@@ -356,30 +428,32 @@ export function Pair() {
       last = Date.now();
       if (age > 60000) void tick();
     }
-    function unsaved(e: BeforeUnloadEvent) {
-      if (queue.current.length) {
-        e.preventDefault();
-        e.returnValue = true;
-      }
-    }
-    window.addEventListener("beforeunload", unsaved);
     function offline() {
       clearTimeout(handle);
-      warn("Đang mất mạng. Thao tác chưa gửi cần được thử lại.");
     }
     function reconnect() {
       warn("");
       wake();
-      if (queue.current.length) void flush();
     }
     document.addEventListener("visibilitychange", wake);
     window.addEventListener("online", reconnect);
     window.addEventListener("offline", offline);
     window.addEventListener("pointerdown", interact);
-    void tick();
+    async function start() {
+      const id = localStorage.getItem("soan-current");
+      if (id && !snapshot.current) {
+        const j = await readJournal(id);
+        if (stopped) return;
+        if (j && !snapshot.current && keyFor(j.base) === id) display(j);
+      }
+      if (!navigator.onLine && !snapshot.current)
+        warn("Cần kết nối mạng để tải chuyến lần đầu.");
+      await tick();
+    }
+    void start().catch(problem);
     return () => {
       stopped = true;
-      window.removeEventListener("beforeunload", unsaved);
+
       clearTimeout(handle);
       document.removeEventListener("visibilitychange", wake);
       window.removeEventListener("online", reconnect);
@@ -389,7 +463,7 @@ export function Pair() {
   }, [online]);
   async function perform(fn: () => Promise<void>) {
     if (busy) return;
-    if (queue.current.length) {
+    if (edits.current || journal.current?.pending.length) {
       tell("Hãy đợi lưu xong thao tác trước khi chuyển phiên.");
       return;
     }
@@ -486,6 +560,28 @@ export function Pair() {
             <fieldset disabled={busy}>
               {page === "menu" && (
                 <>
+                  <p>
+                    {ready
+                      ? "Đã lưu ứng dụng ngoại tuyến"
+                      : "Chưa lưu ứng dụng ngoại tuyến"}{" "}
+                    · Nội dung {trial.contentVersion}
+                  </p>
+                  {saved && (
+                    <>
+                      <p>
+                        Chờ đồng bộ · {saved.pending.length} thao tác
+                        <br />
+                        Lần đồng bộ cuối ·{" "}
+                        {new Date(saved.lastSync).toLocaleString("vi-VN")}
+                      </p>
+                      <button onClick={retry}>Thử lại</button>
+                      {!!saved.pending.length && (
+                        <button onClick={() => exportQueue(saved)}>
+                          Xuất hàng đợi riêng tư
+                        </button>
+                      )}
+                    </>
+                  )}
                   {t ? (
                     <>
                       {waiting && (
@@ -520,6 +616,7 @@ export function Pair() {
                               )
                             ) {
                               await api("logout", {});
+                              await editJournal(identity(), () => undefined);
                               leave();
                               show("");
                             }
@@ -552,6 +649,35 @@ export function Pair() {
                     Để tham gia, quét QR bằng camera điện thoại hoặc mở liên kết
                     mời.
                   </p>
+                  <label>
+                    Dán liên kết mời
+                    <input
+                      className="journal-input"
+                      type="url"
+                      autoComplete="off"
+                      placeholder="https://…/#invite=…"
+                      onChange={(event) => {
+                        const value = event.currentTarget.value.trim();
+                        if (!value) return;
+                        try {
+                          const url = new URL(value);
+                          if (
+                            url.origin === location.origin &&
+                            /^#invite=[a-f0-9]{64}$/.test(url.hash)
+                          ) {
+                            location.hash = url.hash;
+                            return;
+                          }
+                        } catch {
+                          /* A partial link is not a valid invitation. */
+                        }
+                        event.currentTarget.setCustomValidity(
+                          "Hãy dán liên kết mời của phiên bản này.",
+                        );
+                        event.currentTarget.reportValidity();
+                      }}
+                    />
+                  </label>
                 </>
               )}
               {["create", "profile", "join"].includes(page) && (
@@ -693,21 +819,49 @@ export function Pair() {
           </section>
         </div>
       )}
-      {(notice || error) && (
-        <div role="status" className="pair-status">
-          {error || notice}{" "}
-          {error && (
-            <button
-              onClick={() => {
-                warn("");
-                if (retry) void flush();
-                else if (online) void refresh(true).catch(problem);
-              }}
-            >
-              {online ? "Thử lại" : "Đóng"}
-            </button>
-          )}
+      {saved &&
+        !page &&
+        (offlineMode || !!saved.pending.length) &&
+        !error &&
+        !saved.conflicts.length && (
+          <button
+            className="pair-status sync-chip"
+            onClick={() => show("menu")}
+          >
+            {offlineMode ? "Ngoại tuyến · " : ""}Chờ đồng bộ ·{" "}
+            {saved.pending.length}
+          </button>
+        )}
+      {saved && !!saved.conflicts.length && !error ? (
+        <div className="pair-status" role="alert">
+          Xung đột · {saved.conflicts.join(" ")} Đã áp dụng kết quả máy chủ.{" "}
+          <button
+            onClick={async () => {
+              const j = await editJournal(
+                identity(),
+                (p) => p && { ...p, conflicts: [] },
+              );
+              if (j && identity() === keyFor(j.base)) display(j);
+            }}
+          >
+            Đã hiểu
+          </button>
         </div>
+      ) : (
+        (notice || error) && (
+          <div role="status" className="pair-status">
+            {error || notice}{" "}
+            {error && (
+              <button onClick={retry}>{online ? "Thử lại" : "Đóng"}</button>
+            )}
+            {error && saved && !!saved.pending.length && (
+              <button onClick={() => exportQueue(saved)}>
+                {" "}
+                · Xuất hàng đợi
+              </button>
+            )}
+          </div>
+        )
       )}
     </>
   );

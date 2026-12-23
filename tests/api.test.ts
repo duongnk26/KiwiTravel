@@ -4,7 +4,7 @@ import pg from "pg";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { chromium, webkit, expect } from "@playwright/test";
-import { createServer as viteServer } from "vite";
+import { preview as viteServer } from "vite";
 
 test("paired trips, private notes, races, recovery and browser sync", async (ctx) => {
   const url = new URL(process.env.DATABASE_URL_UNPOOLED!);
@@ -129,12 +129,12 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
   console.log("API OK");
   const vite = await viteServer({
     configFile: false,
-    root: "dist",
-    server: { port: 5197, host: "127.0.0.1" },
+    build: { outDir: "dist" },
+    preview: { port: 5197, host: "127.0.0.1" },
     plugins: [
       {
         name: "pair-test",
-        configureServer(v) {
+        configurePreviewServer(v) {
           v.middlewares.use((req, res, next) =>
             req.url?.startsWith("/api/") ? void handler(req, res) : next(),
           );
@@ -142,7 +142,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
       },
     ],
   });
-  await vite.listen();
+
   ctx.after(() => vite.close());
   const browser = await chromium.launch(),
     second = await webkit.launch();
@@ -150,8 +150,12 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     await browser.close();
     await second.close();
   });
-  const left = await browser.newPage({ viewport: { width: 320, height: 740 } }),
-    right = await second.newPage({ viewport: { width: 390, height: 740 } });
+  const left = await (
+      await browser.newContext({ viewport: { width: 320, height: 740 } })
+    ).newPage(),
+    right = await (
+      await second.newContext({ viewport: { width: 390, height: 740 } })
+    ).newPage();
   for (const page of [left, right]) {
     page.setDefaultTimeout(12000);
     page.on("pageerror", (e) => console.log(e.message));
@@ -189,9 +193,63 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
   await expect(left.locator("#sheetContent")).toContainText("An", {
     timeout: 10000,
   });
+  await expect(right.locator(".sync-chip")).toHaveCount(0, { timeout: 15000 });
   await right.reload();
   await right.locator("[data-online=true] [data-jump-site=minh-mang]").click();
   await expect(right.locator(".bingo-cell").first()).toContainText("An");
+  for (const index of [1, 2]) {
+    const [first, last] = (index === 1 ? [left, right] : [right, left]).map(
+      (p) => p.context().pages()[0],
+    );
+    const winner = index === 1 ? "Minh" : "An";
+    for (const page of [first, last]) {
+      await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+      await page.context().setOffline(true);
+      await page.reload();
+      await page
+        .locator("[data-online=true] [data-jump-site=minh-mang]")
+        .click();
+      await page.locator(".bingo-cell").nth(index).click();
+      await page.locator("#sheetObsInput").fill("Riêng " + index);
+      await page.locator("[data-action=reveal-answer]").click();
+      await page.locator("[data-action=confirm-pass]").click();
+      await expect(page.locator(".sync-chip")).toContainText("đồng bộ · 3");
+      if (index === 1 && page === left) {
+        await page.locator(".sync-chip").click();
+        const download = page.waitForEvent("download");
+        await page.getByText("Xuất hàng đợi riêng tư").click();
+        const json = JSON.parse(
+          await readFile(await (await download).path(), "utf8"),
+        );
+        assert.equal(json.pending.length, 3);
+        assert.deepEqual(Object.keys(json).sort(), [
+          "active",
+          "contentVersion",
+          "pending",
+          "tripId",
+        ]);
+      }
+      const ctx = page.context();
+      const url = page.url();
+      const reopened = await ctx.newPage();
+      await page.close();
+      await reopened.goto(url);
+      await expect(reopened.locator(".sync-chip")).toContainText("đồng bộ · 3");
+      await reopened
+        .locator("[data-online=true] [data-jump-site=minh-mang]")
+        .click();
+    }
+    const [a, b] = [first, last].map((page) => page.context().pages()[0]);
+    await a.context().setOffline(false);
+    await expect(a.locator(".sync-chip")).toHaveCount(0, { timeout: 25000 });
+    await b.context().setOffline(false);
+    await expect(b.getByText(/Xung đột/)).toBeVisible({ timeout: 25000 });
+    await b.getByText("Đã hiểu").click();
+    for (const page of [a, b])
+      await expect(page.locator(".bingo-cell").nth(index)).toContainText(
+        winner,
+      );
+  }
   console.log("Chromium + WebKit OK");
   if (process.env.PAIR_LOAD !== "1") return;
   // Complete the set of ten active trips, resetting only this test schema's IP counter.

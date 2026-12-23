@@ -50,7 +50,7 @@ Kiểm thử giao diện so từng ảnh với khung điện thoại P0 tại 39
 
 Mở **Đổi → Chơi hai máy → Tạo chuyến mới**, chọn tên và chân dung rồi lưu mã khôi phục cá nhân. Mời bạn đồng hành bằng QR hoặc liên kết dùng một lần trong 10 phút. Trên Preview, cả hai trình duyệt cần qua lớp bảo vệ của Vercel trước khi mở liên kết. Chuyến chưa ghép hết hạn sau 24 giờ. Mỗi người có một phiên thiết bị trong 30 ngày. Khôi phục sẽ thay mã và thu hồi phiên cũ. Mất cả phiên và mã sẽ mất quyền vào chuyến.
 
-Bản thử một máy vẫn dùng IndexedDB. Chuyến hai máy dùng trạng thái máy chủ, ghi chú riêng và hai điểm món ăn. Mỗi máy tự điều hướng. Nếu gián đoạn kết nối, giữ tab mở và thử lại. Thao tác chưa xác nhận chỉ nằm trong bộ nhớ đến P3.
+Bản thử một máy vẫn dùng IndexedDB. Chuyến hai máy dùng trạng thái máy chủ, ghi chú riêng và hai điểm món ăn. Mỗi máy tự điều hướng. P3 lưu thao tác chờ trong IndexedDB trên từng máy.
 
 ### Chạy và kiểm thử
 
@@ -82,3 +82,15 @@ Giữ migration riêng khỏi build Vercel. Chạy migration bằng kết nối 
 Mặc định tạo chuyến mở, tối đa 10 chuyến đã ghép có thay đổi trong 24 giờ. Server giới hạn 3 lần tạo/IP/giờ, 10 lần thử mã lỗi/IP/15 phút. Dọn chuyến chưa ghép quá 24 giờ khi có lượt tạo mới. Không tự xóa chuyến đã ghép. Đặt TRIP_CREATION_ENABLED=false để tạm dừng tạo mới. MAX_ACTIVE_TRIPS, INVITE_TTL_MINUTES, POLL_INTERVAL_MS và IDLE_POLL_INTERVAL_MS mặc định lần lượt 10, 10, 4000 và 30000. Triển khai lại sau khi đổi biến. Theo dõi thủ công ở dashboard Vercel và Neon. Từ 60% cân nhắc tăng lên 8 giây, từ 80% đóng tạo mới, từ 90% ưu tiên cập nhật khi mở app và thao tác.
 
 Trước khi gắn tag v0.5.0, thử hai máy thật chơi đủ 9 trạm Minh Mạng, khôi phục, tắt mở màn hình, thử sau khi Neon ngủ và kiểm tra p95 qua mạng thật. Chỉ sau khi nghiệm thu mới chuẩn bị DB production và phát hành. Khi rollback về v0.4.1 giữ nguyên Neon và mã khôi phục.
+
+## Phase 3 · Chơi ngoại tuyến
+
+Dùng bản build trên HTTPS hoặc localhost. Service worker chỉ được tạo khi chạy `npm run build`. Bản dev không cài bộ nhớ đệm. Không đổi tên miền giữa chuyến. Dữ liệu Preview tách biệt với production.
+
+1. Khi có mạng, thêm ứng dụng vào màn hình chính từ trình duyệt rồi mở từ biểu tượng trên cả hai máy. Ghép chuyến trong ứng dụng. Nếu camera mở trình duyệt ngoài, sao chép liên kết mời từ máy chủ chuyến rồi dán vào mục Chơi hai máy trong ứng dụng. Lưu mã khôi phục riêng từng người.
+2. Mở **Đổi → Chơi hai máy**. Kiểm tra cả hai đã ghép, đã lưu ứng dụng ngoại tuyến, cùng phiên bản nội dung và không còn thao tác chờ.
+3. Bật chế độ máy bay 30 phút. Ghi chú riêng, chấm sao và cùng đóng một ô. Thử thêm một ô cả hai trượt. Đóng hẳn rồi mở lại ứng dụng khi chưa có mạng. Kiểm tra tiến độ và số thao tác chờ. Bấm vào bộ đếm để xem lần đồng bộ cuối, thử lại hoặc xuất hàng đợi JSON. Tệp có thể chứa ghi chú riêng tư. Bản này chưa có giao diện nhập lại tệp.
+4. Nối mạng lần lượt từng máy, mở app đến khi hàng đợi hết. Máy chủ giữ lượt đóng ấn hợp lệ đầu tiên. Máy còn lại báo xung đột, ghi chú vẫn riêng. Hai lượt trượt khóa ô. Đổi thứ tự nối mạng và thử lại với ô khác.
+5. Khi hết phiên, khôi phục đúng người trên cùng trình duyệt để gửi tiếp. Mã khôi phục trên máy khác chỉ lấy lại dữ liệu đã lên máy chủ. Tránh xóa dữ liệu trình duyệt, gỡ ứng dụng hoặc dùng tab riêng tư khi còn thao tác chờ.
+
+Bộ nhớ đệm chỉ chứa giao diện và tài nguyên tĩnh theo phiên bản. API luôn đi qua mạng. Khi cập nhật, đồng bộ xong rồi đóng mọi tab của ứng dụng và mở lại khi có mạng. Chưa nâng phiên bản nội dung giữa chuyến. Chạy kiểm thử API sau build để thử mất mạng và mở lại tab bằng Chromium và WebKit.

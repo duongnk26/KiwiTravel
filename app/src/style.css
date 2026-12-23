@@ -438,3 +438,11 @@ body {
   font-weight: bold;
   text-decoration: underline;
 }
+.pair-status.sync-chip {
+  width: max-content;
+  max-width: 88%;
+  top: 2px;
+  padding: 3px 10px;
+  font-size: 12px;
+  line-height: 1.4;
+}

@@ -55,7 +55,10 @@ function fail(code: number, msg: string): never {
   throw new Failure(code, msg);
 }
 const invalid = () => fail(403, "Mã không hợp lệ hoặc đã hết hạn.");
-const conflict = () => fail(409, "Trạm đã thay đổi. Sổ sẽ cập nhật lại.");
+class StationConflict extends Failure {}
+function conflict(): never {
+  throw new StationConflict(409, "Trạm đã thay đổi. Sổ sẽ cập nhật lại.");
+}
 const env = process.env;
 const secure = !!env.VERCEL || env.NODE_ENV === "production";
 const cookie = secure ? "__Host-soan" : "soan";
@@ -409,6 +412,7 @@ export default async function handler(req: Request, res: ServerResponse) {
       );
     res.end(
       JSON.stringify({
+        reason: e instanceof StationConflict ? "station_conflict" : undefined,
         error:
           e instanceof Failure
             ? e.message

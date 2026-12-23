@@ -90,3 +90,8 @@ export function App() {
 }
 const root = document.getElementById("root");
 if (root) createRoot(root).render(<App />);
+
+if (import.meta.env.PROD && "serviceWorker" in navigator)
+  navigator.serviceWorker.register("/sw.js").catch(() => {
+    console.warn("Chưa lưu được tài nguyên ngoại tuyến.");
+  });
