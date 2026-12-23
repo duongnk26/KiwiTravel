@@ -94,3 +94,11 @@ Dùng bản build trên HTTPS hoặc localhost. Service worker chỉ được t�
 5. Khi hết phiên, khôi phục đúng người trên cùng trình duyệt để gửi tiếp. Mã khôi phục trên máy khác chỉ lấy lại dữ liệu đã lên máy chủ. Tránh xóa dữ liệu trình duyệt, gỡ ứng dụng hoặc dùng tab riêng tư khi còn thao tác chờ.
 
 Bộ nhớ đệm chỉ chứa giao diện và tài nguyên tĩnh theo phiên bản. API luôn đi qua mạng. Khi cập nhật, đồng bộ xong rồi đóng mọi tab của ứng dụng và mở lại khi có mạng. Chưa nâng phiên bản nội dung giữa chuyến. Chạy kiểm thử API sau build để thử mất mạng và mở lại tab bằng Chromium và WebKit.
+
+## Phase 4 · Hoàn thiện sổ và Hồi ký
+
+- Mở 5 di tích theo thứ tự trạm trong JSON và 3 bảng chủ đề. Rời thẻ bằng nút đóng để giữ lượt khi chưa thể quan sát tại chỗ.
+- Trên hai máy, mỗi người chấm 1–5 sao cho từng món. Hồi ký xếp hạng theo trung bình các điểm đã chấm. Chạm một trong ba món đứng đầu để xem lại hai điểm.
+- Ghi chú riêng nằm cuối Hồi ký sau khi có nội dung. Chạm ghi chú để mở lại trạm. Có thể sửa cả khi ô đã khóa hoặc bạn đồng hành đã đóng ấn.
+- Nút **Lưu bưu thiếp Hồi ký** tạo PNG 1080 × 1440 trên máy, gồm tên hai người, số ấn, số Bingo và tiến độ 8 bảng. Ảnh không chứa ghi chú, đáp án hay mã chuyến. Khi đang ngoại tuyến, số liệu phản ánh tiến độ tạm trên máy, nên đợi đồng bộ xong để lưu bản cuối.
+- Nghiệm thu hai máy cùng chấm Bún bò gốc 5 và 2 sao, kiểm tra 3,5 sao trên cả hai máy. Đổi 5 thành 4, kiểm tra trung bình còn 3 và điểm 2 vẫn giữ nguyên. Mỗi máy ghi một câu khác nhau rồi tải lại và kiểm tra quyền riêng tư.

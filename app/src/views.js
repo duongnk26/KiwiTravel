@@ -1198,6 +1198,7 @@ export function renderPages(state) {
     const totals = getTotals();
     const p1 = pInfo("p1");
     const p2 = pInfo("p2");
+    const personal = ALL_ITEMS.filter(({ item }) => state.entries[item.id].notes[state.activePlayer]?.trim());
     const topFood = EXTRA_CATEGORIES.cuisine.items
       .map((i) => {
         const e = state.entries[i.id];
@@ -1269,10 +1270,10 @@ export function renderPages(state) {
                   .slice(0, 3)
                   .map(
                     (x, idx) => `
-                  <div class="px-3 py-2 rounded-[6px] flex items-center justify-between text-xs" style="background:var(--the);border:2px solid var(--vien);">
+                  <button type="button" data-open-item="${x.item.id}" class="w-full px-3 py-2 rounded-[6px] flex items-center justify-between text-xs" style="background:var(--the);border:2px solid var(--vien);">
                     <span class="hue-serif font-semibold" style="color:var(--muc);"><span class="tabular-nums">0${idx + 1}.</span> ${x.item.title}</span>
                     <span class="tabular-nums font-bold" style="color:var(--lam);">${x.avg.toFixed(1)}★</span>
-                  </div>
+                  </button>
                 `,
                   )
                   .join("")}
@@ -1282,6 +1283,14 @@ export function renderPages(state) {
             <button type="button" id="btnSavePostcard" class="w-full py-2.5 rounded-[6px] text-xs font-bold cursor-pointer" style="background:var(--lam);color:var(--the);border:2px solid var(--lam);">
               Lưu bưu thiếp Hồi ký
             </button>
+            ${personal.length ? `<section class="space-y-2 text-xs">
+              <h3 class="hue-kicker">Ghi chú riêng của ${esc(pInfo(state.activePlayer).name)}</h3>
+              ${personal.map(({item,groupName}) => `
+                <button type="button" data-open-item="${item.id}" class="block w-full text-left p-3 rounded-[6px]" style="border:2px solid var(--vien);background:var(--the);">
+                  <strong class="block" style="color:var(--lam);">${esc(groupName)} · ${esc(item.title)}</strong>
+                  ${esc(state.entries[item.id].notes[state.activePlayer])}
+                </button>`).join("")}
+            </section>` : ""}
           </div>
         `;
   }
@@ -1394,13 +1403,13 @@ export function renderPages(state) {
     };
 
     let step02Html = "";
-    if (stamped && curStatus === "pending") {
-      step02Html = `<p class="text-xs font-bold">${esc(inf.name)} đã đóng ấn hoàn thành ô này</p>`;
+    if (stamped && (curStatus === "pending" || curStatus === "reviewing")) {
+      step02Html = `<p class="text-xs font-bold">${esc(inf.name)} đã đóng ấn hoàn thành ô này</p>${renderNoteRow(true)}`;
     } else if (stamped) {
       step02Html = `
             <div class="px-3 py-2.5 space-y-2 rounded-[6px]" style="background:var(--nen);border:2px solid var(--vien);border-left:4px solid var(--lam);">
               <div class="hue-kicker text-xs" style="color:var(--lam);">Đáp án chuẩn tại hiện trường</div>
-              ${renderNoteRow(e.stampedBy === cur)}
+              ${renderNoteRow(true)}
               ${renderAnswerKeyList()}
             </div>
             <div>
@@ -1493,7 +1502,7 @@ export function renderPages(state) {
             }
             <div class="px-3 py-2.5 space-y-2 rounded-[6px]" style="background:var(--nen);border:2px solid var(--vien);border-left:4px solid var(--lam);">
               <div class="hue-kicker text-xs" style="color:var(--lam);">Đáp án chuẩn tại hiện trường</div>
-              ${renderNoteRow(false)}
+              ${renderNoteRow(true)}
               ${renderAnswerKeyList()}
             </div>
             ${state.online?"":`<button type="button" data-action="reset-tile" class="w-full py-2 px-3 rounded-[6px] text-xs font-bold cursor-pointer" style="background:var(--the);border:2px solid var(--vien);color:var(--muc-phu);">
@@ -1635,11 +1644,11 @@ export function renderPages(state) {
                   return `
                   <div class="flex items-center justify-between gap-2">
                     <span class="text-xs font-bold" style="color:${state.activePlayer === sl ? info.color : "var(--muc-phu)"};">${esc(info.name)}</span>
-                    <div class="flex items-center gap-1">
+                    <div class="flex items-center gap-1 shrink-0">
                       ${[1, 2, 3, 4, 5]
                         .map(
                           (s) => `
-                        <button type="button" ${state.online && sl!==state.activePlayer?"disabled":""} data-rate-slot="${sl}" data-rate-star="${s}" class="w-7 h-7 rounded-[6px] text-xs font-bold cursor-pointer" style="${s <= val ? `background:${info.color};border:2px solid ${info.color};color:var(--the);` : "background:var(--the);border:2px solid var(--vien);color:var(--muc-phu);"}">★</button>
+                        <button type="button" ${state.online && sl!==state.activePlayer?"disabled":""} aria-label="${esc(info.name)} · ${s} sao" aria-pressed="${s === val}" data-rate-slot="${sl}" data-rate-star="${s}" class="w-7 h-7 rounded-[6px] text-xs font-bold cursor-pointer" style="${s <= val ? `background:${info.color};border:2px solid ${info.color};color:var(--the);` : "background:var(--the);border:2px solid var(--vien);color:var(--muc-phu);"}">★</button>
                       `,
                         )
                         .join("")}

@@ -76,16 +76,27 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
   const note = op("save_note", "mm-01", "riêng tư");
   assert.deepEqual(await a("actions", note), await a("actions", note));
   assert(!JSON.stringify(await b("session")).includes("riêng tư"));
-  await Promise.all([
-    a("actions", op("rate_food", "cu-01", 5)),
-    b("actions", op("rate_food", "cu-01", 2)),
-  ]);
-  assert.deepEqual(
-    (await b("session")).personal
-      .map((p: { rating: number }) => p.rating)
-      .sort(),
-    [2, 5],
-  );
+  await a("actions", op("rate_food", "mm-01", 3), 400);
+  for (let n = 1; n <= 12; n++) {
+    const food = "cu-" + String(n).padStart(2, "0");
+    await Promise.all([
+      a("actions", op("rate_food", food, 5)),
+      b("actions", op("rate_food", food, 2)),
+    ]);
+  }
+  await a("actions", op("rate_food", "cu-01", 4));
+  for (const read of [a, b]) {
+    const { personal } = await read("session");
+    const votes = personal.filter(
+      (p: { rating: number | null }) => p.rating !== null,
+    );
+    assert.equal(votes.length, 24);
+    for (const vote of votes)
+      assert.equal(
+        vote.rating,
+        vote.slot === "p2" ? 2 : vote.station === "cu-01" ? 4 : 5,
+      );
+  }
   for (const id of ["mm-01", "mm-02"]) {
     await Promise.all([
       a("actions", op("reveal", id)),

@@ -41,6 +41,12 @@ for (const width of [320, 375, 390, 430])
     await page.locator("[data-jump-site=minh-mang]").click();
     await page.locator(".bingo-cell").first().click();
     await expect(page.locator("#sheetContent")).toContainText("Riêng Minh");
+    await page.locator("#btnEditNote").click();
+    await page.locator("#sheetObsInput").fill("Ghi sau khi cứu ô");
+    await page.locator("#btnSaveEditedNote").click();
+    await expect(page.locator("#sheetContent")).toContainText(
+      "Ghi sau khi cứu ô",
+    );
     await fit();
   });
 test("production full board", async ({ page }) => {
@@ -115,4 +121,53 @@ test("all eight boards on narrow phones", async ({ page }) => {
     await page.locator("#btnCloseSheet").click();
     await page.locator("#btnBackToHome").click();
   }
+});
+
+test("private journal, separate scores and PNG at 320px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/");
+  await expect(page.locator("[data-pick-char]")).toHaveCount(4);
+  await page.locator("input").fill("NguyễnThịThanh");
+  await page.locator("#btnEnterHome").click();
+  await page.locator("[data-open-section=cuisine]").click();
+  await page.locator("[data-open-item=cu-01]").click();
+  await page.locator("#sheetObsInput").fill("Riêng <em>Huế</em>");
+  for (const [slot, star] of [
+    ["p1", 5],
+    ["p2", 2],
+  ]) {
+    const choice = page.locator(
+      `[data-rate-slot=${slot}][data-rate-star="${star}"]`,
+    );
+    await choice.click();
+    await expect(choice).toHaveAttribute("aria-pressed", "true");
+  }
+  await page.reload();
+  await expect(page.locator("[aria-pressed=true][data-rate-slot]")).toHaveCount(
+    2,
+  );
+  expect(
+    await page
+      .locator("#sheetContent")
+      .evaluate((x) => x.scrollWidth <= x.clientWidth),
+  ).toBe(true);
+  await page.locator("#btnCloseSheet").click();
+  await page.locator("[data-phone-nav=recap]").click();
+  await expect(page.getByText("3.5★")).toBeVisible();
+  await expect(page.getByText("Riêng <em>Huế</em>")).toBeVisible();
+  const download = page.waitForEvent("download", { timeout: 8000 });
+  await page.locator("#btnSavePostcard").click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("so-an-kinh-ky.png");
+  const { readFile } = await import("node:fs/promises");
+  const { PNG } = await import("pngjs");
+  const png = PNG.sync.read(await readFile(await file.path()));
+  expect([png.width, png.height]).toEqual([1080, 1440]);
+  await page.locator("#btnPhonePersona").click();
+  await page.locator("[data-edit-slot=p2]").click();
+  await page.locator("#btnEnterHome").click();
+  await page.locator("[data-phone-nav=recap]").click();
+  await expect(page.locator("#phoneBody")).not.toContainText("Riêng");
+  await page.getByText("3.5★").click();
+  await expect(page.locator("#sheetObsInput")).toHaveValue("");
 });

@@ -1,3 +1,4 @@
+import { savePostcard } from "./postcard";
 import {
   memo,
   useState,
@@ -213,7 +214,12 @@ export function Phone({
       case "btnTogglePhoto":
         return toast("Ghim ảnh sẽ có trong phiên bản sau.");
       case "btnSavePostcard":
-        window.print();
+        void savePostcard(
+          t,
+          document.querySelector<SVGSVGElement>(
+            "#phoneBody [data-open-item=dn-02] svg",
+          )!,
+        ).catch(() => toast("Không lưu được bưu thiếp. Hãy thử lại."));
         return;
     }
     if (!open || !entry) return;
