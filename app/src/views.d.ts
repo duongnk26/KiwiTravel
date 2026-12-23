@@ -1,0 +1,22 @@
+import type { Trip } from "./storage";
+import type { PlayerId } from "../../shared/game";
+export function renderPages(state: {
+  screen: Trip["screen"];
+  activeSiteId: string;
+  activeSection: string;
+  historyViewMode: string;
+  players: Record<PlayerId, { name: string; charId: string }>;
+  activePlayer: PlayerId;
+  editingSlot: PlayerId;
+  openItemId: string | null;
+  openDiplomaId: string;
+  entries: Trip["entries"];
+  dropdownOpen: boolean;
+  dictTab: string;
+  cuisineFilter: string;
+  quizAnswers: Record<string, number>;
+  editingNoteId: string | null;
+  pendingFailConfirm: string | null;
+  draftObs: Record<string, string>;
+  canSwitch: boolean;
+}): { body: string; nav: string; sheet: string; diploma: string };

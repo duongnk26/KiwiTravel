@@ -7,27 +7,51 @@ export const board = content.historicalSites.find((s) => s.id === "minh-mang")!;
 export const canSwitch =
   import.meta.env.DEV || import.meta.env.VITE_VERCEL_ENV === "preview";
 const player = z.enum(players);
-const station = z.string().refine((id) => board.items.some((i) => i.id === id));
+export const boards = [
+  ...content.historicalSites,
+  ...Object.values(content.extraCategories),
+];
+const items = boards.flatMap((b) => b.items.map((i) => ({ id: i.id })));
+const empty = () =>
+  Object.fromEntries(
+    boards.flatMap((b) => Object.entries(createInitialProgress(b))),
+  );
+const station = z.string().refine((id) => items.some((i) => i.id === id));
 const profile = z.object({
   name: z.string().max(14),
   char: z.string().refine((id) => portraits.some((c) => c.id === id)),
 });
 export const schema = z
   .object({
-    version: z.literal(1),
+    version: z.literal(2),
     contentVersion: z.literal(content.meta.version),
     tripId: z.string(),
     profiles: z.record(player, profile),
-    screen: z.enum(["setup", "home", "board"]),
+    screen: z.enum(["setup", "home", "board", "codex", "seals", "recap"]),
+    site: z
+      .string()
+      .refine((id) => content.historicalSites.some((s) => s.id === id)),
+    section: z.enum(["history", "architecture", "cuisine", "lifestyle"]),
+    mode: z.enum(["bingo", "route"]),
     active: player,
     open: station.nullable(),
-    entries: z.record(station, progress),
+    entries: z.record(
+      station,
+      progress.safeExtend({
+        ratings: z
+          .partialRecord(player, z.number().int().min(1).max(5))
+          .optional(),
+      }),
+    ),
   })
-  .refine((t) => board.items.every((i) => t.entries[i.id]?.stationId === i.id));
+  .refine((t) => items.every((i) => t.entries[i.id]?.stationId === i.id));
 export type Trip = z.infer<typeof schema>;
 export function fresh(): Trip {
   return {
-    version: 1,
+    version: 2,
+    site: "dai-noi",
+    section: "history",
+    mode: "bingo",
     contentVersion: content.meta.version,
     tripId: crypto.randomUUID(),
     profiles: {
@@ -37,7 +61,7 @@ export function fresh(): Trip {
     active: "p1",
     screen: "setup",
     open: null,
-    entries: createInitialProgress(board),
+    entries: empty(),
   };
 }
 const db = () =>
@@ -50,7 +74,7 @@ export async function load() {
   const d = await db();
   try {
     const value = await d.get("trips", "trial");
-    const trip = value === undefined ? fresh() : schema.parse(value);
+    const trip = value === undefined ? fresh() : restore(value);
     if (!canSwitch) trip.active = "p1";
     return trip;
   } finally {
@@ -64,4 +88,22 @@ export async function save(t: Trip) {
   } finally {
     d.close();
   }
+}
+
+export function restore(value: unknown): Trip {
+  const old = z
+    .object({ version: z.literal(1), entries: z.record(z.string(), progress) })
+    .passthrough()
+    .safeParse(value);
+  if (!old.success) return schema.parse(value);
+  if (!board.items.every((i) => old.data.entries[i.id]?.stationId === i.id))
+    throw Error("Thiếu tiến độ");
+  return schema.parse({
+    ...old.data,
+    version: 2,
+    site: "minh-mang",
+    section: "history",
+    mode: "bingo",
+    entries: { ...empty(), ...old.data.entries },
+  });
 }

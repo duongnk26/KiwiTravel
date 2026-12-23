@@ -2,9 +2,7 @@ import { createRoot } from "react-dom/client";
 import { useRef, useState, useReducer, useEffect } from "react";
 import { fresh, load, save, type Trip } from "./storage";
 import { Context } from "./session";
-import { Header } from "./components";
-import { Setup } from "./Setup";
-import { Book } from "./Book";
+import { Phone } from "./Phone";
 import "@fontsource-variable/source-serif-4";
 import "@fontsource/be-vietnam-pro/400.css";
 import "@fontsource/be-vietnam-pro/500.css";
@@ -43,7 +41,6 @@ export function App() {
   }
   return (
     <main>
-      <Header />
       {error ? (
         <section role="alert">
           <h2>Chưa thể lưu hoặc mở sổ</h2>
@@ -83,7 +80,7 @@ export function App() {
             update: (patch, draft) => commit({ ...t, ...patch }, draft),
           }}
         >
-          {t.screen === "setup" ? <Setup /> : <Book />}
+          <Phone key={t.tripId} />
         </Context.Provider>
       ) : (
         <p>Đang mở sổ…</p>

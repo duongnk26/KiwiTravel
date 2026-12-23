@@ -8,7 +8,17 @@ const files = [
 ];
 export default defineConfig({
   root: "app",
-  build: { outDir: "../dist", emptyOutDir: true },
+  build: {
+    outDir: "../dist",
+    emptyOutDir: true,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [{ name: "react", test: /node_modules\/react/ }],
+        },
+      },
+    },
+  },
   plugins: [
     react(),
     tailwind(),

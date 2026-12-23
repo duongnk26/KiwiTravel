@@ -10,7 +10,7 @@ export default defineConfig({
   })),
   webServer: [
     {
-      command: "npm run dev -- --port 5188 --strictPort",
+      command: "npm run dev -- --bypass-lock --port 5188 --strictPort",
       url: "http://localhost:5188",
     },
     {

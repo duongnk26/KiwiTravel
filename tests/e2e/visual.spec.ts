@@ -1,0 +1,104 @@
+import { test, expect } from "@playwright/test";
+import { readFileSync, readdirSync } from "node:fs";
+import postcss from "postcss";
+import tailwind from "tailwind-reference";
+import pixelmatch from "pixelmatch";
+import { PNG } from "pngjs";
+
+// Render the real P0 phone with an empty trip. Keep the original layout and
+// framework version, serve the same Vietnamese fonts locally for both pages.
+test("P0 phone parity", async ({ page, context }, info) => {
+  const original = readFileSync("index.html", "utf8");
+  const css = await postcss([
+    tailwind({ content: [{ raw: original, extension: "html" }] }),
+  ]).process("@tailwind base;@tailwind components;@tailwind utilities;", {
+    from: undefined,
+  });
+  const fonts = readdirSync("dist/assets")
+    .filter((n) => n.endsWith(".css"))
+    .map((n) =>
+      readFileSync("dist/assets/" + n, "utf8")
+        .match(/@font-face\{[^}]+\}/g)
+        ?.join(""),
+    )
+    .join("");
+  const html = original
+    .replace(/<link[^>]+>/g, "")
+    .replace(
+      /<script src=.*?<\/script>/,
+      "<style>" + fonts + css.css + "</style>",
+    )
+    .replaceAll("Source Serif 4", "Source Serif 4 Variable")
+    .replaceAll("Variable Variable", "Variable")
+    .replace(
+      "state.entries = initEntries();\n      state.prevBingoCountMap = snapshotAllBingoCounts();\n      renderAll();\n    })();",
+      `state.entries=initEntries();
+ for(const e of Object.values(state.entries)) Object.assign(e,{stampedBy:null,playerStatus:{p1:'pending',p2:'pending'},notes:{},ratings:{},hasPhoto:false});
+ state.screen='onboarding'; renderAll();
+ })();`,
+    );
+  const base = "http://localhost:4188/";
+  const ref = await context.newPage();
+  await ref.route(base + "original", (r) =>
+    r.fulfill({ contentType: "text/html", body: html }),
+  );
+  await ref.setViewportSize({ width: 1200, height: 960 });
+  await page.setViewportSize({ width: 390, height: 740 });
+  await ref.goto(base + "original");
+  await ref.addStyleTag({
+    content:
+      "#phoneViewport{position:fixed!important;left:0;top:0;width:390px;z-index:1000}",
+  });
+  await page.goto(base);
+  for (const p of [ref, page]) {
+    await p.addStyleTag({
+      content:
+        "*{animation:none!important;transition:none!important}#phoneToast{display:none}",
+    });
+    await p.locator("#btnEnterHome").waitFor({ timeout: 3500 });
+  }
+  async function compare(name: string, selector?: string) {
+    const shots = await Promise.all(
+      [ref, page].map(async (p) => {
+        if (selector)
+          await p.locator(selector).first().click({ timeout: 4000 });
+        await p.waitForTimeout(150);
+        await p.evaluate(() => document.fonts.ready);
+        return p
+          .locator("#phoneViewport")
+          .screenshot({ animations: "disabled" });
+      }),
+    );
+    const [a, b] = shots.map((x) => PNG.sync.read(x));
+    expect([a.width, a.height]).toEqual([b.width, b.height]);
+    const count = pixelmatch(a.data, b.data, null, a.width, a.height, {
+      threshold: 0.1,
+    });
+    console.log(name, count);
+    if (count > 0)
+      for (const [idx, x] of shots.entries())
+        await info.attach(name + idx, { body: x, contentType: "image/png" });
+    expect.soft(count, name).toBe(0);
+  }
+  await compare("setup");
+  await compare("home", "#btnEnterHome");
+  await compare("board", '[data-jump-site="minh-mang"]');
+  await compare("sheet", '[data-open-item="mm-01"]');
+  await compare("review", '[data-action="reveal-answer"]');
+  await compare("stamp", '[data-action="confirm-pass"]');
+  await compare("stampedBoard", "#btnCloseSheet");
+  await compare("route", "[data-history-mode=route]");
+  await compare("grid", "[data-history-mode=bingo]");
+  for (const [id, attr] of [
+    ["dai-noi", "jump-site"],
+    ["thien-mu", "jump-site"],
+    ["cuisine", "open-section"],
+  ]) {
+    await Promise.all(
+      [ref, page].map((p) => p.locator("#btnBackToHome").click()),
+    );
+    await compare(id, "[data-" + attr + '="' + id + '"]');
+  }
+  for (const id of ["codex", "seals", "recap"])
+    await compare(id, '[data-phone-nav="' + id + '"]');
+});

@@ -13,72 +13,106 @@ for (const width of [320, 375, 390, 430])
       ).toBe(true);
     await click("Mở sổ ấn");
     await fit();
-    await click("Mở bảng Bingo");
+    await page.locator("[data-jump-site=minh-mang]").click();
     await fit();
-    await page.locator(".tile").first().click();
-    await page.locator("textarea").fill("Riêng Minh");
-    await click("Mở đáp án");
+    await page.locator(".bingo-cell").first().click();
+    await page.locator("#sheetObsInput").fill("Riêng Minh");
+    await page.locator("[data-action=reveal-answer]").click();
     await click("Chưa đúng");
-    await click("Hủy");
+    await click("Quay lại đối chiếu");
     await click("Chưa đúng");
     await page.reload();
     await expect(page.getByText("Xác nhận không hoàn thành")).toHaveCount(0);
     await click("Chưa đúng");
     await click("Xác nhận không hoàn thành");
-    await click("Chuyển cho An");
-    await expect(page.locator("textarea")).toHaveValue("");
+    await click("Chuyển sang máy An");
+    await expect(page.locator("#sheetObsInput")).toHaveValue("");
     await expect(page.getByText("Giải mã câu chuyện")).toHaveCount(0);
     await expect(page.getByText("Đáp án chuẩn tại hiện trường")).toHaveCount(0);
-    await click("Mở đáp án");
+    await page.locator("[data-action=reveal-answer]").click();
     await click("Đúng rồi");
     await page.getByText("Đã đóng ấn · An").waitFor();
     await page.reload();
     await page.getByText("Đã đóng ấn · An").waitFor();
-    await page.getByRole("button", { name: "Đóng", exact: true }).click();
-    await page.locator(".person").first().click();
-    await page.locator(".tile").first().click();
-    await expect(page.locator("textarea")).toHaveValue("Riêng Minh");
+    await page.getByRole("button", { name: "Đóng thẻ", exact: true }).click();
+    await page.locator("#btnPhonePersona").click();
+    await page.locator("[data-edit-slot=p1]").click();
+    await page.locator("#btnEnterHome").click();
+    await page.locator("[data-jump-site=minh-mang]").click();
+    await page.locator(".bingo-cell").first().click();
+    await expect(page.locator("#sheetContent")).toContainText("Riêng Minh");
     await fit();
   });
 test("production full board", async ({ page }) => {
   await page.goto("http://localhost:4188");
   await page.getByText("Mở sổ ấn").click();
-  await page.getByText("Mở bảng Bingo").click();
-  await expect(page.locator(".person").last()).toBeDisabled();
-  await page.locator(".tile").first().click();
+  await page.locator("[data-jump-site=minh-mang]").click();
+  await expect(page.getByText("Chạm tên để đổi lượt")).toHaveCount(0);
+  await page.locator(".bingo-cell").first().click();
   for (let i = 0; i < 9; i++) {
-    await page.getByText(/Mở đáp án/).click();
+    await page.locator("[data-action=reveal-answer]").click();
     await page.getByText(/Đúng rồi/).click();
-    await page
-      .locator("dialog .primary")
-      .filter({ hasText: /Trạm kế tiếp|Về bảng/ })
-      .click();
+    await page.locator("[data-action=reset-tile]").waitFor();
+    await page.locator(i === 8 ? "#btnCloseSheet" : "#btnNextStop").click();
   }
-  await expect(page.getByText(/9\/9 ấn · 8\/8 Bingo/)).toBeVisible();
+  await expect(page.getByText("8 Bingo", { exact: true })).toBeVisible();
 });
 test("profile, two misses and persistent center lock", async ({ page }) => {
   await page.goto("/");
   await page.locator("input").fill("Bình");
-  await page.locator(".character").nth(1).click();
+  await page.locator("[data-pick-char]").nth(1).click();
   await page.getByText("Mở sổ ấn").click();
-  await page.getByText("Mở bảng Bingo").click();
-  await page.locator(".tile").nth(4).click();
+  await page.locator("[data-jump-site=minh-mang]").click();
+  await page.locator(".bingo-cell").nth(4).click();
   for (const player of ["Bình", "An"]) {
     await page.getByText("Mở đáp án để đối chiếu (" + player + ")").click();
     await page.getByText("Chưa đúng").click();
     await page.getByText("Xác nhận không hoàn thành").click();
-    if (player === "Bình") await page.getByText("Chuyển cho An").click();
+    if (player === "Bình") await page.getByText("Chuyển sang máy An").click();
   }
-  await page.getByText("✕ Không đạt").waitFor();
+  await page.getByText(/Ô này đã khóa/).waitFor();
   await page.reload();
-  await page.getByRole("button", { name: "Đóng", exact: true }).click();
-  await expect(page.locator(".locked")).toHaveCount(1);
-  await expect(
-    page.getByText(/Đường khóa · Hàng 2, Cột 2, Chéo chính, Chéo phụ/),
-  ).toBeVisible();
-  await expect(page.locator(".person").first()).toContainText("Bình");
-  await expect(page.locator(".person svg").first()).toHaveAttribute(
+  await page.getByRole("button", { name: "Đóng thẻ", exact: true }).click();
+  await expect(page.locator(".bingo-cell-locked")).toHaveCount(1);
+  await expect(page.getByText(/1 ô đã khóa/)).toBeVisible();
+  await page.locator("#btnPhonePersona").click();
+  await expect(page.locator("[data-edit-slot=p1]")).toContainText("Bình");
+  await expect(page.locator("[data-edit-slot=p1] svg").first()).toHaveAttribute(
     "aria-label",
     /Nho Sinh/i,
   );
+});
+test("all eight boards on narrow phones", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/");
+  await page.locator("#btnEnterHome").click();
+  for (const [id, count] of Object.entries({
+    "dai-noi": 16,
+    "minh-mang": 9,
+    "tu-duc": 9,
+    "khai-dinh": 9,
+    "thien-mu": 6,
+    architecture: 12,
+    cuisine: 12,
+    lifestyle: 6,
+  })) {
+    await page
+      .locator('[data-jump-site="' + id + '"],[data-open-section="' + id + '"]')
+      .click();
+    await expect(page.locator(".bingo-cell")).toHaveCount(count);
+    expect(
+      await page
+        .locator("#phoneBody")
+        .evaluate((x) => x.scrollWidth <= x.clientWidth),
+    ).toBe(true);
+    await page.locator(".bingo-cell").first().click();
+    await page.locator("#sheetObsInput").waitFor();
+    if (id === "cuisine") {
+      await page.locator('[data-rate-slot=p1][data-rate-star="4"]').click();
+      await page.reload();
+      await page.locator("#sheetObsInput").waitFor();
+    }
+    await page.locator("#btnCloseSheet").click();
+    await page.locator("#btnBackToHome").click();
+  }
 });

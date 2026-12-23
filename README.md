@@ -22,7 +22,7 @@ Lệnh đồng bộ chỉ thay vùng dữ liệu có marker trong HTML. Lệnh c
 
 React đọc JSON trực tiếp. Chỉ dùng fixture trong chế độ demo. Xem [lộ trình](docs/ke-hoach-trien-khai.md) và [quy chuẩn giao diện và gameplay](AGENTS.md).
 
-## React v0.4.0 · Phase 1
+## React v0.4.1 · Phase 1
 
 Dùng Node 22.12+ và npm. Chạy lần đầu theo thứ tự sau.
 
@@ -31,7 +31,7 @@ npm ci
 npm run dev
 ```
 
-Mở http://localhost:5173, chọn chân dung, đặt tên hai người và mở bảng Lăng Minh Mạng. Chạm tên để đổi lượt ở dev hoặc Vercel Preview. Khi một người trượt, chuyển cho người còn lại ngay trong trạm. Bản build mặc định cố định người thứ nhất. Bản thử có 9 trạm. Mỗi trình duyệt và mỗi tên miền lưu một chuyến riêng. Dùng một tab trong lúc chơi. Chưa có đồng bộ, sao lưu máy chủ hay mở lại khi mất mạng.
+Mở http://localhost:5173, chọn chân dung, đặt tên hai người và mở bảng Lăng Minh Mạng. Ở dev hoặc Vercel Preview, chạm “Đổi”, chọn người cầm máy rồi mở sổ. Khi một người trượt, chuyển cho người còn lại ngay trong trạm. Bản build mặc định cố định người thứ nhất. Bản thử có 8 bảng và 79 trạm. Tiến độ Minh Mạng từ bản 0.4.0 được giữ lại. Ghim ảnh chưa hỗ trợ. Mỗi trình duyệt và mỗi tên miền lưu một chuyến riêng. Dùng một tab trong lúc chơi. Chưa có đồng bộ, sao lưu máy chủ hay mở lại khi mất mạng.
 
 ### Kiểm thử và triển khai
 
@@ -44,4 +44,4 @@ npm run test:e2e
 npm run preview
 ```
 
-E2E tự chạy Vite dev ở 5188 và bản build production ở 4188. Chạy kiểm thử sau build production, không đặt biến Preview cho các bài này. Dùng Vercel preset Vite từ gốc repo, bật System Environment Variables để có VITE_VERCEL_ENV=preview khi build Preview. Chỉ phục vụ dist. Xem [kiến trúc và lộ trình](docs/ke-hoach-trien-khai.md).
+Kiểm thử giao diện so từng ảnh với khung điện thoại P0 tại 390 × 740, dùng cùng font và tiến độ. E2E tự chạy Vite dev ở 5188 và bản build production ở 4188. Chạy kiểm thử sau build production, không đặt biến Preview cho các bài này. Dùng Vercel preset Vite từ gốc repo, bật System Environment Variables để có VITE_VERCEL_ENV=preview khi build Preview. Chỉ phục vụ dist. Xem [kiến trúc và lộ trình](docs/ke-hoach-trien-khai.md).

@@ -12,7 +12,34 @@
     <link rel="apple-touch-icon" href="/icons/icon-180.png" />
     <title>Sổ Ấn Kinh Kỳ · Huế</title>
   </head>
-  <body>
+  <body class="antialiased">
+    <svg
+      width="0"
+      height="0"
+      class="absolute"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <filter id="seal-rough" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.09"
+            numOctaves="2"
+            seed="4"
+            result="noise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="1.25"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
+
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

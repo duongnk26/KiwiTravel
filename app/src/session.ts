@@ -6,4 +6,3 @@ type Session = {
 };
 export const Context = createContext<Session>(null!);
 export const useTrip = () => useContext(Context);
-export const number = (n: number) => String(n).padStart(2, "0");
