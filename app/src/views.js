@@ -45,7 +45,7 @@ function renderSealStamp(slot, rawName, sizeClass = "w-11 h-11", options = {}) {
   }
   if (slot === "p1") {
     // Minh: circular vermilion seal (--do-son) with minimal Huế lotus crest
-    const txt = sealDisplayText(rawName, "MINH");
+    const txt = sealDisplayText(rawName, "01");
     const fs = sealFontSize(txt);
     return `
             <svg viewBox="0 0 64 64" class="${sizeClass} block" role="img" aria-label="Ấn triện tròn ${esc(txt)}">
@@ -62,7 +62,7 @@ function renderSealStamp(slot, rawName, sizeClass = "w-11 h-11", options = {}) {
             </svg>`;
   }
   // An: square Huế men lam seal (--lam) with notched inner imperial frame
-  const txt = sealDisplayText(rawName, "AN");
+  const txt = sealDisplayText(rawName, "02");
   const fs = sealFontSize(txt);
   return `
           <svg viewBox="0 0 64 64" class="${sizeClass} block" role="img" aria-label="Ấn triện vuông ${esc(txt)}">
@@ -148,7 +148,7 @@ const ICONS = {
 };
 
 /* Crisp Kỳ Đài (1807) 3-tier truncated pyramid illustration in men lam Huế */
-const HOME_HERO_SVG = `
+export const HOME_HERO_SVG = `
         <svg viewBox="0 0 360 108" class="w-full h-auto block" role="img" aria-label="Minh họa Kỳ Đài Huế 3 tầng đài chóp cụt">
           <rect width="360" height="108" fill="var(--lam-nhat)"/>
           <!-- Subtle porcelain geometric lattice (9% opacity) -->
@@ -229,9 +229,7 @@ export function renderPages(state) {
     const ch = getChar(p.charId);
     return {
       slot,
-      name:
-        (p.name || (slot === "p1" ? "Minh" : "An")).trim() ||
-        (slot === "p1" ? "Minh" : "An"),
+      name: p.name.trim() || (slot === "p1" ? "Người 1" : "Người 2"),
       char: ch,
       color: slot === "p1" ? "var(--do-son)" : "var(--lam)",
       soft: slot === "p1" ? "var(--do-nhat)" : "var(--lam-nhat)",

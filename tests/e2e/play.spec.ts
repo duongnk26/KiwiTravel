@@ -1,8 +1,10 @@
+import { openTrial } from "./trial";
 import { test, expect } from "@playwright/test";
 for (const width of [320, 375, 390, 430])
   test("rescue " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 760 });
     await page.goto("/");
+    await openTrial(page);
     const click = async (s: string) =>
       page.getByText(s, { exact: false }).last().click();
     const fit = async () =>
@@ -51,6 +53,7 @@ for (const width of [320, 375, 390, 430])
   });
 test("production full board", async ({ page }) => {
   await page.goto("http://localhost:4188");
+  await openTrial(page);
   await page.getByText("Mở sổ ấn").click();
   await page.locator("[data-jump-site=minh-mang]").click();
   await expect(page.getByText("Chạm tên để đổi lượt")).toHaveCount(0);
@@ -65,6 +68,7 @@ test("production full board", async ({ page }) => {
 });
 test("profile, two misses and persistent center lock", async ({ page }) => {
   await page.goto("/");
+  await openTrial(page);
   await page.locator("input").fill("Bình");
   await page.locator("[data-pick-char]").nth(1).click();
   await page.getByText("Mở sổ ấn").click();
@@ -91,6 +95,7 @@ test("profile, two misses and persistent center lock", async ({ page }) => {
 test("all eight boards on narrow phones", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/");
+  await openTrial(page);
   await page.locator("#btnEnterHome").click();
   for (const [id, count] of Object.entries({
     "dai-noi": 16,
@@ -126,6 +131,7 @@ test("all eight boards on narrow phones", async ({ page }) => {
 test("private journal, separate scores and PNG at 320px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/");
+  await openTrial(page);
   await expect(page.locator("[data-pick-char]")).toHaveCount(4);
   await page.locator("input").fill("NguyễnThịThanh");
   await page.locator("#btnEnterHome").click();

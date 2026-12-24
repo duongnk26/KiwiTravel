@@ -383,7 +383,6 @@ body {
   gap: 12px;
   margin-top: 12px;
 }
-.pair-entry,
 .pair-box button {
   color: white;
   background: var(--lam);
@@ -391,10 +390,6 @@ body {
   padding: 10px;
   border: 2px solid var(--lam);
   border-radius: 6px;
-}
-.pair-entry {
-  margin: 8px 12px 0;
-  font-size: 13px;
 }
 .pair-box button.secondary,
 .pair-box button[aria-pressed] {
@@ -445,4 +440,26 @@ body {
   padding: 3px 10px;
   font-size: 12px;
   line-height: 1.4;
+}
+
+.welcome {
+  overflow-y: auto;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.welcome button {
+  background: var(--the);
+  border: 2px solid var(--lam);
+  border-radius: 6px;
+  color: var(--lam);
+  font-weight: 700;
+  padding: 13px;
+  cursor: pointer;
+}
+.welcome .primary {
+  background: var(--lam);
+  color: var(--the);
+}
+.welcome .plain {
+  background: transparent;
+  border-color: transparent;
 }

@@ -31,7 +31,7 @@ npm ci
 npm run dev
 ```
 
-Mở http://localhost:5173, chọn chân dung, đặt tên hai người và mở bảng Lăng Minh Mạng. Ở dev hoặc Vercel Preview, chạm “Đổi”, chọn người cầm máy rồi mở sổ. Khi một người trượt, chuyển cho người còn lại ngay trong trạm. Bản build mặc định cố định người thứ nhất. Bản thử có 8 bảng và 79 trạm. Tiến độ Minh Mạng từ bản 0.4.0 được giữ lại. Ghim ảnh chưa hỗ trợ. Mỗi trình duyệt và mỗi tên miền lưu một chuyến riêng. Dùng một tab trong lúc chơi. Chưa có đồng bộ, sao lưu máy chủ hay mở lại khi mất mạng.
+Mở http://localhost:5173, chọn **Thử trên một máy**, chọn chân dung, đặt tên hai người và mở bảng Lăng Minh Mạng. Ở dev hoặc Vercel Preview, chạm “Đổi”, chọn người cầm máy rồi mở sổ. Khi một người trượt, chuyển cho người còn lại ngay trong trạm. Bản build mặc định cố định người thứ nhất. Bản thử có 8 bảng và 79 trạm. Tiến độ Minh Mạng từ bản 0.4.0 được giữ lại. Ghim ảnh chưa hỗ trợ. Mỗi trình duyệt và mỗi tên miền lưu một chuyến riêng. Dùng một tab trong lúc chơi. Chưa có đồng bộ, sao lưu máy chủ hay mở lại khi mất mạng.
 
 ### Kiểm thử và triển khai
 
@@ -48,7 +48,7 @@ Kiểm thử giao diện so từng ảnh với khung điện thoại P0 tại 39
 
 ## Phase 2 · v0.5.0 Preview
 
-Mở **Đổi → Chơi hai máy → Tạo chuyến mới**, chọn tên và chân dung rồi lưu mã khôi phục cá nhân. Mời bạn đồng hành bằng QR hoặc liên kết dùng một lần trong 10 phút. Trên Preview, cả hai trình duyệt cần qua lớp bảo vệ của Vercel trước khi mở liên kết. Chuyến chưa ghép hết hạn sau 24 giờ. Mỗi người có một phiên thiết bị trong 30 ngày. Khôi phục sẽ thay mã và thu hồi phiên cũ. Mất cả phiên và mã sẽ mất quyền vào chuyến.
+Từ màn hình chào, chọn **Tạo chuyến mới**, chọn tên và chân dung rồi lưu mã khôi phục cá nhân. Mời bạn đồng hành bằng QR hoặc liên kết dùng một lần trong 10 phút. Trên Preview, cả hai trình duyệt cần qua lớp bảo vệ của Vercel trước khi mở liên kết. Chuyến chưa ghép hết hạn sau 24 giờ. Mỗi người có một phiên thiết bị trong 30 ngày. Khôi phục sẽ thay mã và thu hồi phiên cũ. Mất cả phiên và mã sẽ mất quyền vào chuyến.
 
 Bản thử một máy vẫn dùng IndexedDB. Chuyến hai máy dùng trạng thái máy chủ, ghi chú riêng và hai điểm món ăn. Mỗi máy tự điều hướng. P3 lưu thao tác chờ trong IndexedDB trên từng máy.
 
@@ -87,7 +87,7 @@ Trước khi gắn tag v0.5.0, thử hai máy thật chơi đủ 9 trạm Minh M
 
 Dùng bản build trên HTTPS hoặc localhost. Service worker chỉ được tạo khi chạy `npm run build`. Bản dev không cài bộ nhớ đệm. Không đổi tên miền giữa chuyến. Dữ liệu Preview tách biệt với production.
 
-1. Khi có mạng, thêm ứng dụng vào màn hình chính từ trình duyệt rồi mở từ biểu tượng trên cả hai máy. Ghép chuyến trong ứng dụng. Nếu camera mở trình duyệt ngoài, sao chép liên kết mời từ máy chủ chuyến rồi dán vào mục Chơi hai máy trong ứng dụng. Lưu mã khôi phục riêng từng người.
+1. Khi có mạng, thêm ứng dụng vào màn hình chính từ trình duyệt rồi mở từ biểu tượng trên cả hai máy. Ghép chuyến trong ứng dụng. Nếu camera mở trình duyệt ngoài, sao chép liên kết mời từ máy chủ chuyến rồi dán vào mục **Tham gia bằng lời mời** trong ứng dụng. Lưu mã khôi phục riêng từng người.
 2. Mở **Đổi → Chơi hai máy**. Kiểm tra cả hai đã ghép, đã lưu ứng dụng ngoại tuyến, cùng phiên bản nội dung và không còn thao tác chờ.
 3. Bật chế độ máy bay 30 phút. Ghi chú riêng, chấm sao và cùng đóng một ô. Thử thêm một ô cả hai trượt. Đóng hẳn rồi mở lại ứng dụng khi chưa có mạng. Kiểm tra tiến độ và số thao tác chờ. Bấm vào bộ đếm để xem lần đồng bộ cuối, thử lại hoặc xuất hàng đợi JSON. Tệp có thể chứa ghi chú riêng tư. Bản này chưa có giao diện nhập lại tệp.
 4. Nối mạng lần lượt từng máy, mở app đến khi hàng đợi hết. Máy chủ giữ lượt đóng ấn hợp lệ đầu tiên. Máy còn lại báo xung đột, ghi chú vẫn riêng. Hai lượt trượt khóa ô. Đổi thứ tự nối mạng và thử lại với ô khác.

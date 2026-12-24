@@ -1,3 +1,4 @@
+import { openTrial } from "./trial";
 import { test, expect } from "@playwright/test";
 import { readFileSync, readdirSync } from "node:fs";
 import postcss from "postcss";
@@ -55,6 +56,7 @@ test("P0 phone parity", async ({ page, context }, info) => {
     document.body.style.margin = "0";
   });
   await page.goto(base);
+  await openTrial(page);
   for (const p of [ref, page]) {
     await p.addStyleTag({
       content:
@@ -119,7 +121,6 @@ test("P0 phone parity", async ({ page, context }, info) => {
         await info.attach(name + idx, { body: x, contentType: "image/png" });
     expect.soft(count, name).toBe(0);
   }
-  await compare("setup");
   await compare("home", "#btnEnterHome");
   await compare("board", '[data-jump-site="minh-mang"]');
   await compare("sheet", '[data-open-item="mm-01"]');

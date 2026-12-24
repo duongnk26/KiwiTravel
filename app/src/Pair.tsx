@@ -14,6 +14,7 @@ import { initBotId } from "botid/client/core";
 import { Context, useTrip } from "./session";
 import { fresh, type Trip } from "./storage";
 import { portraits } from "./portraits";
+import { HOME_HERO_SVG } from "./views.js";
 import { Phone } from "./Phone";
 import type { PlayerId } from "../../shared/game";
 
@@ -45,7 +46,15 @@ export type Snapshot = Pick<
     | null;
 };
 type Mode =
-  "menu" | "create" | "join" | "recover" | "profile" | "code" | "wait" | "";
+  | "menu"
+  | "link"
+  | "create"
+  | "join"
+  | "recover"
+  | "profile"
+  | "code"
+  | "wait"
+  | "";
 export type Op = {
   stationId: string;
   action: string;
@@ -85,7 +94,10 @@ export function Pair() {
   );
   const [t, set] = useState<Trip | null>(null);
   const [mode, show] = useState<Mode>(invitation ? "join" : "");
-  const [name, rename] = useState(invitation ? "An" : trial.profiles.p1.name);
+  const [trialId, tryLocal] = useState(
+    trial.screen === "setup" ? "" : trial.tripId,
+  );
+  const [name, rename] = useState("");
   const [char, pick] = useState(
     invitation ? portraits[2].id : trial.profiles.p1.char,
   );
@@ -358,7 +370,7 @@ export function Pair() {
       setInvitation(token);
       inviteBy("");
       warn("");
-      rename("An");
+      rename("");
       pick(portraits[2].id);
       show("join");
       api<{ name: string }>("invites/preview", { token })
@@ -490,7 +502,7 @@ export function Pair() {
     share(url);
   }
   async function submit() {
-    const profile = { name, char };
+    const profile = { name: name.trim(), char };
     if (mode === "profile") {
       await api("profile", profile, identity());
       await refresh(true);
@@ -535,6 +547,7 @@ export function Pair() {
     }
   }
   const title = {
+    link: "Tham gia chuyến",
     menu: "Chơi hai máy",
     create: "Tạo chuyến mới",
     profile: "Hồ sơ của bạn",
@@ -545,6 +558,17 @@ export function Pair() {
     "": "",
   };
   const page = mode || (waiting && !browsing ? "wait" : "");
+  const welcome =
+    !online && trial.screen === "setup" && trialId !== trial.tripId;
+  function createTrip() {
+    rename("");
+    pick(portraits[0].id);
+    show("create");
+  }
+  function recoverTrip() {
+    recovery("");
+    show("recover");
+  }
   const blocked = !!page || !!(online && !t);
   if (copy && !page)
     return (
@@ -585,8 +609,49 @@ export function Pair() {
               manage={() => show("menu")}
             />
           </Context.Provider>
+        ) : welcome ? (
+          <section id="phoneViewport" className="welcome text-center text-sm">
+            <header className="header-men-lam">
+              <h1 className="hue-serif text-3xl font-bold mt-4">
+                Sổ Ấn Kinh Kỳ
+              </h1>
+              <p className="mt-1 mb-5 font-semibold text-[var(--lam)]">
+                Huế · 4 ngày 3 đêm · 79 trạm
+              </p>
+              <div dangerouslySetInnerHTML={{ __html: HOME_HERO_SVG }} />
+            </header>
+            <div className="grid gap-3 px-5 py-6">
+              <h2 className="hue-serif text-2xl font-bold">
+                Cùng khám phá Huế
+              </h2>
+              <p className="text-[var(--muc-phu)] mb-2">
+                Hai người, mỗi người một điện thoại. Cùng tìm manh mối và đóng
+                ấn vào một cuốn sổ chung.
+              </p>
+              <button className="primary" onClick={createTrip}>
+                Tạo chuyến mới
+              </button>
+              <button onClick={() => show("link")}>
+                Tham gia bằng lời mời
+              </button>
+              <button className="plain" onClick={recoverTrip}>
+                Khôi phục chuyến
+              </button>
+              <div className="border-t-2 border-[var(--vien)] pt-4">
+                <button
+                  className="w-full"
+                  onClick={() => tryLocal(trial.tripId)}
+                >
+                  Thử trên một máy
+                </button>
+                <p className="mt-2 text-xs text-[var(--muc-phu)]">
+                  Bản thử chỉ lưu trên máy này.
+                </p>
+              </div>
+            </div>
+          </section>
         ) : (
-          <Phone manage={() => show("menu")} />
+          !online && <Phone manage={() => tryLocal("")} />
         )}
       </div>
       {(page || (online && !t)) && (
@@ -599,14 +664,6 @@ export function Pair() {
               {page === "menu" && (
                 <>
                   <Readiness journal={saved} content={trial.contentVersion} />
-                  <BackupPanel
-                    saved={saved}
-                    view={(b) => {
-                      view(b.trip);
-                      show("");
-                    }}
-                    restore={restorePending}
-                  />
                   {saved && (
                     <>
                       <p>
@@ -668,24 +725,13 @@ export function Pair() {
                       </button>
                     </>
                   ) : (
-                    <button
-                      onClick={() => {
-                        rename(trial.profiles.p1.name);
-                        pick(trial.profiles.p1.char);
-                        show("create");
-                      }}
-                    >
-                      Tạo chuyến mới
-                    </button>
+                    <button onClick={createTrip}>Tạo chuyến mới</button>
                   )}
-                  <button
-                    onClick={() => {
-                      recovery("");
-                      show("recover");
-                    }}
-                  >
-                    Khôi phục chuyến
-                  </button>
+                  <button onClick={recoverTrip}>Khôi phục chuyến</button>
+                </>
+              )}
+              {(page === "menu" || page === "link") && (
+                <>
                   <p>
                     Để tham gia, quét QR bằng camera điện thoại hoặc mở liên kết
                     mời.
@@ -699,6 +745,7 @@ export function Pair() {
                       placeholder="https://…/#invite=…"
                       onChange={(event) => {
                         const value = event.currentTarget.value.trim();
+                        event.currentTarget.setCustomValidity("");
                         if (!value) return;
                         try {
                           const url = new URL(value);
@@ -723,6 +770,12 @@ export function Pair() {
               )}
               {["create", "profile", "join"].includes(page) && (
                 <>
+                  {page === "create" && (
+                    <p>
+                      Chọn tên và chân dung của bạn. Sau khi tạo chuyến, bạn sẽ
+                      nhận mã QR và liên kết để mời người đồng hành.
+                    </p>
+                  )}
                   {page === "join" && (
                     <p>
                       {host
@@ -734,11 +787,13 @@ export function Pair() {
                     Tên của bạn
                     <input
                       className="journal-input"
+                      placeholder="Nhập tên khắc trên ấn"
                       maxLength={14}
                       value={name}
                       onChange={(e) => rename(e.target.value)}
                     />
                   </label>
+                  <p className="font-semibold">Chọn chân dung</p>
                   <div className="grid grid-cols-4 gap-2">
                     {portraits.map((p) => (
                       <button
@@ -761,6 +816,16 @@ export function Pair() {
                         : "Tạo chuyến"}
                   </button>
                 </>
+              )}
+              {(page === "menu" || (page === "recover" && !online)) && (
+                <BackupPanel
+                  saved={saved}
+                  view={(b) => {
+                    view(b.trip);
+                    show("");
+                  }}
+                  restore={restorePending}
+                />
               )}
               {page === "recover" && (
                 <>

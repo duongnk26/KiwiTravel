@@ -50,7 +50,6 @@ export function Phone({
   manage: () => void;
   send?: (station: string, action: string, value?: number | string) => void;
 }) {
-  const [settings, settingsOpen] = useState(false);
   const { t, update } = useTrip();
   const { profiles, active, open, entries } = t;
   const album = usePhotos(online && !readOnly);
@@ -194,8 +193,7 @@ export function Phone({
           update(fresh());
         return;
       case "btnPhonePersona":
-        if (online) return manage();
-        settingsOpen(true);
+        if (online || t.screen === "setup") return manage();
         edit(active);
         return navigate({ screen: "setup" });
       case "btnEnterHome":
@@ -203,8 +201,8 @@ export function Phone({
           screen: "home",
           active: canSwitch ? slot : "p1",
           profiles: {
-            p1: { ...profiles.p1, name: profiles.p1.name.trim() || "Minh" },
-            p2: { ...profiles.p2, name: profiles.p2.name.trim() || "An" },
+            p1: { ...profiles.p1, name: profiles.p1.name.trim() || "Người 1" },
+            p2: { ...profiles.p2, name: profiles.p2.name.trim() || "Người 2" },
           },
         });
       case "btnBackToHome":
@@ -319,19 +317,20 @@ export function Phone({
           className="flex items-center gap-1.5 text-xs font-bold cursor-pointer hover:underline"
           style={{ color: "var(--lam)" }}
         >
-          <span id="phoneTopLabel">{profiles[active].name}</span>
-          <span aria-hidden="true" style={{ color: "var(--muc-phu)" }}>
-            ·
-          </span>
-          {readOnly ? "Đóng" : "Đổi"}
+          {t.screen === "setup" ? (
+            "Chơi hai máy"
+          ) : (
+            <>
+              <span id="phoneTopLabel">{profiles[active].name}</span>
+              <span aria-hidden="true" style={{ color: "var(--muc-phu)" }}>
+                ·
+              </span>
+              {readOnly ? "Đóng" : "Đổi"}
+            </>
+          )}
         </button>
       </div>
       <div className="contents" inert={!!open || !!diploma}>
-        {settings && !online && t.screen === "setup" && (
-          <button className="pair-entry" onClick={manage}>
-            Chơi hai máy
-          </button>
-        )}
         <Panel
           id="phoneBody"
           className="relative z-10 phone-scroll flex-1 overflow-y-auto px-3 pt-3 pb-5 min-h-0"

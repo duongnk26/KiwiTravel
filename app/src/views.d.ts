@@ -1,3 +1,4 @@
+export const HOME_HERO_SVG: string;
 import type { Trip } from "./storage";
 import type { PlayerId } from "../../shared/game";
 export function renderPages(state: {

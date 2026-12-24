@@ -55,8 +55,8 @@ export function fresh(): Trip {
     contentVersion: content.meta.version,
     tripId: crypto.randomUUID(),
     profiles: {
-      p1: { name: "Minh", char: portraits[0].id },
-      p2: { name: "An", char: portraits[2].id },
+      p1: { name: "", char: portraits[0].id },
+      p2: { name: "", char: portraits[2].id },
     },
     active: "p1",
     screen: "setup",
