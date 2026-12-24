@@ -106,6 +106,13 @@ export async function fullAlbum(
     large = 0,
     bytes = 0;
   let rejectNext = false;
+  let holdNext = false;
+  let release!: () => void;
+  const barrier = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let held = false;
+  let lastId = "";
   await page.route("**/api/photos", async (route) => {
     const { op } = route.request().postDataJSON();
     if (op === "thumb") {
@@ -117,7 +124,18 @@ export async function fullAlbum(
       peak = Math.max(peak, ++active);
       await new Promise((resolve) => setTimeout(resolve, 80));
     }
-    if (op === "get") large++;
+    if (op === "get") {
+      large++;
+      lastId = route.request().postDataJSON().id;
+      if (holdNext) {
+        holdNext = false;
+        held = true;
+        await barrier;
+        await route.fulfill({ json: { jpeg: small.toString("base64") } });
+        held = false;
+        return;
+      }
+    }
     const response = await route.fetch();
     const body = await response.body();
     bytes += body.length;
@@ -158,10 +176,17 @@ export async function fullAlbum(
     .filter({ hasText: "Mở ảnh lớn" });
   const label = await failedTile.locator(".frame").getAttribute("aria-label");
   assert(label);
+  const scroll = () =>
+    page.locator(".photo-album").evaluate((el) => el.scrollTop);
+  await failedTile.locator(".frame").scrollIntoViewIfNeeded();
+  const position = await scroll();
+  assert(position > 0);
   await failedTile.locator(".frame").click();
   await expect(page.locator('dialog img:not([alt=""])')).toBeVisible();
   assert.equal(large, 1);
-  await page.getByText("Thu nhỏ").click();
+  await page.getByText("Đóng ảnh").click();
+  await expect(failedTile.locator(".frame")).toBeFocused();
+  assert.equal(await scroll(), position);
   await retry.click();
   await expect(retry).toHaveCount(0);
   await expect(
@@ -171,4 +196,58 @@ export async function fullAlbum(
     page.locator("dialog figure").last().locator("img"),
   ).toBeVisible();
   await expect.poll(() => active).toBe(0);
+
+  const frames = page.locator("figure .frame");
+  const viewer = page.locator(".photo-viewer");
+  const last = frames.last();
+  await last.scrollIntoViewIfNeeded();
+  const before = await scroll();
+  holdNext = true;
+  await last.click();
+  await expect.poll(() => held).toBe(true);
+  await expect(viewer).toContainText("158 / 158");
+  await expect(viewer.getByText("Ảnh sau")).toBeDisabled();
+  const box = await viewer.locator(".photo-stage").boundingBox();
+  assert(box);
+  for (let i = 0; i < 2; i++) {
+    await page.mouse.move(box.x + 30, box.y + 50);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 160, box.y + 50);
+    await page.mouse.up();
+  }
+  await expect(viewer).toContainText("156 / 158");
+  const expected = await frames.nth(155).getAttribute("aria-label");
+  await expect(viewer.locator("img")).toHaveAttribute(
+    "alt",
+    expected!.slice("Xem · ".length),
+  );
+  release();
+  await expect.poll(() => held).toBe(false);
+  await expect
+    .poll(() =>
+      viewer
+        .locator("img")
+        .evaluate((img: HTMLImageElement) => img.naturalWidth),
+    )
+    .toBe(1280);
+  await viewer.getByText("Ảnh sau").click();
+  await expect(viewer).toContainText("157 / 158");
+  await expect(viewer.locator("img")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
+  await expect(last).toBeFocused();
+  assert.equal(await scroll(), before);
+
+  await last.click();
+  await expect(viewer.locator("img")).toBeVisible();
+  const removed = lastId;
+  await db.query("UPDATE photos SET deleted=true WHERE trip=$1 AND id=$2", [
+    trip,
+    removed,
+  ]);
+  await viewer.getByText("Làm mới").click();
+  await expect(viewer).toContainText("/ 157");
+  await expect(viewer.locator("img")).toBeVisible();
+  assert.notEqual(lastId, removed);
+  console.log("Photo viewer swipe + stale response + focus + refresh OK");
 }

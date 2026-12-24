@@ -1,4 +1,10 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import {
+  useState,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useCallback,
+} from "react";
 import { openDB } from "idb";
 import { boards } from "./storage";
 import { useTrip } from "./session";
@@ -62,6 +68,7 @@ export function usePhotos(enabled: boolean) {
           : AbortSignal.timeout(15000),
       });
       const result = await r.json();
+      signal?.throwIfAborted();
       if (!r.ok) {
         if (
           r.status === 401 ||
@@ -102,9 +109,15 @@ export function usePhotos(enabled: boolean) {
               setMessage("Ngoại tuyến · Ảnh chờ sẽ gửi khi có mạng.");
               return;
             }
-            for (const { id, station, jpeg } of list) {
+            for (const { id, station, jpeg, slot } of list) {
               try {
                 await call({ op: "put", id, station, jpeg });
+                // Keep the same ID visible while the queue hands off to the server.
+                setPins((old) =>
+                  old.some((p) => p.id === id)
+                    ? old
+                    : [...old, { id, station, slot }],
+                );
                 await db.delete("uploads", id);
                 await read();
               } catch (e) {
@@ -273,7 +286,10 @@ function Tile({
     <figure className="seal-frame-subtle" ref={ref}>
       <button
         className="frame"
-        onClick={open}
+        onClick={(e) => {
+          e.currentTarget.focus({ preventScroll: true });
+          open();
+        }}
         aria-label={"Xem · " + titles.get(pin.station) + " · " + name}
       >
         {image ? (
@@ -335,13 +351,12 @@ function Tile({
 function LargePhoto({
   pin,
   call,
-  close,
+  label,
 }: {
   pin: Photo;
   call: Album["call"];
-  close: () => void;
+  label: string;
 }) {
-  const { t } = useTrip();
   const [url, show] = useState("");
   const [error, fail] = useState(false);
   const local = "jpeg" in pin ? pin.jpeg : "";
@@ -349,33 +364,127 @@ function LargePhoto({
     if (local || error) return;
     const controller = new AbortController();
     call<{ jpeg: string }>({ op: "get", id: pin.id }, controller.signal)
-      .then((file) => show(src(file.jpeg)))
+      .then((file) => {
+        if (!controller.signal.aborted) show(src(file.jpeg));
+      })
       .catch(() => {
         if (!controller.signal.aborted) fail(true);
       });
     return () => controller.abort();
   }, [call, pin.id, local, error]);
-  const label = titles.get(pin.station) + " · " + t.profiles[pin.slot].name;
-  return (
-    <div className="space-y-2">
-      <strong>{label}</strong>
-      {error ? (
-        <button className={style} onClick={() => fail(false)}>
-          Thử lại ảnh lớn
-        </button>
-      ) : local || url ? (
-        <img
-          className="w-full max-h-[60dvh] object-contain"
-          src={local ? src(local) : url}
-          alt={label}
-        />
-      ) : (
-        <p role="status">Đang tải ảnh…</p>
-      )}
-      <button className={style} onClick={close}>
-        Thu nhỏ
+  if (error)
+    return (
+      <button className={style} onClick={() => fail(false)}>
+        Thử lại ảnh lớn
       </button>
-    </div>
+    );
+  if (!local && !url) return <p role="status">Đang tải ảnh…</p>;
+  return (
+    <img
+      src={local ? src(local) : url}
+      alt={label}
+      draggable={false}
+      onError={() => fail(true)}
+    />
+  );
+}
+
+function Viewer({
+  photos,
+  initial,
+  album,
+  close,
+}: {
+  photos: Photo[];
+  initial: string;
+  album: Album;
+  close: () => void;
+}) {
+  const { t } = useTrip();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const start = useRef<{ x: number; y: number; id: number } | null>(null);
+  const [selected, select] = useState(initial);
+  const found = photos.findIndex((p) => p.id === selected);
+  // After deletion, keep the next available photo selected across refreshes.
+  const index = Math.max(0, found);
+  const pin = photos[index];
+  if (found < 0) select(pin.id);
+  const label = titles.get(pin.station) + " · " + t.profiles[pin.slot].name;
+  function move(step: number) {
+    const next = photos[index + step];
+    if (next) select(next.id);
+  }
+  useLayoutEffect(() => {
+    const el = dialog.current!;
+    el.showModal();
+    return () => el.close();
+  }, []);
+  return (
+    <dialog
+      ref={dialog}
+      className="photo-viewer"
+      aria-label="Xem ảnh toàn màn hình"
+      onCancel={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowLeft") move(-1);
+        if (e.key === "ArrowRight") move(1);
+      }}
+    >
+      <header>
+        <button disabled={album.busy} onClick={() => void album.sync()}>
+          {album.busy ? "Đang làm mới…" : "Làm mới"}
+        </button>
+        <button onClick={close}>Đóng ảnh</button>
+      </header>
+      <div
+        className="photo-stage"
+        onPointerDown={(e) => {
+          start.current = e.isPrimary
+            ? { x: e.clientX, y: e.clientY, id: e.pointerId }
+            : null;
+          if (e.isPrimary && !(e.target instanceof HTMLButtonElement))
+            e.currentTarget.setPointerCapture(e.pointerId);
+        }}
+        onPointerCancel={() => {
+          start.current = null;
+        }}
+        onPointerUp={(e) => {
+          const from = start.current;
+          start.current = null;
+          if (!from || from.id !== e.pointerId) return;
+          const dx = e.clientX - from.x;
+          if (
+            Math.abs(dx) >= 40 &&
+            Math.abs(dx) > Math.abs(e.clientY - from.y) * 1.5
+          )
+            move(dx < 0 ? 1 : -1);
+        }}
+      >
+        <LargePhoto key={pin.id} pin={pin} call={album.call} label={label} />
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <h2 className="hue-serif text-lg font-bold">
+          {titles.get(pin.station)}
+        </h2>
+        <p>
+          {t.profiles[pin.slot].name}
+          {"jpeg" in pin && " · Chờ gửi"} · {index + 1} / {photos.length}
+        </p>
+        {album.message && <p>{album.message}</p>}
+      </div>
+      <footer>
+        <button disabled={!index} onClick={() => move(-1)}>
+          Ảnh trước
+        </button>
+        <button disabled={index === photos.length - 1} onClick={() => move(1)}>
+          Ảnh sau
+        </button>
+      </footer>
+    </dialog>
   );
 }
 
@@ -389,7 +498,7 @@ export function Photos({
   close: () => void;
 }) {
   const { t } = useTrip();
-  const { pins, pending, busy, message, sync, owner, call } = album;
+  const { pins, pending, busy, message, sync, owner } = album;
   const ref = useRef<HTMLDialogElement>(null);
   const [schedule] = useState(loader);
   const [selected, view] = useState("");
@@ -400,7 +509,7 @@ export function Photos({
   const visible: Photo[] = [...pins, ...pending].filter(
     (p) => !station || p.station === station,
   );
-  const current = visible.find((p) => p.id === selected);
+  if (selected && !visible.length) view("");
   const rows = photoRows(
     stations.map((i) => i.id),
     visible,
@@ -423,14 +532,6 @@ export function Photos({
             Đóng
           </button>
         </div>
-        {current && (
-          <LargePhoto
-            key={current.id}
-            pin={current}
-            call={call}
-            close={() => view("")}
-          />
-        )}
         {station && !visible.some((p) => p.slot === t.active) && (
           <label
             className={
@@ -478,10 +579,7 @@ export function Photos({
                 pin={pin}
                 album={album}
                 schedule={schedule}
-                open={() => {
-                  view(pin.id);
-                  ref.current?.scrollTo(0, 0);
-                }}
+                open={() => view(pin.id)}
               />
             ))}
           </div>
@@ -490,6 +588,14 @@ export function Photos({
           Làm mới và gửi lại
         </button>
       </div>
+      {selected && visible.length > 0 && (
+        <Viewer
+          photos={rows.flat()}
+          initial={selected}
+          album={album}
+          close={() => view("")}
+        />
+      )}
     </dialog>
   );
 }

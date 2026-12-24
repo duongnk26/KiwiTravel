@@ -291,6 +291,24 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     await left.locator(".bingo-cell").first().click();
     await left.locator("#btnTogglePhoto").click();
     await left.getByText(/Chờ gửi ·/).waitFor();
+    await left.locator("dialog .frame").click();
+    const offlineViewer = left.locator(".photo-viewer");
+    await expect(offlineViewer.locator("img")).toBeVisible();
+    await expect(offlineViewer).toContainText("Minh · Chờ gửi · 1 / 1");
+    await expect(offlineViewer.getByText("Ảnh trước")).toBeDisabled();
+    await expect(offlineViewer.getByText("Ảnh sau")).toBeDisabled();
+    assert(
+      await offlineViewer.evaluate(
+        (el) =>
+          el.clientWidth === innerWidth &&
+          el.clientHeight === innerHeight &&
+          el.scrollWidth === el.clientWidth &&
+          el.scrollHeight === el.clientHeight &&
+          getComputedStyle(el.querySelector("img")!).objectFit === "contain",
+      ),
+    );
+    await left.keyboard.press("Escape");
+    await expect(left.locator("dialog .frame")).toBeFocused();
     await left.context().setOffline(false);
     await left.getByText(/Chờ gửi ·/).waitFor({ state: "hidden" });
     await left.locator("dialog .frame img").waitFor();
@@ -302,11 +320,12 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     await right.locator("dialog img[alt]:not([alt=''])").waitFor();
 
     await expect(right.getByText("Xóa ảnh")).toHaveCount(0);
+    await left.getByText("Đóng ảnh").click();
     left.once("dialog", (d) => d.accept());
     await left.getByText("Xóa ảnh").click();
     await left.getByText("Chưa có ảnh ghim.").waitFor();
     await left.getByRole("button", { name: "Đóng", exact: true }).click();
-    await right.getByText("Làm mới và gửi lại").click();
+    await right.getByText("Làm mới", { exact: true }).click();
     await right.getByText("Chưa có ảnh ghim.").waitFor();
     await expect(right.locator("dialog img")).toHaveCount(0);
     console.log("Photo offline + sync + delete OK");

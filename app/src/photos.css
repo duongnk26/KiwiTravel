@@ -82,3 +82,49 @@
     opacity: 0.6;
   }
 }
+
+.photo-viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(100px, 1fr) auto auto;
+  gap: 10px;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: max(10px, env(safe-area-inset-top)) 12px
+    max(10px, env(safe-area-inset-bottom));
+  background: var(--muc);
+  color: white;
+  text-align: center;
+  overscroll-behavior: contain;
+  header,
+  footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  button {
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 2px solid var(--vien);
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  footer button {
+    flex: 1;
+    background: var(--lam);
+  }
+  .photo-stage {
+    display: grid;
+    place-items: center;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
