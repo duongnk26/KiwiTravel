@@ -143,6 +143,16 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     );
     await a("photos", pin, 507);
     await db.query("delete from photos where station like 'quota-%'");
+    if (files) {
+      files.unavailable = true;
+      try {
+        await a("photos", pin, 500);
+        assert.deepEqual(await a("photos", { op: "list" }), []);
+        await b("actions", op("save_note", "mm-03", "Chơi tiếp"));
+      } finally {
+        files.unavailable = false;
+      }
+    }
     await a("photos", pin);
     try {
       const outsider = device();
@@ -151,6 +161,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
       await db.query("update trips set status='active' where id=$1", [
         foreign.tripId,
       ]);
+      assert.deepEqual(await outsider("photos", { op: "list" }), []);
       await outsider("photos", { op: "get", id }, 404);
       await outsider("photos", { op: "thumb", id }, 404);
       await db.query("delete from trips where id=$1", [foreign.tripId]);
@@ -211,6 +222,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
   );
   await c("recover", { code });
   await a("session", undefined, 401);
+  await a("photos", { op: "list" }, 401);
   await a("recover", { code }, 403);
   assert.equal((await c("session")).tripId, tripId);
   await a("trips", profile);
@@ -334,6 +346,12 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
             const list = store.getAll();
             list.onsuccess = () => {
               const pin = list.result[0];
+              // Another trip left a pending upload in this browser.
+              store.put({
+                ...pin,
+                id: crypto.randomUUID(),
+                owner: crypto.randomUUID() + ":p1",
+              });
               delete pin.visitDay;
               store.put(pin);
             };
@@ -358,6 +376,14 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     await expect(left.locator("figure select")).toHaveValue("2");
     await left.getByText(/Chờ gửi ·/).waitFor();
     await left.getByRole("button", { name: "Đóng", exact: true }).click();
+    await left.locator("#btnCloseSheet").click();
+    await left.locator("#btnPhonePersona").click();
+    await left.locator("summary").click();
+    const exported = left.waitForEvent("download");
+    await left.getByText("Xuất bản sao cá nhân").click();
+    const json = await readFile(await (await exported).path(), "utf8");
+    assert.equal(JSON.parse(json).trip.active, "p1");
+    assert.doesNotMatch(json, /"jpeg"|"uploads"|"photos"|data:image|\/9j\//);
     await left.reload();
     await left.locator("[data-online=true] [data-jump-site=minh-mang]").click();
     await left.locator(".bingo-cell").first().click();
@@ -383,10 +409,27 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     );
     await left.keyboard.press("Escape");
     await expect(left.locator("dialog .frame")).toBeFocused();
+    const attempts: string[] = [];
+    await left.route("**/api/photos", async (route) => {
+      const body = route.request().postDataJSON();
+      if (body.op !== "put") return route.continue();
+      attempts.push(body.id);
+      if (attempts.length > 1) return route.continue();
+      // The server committed the upload but the client never received the reply.
+      const response = await route.fetch();
+      assert.equal(response.status(), 200);
+      await route.abort("connectionreset");
+    });
     await left.clock.setFixedTime(today);
     await left.context().setOffline(false);
     await left.getByText(/Chờ gửi ·/).waitFor({ state: "hidden" });
     await left.locator("dialog .frame img").waitFor();
+    await left.getByText("Làm mới và gửi lại").click();
+    await expect.poll(() => attempts.length).toBe(2);
+    assert.equal(attempts[0], attempts[1]);
+    await expect(left.getByText("Làm mới và gửi lại")).toBeEnabled();
+    await left.unroute("**/api/photos");
+    await expect(left.locator("dialog .frame")).toHaveCount(1);
     await left.locator("dialog .frame").click();
     await left.locator("dialog img[alt]:not([alt=''])").waitFor();
     await right.locator("#btnTogglePhoto").click();
@@ -408,7 +451,58 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     await right.getByText("Làm mới", { exact: true }).click();
     await right.getByText("Chưa có ảnh ghim.").waitFor();
     await expect(right.locator("dialog img")).toHaveCount(0);
-    console.log("Photo offline + sync + delete OK");
+    await left.locator("#btnTogglePhoto").click();
+    const pair = [left, right];
+    await Promise.all(
+      pair.map(async (page) => {
+        await page.locator("dialog input").setInputFiles({
+          name: "pair.jpg",
+          mimeType: "image/jpeg",
+          buffer,
+        });
+        await page.getByText("Ghim ảnh", { exact: true }).waitFor();
+      }),
+    );
+    await Promise.all(
+      pair.map((page) => page.getByText("Ghim ảnh", { exact: true }).click()),
+    );
+    await Promise.all(pair.map((page) => page.getByText("Xóa ảnh").waitFor()));
+    for (const page of pair) {
+      await page.getByText("Làm mới và gửi lại").click();
+      await expect(page.locator("dialog .frame img")).toHaveCount(2);
+      await expect(page.locator("figure strong")).toHaveText(["Minh", "An"]);
+      await expect(page.getByText("Xóa ảnh")).toHaveCount(1);
+    }
+    await left.getByRole("button", { name: "Đóng", exact: true }).click();
+    await left.context().setOffline(true);
+    await left.locator("#btnTogglePhoto").click();
+    await expect(left.getByText("Thử lại ảnh nhỏ")).toHaveCount(2);
+    await expect(left.locator("dialog img")).toHaveCount(0);
+    const cached = await left.evaluate(async () => {
+      const keys = await caches.keys();
+      const entries = await Promise.all(
+        keys.map(async (k) => (await caches.open(k)).keys()),
+      );
+      return entries.flat().map((req) => new URL(req.url).pathname);
+    });
+    assert(cached.includes("/"));
+    assert(
+      !cached.some(
+        (path) => path.startsWith("/api/") || path.includes("/memories/"),
+      ),
+    );
+    await left.context().setOffline(false);
+    await left.getByText("Thử lại ảnh nhỏ").first().click();
+    await expect(left.locator("dialog .frame img").first()).toBeVisible();
+    for (const page of pair) {
+      page.once("dialog", (d) => d.accept());
+      await page.getByText("Xóa ảnh").click();
+      await expect(page.getByText("Xóa ảnh")).toHaveCount(0);
+    }
+    await left.getByText("Làm mới và gửi lại").click();
+    await left.getByText("Chưa có ảnh ghim.").waitFor();
+    await left.getByRole("button", { name: "Đóng", exact: true }).click();
+    console.log("Photo offline + sync + concurrent pins + cache + delete OK");
   }
   await right.reload();
   await right.locator("[data-online=true] [data-jump-site=minh-mang]").click();

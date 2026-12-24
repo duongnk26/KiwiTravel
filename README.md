@@ -120,3 +120,5 @@ Xem [checklist diễn tập trên hai máy và cách quay lại bản ổn đị
 - **P6.2** lưu riêng `trip/slot/id.jpg` và `trip/slot/id.thumb.jpg` trong cùng bucket. Bản nhỏ JPEG có cạnh dài tối đa 400 px. Ảnh cũ thiếu bản nhỏ sẽ được tạo khi cần. Triển khai API có thao tác `thumb` trước giao diện.
 - Sau gián đoạn, chạy `node scripts/audit-photos.mjs` với `DATABASE_URL_UNPOOLED` và `PHOTO_*` cùng môi trường. Báo cáo chỉ đọc cho biết dung lượng từng loại, khóa thiếu (`missing`) và khóa chưa khớp bản ghi đang dùng (`unmatched`). Kiểm tra lại khi không có lượt ghi trước khi dọn. Giữ riêng báo cáo vì có định danh chuyến.
 - Chạy `npm run build` rồi `npm run test:api` với `DATABASE_URL_UNPOOLED` thử nghiệm. Khi không đặt `PHOTO_ENDPOINT`, bài kiểm thử tạo kho S3 mô phỏng trong bộ nhớ, kiểm tra tệp còn sót và đo lần mở album 158 ảnh. Đặt `PHOTO_*` của kho thử riêng để kiểm tra tích hợp dịch vụ thật. Không dùng khóa production.
+
+Xem [P6.5 · Diễn tập nhật ký ảnh](docs/dien-tap-p6.md) để kiểm tra hai máy, đo lưu lượng và quyết định phát hành.

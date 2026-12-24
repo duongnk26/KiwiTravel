@@ -9,8 +9,14 @@ import sharp from "sharp";
 
 // Exercise the real S3 client and Sharp without contacting a deployed bucket.
 export async function localStore(ctx: TestContext) {
-  const files = new Map<string, Buffer>();
+  const files = Object.assign(new Map<string, Buffer>(), {
+    unavailable: false,
+  });
   const server = createServer(async (req, res) => {
+    if (files.unavailable) {
+      res.writeHead(403).end("<Error><Code>AccessDenied</Code></Error>");
+      return;
+    }
     const key = new URL(req.url!, "http://localhost").pathname;
     if (key === "/memories/" || key === "/memories") {
       const entries = [...files]
