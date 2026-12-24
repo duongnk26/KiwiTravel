@@ -109,6 +109,8 @@ Xem [checklist diễn tập trên hai máy và cách quay lại bản ổn đị
 
 ## P6 · Ảnh kỷ niệm
 
+**Xem thử P6.1** bằng cách chạy `npm run dev` rồi mở [photo-preview.html](http://localhost:5173/photo-preview.html) trên cổng Vite đang dùng. Chọn mẫu để thử **Hồi ký → Ảnh kỷ niệm** hoặc **Xem và ghim ảnh** tại trạm. Trang dùng minh họa dọc và ngang. Ảnh chọn từ máy chỉ tồn tại trong bộ nhớ của trang, không gửi lên máy chủ. Đổi mẫu hoặc tải lại trang để đặt lại dữ liệu. Bản dựng phát hành không chứa trang này.
+
 - Với chuyến hai máy, mở trạm đã đóng ấn hoặc đã hoàn tất lượt của mình, chọn **Xem và ghim ảnh**. Mỗi người ghim một ảnh mỗi trạm. Người còn lượt cứu chưa xem được ảnh. Mở **Hồi ký → Ảnh kỷ niệm** để xem danh sách, bấm tên ảnh để tải. Chỉ người ghim được xóa. Chọn **Làm mới và gửi lại** để cập nhật album đang mở.
 - Chọn tệp trình duyệt đọc được tối đa 25 MB. Thiết bị vẽ lại ảnh thành JPEG, cạnh dài tối đa 1.280 px, tối đa 300.000 byte. Máy chủ kiểm tra và mã hóa lại, bỏ EXIF. Kho riêng giới hạn 3.000 ảnh đang ghim mỗi môi trường (tối đa 900 MB dữ liệu ảnh, chưa tính lịch sử hoặc tệp mồ côi). Theo dõi dung lượng và lưu lượng trên Neon. Giữ bản gốc riêng.
 - Khi mất mạng, IndexedDB soan-photos giữ ảnh chờ theo chuyến và người chơi. Mở lại đúng chuyến trên cùng trình duyệt khi có mạng. Nếu kết quả trạm chưa lên máy chủ, đợi đồng bộ lượt rồi gửi lại. Kiểm tra số ảnh chờ trong Hồi ký trước khi đổi máy. JSON P5 và bưu thiếp không chứa ảnh. Ảnh đã gửi cần mạng để xem, xóa. Xóa dữ liệu trình duyệt sẽ mất ảnh chờ.
