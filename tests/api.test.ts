@@ -1,3 +1,4 @@
+import { localStore, fullAlbum } from "./photoStore.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import pg from "pg";
@@ -7,6 +8,7 @@ import { chromium, webkit, expect } from "@playwright/test";
 import { preview as viteServer } from "vite";
 
 test("paired trips, private notes, races, recovery and browser sync", async (ctx) => {
+  const files = process.env.PHOTO_ENDPOINT ? null : await localStore(ctx);
   const url = new URL(process.env.DATABASE_URL_UNPOOLED!);
   const schema = "test_" + crypto.randomUUID().replaceAll("-", "");
   const db = new pg.Client({ connectionString: url.href });
@@ -121,7 +123,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     const sharp = (await import("sharp")).default;
     const jpeg = (
       await sharp({
-        create: { width: 64, height: 64, channels: 3, background: "blue" },
+        create: { width: 960, height: 480, channels: 3, background: "blue" },
       })
         .withExif({ IFD0: { Artist: "Private" } })
         .jpeg()
@@ -146,12 +148,15 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
         foreign.tripId,
       ]);
       await outsider("photos", { op: "get", id }, 404);
+      await outsider("photos", { op: "thumb", id }, 404);
       await db.query("delete from trips where id=$1", [foreign.tripId]);
       await db.query(
         "update station_progress set state=jsonb_set(state,'{playerStatus,p2}',to_jsonb('pending'::text)) where station='mm-02' and trip=$1",
         [tripId],
       );
       await b("photos", { op: "get", id }, 404);
+      await b("photos", { op: "thumb", id }, 404);
+      assert.deepEqual(await b("photos", { op: "list" }), []);
       await db.query(
         "update station_progress set state=jsonb_set(state,'{playerStatus,p2}',to_jsonb('failed'::text)) where station='mm-02' and trip=$1",
         [tripId],
@@ -159,6 +164,15 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
       await a("photos", pin);
       assert.equal((await b("photos", { op: "list" })).length, 1);
       await b("photos", { op: "delete", id }, 404);
+      const key = "/memories/" + tripId + "/p1/" + id + ".thumb.jpg";
+      if (files) assert(files.delete(key));
+      const thumb = await b("photos", { op: "thumb", id });
+      const meta = await sharp(Buffer.from(thumb.jpeg, "base64")).metadata();
+      assert.deepEqual(
+        [meta.width, meta.height, meta.format, meta.exif],
+        [400, 200, "jpeg", undefined],
+      );
+      if (files) assert(files.has(key));
       const file = await b("photos", { op: "get", id });
       assert.equal(
         (await sharp(Buffer.from(file.jpeg, "base64")).metadata()).exif,
@@ -168,6 +182,8 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
       await a("photos", { op: "delete", id });
     }
     await b("photos", { op: "get", id }, 404);
+    await b("photos", { op: "thumb", id }, 404);
+    if (files) assert.equal(files.size, 0);
     await a("photos", pin, 409);
   }
   const state = await b("session");
@@ -231,18 +247,18 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     page.on("pageerror", (e) => console.log(e.message));
   }
   await left.goto(vite.resolvedUrls!.local[0]);
-  await left.locator("#btnPhonePersona").click();
-  await left.getByText("Chơi hai máy").click();
   await left.getByText("Tạo chuyến mới").click();
+  await left.getByLabel("Tên của bạn").fill("Minh");
   await left.getByRole("button", { name: "Tạo chuyến", exact: true }).click();
   await left.getByText("Tôi đã lưu mã").click();
   await right.goto(vite.resolvedUrls!.local[0]);
-  await right.locator("#btnPhonePersona").waitFor();
+  await right.getByText("Tạo chuyến mới").waitFor();
   const documentBeforeInvite = await right.evaluateHandle(() => document);
   await right.goto(await left.getByLabel("Liên kết mời").inputValue());
   await right.getByText("Minh mời bạn cùng khám phá Huế.").waitFor();
   assert(await documentBeforeInvite.evaluate((doc) => doc === document));
   assert.equal(new URL(right.url()).hash, "");
+  await right.getByLabel("Tên của bạn").fill("An");
   await right.getByRole("button", { name: "Tham gia", exact: true }).click();
   await right.getByText("Tôi đã lưu mã").click();
   for (const page of [left, right]) {
@@ -276,16 +292,23 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     await left.locator("#btnTogglePhoto").click();
     await left.getByText(/Chờ gửi ·/).waitFor();
     await left.context().setOffline(false);
-    await left.locator("dialog").getByText(/Xem ·/).click();
-    await left.locator("dialog img").waitFor();
+    await left.getByText(/Chờ gửi ·/).waitFor({ state: "hidden" });
+    await left.locator("dialog .frame img").waitFor();
+    await left.locator("dialog .frame").click();
+    await left.locator("dialog img[alt]:not([alt=''])").waitFor();
     await right.locator("#btnTogglePhoto").click();
-    await right.locator("dialog").getByText(/Xem ·/).click();
-    await right.locator("dialog img").waitFor();
+    await right.locator("dialog .frame img").waitFor();
+    await right.locator("dialog .frame").click();
+    await right.locator("dialog img[alt]:not([alt=''])").waitFor();
+
     await expect(right.getByText("Xóa ảnh")).toHaveCount(0);
     left.once("dialog", (d) => d.accept());
     await left.getByText("Xóa ảnh").click();
     await left.getByText("Chưa có ảnh ghim.").waitFor();
     await left.getByRole("button", { name: "Đóng", exact: true }).click();
+    await right.getByText("Làm mới và gửi lại").click();
+    await right.getByText("Chưa có ảnh ghim.").waitFor();
+    await expect(right.locator("dialog img")).toHaveCount(0);
     console.log("Photo offline + sync + delete OK");
   }
   await right.reload();
@@ -408,6 +431,14 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     .locator("[data-online=true] [data-phone-nav=recap]")
     .click();
   await expect(replacement.getByText("Nhật ký ngoại tuyến")).toBeVisible();
+  if (files)
+    await fullAlbum(
+      db,
+      replacement,
+      backup.trip.tripId,
+      Object.keys(backup.trip.entries),
+      files,
+    );
   // Stop background polling before the temporary schema is dropped.
   await Promise.all([browser.close(), second.close()]);
   await Promise.allSettled(inFlight);

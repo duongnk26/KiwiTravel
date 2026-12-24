@@ -3,6 +3,8 @@ import { openDB } from "idb";
 import { boards } from "./storage";
 import { useTrip } from "./session";
 import type { PlayerId } from "../../shared/game";
+import { photoRows } from "./photoRows";
+import "./photos.css";
 type Pin = { id: string; station: string; slot: PlayerId };
 type Waiting = Pin & { owner: string; jpeg: string };
 const queue = () =>
@@ -47,15 +49,31 @@ export function usePhotos(enabled: boolean) {
   const [busy, setBusy] = useState(false);
   const running = useRef(Promise.resolve());
   const call = useCallback(
-    async <T,>(body: object): Promise<T> => {
+    async <T,>(
+      body: { op: string; id?: string; station?: string; jpeg?: string },
+      signal?: AbortSignal,
+    ): Promise<T> => {
       const r = await fetch("/api/photos", {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-Trip": owner },
         body: JSON.stringify(body),
-        signal: AbortSignal.timeout(15000),
+        signal: signal
+          ? AbortSignal.any([signal, AbortSignal.timeout(15000)])
+          : AbortSignal.timeout(15000),
       });
       const result = await r.json();
-      if (!r.ok) throw Error(result.error || "Không thể tải ảnh.");
+      if (!r.ok) {
+        if (
+          r.status === 401 ||
+          r.status === 403 ||
+          (r.status === 409 && body.op !== "put")
+        ) {
+          setPins([]);
+          setPending([]);
+        } else if (r.status === 404 && body.id)
+          setPins((old) => old.filter((p) => p.id !== body.id));
+        throw Error(result.error || "Không thể tải ảnh.");
+      }
       return result;
     },
     [owner],
@@ -133,7 +151,27 @@ export function usePhotos(enabled: boolean) {
     }, 60000);
     return () => clearInterval(timer);
   }, [pending.length, sync]);
-  return { owner, pins, pending, message, busy, sync, call };
+  const allowed = (p: Pin) => {
+    const e = t.entries[p.station];
+    return enabled && (e?.stampedBy || e?.playerStatus[t.active] === "failed");
+  };
+  const sent = pins.filter(allowed);
+  const ids = new Set(sent.map((p) => p.id));
+  return {
+    owner,
+    pins: sent,
+    pending: pending.filter(
+      (p) =>
+        p.owner === owner &&
+        p.slot === t.active &&
+        allowed(p) &&
+        !ids.has(p.id),
+    ),
+    message,
+    busy,
+    sync,
+    call,
+  };
 }
 async function changeQueue(item: Waiting | string) {
   const db = await queue();
@@ -144,159 +182,311 @@ async function changeQueue(item: Waiting | string) {
     db.close();
   }
 }
+type Album = ReturnType<typeof usePhotos>;
+type Photo = Pin | Waiting;
+const stations = boards.flatMap((b) =>
+  b.items.map((i) => ({ id: i.id, title: i.title })),
+);
+const titles = new Map(stations.map((i) => [i.id, i.title]));
+const style =
+  "w-full rounded-[6px] border-2 border-[var(--vien)] p-2 font-bold";
+
+// Each dialog owns its requests. Off-screen tiles leave the queue before
+// starting, while completed previews live only as long as their visible pin.
+function loader() {
+  let active = 0;
+  const tasks = new Set<() => Promise<void>>();
+  function pump() {
+    while (active < 3 && tasks.size) {
+      const next = tasks.values().next().value!;
+      tasks.delete(next);
+      active++;
+      void next().finally(() => {
+        active--;
+        pump();
+      });
+    }
+  }
+  return (task: () => Promise<void>) => {
+    tasks.add(task);
+    pump();
+    return () => {
+      tasks.delete(task);
+    };
+  };
+}
+
+function Tile({
+  pin,
+  album,
+  schedule,
+  open,
+}: {
+  pin: Photo;
+  album: Album;
+  schedule: ReturnType<typeof loader>;
+  open: () => void;
+}) {
+  const { t } = useTrip();
+  const { busy, sync, call } = album;
+  const name = t.profiles[pin.slot].name;
+  const ref = useRef<HTMLElement>(null);
+  const [url, show] = useState("");
+  const [error, fail] = useState(false);
+  const pending = "jpeg" in pin;
+  useEffect(() => {
+    if (pending || url || error) return;
+    const element = ref.current!;
+    const controller = new AbortController();
+    let cancel: (() => void) | undefined;
+    let started = false;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (started || controller.signal.aborted) return;
+        cancel?.();
+        if (entry.isIntersecting)
+          cancel = schedule(async () => {
+            started = true;
+            observer.disconnect();
+            try {
+              const file = await call<{ jpeg: string }>(
+                { op: "thumb", id: pin.id },
+                controller.signal,
+              );
+              if (!controller.signal.aborted) show(src(file.jpeg));
+            } catch {
+              if (!controller.signal.aborted) fail(true);
+            }
+          });
+      },
+      { root: element.closest("dialog"), rootMargin: "100px 0px" },
+    );
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      cancel?.();
+      controller.abort();
+    };
+  }, [pending, pin.id, call, schedule, url, error]);
+  const image = pending ? src(pin.jpeg) : url;
+  return (
+    <figure className="seal-frame-subtle" ref={ref}>
+      <button
+        className="frame"
+        onClick={open}
+        aria-label={"Xem · " + titles.get(pin.station) + " · " + name}
+      >
+        {image ? (
+          <img
+            src={image}
+            alt=""
+            onError={() => {
+              show("");
+              fail(true);
+            }}
+          />
+        ) : error ? (
+          "Mở ảnh lớn"
+        ) : (
+          "…"
+        )}
+        <span
+          aria-hidden="true"
+          className={pin.slot === "p1" ? "round" : "square"}
+        >
+          {name.slice(0, 1)}
+        </span>
+      </button>
+      <figcaption>
+        <h3 className="hue-serif">{titles.get(pin.station)}</h3>
+        {pending && "Chờ gửi · "}
+        <strong>{name}</strong>
+      </figcaption>
+      {error && !pending && (
+        <button className={style} onClick={() => fail(false)}>
+          Thử lại ảnh nhỏ
+        </button>
+      )}
+      {pin.slot === t.active && (
+        <button
+          className="remove"
+          disabled={busy}
+          onClick={() => {
+            if (
+              confirm(
+                pending
+                  ? "Bỏ ảnh đang chờ trên máy này?"
+                  : "Xóa ảnh khỏi chuyến của cả hai người?",
+              )
+            )
+              void sync(async () => {
+                if (pending) await changeQueue(pin.id);
+                else await call({ op: "delete", id: pin.id });
+              });
+          }}
+        >
+          {pending ? "Bỏ ảnh chờ" : "Xóa ảnh"}
+        </button>
+      )}
+    </figure>
+  );
+}
+
+function LargePhoto({
+  pin,
+  call,
+  close,
+}: {
+  pin: Photo;
+  call: Album["call"];
+  close: () => void;
+}) {
+  const { t } = useTrip();
+  const [url, show] = useState("");
+  const [error, fail] = useState(false);
+  const local = "jpeg" in pin ? pin.jpeg : "";
+  useEffect(() => {
+    if (local || error) return;
+    const controller = new AbortController();
+    call<{ jpeg: string }>({ op: "get", id: pin.id }, controller.signal)
+      .then((file) => show(src(file.jpeg)))
+      .catch(() => {
+        if (!controller.signal.aborted) fail(true);
+      });
+    return () => controller.abort();
+  }, [call, pin.id, local, error]);
+  const label = titles.get(pin.station) + " · " + t.profiles[pin.slot].name;
+  return (
+    <div className="space-y-2">
+      <strong>{label}</strong>
+      {error ? (
+        <button className={style} onClick={() => fail(false)}>
+          Thử lại ảnh lớn
+        </button>
+      ) : local || url ? (
+        <img
+          className="w-full max-h-[60dvh] object-contain"
+          src={local ? src(local) : url}
+          alt={label}
+        />
+      ) : (
+        <p role="status">Đang tải ảnh…</p>
+      )}
+      <button className={style} onClick={close}>
+        Thu nhỏ
+      </button>
+    </div>
+  );
+}
+
 export function Photos({
   album,
   station,
   close,
 }: {
-  album: ReturnType<typeof usePhotos>;
+  album: Album;
   station: string | null;
   close: () => void;
 }) {
   const { t } = useTrip();
   const { pins, pending, busy, message, sync, owner, call } = album;
   const ref = useRef<HTMLDialogElement>(null);
-  const [selected, view] = useState<{ id: string; url: string }>();
-  const [error, report] = useState("");
+  const [schedule] = useState(loader);
+  const [selected, view] = useState("");
   useEffect(() => {
     ref.current?.showModal();
     void sync();
   }, [sync]);
-  const filter = (p: Pin) => !station || p.station === station;
-  const label = (p: Pin) =>
-    boards
-      .find((b) => b.items.some((i) => i.id === p.station))
-      ?.items.find((i) => i.id === p.station)?.title +
-    " · " +
-    t.profiles[p.slot].name;
-  const style =
-    "w-full rounded-[6px] border-2 border-[var(--vien)] p-2 font-bold";
+  const visible: Photo[] = [...pins, ...pending].filter(
+    (p) => !station || p.station === station,
+  );
+  const current = visible.find((p) => p.id === selected);
+  const rows = photoRows(
+    stations.map((i) => i.id),
+    visible,
+    (p) => (p.slot === "p1" ? 0 : 1),
+  );
   return (
     <dialog
       ref={ref}
       onCancel={close}
       onClick={(e) => e.stopPropagation()}
       aria-label="Ảnh kỷ niệm"
-      className="m-auto w-[92%] max-w-sm rounded-[6px] border-2 border-[var(--vien)] bg-white p-4 text-sm text-[var(--muc)] backdrop:bg-black/50"
+      className="photo-album m-auto w-[94%] max-w-[404px] max-h-[92dvh] rounded-[6px] border-2 border-[var(--vien)] bg-white p-3.5 text-sm text-[var(--muc)] backdrop:bg-black/50"
     >
       <div className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="hue-serif text-xl font-bold">Ảnh kỷ niệm</h2>
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="hue-serif text-xl font-bold">
+            {station ? titles.get(station) : "Ảnh kỷ niệm"}
+          </h2>
           <button onClick={close} className="p-2 font-bold">
             Đóng
           </button>
         </div>
+        {current && (
+          <LargePhoto
+            key={current.id}
+            pin={current}
+            call={call}
+            close={() => view("")}
+          />
+        )}
+        {station && !visible.some((p) => p.slot === t.active) && (
+          <label
+            className={
+              style +
+              " block bg-[var(--lam)] text-white text-center focus-within:outline"
+            }
+          >
+            Chọn ảnh để ghim
+            <input
+              type="file"
+              accept="image/*"
+              className="sr-only"
+              disabled={busy}
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (file)
+                  void sync(async () =>
+                    changeQueue({
+                      owner,
+                      id: crypto.randomUUID(),
+                      slot: t.active,
+                      station,
+                      jpeg: await compress(file),
+                    }),
+                  );
+              }}
+            />
+          </label>
+        )}
         <p>
           Chỉ hai người trong chuyến xem được ảnh. Mỗi người ghim một ảnh mỗi
-          trạm. Ảnh được nén và bỏ vị trí trước khi gửi.
+          trạm. Ấn trên ảnh chỉ người ghim, không tính vào Bingo.
         </p>
-        {station &&
-          ![...pins, ...pending].some(
-            (p) => filter(p) && p.slot === t.active,
-          ) && (
-            <label
-              className={
-                style + " block bg-[var(--lam)] text-white text-center"
-              }
-            >
-              Chọn ảnh để ghim
-              <input
-                type="file"
-                accept="image/*"
-                className="sr-only"
-                disabled={busy}
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  e.target.value = "";
-                  if (file)
-                    void sync(async () =>
-                      changeQueue({
-                        owner,
-                        id: crypto.randomUUID(),
-                        slot: t.active,
-                        station,
-                        jpeg: await compress(file),
-                      }),
-                    );
-                }}
-              />
-            </label>
-          )}
         <p role="status">
           {busy
             ? "Đang cập nhật ảnh…"
-            : error ||
-              message ||
-              (![...pins, ...pending].some(filter) ? "Chưa có ảnh ghim." : "")}
+            : message || (!visible.length ? "Chưa có ảnh ghim." : "")}
         </p>
-        {pending.filter(filter).map((p) => (
-          <div key={p.id}>
-            Chờ gửi · {label(p)}
-            <img src={src(p.jpeg)} alt={label(p)} />
-            <button
-              className={style}
-              disabled={busy}
-              onClick={() => {
-                if (confirm("Bỏ ảnh đang chờ trên máy này?"))
-                  void sync(() => changeQueue(p.id));
-              }}
-            >
-              Bỏ ảnh chờ
-            </button>
+        {rows.map((row) => (
+          <div className="photo-row" key={row[0].station}>
+            {row.map((pin) => (
+              <Tile
+                key={pin.id}
+                pin={pin}
+                album={album}
+                schedule={schedule}
+                open={() => {
+                  view(pin.id);
+                  ref.current?.scrollTo(0, 0);
+                }}
+              />
+            ))}
           </div>
         ))}
-        {pins.filter(filter).map((p) => (
-          <div key={p.id}>
-            <button
-              className={style}
-              disabled={busy}
-              onClick={async () => {
-                report("");
-                try {
-                  view({
-                    id: p.id,
-                    url: src(
-                      (await call<{ jpeg: string }>({ op: "get", id: p.id }))
-                        .jpeg,
-                    ),
-                  });
-                } catch (e) {
-                  report((e as Error).message);
-                }
-              }}
-            >
-              Xem · {label(p)}
-            </button>
-            {selected?.id === p.id && (
-              <>
-                <img src={selected.url} alt={label(p)} />
-                {p.slot === t.active && (
-                  <button
-                    className={style}
-                    disabled={busy}
-                    onClick={() => {
-                      if (confirm("Xóa ảnh khỏi chuyến của cả hai người?"))
-                        void sync(async () => {
-                          await call({ op: "delete", id: p.id });
-                          view(undefined);
-                        });
-                    }}
-                  >
-                    Xóa ảnh
-                  </button>
-                )}
-              </>
-            )}
-          </div>
-        ))}
-        <button
-          className={style}
-          disabled={busy}
-          onClick={() => {
-            report("");
-            void sync();
-          }}
-        >
+        <button className={style} disabled={busy} onClick={() => void sync()}>
           Làm mới và gửi lại
         </button>
       </div>

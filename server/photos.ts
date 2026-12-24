@@ -10,7 +10,7 @@ import type { PoolClient } from "pg";
 
 const request = z.discriminatedUnion("op", [
   z.strictObject({ op: z.literal("list") }),
-  z.strictObject({ op: z.enum(["get", "delete"]), id: z.uuid() }),
+  z.strictObject({ op: z.enum(["get", "thumb", "delete"]), id: z.uuid() }),
   z.strictObject({
     op: z.literal("put"),
     id: z.uuid(),
@@ -48,19 +48,52 @@ export async function photos(
     visible;
   if (b.op === "list") return (await db.query(pins, [trip, slot])).rows;
   const options = { abortSignal: AbortSignal.timeout(6500) };
-  const object = (owner: string) => ({
+  const object = (owner: string, small = false) => ({
     Bucket: "memories",
-    Key: trip + "/" + owner + "/" + b.id + ".jpg",
+    Key: trip + "/" + owner + "/" + b.id + (small ? ".thumb.jpg" : ".jpg"),
   });
-  if (b.op === "get") {
-    const pin = (await db.query(pins + " AND p.id=$3", [trip, slot, b.id]))
-      .rows[0];
-    if (!pin) return fail(404, "Không tìm thấy ảnh.");
+  async function read(owner: string, small: boolean) {
     const file = await client.send(
-      new GetObjectCommand(object(pin.slot)),
+      new GetObjectCommand(object(owner, small)),
       options,
     );
-    return { jpeg: await file.Body!.transformToString("base64") };
+    return Buffer.from(await file.Body!.transformToByteArray());
+  }
+  async function thumbnail(owner: string, original: Buffer) {
+    const Body = await sharp(original)
+      .resize(400, 400, { fit: "inside", withoutEnlargement: true })
+      .jpeg({ quality: 76 })
+      .toBuffer();
+    await client.send(
+      new PutObjectCommand({
+        ...object(owner, true),
+        Body,
+        ContentType: "image/jpeg",
+      }),
+      options,
+    );
+    return Body;
+  }
+  if (b.op === "get" || b.op === "thumb") {
+    // Keep deletion from racing a thumbnail rebuild.
+    const pin = (
+      await db.query(pins + " AND p.id=$3 FOR SHARE OF p", [trip, slot, b.id])
+    ).rows[0];
+    if (!pin) return fail(404, "Không tìm thấy ảnh.");
+    const small = b.op === "thumb";
+    try {
+      const file = await read(pin.slot, small);
+      return { jpeg: file.toString("base64") };
+    } catch (e) {
+      if (
+        !small ||
+        (e as { $metadata?: { httpStatusCode: number } }).$metadata
+          ?.httpStatusCode !== 404
+      )
+        throw e;
+      const file = await thumbnail(pin.slot, await read(pin.slot, false));
+      return { jpeg: file.toString("base64") };
+    }
   }
   if (b.op === "delete") {
     const removed = await db.query(
@@ -68,6 +101,8 @@ export async function photos(
       [trip, slot, b.id],
     );
     if (!removed.rowCount) return fail(404, "Chỉ người ghim được xóa ảnh.");
+    // If deletion is interrupted before the original, the preview can be rebuilt.
+    await client.send(new DeleteObjectCommand(object(slot, true)), options);
     await client.send(new DeleteObjectCommand(object(slot)), options);
     return {};
   }
@@ -97,11 +132,12 @@ export async function photos(
   await db.query("SELECT pg_advisory_xact_lock(79582)");
   const prev = (
     await db.query(
-      "SELECT deleted,station FROM photos WHERE trip=$1 AND slot=$2 AND id=$3",
-      [trip, slot, b.id],
+      "SELECT slot,deleted,station FROM photos WHERE trip=$1 AND id=$2",
+      [trip, b.id],
     )
   ).rows[0];
-  if (prev && !prev.deleted && prev.station === b.station) return {};
+  if (prev && prev.slot === slot && !prev.deleted && prev.station === b.station)
+    return {};
   if (
     prev ||
     (
@@ -124,6 +160,10 @@ export async function photos(
   await client.send(
     new PutObjectCommand({ ...object(slot), Body, ContentType: "image/jpeg" }),
     options,
+  );
+  // A failed preview must not prevent sharing the full image.
+  await thumbnail(slot, Body).catch(() =>
+    console.warn("Chưa lưu được ảnh nhỏ."),
   );
   return {};
 }

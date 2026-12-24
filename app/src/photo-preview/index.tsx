@@ -8,27 +8,8 @@ import "../style.css";
 import "./preview.css";
 import { examples, players, stations, type Pin } from "./samples";
 
-function albumRows(pins: Pin[]) {
-  const rows: Pin[][] = [];
-  let single: Pin[] | undefined;
-  for (const [id] of stations.entries()) {
-    const group = pins
-      .filter((p) => p.station === id)
-      .sort((a, b) => a.slot - b.slot);
-    if (group.length === 2) rows.push(group);
-    else if (group.length) {
-      if (single) {
-        single.push(group[0]);
-        single = undefined;
-      } else {
-        single = group;
-        rows.push(single);
-      }
-    }
-  }
-  return rows;
-}
-
+import { photoRows } from "../photoRows";
+import "../photos.css";
 function Preview() {
   const [pins, setPins] = useState(examples["Tổng hợp"]);
   const [station, select] = useState(1);
@@ -142,7 +123,7 @@ function Preview() {
         )}
         <p>Bản mẫu · Ấn trên ảnh chỉ người ghim, không tính vào Bingo.</p>
         {!visible.length && <p className="empty">Chưa có ảnh ghim.</p>}
-        {albumRows(visible).map((row) => (
+        {photoRows([...stations.keys()], visible, (p) => p.slot).map((row) => (
           <div className="photo-row" key={row[0].station}>
             {row.map((pin) => {
               const player = players[pin.slot];
