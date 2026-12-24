@@ -30,7 +30,7 @@ if (import.meta.env.PROD && location.protocol === "https:")
   });
 export type Snapshot = Pick<
   Trip,
-  "tripId" | "active" | "entries" | "profiles"
+  "tripId" | "startDate" | "active" | "entries" | "profiles"
 > & {
   revision: number;
   poll: number;
@@ -97,6 +97,8 @@ export function Pair() {
   const [trialId, tryLocal] = useState(
     trial.screen === "setup" ? "" : trial.tripId,
   );
+  const [departure, setDeparture] = useState("");
+  const originalDate = useRef("");
   const [name, rename] = useState("");
   const [char, pick] = useState(
     invitation ? portraits[2].id : trial.profiles.p1.char,
@@ -193,6 +195,7 @@ export function Pair() {
       ...(prev ?? blank),
       screen: prev?.screen ?? "home",
       tripId: s.tripId,
+      startDate: s.startDate,
       active: s.active,
       profiles: { ...blank.profiles, ...s.profiles },
       entries,
@@ -504,7 +507,15 @@ export function Pair() {
   async function submit() {
     const profile = { name: name.trim(), char };
     if (mode === "profile") {
-      await api("profile", profile, identity());
+      await api(
+        "profile",
+        {
+          ...profile,
+          startDate:
+            departure === originalDate.current ? undefined : departure || null,
+        },
+        identity(),
+      );
       await refresh(true);
       show("");
       return;
@@ -521,7 +532,10 @@ export function Pair() {
         ? await api<{ code: string }>("recover", { code })
         : mode === "join"
           ? await api<{ code: string }>("join", { token: invitation, profile })
-          : await api<{ code: string }>("trips", profile);
+          : await api<{ code: string }>("trips", {
+              ...profile,
+              startDate: departure || undefined,
+            });
     leave();
     recovery(result.code);
     show("code");
@@ -561,6 +575,7 @@ export function Pair() {
   const welcome =
     !online && trial.screen === "setup" && trialId !== trial.tripId;
   function createTrip() {
+    setDeparture("");
     rename("");
     pick(portraits[0].id);
     show("create");
@@ -700,6 +715,8 @@ export function Pair() {
                         onClick={() => {
                           rename(t.profiles[t.active].name);
                           pick(t.profiles[t.active].char);
+                          originalDate.current = t.startDate ?? "";
+                          setDeparture(originalDate.current);
                           show("profile");
                         }}
                       >
@@ -793,6 +810,17 @@ export function Pair() {
                       onChange={(e) => rename(e.target.value)}
                     />
                   </label>
+                  {page !== "join" && (
+                    <label>
+                      Ngày khởi hành chung (tùy chọn)
+                      <input
+                        type="date"
+                        className="journal-input"
+                        value={departure}
+                        onChange={(e) => setDeparture(e.target.value)}
+                      />
+                    </label>
+                  )}
                   <p className="font-semibold">Chọn chân dung</p>
                   <div className="grid grid-cols-4 gap-2">
                     {portraits.map((p) => (

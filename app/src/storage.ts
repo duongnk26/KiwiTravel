@@ -26,6 +26,7 @@ export const schema = z
     version: z.literal(2),
     contentVersion: z.literal(content.meta.version),
     tripId: z.string(),
+    startDate: z.iso.date().nullish(),
     profiles: z.record(player, profile),
     screen: z.enum(["setup", "home", "board", "codex", "seals", "recap"]),
     site: z
@@ -38,6 +39,7 @@ export const schema = z
     entries: z.record(
       station,
       progress.safeExtend({
+        completedAt: z.iso.datetime().optional(),
         ratings: z
           .partialRecord(player, z.number().int().min(1).max(5))
           .optional(),

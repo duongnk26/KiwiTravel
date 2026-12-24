@@ -21,6 +21,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
   await db.query("SET search_path TO " + schema);
   await db.query(await readFile("migrations/001.sql", "utf8"));
   await db.query(await readFile("migrations/002.sql", "utf8"));
+  await db.query(await readFile("migrations/003.sql", "utf8"));
   url.searchParams.set("options", "-c search_path=" + schema);
   process.env.DATABASE_URL = url.href;
   const { default: handler } = await import("../server/handler.js");
@@ -37,7 +38,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
       identity = "";
     async function call(path: string, payload?: object, status = 200) {
       const response = await fetch(origin + "/api/" + path, {
-        method: payload ? "POST" : "GET",
+        method: path === "profile" ? "PATCH" : payload ? "POST" : "GET",
         headers: {
           cookie,
           origin,
@@ -67,6 +68,9 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
   await b("join", { ...first, profile }, 403);
   await b("join", { ...invite, profile });
   await b("session");
+  await a("profile", { ...profile, startDate: "2026-02-29" }, 400);
+  await a("profile", { ...profile, startDate: "2026-02-28" });
+  assert.equal((await b("session")).startDate, "2026-02-28");
   await c("join", { ...invite, profile }, 403);
   await c("session", undefined, 401);
   const op = (
@@ -164,6 +168,15 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
       await a("photos", pin);
       assert.equal((await b("photos", { op: "list" })).length, 1);
       await b("photos", { op: "delete", id }, 404);
+      assert.equal((await b("photos", { op: "list" }))[0].visitDay, null);
+      const change = { op: "day", id, visitDay: 4 };
+      await b("photos", change, 404);
+      await a("photos", { ...change, visitDay: 5 }, 400);
+      await a("photos", change);
+      await a("photos", pin);
+      assert.equal((await b("photos", { op: "list" }))[0].visitDay, 4);
+      await a("photos", { ...change, visitDay: null });
+      assert.equal((await b("photos", { op: "list" }))[0].visitDay, null);
       const key = "/memories/" + tripId + "/p1/" + id + ".thumb.jpg";
       if (files) assert(files.delete(key));
       const thumb = await b("photos", { op: "thumb", id });
@@ -249,6 +262,11 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
   await left.goto(vite.resolvedUrls!.local[0]);
   await left.getByText("Tạo chuyến mới").click();
   await left.getByLabel("Tên của bạn").fill("Minh");
+  // Send on day 3, after taking the photo on day 2 in Vietnam.
+  const today = Date.now();
+  const localDate = (ago: number) =>
+    new Date(today + 7 * 3600000 - ago * 86400000).toISOString().slice(0, 10);
+  await left.getByLabel(/Ngày khởi hành/).fill(localDate(2));
   await left.getByRole("button", { name: "Tạo chuyến", exact: true }).click();
   await left.getByText("Tôi đã lưu mã").click();
   await right.goto(vite.resolvedUrls!.local[0]);
@@ -282,8 +300,62 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
   await expect(right.locator(".sync-chip")).toHaveCount(0, { timeout: 15000 });
   if (process.env.PHOTO_ENDPOINT) {
     await left.context().setOffline(true);
+    await left.clock.setFixedTime(today - 86400000);
     await left.locator("#btnTogglePhoto").click();
-    await left.locator("dialog input").setInputFiles("icons/icon-192.png");
+    const sharp = (await import("sharp")).default;
+    const buffer = await sharp("icons/icon-192.png")
+      .withExif({
+        IFD2: {
+          DateTimeOriginal: localDate(1).replaceAll("-", ":") + " 00:01:00",
+        },
+      })
+      .jpeg()
+      .toBuffer();
+    await left
+      .locator("dialog input")
+      .setInputFiles({ name: "hue.jpg", mimeType: "image/jpeg", buffer });
+    await expect(
+      left.getByLabel("Ngày tham quan", { exact: true }),
+    ).toHaveValue("2");
+    await expect(left.getByText("Gợi ý theo ngày chụp · Ngày 2")).toBeVisible();
+    await left.getByLabel("Ngày tham quan", { exact: true }).selectOption("1");
+    await left.getByText("Ghim ảnh", { exact: true }).click();
+    await expect(left.locator("figure select")).toHaveValue("1");
+    // Simulate a queued JPEG from P6.3 before upgrading the offline client.
+    await left.evaluate(
+      () =>
+        new Promise<void>((resolve, reject) => {
+          const open = indexedDB.open("soan-photos");
+          open.onerror = () => reject(open.error);
+          open.onsuccess = () => {
+            const db = open.result;
+            const tx = db.transaction("uploads", "readwrite");
+            const store = tx.objectStore("uploads");
+            const list = store.getAll();
+            list.onsuccess = () => {
+              const pin = list.result[0];
+              delete pin.visitDay;
+              store.put(pin);
+            };
+            tx.oncomplete = () => {
+              db.close();
+              resolve();
+            };
+            tx.onabort = () => reject(tx.error);
+          };
+        }),
+    );
+    await left.reload();
+    await left.locator("[data-online=true] [data-jump-site=minh-mang]").click();
+    await left.locator(".bingo-cell").first().click();
+    await left.locator("#btnTogglePhoto").click();
+    await expect(left.locator("figure select")).toHaveValue("");
+    await left.locator("dialog .frame").click();
+    await expect(left.locator(".photo-viewer")).toContainText("Chưa phân ngày");
+    await expect(left.locator(".photo-viewer img")).toBeVisible();
+    await left.keyboard.press("Escape");
+    await left.locator("figure select").selectOption("2");
+    await expect(left.locator("figure select")).toHaveValue("2");
     await left.getByText(/Chờ gửi ·/).waitFor();
     await left.getByRole("button", { name: "Đóng", exact: true }).click();
     await left.reload();
@@ -294,7 +366,9 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     await left.locator("dialog .frame").click();
     const offlineViewer = left.locator(".photo-viewer");
     await expect(offlineViewer.locator("img")).toBeVisible();
-    await expect(offlineViewer).toContainText("Minh · Chờ gửi · 1 / 1");
+    await expect(offlineViewer).toContainText(
+      "Minh · Ngày 2 · Chờ gửi · 1 / 1",
+    );
     await expect(offlineViewer.getByText("Ảnh trước")).toBeDisabled();
     await expect(offlineViewer.getByText("Ảnh sau")).toBeDisabled();
     assert(
@@ -309,6 +383,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     );
     await left.keyboard.press("Escape");
     await expect(left.locator("dialog .frame")).toBeFocused();
+    await left.clock.setFixedTime(today);
     await left.context().setOffline(false);
     await left.getByText(/Chờ gửi ·/).waitFor({ state: "hidden" });
     await left.locator("dialog .frame img").waitFor();
@@ -320,7 +395,12 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     await right.locator("dialog img[alt]:not([alt=''])").waitFor();
 
     await expect(right.getByText("Xóa ảnh")).toHaveCount(0);
+    await expect(right.locator(".photo-viewer")).toContainText("Ngày 2");
     await left.getByText("Đóng ảnh").click();
+    await left.locator("figure select").selectOption("4");
+    await expect(left.locator("figure select")).toHaveValue("4");
+    await right.getByText("Làm mới", { exact: true }).click();
+    await expect(right.locator(".photo-viewer")).toContainText("Ngày 4");
     left.once("dialog", (d) => d.accept());
     await left.getByText("Xóa ảnh").click();
     await left.getByText("Chưa có ảnh ghim.").waitFor();

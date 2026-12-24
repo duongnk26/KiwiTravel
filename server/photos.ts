@@ -8,13 +8,16 @@ import sharp from "sharp";
 import { z } from "zod";
 import type { PoolClient } from "pg";
 
+const visitDay = z.int().min(1).max(4).nullable();
 const request = z.discriminatedUnion("op", [
   z.strictObject({ op: z.literal("list") }),
+  z.strictObject({ op: z.literal("day"), id: z.uuid(), visitDay }),
   z.strictObject({ op: z.enum(["get", "thumb", "delete"]), id: z.uuid() }),
   z.strictObject({
     op: z.literal("put"),
     id: z.uuid(),
     station: z.string().max(32),
+    visitDay: visitDay.optional(),
     jpeg: z.base64().max(400000),
   }),
 ]);
@@ -44,9 +47,18 @@ export async function photos(
     requestChecksumCalculation: "WHEN_REQUIRED",
   });
   const pins =
-    "SELECT p.id,p.slot,p.station FROM photos p JOIN station_progress s USING(trip,station) WHERE p.trip=$1 AND NOT deleted AND " +
+    'SELECT p.id,p.slot,p.station,p.visit_day AS "visitDay" FROM photos p JOIN station_progress s USING(trip,station) WHERE p.trip=$1 AND NOT deleted AND ' +
     visible;
   if (b.op === "list") return (await db.query(pins, [trip, slot])).rows;
+  if (b.op === "day") {
+    const changed = await db.query(
+      "UPDATE photos p SET visit_day=$4 FROM station_progress s WHERE p.trip=$1 AND p.slot=$2 AND p.id=$3 AND NOT p.deleted AND s.trip=p.trip AND s.station=p.station AND " +
+        visible,
+      [trip, slot, b.id, b.visitDay],
+    );
+    if (!changed.rowCount) return fail(404, "Không tìm thấy ảnh của bạn.");
+    return {};
+  }
   const options = { abortSignal: AbortSignal.timeout(6500) };
   const object = (owner: string, small = false) => ({
     Bucket: "memories",
@@ -132,12 +144,12 @@ export async function photos(
   await db.query("SELECT pg_advisory_xact_lock(79582)");
   const prev = (
     await db.query(
-      "SELECT slot,deleted,station FROM photos WHERE trip=$1 AND id=$2",
+      "SELECT slot,deleted,station,visit_day FROM photos WHERE trip=$1 AND id=$2",
       [trip, b.id],
     )
   ).rows[0];
   if (prev && prev.slot === slot && !prev.deleted && prev.station === b.station)
-    return {};
+    return { visitDay: prev.visit_day };
   if (
     prev ||
     (
@@ -154,8 +166,8 @@ export async function photos(
   )
     return fail(507, "Kho ảnh đã đầy.");
   await db.query(
-    "INSERT INTO photos(trip,slot,station,id) VALUES($1,$2,$3,$4)",
-    [trip, slot, b.station, b.id],
+    "INSERT INTO photos(trip,slot,station,id,visit_day) VALUES($1,$2,$3,$4,$5)",
+    [trip, slot, b.station, b.id, b.visitDay],
   );
   await client.send(
     new PutObjectCommand({ ...object(slot), Body, ContentType: "image/jpeg" }),
@@ -165,5 +177,5 @@ export async function photos(
   await thumbnail(slot, Body).catch(() =>
     console.warn("Chưa lưu được ảnh nhỏ."),
   );
-  return {};
+  return { visitDay: b.visitDay ?? null };
 }

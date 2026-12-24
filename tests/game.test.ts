@@ -112,3 +112,32 @@ it("backs up only the current player and refuses unsafe replays", async () => {
     ).rejects.toThrow();
   }
 });
+
+import { captureTime, suggestDay } from "../app/src/photoDay";
+import sharp from "sharp";
+
+it("assigns Vietnam calendar days at midnight with EXIF, completion and pin precedence", async () => {
+  const start = "2026-12-30";
+  const completed = "2026-12-30T16:59:59Z";
+  const pinned = "2026-12-31T17:00:00Z";
+  expect(suggestDay(null, completed)).toBeNull();
+  expect(suggestDay(start, "2027-01-02T17:00:00Z", completed)).toBeNull();
+  expect(suggestDay(start, "2026-12-29T16:59:59Z", completed)).toBeNull();
+  expect(suggestDay(start, "2027-01-02T16:59:59Z")).toBe(4);
+  const image = sharp("icons/icon-192.png").jpeg();
+  const missing = await captureTime(await image.toBuffer());
+  expect(missing).toBeUndefined();
+  expect(suggestDay(start, missing, completed, pinned)).toBe(1);
+  expect(suggestDay(start, missing, undefined, pinned)).toBe(3);
+  const exif = await captureTime(
+    await image
+      .withExif({
+        IFD2: {
+          DateTimeOriginal: "2026:12:30 17:00:00",
+          OffsetTimeOriginal: "+00:00",
+        },
+      })
+      .toBuffer(),
+  );
+  expect(suggestDay(start, exif, completed, pinned)).toBe(2);
+});

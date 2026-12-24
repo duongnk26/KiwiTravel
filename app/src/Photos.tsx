@@ -10,9 +10,15 @@ import { boards } from "./storage";
 import { useTrip } from "./session";
 import type { PlayerId } from "../../shared/game";
 import { photoRows } from "./photoRows";
+import { captureTime, suggestDay, days, dayLabel } from "./photoDay";
 import "./photos.css";
-type Pin = { id: string; station: string; slot: PlayerId };
-type Waiting = Pin & { owner: string; jpeg: string };
+type Pin = {
+  visitDay?: number | null;
+  id: string;
+  station: string;
+  slot: PlayerId;
+};
+type Waiting = Pin & { owner: string; jpeg: string; edited?: boolean };
 const queue = () =>
   openDB("soan-photos", 1, {
     upgrade(db) {
@@ -24,7 +30,6 @@ const queue = () =>
   });
 const src = (jpeg: string) => "data:image/jpeg;base64," + jpeg;
 async function compress(file: File) {
-  if (file.size > 25000000) throw Error("Chọn ảnh dưới 25 MB.");
   const img = new Image(),
     url = URL.createObjectURL(file);
   try {
@@ -56,7 +61,13 @@ export function usePhotos(enabled: boolean) {
   const running = useRef(Promise.resolve());
   const call = useCallback(
     async <T,>(
-      body: { op: string; id?: string; station?: string; jpeg?: string },
+      body: {
+        op: string;
+        id?: string;
+        station?: string;
+        jpeg?: string;
+        visitDay?: number | null;
+      },
       signal?: AbortSignal,
     ): Promise<T> => {
       const r = await fetch("/api/photos", {
@@ -109,14 +120,23 @@ export function usePhotos(enabled: boolean) {
               setMessage("Ngoại tuyến · Ảnh chờ sẽ gửi khi có mạng.");
               return;
             }
-            for (const { id, station, jpeg, slot } of list) {
+            for (const { id, station, jpeg, slot, visitDay, edited } of list) {
               try {
-                await call({ op: "put", id, station, jpeg });
+                const saved = await call<{ visitDay?: number | null }>({
+                  op: "put",
+                  id,
+                  station,
+                  jpeg,
+                  visitDay,
+                });
+                // A previous upload may have succeeded before its response was lost.
+                if (edited && saved.visitDay !== visitDay)
+                  await call({ op: "day", id, visitDay });
                 // Keep the same ID visible while the queue hands off to the server.
                 setPins((old) =>
                   old.some((p) => p.id === id)
                     ? old
-                    : [...old, { id, station, slot }],
+                    : [...old, { id, station, slot, visitDay }],
                 );
                 await db.delete("uploads", id);
                 await read();
@@ -190,7 +210,7 @@ async function changeQueue(item: Waiting | string) {
   const db = await queue();
   try {
     if (typeof item === "string") await db.delete("uploads", item);
-    else await db.add("uploads", item);
+    else await db.put("uploads", item);
   } finally {
     db.close();
   }
@@ -203,6 +223,139 @@ const stations = boards.flatMap((b) =>
 const titles = new Map(stations.map((i) => [i.id, i.title]));
 const style =
   "w-full rounded-[6px] border-2 border-[var(--vien)] p-2 font-bold";
+
+function DayPicker({
+  value,
+  disabled,
+  change,
+  label,
+}: {
+  value?: number | null;
+  disabled: boolean;
+  change: (value: number | null) => void;
+  label: string;
+}) {
+  return (
+    <select
+      className="visit-day"
+      aria-label={label}
+      disabled={disabled}
+      value={value ?? ""}
+      onChange={(e) => change(Number(e.target.value) || null)}
+    >
+      <option value="">Chưa phân ngày</option>
+      {days.map((day) => (
+        <option key={day} value={day}>
+          {dayLabel(day)}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+function PinForm({ station, album }: { station: string; album: Album }) {
+  const { t } = useTrip();
+  const [draft, setDraft] = useState<Waiting>();
+  const [reading, setReading] = useState(false);
+  const [hint, setHint] = useState("");
+  const { busy, owner, sync } = album;
+  async function prepare(file: File) {
+    setReading(true);
+    const pinned = new Date().toISOString();
+    try {
+      if (file.size > 25000000) throw Error("Chọn ảnh dưới 25 MB.");
+      const captured = await captureTime(file);
+      const completed = t.entries[station]?.completedAt;
+      const visitDay = suggestDay(t.startDate, captured, completed, pinned);
+      setHint(
+        !t.startDate
+          ? "Chưa có ngày khởi hành. Chọn ngày hoặc bổ sung trong Sửa hồ sơ."
+          : !visitDay
+            ? "Ảnh ngoài ngày chuyến đi. Bạn có thể chọn ngày."
+            : "Gợi ý theo " +
+              (captured
+                ? "ngày chụp"
+                : completed
+                  ? "lúc hoàn thành trạm"
+                  : "lúc ghim") +
+              " · " +
+              dayLabel(visitDay),
+      );
+      setDraft({
+        owner,
+        id: crypto.randomUUID(),
+        slot: t.active,
+        station,
+        visitDay,
+        jpeg: await compress(file),
+      });
+    } catch (e) {
+      setHint((e as Error).message || "Không đọc được ảnh.");
+    } finally {
+      setReading(false);
+    }
+  }
+  if (draft)
+    return (
+      <div className="space-y-2">
+        <img
+          src={src(draft.jpeg)}
+          alt="Ảnh sắp ghim"
+          className="w-full max-h-[32dvh] object-contain"
+        />
+        <p>{hint}</p>
+        <DayPicker
+          label="Ngày tham quan"
+          value={draft.visitDay}
+          disabled={busy}
+          change={(visitDay) => setDraft({ ...draft, visitDay })}
+        />
+        <div className="flex gap-2">
+          <button
+            className={style}
+            disabled={busy}
+            onClick={() => {
+              setDraft(undefined);
+              setHint("");
+            }}
+          >
+            Hủy
+          </button>
+          <button
+            className={style + " bg-[var(--lam)] text-white"}
+            disabled={busy}
+            onClick={() => void sync(() => changeQueue(draft))}
+          >
+            Ghim ảnh
+          </button>
+        </div>
+      </div>
+    );
+  return (
+    <>
+      <label
+        className={
+          style +
+          " block bg-[var(--lam)] text-white text-center focus-within:outline"
+        }
+      >
+        {reading ? "Đang đọc ảnh…" : "Chọn ảnh để ghim"}
+        <input
+          type="file"
+          accept="image/*"
+          className="sr-only"
+          disabled={busy || reading}
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            e.target.value = "";
+            if (file) void prepare(file);
+          }}
+        />
+      </label>
+      {hint && <p role="alert">{hint}</p>}
+    </>
+  );
+}
 
 // Each dialog owns its requests. Off-screen tiles leave the queue before
 // starting, while completed previews live only as long as their visible pin.
@@ -317,6 +470,22 @@ function Tile({
         <h3 className="hue-serif">{titles.get(pin.station)}</h3>
         {pending && "Chờ gửi · "}
         <strong>{name}</strong>
+        {pin.slot === t.active ? (
+          <DayPicker
+            label={"Ngày tham quan · " + titles.get(pin.station)}
+            value={pin.visitDay}
+            disabled={busy}
+            change={(visitDay) =>
+              void sync(async () => {
+                if (pending)
+                  await changeQueue({ ...pin, visitDay, edited: true });
+                else await call({ op: "day", id: pin.id, visitDay });
+              })
+            }
+          />
+        ) : (
+          <p>{dayLabel(pin.visitDay)}</p>
+        )}
       </figcaption>
       {error && !pending && (
         <button className={style} onClick={() => fail(false)}>
@@ -471,7 +640,7 @@ function Viewer({
           {titles.get(pin.station)}
         </h2>
         <p>
-          {t.profiles[pin.slot].name}
+          {t.profiles[pin.slot].name} · {dayLabel(pin.visitDay)}
           {"jpeg" in pin && " · Chờ gửi"} · {index + 1} / {photos.length}
         </p>
         {album.message && <p>{album.message}</p>}
@@ -498,7 +667,7 @@ export function Photos({
   close: () => void;
 }) {
   const { t } = useTrip();
-  const { pins, pending, busy, message, sync, owner } = album;
+  const { pins, pending, busy, message, sync } = album;
   const ref = useRef<HTMLDialogElement>(null);
   const [schedule] = useState(loader);
   const [selected, view] = useState("");
@@ -506,15 +675,38 @@ export function Photos({
     ref.current?.showModal();
     void sync();
   }, [sync]);
-  const visible: Photo[] = [...pins, ...pending].filter(
+  const [filter, setFilter] = useState<number | null | "all">("all");
+  const [journal, setJournal] = useState(false);
+  const all: Photo[] = [...pins, ...pending].filter(
     (p) => !station || p.station === station,
   );
-  if (selected && !visible.length) view("");
-  const rows = photoRows(
-    stations.map((i) => i.id),
-    visible,
-    (p) => (p.slot === "p1" ? 0 : 1),
+  const hasUnknown = all.some((p) => !p.visitDay);
+  if (filter === null && !hasUnknown) setFilter("all");
+  const visible = all.filter(
+    (p) => filter === "all" || (p.visitDay ?? null) === filter,
   );
+  if (selected && !visible.length) view("");
+  const ordered = (list: Photo[]) =>
+    photoRows(
+      stations.map((i) => i.id),
+      list,
+      (p) => (p.slot === "p1" ? 0 : 1),
+    );
+  const groups = journal
+    ? [...days, null]
+        .map((day) => ({
+          title: dayLabel(day),
+          rows: stations.flatMap(({ id }) => {
+            const atStation = visible.filter(
+              (p) => p.station === id && (p.visitDay ?? null) === day,
+            );
+            return atStation.length
+              ? photoRows([id], atStation, (p) => (p.slot === "p1" ? 0 : 1))
+              : [];
+          }),
+        }))
+        .filter((group) => group.rows.length)
+    : [{ title: "", rows: ordered(visible) }];
   return (
     <dialog
       ref={ref}
@@ -532,35 +724,37 @@ export function Photos({
             Đóng
           </button>
         </div>
-        {station && !visible.some((p) => p.slot === t.active) && (
-          <label
-            className={
-              style +
-              " block bg-[var(--lam)] text-white text-center focus-within:outline"
-            }
-          >
-            Chọn ảnh để ghim
-            <input
-              type="file"
-              accept="image/*"
-              className="sr-only"
-              disabled={busy}
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                e.target.value = "";
-                if (file)
-                  void sync(async () =>
-                    changeQueue({
-                      owner,
-                      id: crypto.randomUUID(),
-                      slot: t.active,
-                      station,
-                      jpeg: await compress(file),
-                    }),
-                  );
-              }}
-            />
-          </label>
+        {station && !all.some((p) => p.slot === t.active) && (
+          <PinForm station={station} album={album} />
+        )}
+        {!station && (
+          <div className="photo-filters">
+            <div role="group" aria-label="Cách xem">
+              <button aria-pressed={!journal} onClick={() => setJournal(false)}>
+                Lưới ảnh
+              </button>
+              <button aria-pressed={journal} onClick={() => setJournal(true)}>
+                Sổ hành trình
+              </button>
+            </div>
+            <div role="group" aria-label="Lọc theo ngày">
+              <button
+                aria-pressed={filter === "all"}
+                onClick={() => setFilter("all")}
+              >
+                Tất cả
+              </button>
+              {[...days, ...(hasUnknown ? [null] : [])].map((day) => (
+                <button
+                  key={dayLabel(day)}
+                  aria-pressed={filter === day}
+                  onClick={() => setFilter(day)}
+                >
+                  {dayLabel(day)}
+                </button>
+              ))}
+            </div>
+          </div>
         )}
         <p>
           Chỉ hai người trong chuyến xem được ảnh. Mỗi người ghim một ảnh mỗi
@@ -571,18 +765,43 @@ export function Photos({
             ? "Đang cập nhật ảnh…"
             : message || (!visible.length ? "Chưa có ảnh ghim." : "")}
         </p>
-        {rows.map((row) => (
-          <div className="photo-row" key={row[0].station}>
-            {row.map((pin) => (
-              <Tile
-                key={pin.id}
-                pin={pin}
-                album={album}
-                schedule={schedule}
-                open={() => view(pin.id)}
-              />
+        {groups.map(({ title, rows }) => (
+          <section
+            key={title}
+            className={journal ? "space-y-3 day-journal" : "space-y-3"}
+          >
+            {title && <h3 className="hue-serif text-lg font-bold">{title}</h3>}
+            {rows.map((row) => (
+              <div key={row[0].id}>
+                {journal && (
+                  <div className="mb-2">
+                    <h4 className="hue-serif text-lg font-bold">
+                      {titles.get(row[0].station)}
+                    </h4>
+                    {(["p1", "p2"] as const).map((slot) => {
+                      const stars = t.entries[row[0].station]?.ratings?.[slot];
+                      return stars ? (
+                        <span key={slot} className="mr-3">
+                          {t.profiles[slot].name} · {stars}/5 ★
+                        </span>
+                      ) : null;
+                    })}
+                  </div>
+                )}
+                <div className="photo-row">
+                  {row.map((pin) => (
+                    <Tile
+                      key={pin.id}
+                      pin={pin}
+                      album={album}
+                      schedule={schedule}
+                      open={() => view(pin.id)}
+                    />
+                  ))}
+                </div>
+              </div>
             ))}
-          </div>
+          </section>
         ))}
         <button className={style} disabled={busy} onClick={() => void sync()}>
           Làm mới và gửi lại
@@ -590,7 +809,7 @@ export function Photos({
       </div>
       {selected && visible.length > 0 && (
         <Viewer
-          photos={rows.flat()}
+          photos={groups.flatMap((g) => g.rows.flat())}
           initial={selected}
           album={album}
           close={() => view("")}

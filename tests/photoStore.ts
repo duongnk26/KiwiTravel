@@ -69,6 +69,10 @@ export async function fullAlbum(
     [trip],
   );
   assert.equal(rows.length, 158);
+  await db.query(
+    "UPDATE photos SET visit_day=CASE slot WHEN 'p1' THEN 1 ELSE 2 END WHERE trip=$1 AND station IN ('mm-01','cu-01')",
+    [trip],
+  );
   const original = await sharp("icons/original.png")
     .resize(1280, 1280)
     .jpeg({ quality: 80 })
@@ -145,7 +149,7 @@ export async function fullAlbum(
   await page.locator("#btnAlbum").click();
   await expect(page.locator("dialog figure")).toHaveCount(158);
   await expect(page.locator("dialog figure img").first()).toBeVisible();
-  await expect(page.locator("dialog figure img").nth(5)).toBeVisible();
+  await expect(page.locator("dialog figure img").nth(3)).toBeVisible();
   await page.waitForLoadState("networkidle");
   await expect.poll(() => active).toBe(0);
   assert.equal(large, 0);
@@ -164,6 +168,28 @@ export async function fullAlbum(
     originalBytes: 158 * original.length,
     thumbBytes: 158 * small.length,
   });
+  const filter = page.getByRole("group", { name: "Lọc theo ngày" });
+  await filter.getByText("Ngày 1").click();
+  await expect(page.locator("dialog figure")).toHaveCount(2);
+  await page.locator("dialog figure .frame").first().click();
+  await expect(page.locator(".photo-viewer")).toContainText("Ngày 1 · 1 / 2");
+  await page.getByText("Ảnh sau", { exact: true }).click();
+  await expect(page.locator(".photo-viewer")).toContainText("Ngày 1 · 2 / 2");
+  await page.keyboard.press("Escape");
+  await filter.getByText("Chưa phân ngày").click();
+  await expect(page.locator("dialog figure")).toHaveCount(154);
+  await filter.getByText("Tất cả").click();
+  await page.getByText("Sổ hành trình", { exact: true }).click();
+  await expect(page.locator(".photo-album section > h3")).toHaveText([
+    "Ngày 1",
+    "Ngày 2",
+    "Chưa phân ngày",
+  ]);
+  await page.getByText("Lưới ảnh", { exact: true }).click();
+  await expect(page.locator(".photo-row")).toHaveCount(79);
+  await page.waitForLoadState("networkidle");
+  await expect.poll(() => active).toBe(0);
+  const previousLarge = large;
   rejectNext = true;
   await page
     .locator("dialog figure button.frame")
@@ -183,7 +209,7 @@ export async function fullAlbum(
   assert(position > 0);
   await failedTile.locator(".frame").click();
   await expect(page.locator('dialog img:not([alt=""])')).toBeVisible();
-  assert.equal(large, 1);
+  assert.equal(large, previousLarge + 1);
   await page.getByText("Đóng ảnh").click();
   await expect(failedTile.locator(".frame")).toBeFocused();
   assert.equal(await scroll(), position);

@@ -21,6 +21,12 @@ const profile = z.strictObject({
   name: z.string().trim().min(1).max(14),
   char: z.string().refine((c) => portraits.some((p) => p.id === c)),
 });
+const tripProfile = profile.extend({
+  startDate: z.iso
+    .date()
+    .refine((d) => !d.startsWith("0000"))
+    .nullish(),
+});
 class Failure extends Error {
   constructor(
     public code: number,
@@ -163,7 +169,7 @@ export default async function handler(req: Request, res: ServerResponse) {
     }
     async function run() {
       if (create) {
-        const info = profile.parse(b);
+        const { startDate, ...info } = tripProfile.parse(b);
         await rows("SELECT pg_advisory_xact_lock(79581)");
         await rows(
           "DELETE FROM trips WHERE status='waiting' AND created<now()-interval '24 hours'",
@@ -171,8 +177,9 @@ export default async function handler(req: Request, res: ServerResponse) {
         await rows("DELETE FROM rate_limits WHERE expires<now()");
         await capacity();
         const { id } = await one(
-          "INSERT INTO trips(content) VALUES($1) RETURNING id",
+          "INSERT INTO trips(content,start_date) VALUES($1,$2) RETURNING id",
           data.meta.version,
+          startDate,
         );
         await rows("INSERT INTO members VALUES($1,'p1',$2)", id, info);
         return start(id, "p1");
@@ -232,7 +239,7 @@ export default async function handler(req: Request, res: ServerResponse) {
         return {};
       }
       const t = await one(
-        `SELECT t.*,s.slot FROM trips t JOIN sessions s ON s.trip=t.id WHERE s.token=$1 AND s.expires>now() AND (t.status!='waiting' OR t.created>now()-interval '24 hours') ${path === "photos" ? "" : read ? "FOR SHARE OF t" : "FOR UPDATE OF t,s"}`,
+        `SELECT t.*,to_char(t.start_date,'YYYY-MM-DD') AS departure,s.slot FROM trips t JOIN sessions s ON s.trip=t.id WHERE s.token=$1 AND s.expires>now() AND (t.status!='waiting' OR t.created>now()-interval '24 hours') ${path === "photos" ? "" : read ? "FOR SHARE OF t" : "FOR UPDATE OF t,s"}`,
         token,
       );
       if (!t) fail(401, "Phiên đã hết hạn. Hãy khôi phục bằng mã cá nhân.");
@@ -269,6 +276,7 @@ export default async function handler(req: Request, res: ServerResponse) {
           active: p,
           status: t.status,
           revision: t.revision,
+          startDate: t.departure,
           poll,
           idle,
         };
@@ -286,11 +294,18 @@ export default async function handler(req: Request, res: ServerResponse) {
         return { token: invite, ttl };
       }
       if (path === "profile") {
+        const { startDate, ...info } = tripProfile.parse(b);
+        if (startDate !== undefined)
+          await rows(
+            "UPDATE trips SET start_date=$2 WHERE id=$1",
+            id,
+            startDate,
+          );
         await rows(
           "UPDATE members SET profile=$3 WHERE trip=$1 AND slot=$2",
           id,
           p,
-          profile.parse(b),
+          info,
         );
       } else if (path === "actions") {
         if (t.status !== "active") fail(409, "Chuyến chưa sẵn sàng.");
@@ -340,7 +355,12 @@ export default async function handler(req: Request, res: ServerResponse) {
             "INSERT INTO station_progress VALUES($1,$2,$3) ON CONFLICT(trip,station) DO UPDATE SET state=excluded.state",
             id,
             s,
-            next,
+            next.stampedBy ||
+              Object.values(next.playerStatus).every(
+                (status) => status === "failed",
+              )
+              ? { ...next, completedAt: new Date().toISOString() }
+              : next,
           );
         }
         await rows(
