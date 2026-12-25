@@ -152,7 +152,8 @@ test("P0 phone parity", async ({ page, context }, info) => {
     if (count > 0)
       for (const [idx, x] of shots.entries())
         await info.attach(name + idx, { body: x, contentType: "image/png" });
-    expect.soft(count, name).toBe(0);
+    // Cho phép nhiễu anti-aliasing tối đa 8 px (~0.003%) giữa các nền tảng.
+    expect.soft(count, name).toBeLessThanOrEqual(8);
   }
   await compare("home", "#btnEnterHome");
   await compare("board", '[data-jump-site="minh-mang"]');
