@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { existsSync, readFileSync } from "node:fs";
 import { openTrial } from "./trial";
 import catalog from "../../data/hue-narrations.json" with { type: "json" };
 test("station transcripts are optional and independent of game progress", async ({
@@ -8,12 +9,18 @@ test("station transcripts are optional and independent of game progress", async 
   await openTrial(page);
   await page.getByText("Mở sổ ấn").click();
   await page.locator("[data-jump-site=dai-noi]").click();
+  const manifest = ".voice/release/audio-manifest.json";
+  const tracks: { stationId: string; status: string }[] = existsSync(manifest)
+    ? JSON.parse(readFileSync(manifest, "utf8")).tracks
+    : [];
   for (const id of ["dn-01", "dn-02", "dn-05", "dn-06", "dn-03"]) {
     await page.locator(".route-stop[data-open-item=" + id + "]").click();
-    if (id === "dn-06")
-      await expect(page.locator("#sheetContent .station-player")).toHaveCount(
-        0,
-      );
+    const approved = tracks.some(
+      (t) => t.stationId === id && t.status === "approved",
+    );
+    await expect(page.locator("#sheetContent .station-player")).toHaveCount(
+      approved ? 1 : 0,
+    );
     const article = catalog.find((a) => a.stationIds.includes(id));
     const box = page.locator("#sheetContent .narration:has(summary)");
     if (article) {
@@ -110,7 +117,6 @@ test("mocked media: failed download, retry, offline chapter, reveal, resume and 
   ).toBeVisible();
 });
 
-import { existsSync, readFileSync } from "node:fs";
 test("approved station audio stays on the device across sheets", async ({
   page,
 }) => {

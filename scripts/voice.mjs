@@ -271,7 +271,7 @@ async function main([cmd, arg, flag]) {
     "token/ký tự, làm tròn lên từng bài",
   );
   console.table(
-    [sample.slice(0, 1), sample, rows.slice(0, 67), rows].map((list) => ({
+    (retry ? [rows] : [sample.slice(0, 1), sample, rows.slice(0, 67), rows]).map((list) => ({
       articles: list.length,
       chars: list.reduce((n, r) => n + r.text.length, 0),
       tokens: cost(list),
