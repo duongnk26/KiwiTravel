@@ -293,6 +293,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
   await right.getByText("Tôi đã lưu mã").click();
   for (const page of [left, right]) {
     await page.locator("[data-online=true] [data-jump-site=minh-mang]").click();
+    await page.locator("[data-history-mode=bingo]").click();
     await page.locator(".bingo-cell").first().click();
   }
   await left.locator("#sheetObsInput").fill("Ghi chú của Minh");
@@ -365,6 +366,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     );
     await left.reload();
     await left.locator("[data-online=true] [data-jump-site=minh-mang]").click();
+    await left.locator("[data-history-mode=bingo]").click();
     await left.locator(".bingo-cell").first().click();
     await left.locator("#btnTogglePhoto").click();
     await expect(left.locator("figure select")).toHaveValue("");
@@ -386,6 +388,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     assert.doesNotMatch(json, /"jpeg"|"uploads"|"photos"|data:image|\/9j\//);
     await left.reload();
     await left.locator("[data-online=true] [data-jump-site=minh-mang]").click();
+    await left.locator("[data-history-mode=bingo]").click();
     await left.locator(".bingo-cell").first().click();
     await left.locator("#btnTogglePhoto").click();
     await left.getByText(/Chờ gửi ·/).waitFor();
@@ -506,6 +509,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
   }
   await right.reload();
   await right.locator("[data-online=true] [data-jump-site=minh-mang]").click();
+  await right.locator("[data-history-mode=bingo]").click();
   await expect(right.locator(".bingo-cell").first()).toContainText("An");
   for (const index of [1, 2]) {
     const [first, last] = (index === 1 ? [left, right] : [right, left]).map(
@@ -519,6 +523,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
       await page
         .locator("[data-online=true] [data-jump-site=minh-mang]")
         .click();
+      await page.locator("[data-history-mode=bingo]").click();
       await page.locator(".bingo-cell").nth(index).click();
       await page.locator("#sheetObsInput").fill("Riêng " + index);
       await page.locator("[data-action=reveal-answer]").click();
@@ -548,6 +553,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
       await reopened
         .locator("[data-online=true] [data-jump-site=minh-mang]")
         .click();
+      await reopened.locator("[data-history-mode=bingo]").click();
     }
     const [a, b] = [first, last].map((page) => page.context().pages()[0]);
     await a.context().setOffline(false);
@@ -573,6 +579,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
   await original.getByText("Quay lại", { exact: true }).click();
   await original.context().setOffline(true);
   await original.locator("[data-jump-site=minh-mang]").click();
+  await original.locator("[data-history-mode=bingo]").click();
   await original.locator(".bingo-cell").nth(3).click();
   await original.locator("#sheetObsInput").fill("Nhật ký ngoại tuyến");
   await expect(original.locator(".sync-chip")).toContainText("đồng bộ · 1");

@@ -141,3 +141,29 @@ it("assigns Vietnam calendar days at midnight with EXIF, completion and pin prec
   );
   expect(suggestDay(start, exif, completed, pinned)).toBe(2);
 });
+
+import { planFor, walkingOrder, stepNumber } from "../shared/routes";
+it("covers all stops and follows walking numbers without moving Bingo cells", () => {
+  for (const site of data.historicalSites) {
+    const plan = planFor(site)!;
+    expect(plan.sources.length).toBeGreaterThanOrEqual(2);
+    expect(plan.stops.every((s) => s.anchorId && s.access)).toBe(true);
+    const before = site.items.map((i) => i.id);
+    const entries = createInitialProgress(site);
+    for (const [i, item] of walkingOrder(site).entries()) {
+      expect(stepNumber(site, item.id)).toBe(i + 1);
+      expect(getBoardStats(site, entries).next).toBe(item.id);
+      entries[item.id].stampedBy = "p1";
+    }
+    expect(site.items.map((t) => t.id)).toEqual(before);
+    expect(getBoardStats(site, entries).next).toBeNull();
+    expect(computeBingo(site, entries).won[1].ids).toEqual(
+      before.slice(site.cols, site.cols * 2),
+    );
+  }
+  const dn = data.historicalSites[0];
+  expect(stepNumber(dn, "dn-08")).toBe(10);
+  expect(walkingOrder({ ...dn, items: dn.items.slice(1) })).toEqual(
+    dn.items.slice(1),
+  );
+});

@@ -1,0 +1,537 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-24",
+  "sites": {
+    "dai-noi": {
+      "height": 540,
+      "note": "Từ Kỳ Đài vào Ngọ Môn · Kết thúc ở Hiển Nhơn. Trạm 5–6 cùng Điện Thái Hòa.",
+      "sources": [
+        "https://vdt.hueworldheritage.org.vn/diem-den/dai-noi",
+        "https://vietnamtourism.vn/index.php/tourism/items/446/1"
+      ],
+      "stops": [
+        {
+          "id": "dn-01",
+          "anchorId": "trước Kỳ Đài",
+          "point": [
+            180,
+            505
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "dn-02",
+          "anchorId": "trước Ngọ Môn",
+          "point": [
+            180,
+            441
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "dn-03",
+          "anchorId": "đầu cầu",
+          "point": [
+            180,
+            380
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "dn-04",
+          "anchorId": "sân chầu",
+          "point": [
+            180,
+            318
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "dn-05",
+          "anchorId": "Thái Hòa",
+          "point": [
+            180,
+            256
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "dn-06",
+          "anchorId": "Thái Hòa",
+          "point": [
+            180,
+            194
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "dn-07",
+          "anchorId": "sân Đại Cung Môn",
+          "point": [
+            180,
+            132
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "dn-09",
+          "anchorId": "Hiển Lâm Các",
+          "point": [
+            63,
+            373
+          ],
+          "access": "field-check",
+          "via": [
+            [
+              121,
+              155
+            ],
+            [
+              121,
+              373
+            ]
+          ]
+        },
+        {
+          "id": "dn-10",
+          "anchorId": "sân Thế Miếu",
+          "point": [
+            63,
+            290
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "dn-08",
+          "anchorId": "Thế Miếu",
+          "point": [
+            63,
+            210
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "dn-11",
+          "anchorId": "Diên Thọ",
+          "point": [
+            63,
+            126
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "dn-12",
+          "anchorId": "Trường Sanh",
+          "point": [
+            63,
+            42
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "dn-13",
+          "anchorId": "hành lang",
+          "point": [
+            180,
+            66
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "dn-14",
+          "anchorId": "Kiến Trung",
+          "point": [
+            296,
+            42
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "dn-15",
+          "anchorId": "Duyệt Thị Đường",
+          "point": [
+            296,
+            147
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "dn-16",
+          "anchorId": "Hiển Nhơn",
+          "point": [
+            296,
+            253
+          ],
+          "access": "field-check"
+        }
+      ]
+    },
+    "minh-mang": {
+      "height": 482,
+      "note": "Quan sát Đại Hồng Môn, theo biển chỉ dẫn qua cổng phụ. Quay ra theo lối dành cho khách.",
+      "sources": [
+        "https://vdt.hueworldheritage.org.vn/diem-den/minh-mang",
+        "https://csdl.vietnamtourism.gov.vn/dest/?item=124"
+      ],
+      "stops": [
+        {
+          "id": "mm-01",
+          "anchorId": "ngoài cổng",
+          "point": [
+            180,
+            449
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "mm-02",
+          "anchorId": "sân chầu",
+          "point": [
+            180,
+            397
+          ],
+          "access": "field-check",
+          "via": [
+            [
+              235,
+              449
+            ],
+            [
+              235,
+              397
+            ]
+          ]
+        },
+        {
+          "id": "mm-03",
+          "anchorId": "nhà bia",
+          "point": [
+            180,
+            345
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "mm-04",
+          "anchorId": "trước cổng",
+          "point": [
+            180,
+            293
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "mm-05",
+          "anchorId": "điện thờ",
+          "point": [
+            180,
+            241
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "mm-06",
+          "anchorId": "trước cầu",
+          "point": [
+            180,
+            189
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "mm-07",
+          "anchorId": "Minh Lâu",
+          "point": [
+            180,
+            137
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "mm-08",
+          "anchorId": "đầu cầu",
+          "point": [
+            180,
+            85
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "mm-09",
+          "anchorId": "chân đồi",
+          "point": [
+            180,
+            33
+          ],
+          "access": "field-check"
+        }
+      ]
+    },
+    "tu-duc": {
+      "height": 462,
+      "note": "Vào từ Vụ Khiêm · Đi ven hồ đến khu tẩm, theo biển chỉ dẫn ra sau trạm cuối.",
+      "sources": [
+        "https://vdt.hueworldheritage.org.vn/diem-den/tu-duc",
+        "https://hue.nssc.gov.vn/lang-tu-duc-hue/"
+      ],
+      "stops": [
+        {
+          "id": "td-01",
+          "anchorId": "cổng",
+          "point": [
+            250,
+            420
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "td-02",
+          "anchorId": "bờ hồ",
+          "point": [
+            184,
+            351
+          ],
+          "access": "field-check",
+          "via": [
+            [
+              182,
+              429
+            ],
+            [
+              182,
+              355
+            ]
+          ]
+        },
+        {
+          "id": "td-03",
+          "anchorId": "ven thủy tạ",
+          "point": [
+            184,
+            217
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "td-04",
+          "anchorId": "chân bậc",
+          "point": [
+            150,
+            293
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "td-05",
+          "anchorId": "điện thờ",
+          "point": [
+            65,
+            367
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "td-06",
+          "anchorId": "sân chầu",
+          "point": [
+            66,
+            213
+          ],
+          "access": "field-check",
+          "via": [
+            [
+              22,
+              367
+            ],
+            [
+              22,
+              213
+            ]
+          ]
+        },
+        {
+          "id": "td-07",
+          "anchorId": "nhà bia",
+          "point": [
+            94,
+            132
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "td-08",
+          "anchorId": "bờ hồ nhỏ",
+          "point": [
+            203,
+            99
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "td-09",
+          "anchorId": "ngoài Bửu Thành",
+          "point": [
+            292,
+            43
+          ],
+          "access": "field-check"
+        }
+      ]
+    },
+    "khai-dinh": {
+      "height": 454,
+      "note": "Đi từ chân lăng lên cung Thiên Định. Trạm 7–9 cùng trong cung. Trở xuống theo lối mở.",
+      "sources": [
+        "https://vdt.hueworldheritage.org.vn/diem-den/khai-dinh",
+        "https://vietnamtourism.vn/index.php/tourism/items/462/1"
+      ],
+      "stops": [
+        {
+          "id": "kd-01",
+          "anchorId": "chân thang",
+          "point": [
+            180,
+            417
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "kd-02",
+          "anchorId": "sân trụ",
+          "point": [
+            78,
+            357
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "kd-03",
+          "anchorId": "sân chầu",
+          "point": [
+            180,
+            293
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "kd-04",
+          "anchorId": "nhà bia",
+          "point": [
+            280,
+            293
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "kd-05",
+          "anchorId": "thềm rồng",
+          "point": [
+            180,
+            215
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "kd-06",
+          "anchorId": "mặt tiền",
+          "point": [
+            65,
+            141
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "kd-07",
+          "anchorId": "Thiên Định",
+          "point": [
+            65,
+            55
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "kd-08",
+          "anchorId": "Thiên Định",
+          "point": [
+            180,
+            55
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "kd-09",
+          "anchorId": "Thiên Định",
+          "point": [
+            295,
+            55
+          ],
+          "access": "field-check"
+        }
+      ]
+    },
+    "thien-mu": {
+      "height": 422,
+      "note": "Từ bến sông lên chùa · Vòng bên điện ra vườn, trở về phía bến.",
+      "sources": [
+        "https://hue.gov.vn/Du-dia-chi/tb/Chua-Thien-Mu-485886?page=1",
+        "https://phatgiao.org.vn/chua-thien-mu--co-tu-xu-hue-d41668.html"
+      ],
+      "stops": [
+        {
+          "id": "tm-01",
+          "anchorId": "bến",
+          "point": [
+            180,
+            384
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "tm-02",
+          "anchorId": "sân tháp",
+          "point": [
+            180,
+            298
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "tm-03",
+          "anchorId": "nhà chuông",
+          "point": [
+            66,
+            241
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "tm-04",
+          "anchorId": "sân điện",
+          "point": [
+            180,
+            166
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "tm-05",
+          "anchorId": "nhà trưng bày",
+          "point": [
+            294,
+            101
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "tm-06",
+          "anchorId": "vườn sau",
+          "point": [
+            151,
+            43
+          ],
+          "access": "field-check"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,100 @@
+.narration {
+  margin: 8px 0;
+  padding: 10px;
+  border: 2px solid var(--lam);
+  border-radius: 6px;
+  background: var(--lam-nhat);
+  color: var(--muc);
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: left;
+}
+.narration summary {
+  color: var(--lam);
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.narration p {
+  white-space: pre-line;
+}
+.narration input {
+  width: 100%;
+  accent-color: var(--lam);
+  min-height: 28px;
+}
+.listen-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.narration .listen-controls :is(button, select) {
+  width: auto;
+  flex: 1 1 auto;
+  cursor: pointer;
+  color: var(--lam);
+  font-weight: 700;
+  padding: 6px;
+  min-height: 40px;
+  border: 2px solid var(--lam);
+  border-radius: 6px;
+  background: var(--the);
+}
+.narration audio + div button:first-child {
+  background: var(--lam);
+  color: white;
+}
+.station-player {
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+  margin: 4px 8px;
+  padding: 6px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.station-player .listen-controls:first-child {
+  margin-top: 0;
+}
+.station-player .listen-controls .audio-play {
+  background: var(--lam);
+  color: white;
+}
+.station-player .listen-controls .audio-title {
+  flex: 1 1 40%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+.audio-pack {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  font-size: 13px;
+  margin: 4px 8px;
+}
+.audio-pack .listen-controls:first-child {
+  margin-top: 0;
+}
+.audio-pack .listen-controls select {
+  min-width: 0;
+  width: 50%;
+  min-height: 36px;
+}
+.audio-pack .listen-controls .download-audio {
+  background: var(--lam);
+  color: white;
+}
+.audio-pack progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--lam);
+}
+.audio-pack [role="alert"] {
+  color: var(--do-son);
+}

@@ -1,0 +1,413 @@
+[
+  {
+    "station_id": "ar-01",
+    "script_tts": "Có những con rồng ở Huế được tạc bằng đá. Cũng có những con rồng mà người nghệ nhân chỉ gợi dáng bằng những khối đá.\n\nTrong cung đình triều Nguyễn, có một hình rồng mang tên ngũ trảo long. Năm chiếc móng trên mỗi bàn chân là dấu hiệu gắn hình rồng ấy với nhà vua.\n\nRồng trong mỹ thuật dân gian lại có khi mang ba móng, có khi bốn. Đôi lúc, cả một cành trúc uốn cong cũng hóa thành thân rồng, với những chiếc lá xòe ra như râu.\n\nỞ cung Trường Sanh, có một hòn non bộ mang chủ đề quần long đại hội. Chín con rồng cùng tụ về một chỗ.\n\nNgười làm non bộ đã khéo chọn dáng đá để gợi lên cả đàn rồng. Những đường cong của thân mình khi ẩn khi hiện giữa các khe đá.",
+    "terms": [
+      "ngũ trảo long",
+      "Trường Sanh",
+      "quần long đại hội",
+      "triều Nguyễn",
+      "non bộ"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "ar-02",
+    "script_tts": "Trên lầu Ngũ Phụng, màu vàng chỉ trải trên một mái. Tám bộ mái còn lại cùng mang sắc xanh lục, tỏa ra hai bên mái giữa.\n\nHai màu ngói ấy có tên riêng trong nghề gốm Huế. Ngói tráng men vàng gọi là hoàng lưu ly, còn ngói tráng men xanh lục gọi là thanh lưu ly.\n\nDưới triều Nguyễn, những nơi vua thường ngự được lợp ngói vàng. Men xanh lại thường dành cho các mái phụ. Ở Ngọ Môn, cả hai màu men cùng góp mặt trên một tòa lầu.\n\nBên dưới lớp men là những viên ngói lợp theo lối âm dương. Một hàng ngói nằm ngửa thành lòng máng, hàng úp xuống che mối tiếp giáp.\n\nCứ thế, từng đường ngói nổi lên, chạy dài từ trên cao xuống tận mép mái.",
+    "terms": [
+      "hoàng lưu ly",
+      "thanh lưu ly",
+      "Ngũ Phụng",
+      "Ngọ Môn",
+      "triều Nguyễn"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "ar-03",
+    "script_tts": "Sau hàng chè tàu xén gọn, lối vào nhà chợt rẽ sang bên. Giữa ngõ và sân có một bức tường thấp, người Huế gọi là bình phong.\n\nTrong những khu nhà vườn ở Kim Long, bình phong thường được xây bằng gạch. Từ ngoài ngõ, bức tường che bớt khoảng sân riêng của gia đình.\n\nCó nhà còn đặt một bể cạn ngay sau bình phong. Vài hòn đá dựng thành non bộ giữa lòng bể, thu cả cảnh núi vào một khoảng nước nhỏ.\n\nTheo quan niệm phong thủy, bức bình phong còn mang theo ước mong che chở cho người trong nhà.\n\nỞ giữa bức tường gạch ấy, gia chủ có khi gửi gắm một lời chúc. Một chữ Thọ nằm giữa hai vế câu đối, ngay nơi đón khách vào nhà.",
+    "terms": [
+      "bình phong",
+      "Kim Long",
+      "non bộ",
+      "chữ Thọ"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "ar-04",
+    "script_tts": "Có những chiếc hộp trầu được làm bằng đồng đỏ. Bên ngoài hộp, một lớp men rực rỡ phủ kín màu đồng.\n\nỞ Huế, nghề tráng men trên kim loại có tên là pháp lam. Người thợ tạo dáng cho phần đồng bên trong, rồi phủ lên mặt đồng những lớp men màu.\n\nCông việc ấy đem lại cho chốn cung đình những vật dụng nhỏ xinh, từ hộp phấn đến chiếc khay. Cả những chậu hoa cũng được làm bằng pháp lam.\n\nKhi trang trí điện Sùng Ân ở lăng Minh Mạng hay điện Hòa Khiêm ở lăng Tự Đức, người xưa cũng dùng pháp lam.\n\nCó khi người thợ làm riêng từng chữ Hán bằng đồng tráng men. Những chữ rời ấy được ghép lại trên một phiến đá, thành câu đối ở cổng lăng vua.",
+    "terms": [
+      "pháp lam",
+      "Sùng Ân",
+      "Hòa Khiêm",
+      "Minh Mạng",
+      "chữ Hán",
+      "Tự Đức"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "ar-05",
+    "script_tts": "Một chiếc chén vỡ vẫn còn giữ được màu men. Trong tay người thợ khảm ở Huế, từng mảnh nhỏ lại có chỗ trên một bức tranh lớn.\n\nNgười thợ lựa những mảnh gốm đã có sẵn màu, rồi ghép chúng lên bề mặt cần trang trí. Đôi khi, xen giữa những mảnh sành sứ còn có cả thủy tinh trong và thủy tinh màu.\n\nSau cổng chính lăng Khiêm Thọ, những mảnh sứ nhiều màu hợp thành hình đôi chim loan phụng. Hai chiếc đuôi xòe rộng, vươn cao như trong một điệu múa.\n\nCả đôi chim cùng hướng về vầng mặt trời ở giữa. Bên ngoài vòng tròn ôm lấy đôi chim, bốn dây hoa cúc trải ra bốn góc.\n\nTừ những mảnh men rời, người thợ đã ghép nên cả một khoảng trời cho đôi chim dang cánh.",
+    "terms": [
+      "sành sứ",
+      "Khiêm Thọ",
+      "loan phụng"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "ar-06",
+    "script_tts": "Giữa những hàng chữ Hán trong cung điện Huế, đôi khi lại hiện ra một bức tranh phong cảnh.\n\nNgười xưa gọi cách đặt một bài thơ bên một bức tranh là nhất thi nhất họa. Khi cả ô chữ chỉ dành cho một chữ lớn, lối trang trí ấy có tên là nhất tự nhất họa.\n\nỞ điện Thái Hòa, từng ô thơ nối nhau thành dải giữa các hàng cột. Xen cùng thơ trong cung điện Huế có cả những bức tranh gợi cảnh bốn mùa.\n\nĐến điện Long An, bản thân nét chữ cũng làm nên hình. Có hai bài thơ mà chữ được sắp theo hình bát quái, tỏa ra tám hướng.\n\nCó lẽ đó là nét duyên riêng của thơ ở điện Long An. Ngay từ khi chưa đọc thành lời, bài thơ đã hiện ra như một bức họa.",
+    "terms": [
+      "nhất thi nhất họa",
+      "nhất tự nhất họa",
+      "Thái Hòa",
+      "Long An",
+      "bát quái",
+      "chữ Hán"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "ar-07",
+    "script_tts": "Một ngôi nhà rường có thể được tháo ra từng phần. Khi dựng lại, những thanh gỗ cũ lại gặp nhau ở chính những mối nối ban đầu.\n\nBí quyết nằm ở cách người thợ mộc làm mộng gỗ. Phần nhô ra ở đầu thanh gỗ này được đẽo vừa khít với chỗ khoét trên thanh gỗ kia. Thêm chiếc chốt vào, hai phần gỗ đã gắn chắc với nhau.\n\nTừ những mối nối nhỏ như thế, người thợ dựng nên cả bộ khung cột kèo. Có nếp nhà chỉ một gian hai chái, cũng có nhà rộng đến năm gian hai chái.\n\nTrong nhà, những hàng cột gỗ chia khoảng rộng dưới mái thành từng gian. Giữa màu gỗ trầm của cột kèo, những nét chữ trên bức hoành phi lại càng nổi bật.",
+    "terms": [
+      "nhà rường",
+      "mộng gỗ",
+      "chái",
+      "hoành phi"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "ar-08",
+    "script_tts": "Có một lời chúc sống lâu được viết ngay trên tấm mành. Ở Huế ngày trước, người ta thường gửi lời chúc ấy qua một chữ Thọ.\n\nNét chữ khi uốn tròn, khi thu lại trong khuôn vuông. Trên những tấm mành dùng trong dịp cưới hỏi hay lễ hội, quanh chữ Thọ còn có hình năm con dơi.\n\nDọc theo khung viền, người thợ chia ra nhiều ô nhỏ. Có ô mang hình hoa lá, có ô dành cho những món đồ quý trong bộ bát bửu.\n\nLời chúc trên tấm mành cũng có mặt giữa một công trình lớn ở Huế. Bức bình phong trước Viện Cơ mật mang dáng một cuốn thư, bên trên có đôi rồng chầu mặt trời.\n\nGiữa những hình trang trí công phu trên cuốn thư ấy, người xưa cũng dành chỗ cho chữ Thọ.",
+    "terms": [
+      "chữ Thọ",
+      "Viện Cơ mật",
+      "cuốn thư",
+      "bát bửu",
+      "bình phong"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "ar-09",
+    "script_tts": "Ở lăng Tự Đức có một bức bình phong gắn với hòn non bộ. Trên cùng bức bình phong, hình rồng hiện ra trong hai cảnh khác nhau.\n\nBức bình phong ấy nằm sau Ích Khiêm Các, gắn liền với bức tường bao phía sau Khiêm Cung. Trên đỉnh là đôi rồng đắp nổi, cùng chầu về phía mặt trời.\n\nỞ phần thân bình phong, rồng lại góp mặt trong bộ Tứ linh. Bốn linh vật có tên là Long, Lân, Quy và Phụng.\n\nLong là rồng, với cặp sừng vươn về phía sau. Cùng với rồng là kỳ lân, rồi đến rùa mang chiếc mai trên lưng và chim phượng với đuôi dài.\n\nNgười thợ đã ghép những mảnh sành sứ để tạo hình cả bốn linh vật. Trên đỉnh bình phong, rồng có đôi. Ở phần thân, rồng lại quây quần bên ba linh vật khác.",
+    "terms": [
+      "Tứ linh",
+      "Khiêm Cung",
+      "Ích Khiêm Các",
+      "Long",
+      "Lân",
+      "Quy",
+      "Phụng",
+      "bình phong",
+      "sành sứ",
+      "Tự Đức",
+      "non bộ"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "ar-10",
+    "script_tts": "Bên kia sông Hương, núi Ngự Bình trải dài như một bức bình phong. Ngọn núi ấy đã có một vị trí riêng trong cách người xưa chọn đất dựng kinh đô.\n\nKinh thành của các vua Nguyễn được mở rộng trên nền đô thành Phú Xuân xưa, ở bờ bắc sông Hương. Trục chính của thành chạy từ tây bắc xuống đông nam.\n\nTrong cách nhìn phong thủy của người xưa, ngọn núi phía trước giữ vai trò tiền án. Còn trên sông, cồn Hến và cồn Dã Viên ở hai phía được ví như hai tay ngai.\n\nKinh thành còn có một đường nối khác, đi về hướng chính nam. Từ Kỳ Đài về phía ấy là đàn Nam Giao, nơi triều đình làm lễ tế trời đất.\n\nMột hướng gắn với nơi cử hành đại lễ. Hướng kia mở ra sông Hương và dáng núi Ngự Bình.",
+    "terms": [
+      "Ngự Bình",
+      "Phú Xuân",
+      "cồn Hến",
+      "Dã Viên",
+      "tiền án",
+      "Nam Giao",
+      "Kỳ Đài",
+      "sông Hương",
+      "bình phong",
+      "Kinh thành"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "ar-11",
+    "script_tts": "Ở chùa Từ Hiếu, trên ba vòm cửa có một gian lầu nhỏ. Trong lầu là nơi thờ Hộ Pháp, hai bên có tranh vẽ cảnh núi sông.\n\nCách dựng lầu trên cổng ấy cũng gặp ở chùa Thiên Mụ. Ba lối đi dưới chân lầu làm nên dáng cổng tam quan quen thuộc của nhiều ngôi chùa ở Huế.\n\nTrong nhà Phật, cổng chùa còn được gọi là cửa từ bi. Khoảng ngắn dưới vòm cổng cũng là lúc người đến chùa có dịp lắng lòng.\n\nỞ chùa Diệu Viên lại có một chiếc tam quan mang tên Thanh Trúc. Cổng xây bằng gạch và vôi vữa, bên ngoài ốp đá tựa như cửa một hang núi.\n\nDưới động Quán Âm, một vòm cửa duy nhất mở ra con đường dẫn sâu vào chùa.",
+    "terms": [
+      "tam quan",
+      "Từ Hiếu",
+      "Hộ Pháp",
+      "Thiên Mụ",
+      "Diệu Viên",
+      "Thanh Trúc",
+      "Quán Âm"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "ar-12",
+    "script_tts": "Bên dòng An Cựu, một tòa lầu ba tầng mang dáng dấp lâu đài châu Âu. Đó là lầu Khải Tường, tòa nhà chính trong cung An Định của vua Khải Định.\n\nTầng dưới cùng dành để tiếp khách. Tầng giữa dành để ở, còn tầng cao nhất là nơi thờ tự.\n\nTrên tường lầu có sáu bức tranh sơn dầu, mỗi bức nằm trong một khung đắp nổi thếp vàng. Cảnh trong tranh là những khu lăng vua Nguyễn ngay trên đất Huế.\n\nTrong Tử Cấm Thành, điện Kiến Trung cũng mang dấu ấn kiến trúc Pháp và nghệ thuật Phục hưng Ý. Trên mái điện được phục hồi, những viên ngói phẳng phủ men vàng nằm bên những con rồng khảm sành sứ.\n\nỞ lầu Khải Tường, cảnh Huế đi vào từng bức tranh tường. Còn trên mái điện Kiến Trung, đôi tay người thợ Huế đã ghép từng mảnh men thành hình rồng.",
+    "terms": [
+      "An Định",
+      "An Cựu",
+      "Khải Tường",
+      "Kiến Trung",
+      "Tử Cấm Thành",
+      "Phục hưng",
+      "khảm sành sứ",
+      "Khải Định",
+      "thếp vàng"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "cu-01",
+    "script_tts": "Ở Huế, một tô bún có cả khoanh giò heo vẫn thường được gọi gọn là bún bò.\n\nTrong ký ức của nhà nghiên cứu Trần Đức Anh Sơn, những lát bắp bò mỏng nằm trên cùng. Giữa thớ thịt nâu, đường gân vàng uốn lượn tựa nét hoa văn. Ăn kèm có ít bắp chuối thái mỏng, chút rau răm và hành tây.\n\nTừ nồi nước dùng bốc khói, mùi sả theo hơi nóng lan ra trước. Dưới hương sả là vị ngọt của xương hầm và vị đậm đà của mắm ruốc. Cái cay cũng đến từ nhiều nơi, từ ớt trong nồi đến chút tiêu vừa rắc lúc bưng ra.\n\nQua năm tháng, có hàng thêm chả cua, có hàng lại thêm gân bò. Tô bún cứ đầy đặn dần mà tiếng gọi bún bò vẫn ngắn gọn như xưa.",
+    "terms": [
+      "bún bò",
+      "giò heo",
+      "Trần Đức Anh Sơn",
+      "rau răm",
+      "mắm ruốc",
+      "sả",
+      "chả cua",
+      "bắp chuối",
+      "Huế"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "cu-02",
+    "script_tts": "Dưới đáy phin, một giọt cà phê chậm rãi rơi xuống lớp kem trắng.\n\nỞ một quán nhỏ trên đường Nguyễn Lương Bằng, câu chuyện cà phê muối bắt đầu từ một lần đọc truyện. Khoảng năm hai nghìn không trăm mười, anh Phong và chị Hương đang tính chuyện mở quán. Chị tình cờ đọc được một chuyện tình có nhắc đến ly cà phê pha muối.\n\nTừ trang truyện đến ly cà phê trên bàn là nhiều lần pha đi pha lại. Có khách còn ngần ngại khi nghe tên món. Chị Hương lắng nghe những lời góp ý, rồi lại sửa cách pha.\n\nTrong ly cà phê của quán, muối hòa trong lớp kem sữa. Khi chiếc thìa khuấy nhẹ, màu nâu sẫm loang dần trong lớp kem. Vị mặn chỉ thoáng qua, còn đọng lại là chút đắng dịu và hương cà phê.",
+    "terms": [
+      "cà phê muối",
+      "phin",
+      "Nguyễn Lương Bằng",
+      "Phong",
+      "Hương",
+      "kem sữa"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "cu-03",
+    "script_tts": "Chiếc bánh bèo Huế nằm vừa vặn trong lòng chén. Chiếc chén sành nhỏ theo bánh suốt từ lúc còn là bột nước đến khi dọn ra bàn.\n\nTrong nồi hấp, người làm bánh xếp từng hàng chén nông lòng. Bột gạo pha loãng được múc vào từng chén, chỉ vừa đủ tráng một lớp mỏng dưới đáy. Hơi nước làm bột chín dần, mặt bánh trắng mềm, hơi trũng ở giữa.\n\nChỗ lõm nhỏ ấy đón lấy tôm chấy giã bông, chút mỡ hành và vài vụn tóp mỡ giòn. Thêm một ít nước mắm, vị mặn ngọt thấm vào lớp tôm tơi xốp.\n\nTheo lối ăn cũ, một thanh dao tre mỏng lách theo vành chén để tách bánh ra. Chỉ một vòng tay nhẹ, cả chiếc bánh vẫn còn nguyên với đủ màu tôm, hành trên mặt.",
+    "terms": [
+      "bánh bèo",
+      "chén sành",
+      "tôm chấy",
+      "mỡ hành",
+      "tóp mỡ",
+      "dao tre",
+      "Huế"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "cu-04",
+    "script_tts": "Trong những gói lá chuối ở làng Đức Bưu có hai thứ bánh rất khác nhau. Một thứ mềm đến mức có thể cuộn lại thành một miếng nhỏ. Đó là bánh nậm.\n\nGạo được xay thật mịn rồi khuấy thành bột sền sệt. Người gói dàn bột đều trên lá, thêm tôm giã nhỏ rồi gấp lá lại đem hấp. Bóc lớp lá ra, bánh trải thành một lớp trắng mềm, mỏng gần như tờ giấy.\n\nCũng có tôm trong nhân, nhưng bánh lọc lại mang cái dai của tinh bột sắn. Lớp vỏ chín trong, màu tôm ửng lên dưới làn bột.\n\nNgay trong làng, mỗi nhà lại có chút khéo riêng. Ở nhà bà Hà Thị Thảo, bí quyết nằm ở khâu nhồi bột. Chiếc bánh lọc bóc khỏi lá vẫn dẻo dai mà chẳng dính tay.",
+    "terms": [
+      "Đức Bưu",
+      "bánh nậm",
+      "bánh lọc",
+      "bột sắn",
+      "Hà Thị Thảo"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "cu-05",
+    "script_tts": "Trên bàn ăn ở cồn Hến, hơi nóng bay lên từ chén nước luộc hến. Ngay bên cạnh là tô cơm hến với phần cơm đã để nguội.\n\nTrong tô ấy, mỗi thứ chỉ góp vào một ít. Vài muỗng hến nhỏ xào với hành mỡ nằm trên nền cơm trắng. Xen giữa những sợi bắp chuối thái mảnh là rau thơm, giá đỗ và những hạt đậu phộng rang.\n\nĐến lượt mắm ruốc và ớt, mùi thơm bỗng đậm hẳn lên. Một miếng cơm có khi giòn tan vì gặp miếng da heo chiên phồng. Miếng khác lại bùi vị đậu, cay nồng đầu lưỡi.\n\nBên tô cơm đậm đà, chén nước luộc hến lúc đầu còn bốc hơi, giờ chỉ vừa ấm. Trong làn nước hơi đục ấy, vị ngọt thanh của hến lại rõ hơn cả.",
+    "terms": [
+      "mắm ruốc",
+      "cơm hến",
+      "cồn Hến",
+      "bắp chuối",
+      "đậu phộng",
+      "giá đỗ"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "cu-06",
+    "script_tts": "Khi khách vừa ngồi xuống, chiếc khuôn gang tròn mới được đặt lên bếp. Tiếng dầu reo báo hiệu mẻ bánh khoái đầu tiên sắp ra lò.\n\nNgười đổ bánh múc bột gạo vào khuôn, canh lửa cho mặt bánh vàng dần. Có hàng thêm tôm, thịt và trứng, có nơi lại xào thịt băm với nấm hương. Một nhúm giá đỗ được đặt vào giữa, rồi chiếc bánh gập đôi thành hình nửa vầng trăng.\n\nBên đĩa bánh nóng có chén nước chấm mà người Huế gọi là nước lèo. Trong một cách nấu, gan heo băm nhỏ được nấu cùng tương đậu nành, đậu phộng và mè rang.\n\nNước lèo sánh lại, có màu nâu vàng. Một chút nước lèo bám trên rìa bánh giòn mang theo cả vị bùi của hạt rang.",
+    "terms": [
+      "đậu phộng",
+      "bánh khoái",
+      "khuôn gang",
+      "giá đỗ",
+      "nước lèo",
+      "gan heo",
+      "tương đậu nành",
+      "Huế"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "cu-07",
+    "script_tts": "Giữa những hàng chè ở chợ Đông Ba, có một món chè mang cả vị mặn của thịt quay. Trong làn nước đường phèn, từng viên bột lọc trong veo để lộ miếng nhân nhỏ bên trong.\n\nVới o Hồng, người bán chè ở chợ, phần nhân cần có cả thịt lẫn bì. Thịt heo quay được thái hạt lựu, ướp với muối, đường và nước gừng. Sau vài giờ thấm vị, thịt mới được rim trên lửa nhỏ cho đến khi ráo.\n\nBấy giờ, mỗi miếng thịt lại được bọc trong một lớp bột vừa đủ dày. Bột chín mềm mà vẫn dai, giữ phần nhân mặn béo nằm gọn ở giữa.\n\nCái thú của chè bột lọc heo quay còn ở thìa nước đường sau cùng. Khi vị thịt quay đã nhạt dần, hương gừng vẫn thoang thoảng trong vị ngọt thanh.",
+    "terms": [
+      "Đông Ba",
+      "chè bột lọc heo quay",
+      "đường phèn",
+      "o Hồng",
+      "hạt lựu",
+      "gừng",
+      "bột lọc"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "cu-08",
+    "script_tts": "Ở Thuận An, trong tiếng khuôn bánh trở qua trở lại có cả tiếng mỡ reo xèo xèo. Từ một viên bột lọc nhỏ, chiếc bánh ép cứ mỏng dần giữa hai mặt khuôn nóng.\n\nỞ quán Mụ Kiều, khi bột và thịt vừa chín tới, người làm bánh mở khuôn thêm trứng và hành lá. Khuôn khép lại một lần nữa, mùi trứng chín thơm lan đến tận bàn ăn.\n\nChiếc bánh còn nóng dẻo, dễ dàng cuộn quanh ít rau răm, dưa leo và đu đủ bào. Cũng ở vùng biển này, có một thứ bánh ép khác, khô và giòn tan.\n\nTrong gia đình ông Nguyễn Tùy, ngày làm bánh khô bắt đầu từ nửa đêm để kịp giao hàng buổi sáng. Đến chiều, lò lại đỏ lửa cho mẻ bánh mềm, vừa đúng lúc học trò ghé ăn quà.",
+    "terms": [
+      "rau răm",
+      "Thuận An",
+      "Mụ Kiều",
+      "bánh ép",
+      "bột lọc",
+      "Nguyễn Tùy"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "cu-09",
+    "script_tts": "Một thìa bánh canh Nam Phổ nhấc lên mang theo cả làn nước sánh màu hồng cam. Nằm trong làn nước ấy là những sợi bánh trắng mềm.\n\nĐể làm sợi bánh, có nhà pha bột gạo với nước rồi đem hấp cách thủy. Khi bột bắt đầu sánh, người nấu mới cho thêm bột lọc. Qua một lỗ nhỏ ở đầu túi, từng dòng bột chảy xuống nồi nước sôi, thành những sợi bánh.\n\nMột phần tinh bột theo sợi bánh hòa vào nước dùng, làm nước dần sánh lại. Vị ngọt đến từ nước ninh xương và phần nước cốt chắt từ đầu, vỏ tôm. Cùng với gạch cua, chút màu điều cũng góp vào sắc cam của nồi bánh.\n\nNhờ làn nước sánh ấy, chút vị ngọt của tôm cứ theo từng sợi bánh mềm đến tận cuối tô.",
+    "terms": [
+      "bột lọc",
+      "Nam Phổ",
+      "bánh canh",
+      "cách thủy",
+      "gạch cua",
+      "màu điều"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "cu-10",
+    "script_tts": "Một đầu que tre để trần, đầu kia bọc thịt. Trên bếp than hồng, người nướng nem lụi cầm lấy đoạn tre ngắn ấy để trở từng xiên nem.\n\nThịt heo giã nhuyễn trộn với bì thái nhỏ, thêm chút tiêu cho thơm. Khi thịt đã quyện, người làm mới nắm thịt quanh que. Có hàng dùng cả thân sả thay tre, để hương sả theo hơi nóng thấm vào thịt.\n\nĐến lúc dọn ra, bên đĩa nem còn có bánh tráng và rau thơm. Tùy hàng, đĩa rau có thêm khế chua, chuối xanh hay vài lát trái vả. Vị chát dịu của vả làm miếng thịt nướng bớt ngậy.\n\nKhi lớp bánh tráng đã cuốn vừa tay, người ăn nhẹ nhàng rút que tre ra. Xiên nem thơm mùi than hồng giờ nằm gọn trong cuốn bánh, vừa khéo để chấm nước lèo.",
+    "terms": [
+      "sả",
+      "nước lèo",
+      "nem lụi",
+      "que tre",
+      "bánh tráng",
+      "trái vả"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "cu-11",
+    "script_tts": "Có những quán ăn ở Huế cứ đến ngày rằm lại đổi thực đơn. Những món mặn thường ngày nhường chỗ cho một bữa cơm chay.\n\nTrong đời sống của nhiều gia đình ở Huế, nếp ăn chay gắn với Phật giáo. Ngày rằm và mồng một là những dịp quen thuộc. Còn ở các quán chuyên món chay, ngay cả ngày thường cũng có khách tới dùng bữa.\n\nỞ nhà hàng Liên Hoa, những món khách hay gọi có cả vả trộn, bánh lọc và ram cuốn. Bên những đĩa nhỏ bày biện khéo léo, còn có cả nồi lẩu chay cho nhiều người cùng ăn.\n\nCó người ghé quán trên đường hành hương, có người đi du lịch muốn biết thêm một hương vị của Huế. Mỗi người một duyên cớ, rồi cùng ngồi lại bên mâm cơm chay.",
+    "terms": [
+      "bánh lọc",
+      "Huế",
+      "Phật giáo",
+      "ngày rằm",
+      "mồng một",
+      "Liên Hoa",
+      "vả trộn",
+      "ram cuốn"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "cu-12",
+    "script_tts": "Miếng mè xửng vừa bóc khỏi lớp giấy gói đã thơm mùi mè rang. Chỉ một miếng nhỏ thôi cũng đủ để người ăn nhẩn nha khá lâu.\n\nCái dẻo dai của kẹo đến từ mạch nha. Giữa lớp kẹo ấy, những hạt đậu phộng rang vỡ ra, giòn và bùi. Hạt mè nhỏ hơn nhiều, phủ bên ngoài, để lại mùi thơm trên cả những đầu ngón tay.\n\nỞ Huế, có những gia đình đã làm mè xửng qua nhiều thế hệ. Riêng nhà làm kẹo Thiên Hương kể rằng nghề gia truyền của mình có từ năm một nghìn chín trăm bốn mươi.\n\nMột cách thưởng thức mè xửng của người Huế là nhâm nhi cùng trà sen Tịnh Tâm. Giữa hai lần cắn kẹo, một ngụm trà ấm đưa hương sen thoảng qua, quyện vào mùi mè rang còn đọng lại.",
+    "terms": [
+      "đậu phộng",
+      "Huế",
+      "mè xửng",
+      "mạch nha",
+      "Thiên Hương",
+      "trà sen",
+      "Tịnh Tâm"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "ls-01",
+    "script_tts": "Ở Huế có một cây cầu chạy dọc theo dòng nước. Trong khi cầu Trường Tiền nối đôi bờ sông Hương, cầu gỗ lim cứ men theo bờ nam.\n\nTên cầu bắt nguồn từ những tấm ván dưới chân người đi bộ. Mỗi tấm gỗ lim lát mặt cầu dày năm phân, bên dưới là kết cấu bê tông cốt thép.\n\nDọc lan can, những thanh đồng mảnh để lọt ánh chiều qua từng khoảng hở. Trên quãng đường chừng bốn trăm mét ấy, có cả những hàng ghế xen giữa những bồn hoa.\n\nMột buổi chiều bên sông có thể trôi qua rất chậm. Người đi dạo đã qua từ lâu, bóng những vòm cầu Trường Tiền vẫn còn lay động trên mặt nước.",
+    "terms": [
+      "sông Hương",
+      "Trường Tiền",
+      "Huế",
+      "gỗ lim",
+      "bê tông cốt thép"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "ls-02",
+    "script_tts": "Từ sáng sớm, chợ Đông Ba đã rộn tiếng mua bán. Giữa những hàng quà của Huế, người đi chợ có thể ngồi ăn tô bún bò rồi mới lo bữa cơm nhà.\n\nNhiều món hàng ở đây mang theo cả tên quê mình. Có chiếc nón lá Phú Cam, có con dao, cái kéo của những người thợ Hiền Lương.\n\nBản thân ngôi chợ cũng từng có một địa chỉ khác. Chợ cũ ở gần cửa Chánh Đông của Kinh thành Huế. Vào năm một nghìn tám trăm chín mươi chín, vua Thành Thái cho dời chợ về chỗ ngày nay.\n\nSuốt một ngày cho đến tận chiều tối, bao nhiêu món hàng theo người mua rời chợ. Có khi chỉ một hũ mắm ruốc nhỏ cũng đủ mang vị Huế theo người đi xa.",
+    "terms": [
+      "Huế",
+      "Đông Ba",
+      "Phú Cam",
+      "Hiền Lương",
+      "Chánh Đông",
+      "Kinh thành",
+      "Thành Thái",
+      "mắm ruốc",
+      "Kinh thành Huế",
+      "bún bò"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "ls-03",
+    "script_tts": "Ở Huế, Nhã nhạc từng gắn với những giờ phút trang trọng của triều đình. Dưới triều Nguyễn, âm nhạc trong từng nghi lễ đều có quy định chặt chẽ.\n\nTừ lễ đăng quang đến những buổi đón khách trọng thể, tiếng nhạc thường vang lên lúc mở lễ và lúc kết lễ. Trong những dàn nhạc lớn, tiếng trống nổi bật giữa âm thanh của các nhạc cụ hơi và dây. Có những buổi lễ, tiếng nhạc còn hòa cùng điệu múa.\n\nCũng ở Huế, có một lối thưởng nhạc thân tình hơn nhiều. Trong một buổi Ca Huế thính phòng, người đàn, người ca và người nghe có khi đã quen nhau từ lâu.\n\nCó những điệu nhạc từng vang lên ở cả hai nơi. Dưới thời vua Tự Đức, một số bài bản của Ca Huế được rút từ tế nhạc cung đình.\n\nMột trong những bài ấy mang tên Long ngâm. Trong căn phòng nhỏ, tiếng đàn vẫn còn ngân nga giai điệu của những buổi tế lễ ngày xưa.",
+    "terms": [
+      "Nhã nhạc",
+      "triều Nguyễn",
+      "đăng quang",
+      "Ca Huế",
+      "thính phòng",
+      "Tự Đức",
+      "Long ngâm",
+      "tế nhạc"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "ls-04",
+    "script_tts": "Ở An Hiên, hai hàng bạch mai đan thành một mái vòm. Bên dưới là lối nhỏ nối cổng vườn với ngôi nhà rường.\n\nTrước sân nhà có một hồ nước thả hoa súng và cá chép hồng. Trên bức bình phong trước hồ, ở giữa là chữ Trường Thọ, hai bên là chữ Song Hỷ.\n\nTrong ngôi nhà ba gian hai chái ấy, gia đình dành chỗ trang trọng ở gian giữa để thờ Phật và tổ tiên. Hai gian bên là nơi tiếp khách.\n\nThời bà Đào Thị Xuân Yến trông nom nhà vườn, nhiều văn nghệ sĩ từng lui tới nơi đây. Trong số khách quen của An Hiên có cả hai nhà thơ Chế Lan Viên và Huy Cận.\n\nNghĩ đến những cuộc gặp ấy, lối nhỏ dưới vòm bạch mai bỗng trở nên gần gũi. Đó cũng là con đường bạn bè vẫn qua để đến thăm nhau.",
+    "terms": [
+      "An Hiên",
+      "bạch mai",
+      "bình phong",
+      "Trường Thọ",
+      "Song Hỷ",
+      "nhà rường",
+      "Đào Thị Xuân Yến",
+      "Chế Lan Viên",
+      "Huy Cận"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "ls-05",
+    "script_tts": "Có những lời hỏi thăm chỉ dài vài tiếng. Trong câu đi mô rứa của người Huế, chữ mô có nghĩa là đâu, còn rứa có nghĩa là vậy.\n\nĐi đâu vậy, một câu hỏi cũng là lời chào giữa những người quen. Đôi khi chỉ cần nghe đến tiếng rứa ở cuối câu, người xa quê đã thấy lòng mình ấm lại.\n\nCòn khi nói về đôi bờ một dòng sông, người ta có thể gọi bên này là bên ni. Bờ bên kia là bên tê. Sang đến bờ bên kia rồi, bên tê lúc nãy lại thành bên ni.\n\nTrong gia đình, người Huế còn có một tiếng gọi rất gọn dành cho chị hoặc em gái của cha. Đó là tiếng o trong cách gọi o ruột.\n\nCó khi điều ta nhớ nhất về tiếng Huế lại là giọng một người trong nhà gọi mình ngày bé.",
+    "terms": [
+      "tiếng Huế",
+      "đi mô rứa",
+      "bên ni",
+      "bên tê",
+      "o ruột"
+    ],
+    "review": null
+  },
+  {
+    "station_id": "ls-06",
+    "script_tts": "Ở Thủy Xuân, những bó chân hương xòe tròn như hoa. Màu sắc rực rỡ ấy đến với thanh tre từ trước khi người thợ se hương.\n\nNgười thợ vót ruột tre già thành những que tăm hương mảnh. Phần chân được nhúng vài lần vào nước pha màu, rồi đem phơi cho thật khô.\n\nHương thơm lại nằm trong lớp bột ôm quanh thân tre. Tùy cách pha của từng nhà, trong bột có thể có cả quế chi và hoa hồi. Bột trộn với nước cho dẻo, vừa đủ để người thợ se đều tay quanh từng que nhỏ.\n\nTrước kia, nhiều gia đình trong làng làm hương bán cho các đại lý ở Huế. Dần dà, khách đi thăm lăng Tự Đức và đồi Vọng Cảnh cũng ghé lại bên những bó hương nhiều màu.\n\nBức ảnh mang về giữ được sắc hoa ven đường. Còn mùi thơm của buổi ấy, có lẽ phải đợi đến khi thắp một nén hương mới thấy lại.",
+    "terms": [
+      "Tự Đức",
+      "Thủy Xuân",
+      "tăm hương",
+      "ruột tre",
+      "quế chi",
+      "hoa hồi",
+      "se hương",
+      "Vọng Cảnh"
+    ],
+    "review": null
+  }
+]

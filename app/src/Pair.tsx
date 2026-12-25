@@ -1,3 +1,4 @@
+import { AudioPack } from "./AudioPack";
 import { BackupPanel } from "./BackupPanel";
 import { Readiness } from "./Readiness";
 import { resume, type Backup } from "./backup";
@@ -678,6 +679,7 @@ export function Pair() {
             <fieldset disabled={busy}>
               {page === "menu" && (
                 <>
+                  <AudioPack />
                   <Readiness journal={saved} content={trial.contentVersion} />
                   {saved && (
                     <>

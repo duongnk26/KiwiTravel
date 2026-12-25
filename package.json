@@ -7,7 +7,12 @@
   "scripts": {
     "dev": "vite",
     "extract-data": "node scripts/extract-data.mjs",
-    "test": "npm run test:p0 && npm run test:unit && npm run test:components",
+    "tts:check:all": "node scripts/tts.mjs --all",
+    "tts:verify:20": "node scripts/tts-dot-20.mjs",
+    "tts:check": "node scripts/tts.mjs",
+    "tts:export": "node scripts/tts.mjs --export",
+    "test:tts": "node --test scripts/tts.test.mjs",
+    "test": "npm run test:voice && npm run test:tts && npm run test:p0 && npm run test:unit && npm run test:components",
     "test:data": "node scripts/verify-data.mjs",
     "test:design": "node scripts/verify-design.mjs",
     "test:gameplay": "node scripts/verify-gameplay.mjs",
@@ -25,7 +30,20 @@
     "test:e2e": "playwright test",
     "migrate": "node scripts/migrate.mjs",
     "test:api": "tsx --test tests/api.test.ts",
-    "dev:pair": "node --env-file=.env.development.local node_modules/vite/bin/vite.js --port 5190"
+    "dev:pair": "node --env-file=.env.development.local node_modules/vite/bin/vite.js --port 5190",
+    "voice:check": "node scripts/voice.mjs check",
+    "voice:estimate": "node scripts/voice.mjs estimate",
+    "voice:generate": "node scripts/voice.mjs generate",
+    "voice:pilot": "node scripts/voice.mjs pilot",
+    "voice:batch": "node scripts/voice.mjs batch",
+    "voice:verify": "node scripts/voice.mjs verify",
+    "test:voice": "node --test scripts/voice.test.mjs scripts/voice-review.test.mjs",
+    "voice:audit": "node scripts/voice-audit.mjs",
+    "voice:review": "node scripts/voice-review.mjs",
+    "voice:manifest": "node scripts/voice-manifest.mjs",
+    "voice:manifest:check": "node scripts/voice-manifest.mjs --check",
+    "voice:quality": "node scripts/voice-quality.mjs",
+    "voice:quality:final": "node scripts/voice-quality.mjs --final"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1196.0",
@@ -42,6 +60,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@breezystack/lamejs": "^1.2.7",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/react": "^16.3.3",

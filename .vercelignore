@@ -9,3 +9,5 @@ icons/original.png
 test-results
 playwright-report
 .env*
+
+.voice

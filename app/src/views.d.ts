@@ -23,4 +23,10 @@ export function renderPages(state: {
   waiting: number;
   online: boolean;
   canSwitch: boolean;
-}): { body: string; nav: string; sheet: string; diploma: string };
+}): {
+  body: string;
+  nav: string;
+  sheetHeader: string;
+  sheet: string;
+  diploma: string;
+};

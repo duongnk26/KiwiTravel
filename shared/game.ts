@@ -1,3 +1,4 @@
+import {walkingOrder} from "./routes.js";
 import { z } from "zod";
 export const players = ["p1", "p2"] as const;
 const player = z.enum(players);
@@ -101,7 +102,7 @@ export function computeBingo(b: Board, e: Entries) {
   };
 }
 export const getNextStation = (b: Board, e: Entries) =>
-  b.items.find(({ id }) => !e[id].stampedBy && !locked(e[id]))?.id ?? null;
+  walkingOrder(b).find(({ id }) => !e[id].stampedBy && !locked(e[id]))?.id ?? null;
 export function getBoardStats(b: Board, e: Entries) {
   return {
     ...computeBingo(b, e),

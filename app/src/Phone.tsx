@@ -1,3 +1,7 @@
+import { StationPlayer } from "./StationPlayer";
+import { Narration } from "./Narration";
+import { AudioPack } from "./AudioPack";
+import { articles } from "./narrations";
 import { Photos, usePhotos } from "./Photos";
 import { savePostcard } from "./postcard";
 import {
@@ -52,6 +56,8 @@ export function Phone({
 }) {
   const { t, update } = useTrip();
   const { profiles, active, open, entries } = t;
+  const [audioSlot, setAudioSlot] = useState<HTMLDivElement | null>(null);
+  const identity = t.tripId + ":" + active;
   const album = usePhotos(online && !readOnly);
   const [photos, setPhotos] = useState(false);
   const [slot, edit] = useState(active);
@@ -96,7 +102,7 @@ export function Phone({
     if (readOnly)
       document
         .querySelectorAll<HTMLInputElement | HTMLButtonElement>(
-          "#sheetContent input,#sheetContent [data-action],#sheetContent [data-rate-slot],#btnEditNote",
+          "#sheetContent input:not([type=range]),#sheetContent [data-action],#sheetContent [data-rate-slot],#btnEditNote",
         )
         .forEach((el) => (el.disabled = true));
   });
@@ -164,6 +170,12 @@ export function Phone({
     );
     if (!el) return;
     const d = el.dataset;
+    if (d.zoom !== undefined) {
+      const zoomed = el.closest(".walk")!.classList.toggle("zoomed");
+      el.textContent = zoomed ? "Toàn cảnh" : "Phóng to";
+      el.setAttribute("aria-pressed", String(zoomed));
+      return;
+    }
     if (d.editSlot) return edit(d.editSlot as PlayerId);
     if (d.pickChar) return profile({ char: d.pickChar });
     if (d.openItem) return navigate({ open: d.openItem });
@@ -172,12 +184,14 @@ export function Phone({
     if (d.jumpSite || d.selectSite)
       return navigate({
         site: d.jumpSite || d.selectSite,
+        mode: d.jumpSite ? "route" : t.mode,
         section: "history",
         screen: "board",
       });
     if (d.openSection)
       return navigate({
         section: d.openSection as Trip["section"],
+        mode: d.openSection === "history" ? "route" : t.mode,
         screen: "board",
       });
     if (d.historyMode) return navigate({ mode: d.historyMode as Trip["mode"] });
@@ -331,11 +345,18 @@ export function Phone({
         </button>
       </div>
       <div className="contents" inert={!!open || !!diploma}>
+        {t.screen === "home" && !readOnly && (
+          <AudioPack key={t.tripId} trip={t.tripId} />
+        )}
+        {!online && t.screen === "setup" && <AudioPack />}
         <Panel
           id="phoneBody"
           className="relative z-10 phone-scroll flex-1 overflow-y-auto px-3 pt-3 pb-5 min-h-0"
           html={pages.body}
         />
+        {!articles.some((a) => a.recording) && (
+          <StationPlayer station={open} slot={audioSlot} />
+        )}
         {pages.nav && (
           <nav
             id="phoneBottomNav"
@@ -374,11 +395,35 @@ export function Phone({
               borderTop: "3px solid var(--lam)",
             }}
           >
-            <Panel
-              id="sheetContent"
-              className="relative z-10 phone-scroll overflow-y-auto px-4 pt-4 pb-5 space-y-4"
-              html={pages.sheet}
-            />
+            {open ? (
+              <div
+                id="sheetContent"
+                className="relative z-10 phone-scroll overflow-y-auto px-4 pt-4 pb-5 space-y-4"
+              >
+                <Panel
+                  id="stationTitle"
+                  className="contents"
+                  html={pages.sheetHeader}
+                />
+                <div ref={setAudioSlot} className="contents" />
+                <Narration
+                  key={identity + ":" + open}
+                  station={open}
+                  identity={identity}
+                />
+                <Panel
+                  id="stationGame"
+                  className="contents"
+                  html={pages.sheet}
+                />
+              </div>
+            ) : (
+              <Panel
+                id="sheetContent"
+                className="relative z-10 phone-scroll overflow-y-auto px-4 pt-4 pb-5 space-y-4"
+                html={pages.sheetHeader + pages.sheet}
+              />
+            )}
           </div>
         </div>
         {diploma && (

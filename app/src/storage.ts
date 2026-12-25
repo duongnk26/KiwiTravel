@@ -53,7 +53,7 @@ export function fresh(): Trip {
     version: 2,
     site: "dai-noi",
     section: "history",
-    mode: "bingo",
+    mode: "route",
     contentVersion: content.meta.version,
     tripId: crypto.randomUUID(),
     profiles: {
@@ -105,7 +105,7 @@ export function restore(value: unknown): Trip {
     version: 2,
     site: "minh-mang",
     section: "history",
-    mode: "bingo",
+    mode: "route",
     entries: { ...empty(), ...old.data.entries },
   });
 }

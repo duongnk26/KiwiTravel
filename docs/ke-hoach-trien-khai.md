@@ -4,6 +4,8 @@
 
 Dự toán cho một lập trình viên toàn thời gian là **12–17 ngày công kỹ thuật**. Chốt bản đi Huế trước ngày khởi hành ít nhất 48 giờ.
 
+[Kế hoạch thuyết minh](thuyet-minh.md) có tiến độ riêng. Ưu tiên biên soạn và duyệt đủ 79 trạm trước khi sản xuất giọng đọc.
+
 ## Bàn giao Phase 0 · v0.3.1
 
 Prototype giả lập hai người đã đồng bộ 79 trạm từ JSON. Dữ liệu mẫu tách riêng. Dùng `npm run sync:data` rồi `npm test` để kiểm tra dữ liệu, đồng bộ, thiết kế, gameplay và icon. Phase 1 chuyển giao diện sang React và dùng tiến độ trống cho chuyến mới.
@@ -19,6 +21,8 @@ Prototype giả lập hai người đã đồng bộ 79 trạm từ JSON. Dữ l
 | P4 · Hoàn thiện toàn bộ sổ | 2–3 ngày | Nạp đủ 5 di tích và 3 bảng chủ đề, 4 chân dung, ấn theo người, 12 món chấm sao độc lập, ghi chú và tổng kết. Rà lại giao diện men lam trên màn hình nhỏ. | Đủ 8 bảng, 49 trạm di tích và 30 mục chủ đề. Đúng thứ tự tham quan. Mỗi người chấm cùng một món mà vẫn giữ hai điểm riêng. Nội dung vượt qua kiểm duyệt bên dưới. |
 | P5 · Diễn tập và phát hành | 2 ngày | Thử trên đúng hai điện thoại sẽ mang đi. Kiểm tra mạng yếu, mở lại sau khi DB ngủ, khôi phục thiết bị, xuất và phục hồi bản sao, rollback. Tạo chuyến thật tách khỏi dữ liệu diễn tập. | Đạt toàn bộ checklist xuất phát. Cả hai máy báo sẵn sàng ngoại tuyến trên cùng phiên bản. |
 | P6 · Ảnh kỷ niệm, tùy chọn | +2–3 ngày | Nếu cần ảnh trong chuyến đi, làm trước P5 và kiểm tra lại lịch. Nén ảnh, bỏ vị trí EXIF, lưu kho riêng tư, chỉ ghi khóa tệp vào Neon Postgres. Hàng đợi ảnh độc lập với lượt chơi. | Kiểm tra quyền xem, xóa, tải lại sau lỗi và hạn mức kho ảnh. Nếu chưa đạt, dùng album trên điện thoại trong chuyến đi. |
+
+Xem [kế hoạch nâng cấp P6 · Nhật ký ảnh Kinh Kỳ](nhat-ky-anh.md) để chia phần album thành các đợt có thể phát hành riêng.
 
 ### Nội dung trước khi phát hành
 

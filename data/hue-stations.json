@@ -265,16 +265,16 @@
           "title": "Thế Miếu",
           "subtitle": "Nơi thờ các vua triều Nguyễn",
           "icon": "temple",
-          "spot": "Đứng ở sân trước Thế Miếu, hãy đếm số gian chính ở mặt tiền và nhận ra tòa nhà gồm hai nếp mái nối liền nhau.",
-          "decode": "Thế Miếu (Thế Tổ Miếu, xây 1821–1822 thời vua Minh Mạng) là đại công trình gỗ kiểu 'trùng thiềm điệp ốc' có phần nhà chính gồm 9 gian và 2 chái kép, nối với nhà trước 11 gian 2 chái đơn. Bên trong, án thờ vua Gia Long đặt tại gian giữa, còn các vua kế vị sắp xếp hai bên theo nguyên tắc Nho giáo 'tả chiêu, hữu mục'.",
+          "spot": "Từ sân Thế Miếu, đếm các gian ở mặt trước giữa hai chái. Có bao nhiêu gian?",
+          "decode": "Thế Miếu gồm hai nếp nhà nối liền nhau. Nhà trước có 11 gian và hai chái đơn, nhà chính phía sau có 9 gian và hai chái kép. Vua Minh Mạng cho xây miếu vào năm 1821 để thờ vua Gia Long. Án thờ vua Gia Long đặt ở gian giữa.",
           "answerKey": [
             [
-              "Số gian mặt tiền",
-              "9 gian chính + 2 chái (số lẻ thuộc Dương)"
+              "Nhà trước",
+              "11 gian"
             ],
             [
-              "Màu ngói mái điện",
-              "Ngói Hoàng Lưu Ly (vàng) — giống Điện Thái Hòa; chỉ dãy phụ quanh sân lợp ngói xanh"
+              "Phần bỏ qua",
+              "Hai chái đơn ở hai đầu"
             ]
           ],
           "subTag": null,
@@ -282,7 +282,8 @@
           "quiz": null,
           "factCheckStatus": "verified",
           "sources": [
-            "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/The-Mieu-The-To-Mieu-746295"
+            "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/The-Mieu-The-To-Mieu-746295",
+            "https://vietnamtourism.vn/index.php/tourism/items/449/3"
           ],
           "factCheckTodo": "",
           "infoType": "su_kien"
@@ -576,16 +577,16 @@
           "title": "Bái Đình",
           "subtitle": "Tượng quan văn võ & voi ngựa",
           "icon": "stele",
-          "spot": "Bước vào sân Bái Đình ngay sau Đại Hồng Môn, quan sát chất liệu gạch lát mặt sân và hai hàng tượng đá đứng chầu đối xứng hai bên.",
-          "decode": "Mặt sân Bái Đình (kích thước khoảng 45m × 45m) được lát gạch Bát Tràng chứ không phải đá thanh như một số ghi chép nhầm lẫn trước đây. Hai bên sân đặt đối xứng các hàng tượng quan văn, quan võ cùng voi và ngựa bằng đá đứng chầu nghiêm trang. Bố cục này mô phỏng một triều đình thu nhỏ luôn túc trực, hộ vệ nhà vua trong cõi vĩnh hằng.",
+          "spot": "Ở Bái Đình, các tượng đá được xếp thành hàng như thế nào so với lối đi giữa sân?",
+          "decode": "Hai hàng quan văn, quan võ cùng voi và ngựa gợi cảnh quần thần đứng chầu vua. Tượng được tạc bằng đá, còn mặt sân rộng khoảng 45 mét mỗi chiều được lát gạch Bát Tràng.",
           "answerKey": [
             [
-              "Trật tự đối xứng",
-              "Quan văn – võ cùng voi, ngựa xếp đều 2 bên lối giữa"
+              "Số hàng",
+              "Hai hàng tượng"
             ],
             [
-              "Chất liệu mặt sân",
-              "Lát đá thanh vuông cổ điển, rộng thoáng"
+              "Vị trí",
+              "Mỗi bên lối đi một hàng, đối xứng nhau"
             ]
           ],
           "subTag": null,
@@ -593,7 +594,8 @@
           "quiz": null,
           "factCheckStatus": "verified",
           "sources": [
-            "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng (Hiếu Lăng)"
+            "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng (Hiếu Lăng)",
+            "https://huetourism.gov.vn/Net-kien-truc-lam-me-hoac-long-nguoi-cua-lang-Minh-Mang.html/?pid=MTkyMzN8Y3NkbGRs0"
           ],
           "factCheckTodo": "",
           "infoType": "su_kien"
@@ -1118,18 +1120,18 @@
           "id": "kd-02",
           "order": 2,
           "title": "Trụ Biểu",
-          "subtitle": "Dáng tháp Ấn & cột Gothic",
+          "subtitle": "Đôi trụ bên sân chầu",
           "icon": "pillar",
-          "spot": "Ngước nhìn các trụ cổng hình tháp và cặp trụ biểu dạng phù đồ (stoupa) dựng quanh khu vực nhà bia để nhận ra đường nét Ấn Độ giáo, Phật giáo và kiểu dáng Gothic.",
-          "decode": "Thay vì cặp trụ biểu vuông đắp lân hay búp sen thuần Việt, trụ cổng Ứng Lăng mang dáng tháp Ấn Độ giáo còn trụ biểu khu nhà bia tạo hình phù đồ (stoupa) Phật giáo. Kết hợp cùng các chi tiết hàng rào gợi hình thánh giá Gothic và vòm Roman, công trình phản ánh sự giao thoa kiến trúc Á – Âu mạnh mẽ dưới thời vua Khải Định.",
+          "spot": "Ở hai bên sân có nhà bia, dáng trụ biểu thay đổi thế nào từ chân lên ngọn?",
+          "decode": "Đôi trụ biểu bên sân chầu gợi hình phù đồ, một tên gọi của tháp Phật. Ở lối vào Ứng Lăng cũng có những trụ hình tháp. Đó là trụ cổng, mang dấu ấn kiến trúc Ấn Độ.",
           "answerKey": [
             [
-              "Pha trộn Đông – Tây",
-              "Đỉnh chóp kiểu tháp Ấn Độ (Stupa), thân trụ cột Gothic"
+              "Chân trụ",
+              "Rộng ở phía dưới"
             ],
             [
-              "Bối cảnh ra đời",
-              "Ảnh hưởng sau chuyến vua dự Đấu xảo tại Pháp năm 1922"
+              "Thân trụ",
+              "Thu nhỏ dần về ngọn, gợi dáng tháp"
             ]
           ],
           "subTag": null,
@@ -1137,7 +1139,9 @@
           "quiz": null,
           "factCheckStatus": "verified",
           "sources": [
-            "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn — xác nhận trụ biểu dạng stoupa, ảnh hưởng Ấn Độ giáo, Phật giáo, Roman và Gothique tại Lăng Khải Định)."
+            "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn — xác nhận trụ biểu dạng stoupa, ảnh hưởng Ấn Độ giáo, Phật giáo, Roman và Gothique tại Lăng Khải Định).",
+            "https://vietnamtourism.vn/index.php/tourism/items/462/4",
+            "https://visithue.vn/Lang-vua-Khai-Dinh.html/?pid=MTkyMjh8Y3NkbGRs0"
           ],
           "factCheckTodo": "",
           "infoType": "su_kien"
@@ -1418,18 +1422,18 @@
           "id": "tm-03",
           "order": 3,
           "title": "Hồng Chung",
-          "subtitle": "Chuông đồng 2 tấn (1710)",
+          "subtitle": "Chuông đồng năm 1710",
           "icon": "bell",
-          "spot": "Ghé nhà chuông lục giác cạnh tháp Phước Duyên, quan sát phần quai chuông chạm hình bồ lao hai đầu và lỗ tròn nhỏ ngay đỉnh quả Đại Hồng Chung.",
-          "decode": "Đại Hồng Chung được chúa Nguyễn Phúc Chu cho đúc năm 1710 (Canh Dần), cao 240cm, đường kính miệng 140cm, văn khắc ghi nặng 3.285 cân (quy đổi gần 1.985,8 kg). Quai chuông tạo hình con bồ lao — loài thủy thú tương truyền thích âm thanh lớn — quay hai đầu ra hai phía, còn lỗ tròn nhỏ trên đỉnh giúp thoát áp lực âm thanh tránh nứt chuông khi gióng. Hiện vật đã được công nhận Bảo vật quốc gia theo Quyết định 2599/QĐ-TTg ngày 30/12/2013.",
+          "spot": "Trên quai Đại Hồng Chung, có bao nhiêu đầu thú và chúng quay về phía nào?",
+          "decode": "Con vật uốn mình thành quai chuông có tên là bồ lao. Trên lưng nó còn có một bông sen. Chúa Nguyễn Phúc Chu cho đúc chuông năm 1710. Minh văn ghi 3.285 cân, tương đương 1.985,8 kg, gần hai tấn.",
           "answerKey": [
             [
-              "Năm đúc chuông",
-              "Năm 1710 thời chúa Nguyễn Phúc Chu"
+              "Số đầu",
+              "Hai đầu trên cùng một thân"
             ],
             [
-              "Trọng lượng",
-              "Hơn 2.000 kg (~2 tấn), khắc văn tự tinh xảo"
+              "Hướng",
+              "Quay ra hai phía đối nhau"
             ]
           ],
           "subTag": null,
@@ -1437,7 +1441,8 @@
           "quiz": null,
           "factCheckStatus": "verified",
           "sources": [
-            "Cục Di sản văn hóa (dsvh.gov.vn — hồ sơ Bảo vật quốc gia Đại hồng chung chùa Thiên Mụ, QĐ 2599/QĐ-TTg ngày 30/12/2013) và Đại Nam thực lục (mốc đúc năm 1710 thời chúa Nguyễn Phúc Chu)."
+            "Cục Di sản văn hóa (dsvh.gov.vn — hồ sơ Bảo vật quốc gia Đại hồng chung chùa Thiên Mụ, QĐ 2599/QĐ-TTg ngày 30/12/2013) và Đại Nam thực lục (mốc đúc năm 1710 thời chúa Nguyễn Phúc Chu).",
+            "https://dsvh.gov.vn/dai-hong-chung-chua-thien-mu-3056"
           ],
           "factCheckTodo": "",
           "infoType": "su_kien"
@@ -1476,16 +1481,16 @@
           "title": "Xe Austin",
           "subtitle": "Di vật lịch sử năm 1963",
           "icon": "car",
-          "spot": "Vòng ra nhà trưng bày phía sau điện Đại Hùng, quan sát màu sơn, biển số DBA 599 của chiếc ô tô cổ và tấm ảnh tư liệu treo bên cạnh.",
-          "decode": "Chiếc xe Austin A95 Westminster màu xanh dương nhạt mang biển số DBA 599 từng chở Hòa thượng Thích Quảng Đức đến nơi tự thiêu ngày 11/6/1963 tại Sài Gòn để phản đối chính sách đàn áp Phật giáo. Sau khi được trả lại cho chủ xe là cư sĩ Trần Quang Thuận, chiếc xe được cúng dường và đưa về trưng bày tại hậu viện chùa Thiên Mụ từ năm 1964.",
+          "spot": "Trong gian trưng bày sau điện Đại Hùng, biển số chiếc Austin ghi những chữ và số nào?",
+          "decode": "Ngày 11/6/1963, chiếc Austin này chở Hòa thượng Thích Quảng Đức đến nơi tự thiêu tại Sài Gòn để phản đối chính sách đàn áp Phật giáo. Một năm sau, vào năm 1964, cư sĩ Trần Quang Thuận cúng dường chiếc xe cho chùa Thiên Mụ.",
           "answerKey": [
             [
-              "Dòng xe cổ",
-              "Austin A95 Westminster màu xanh xám"
+              "Phần chữ",
+              "DBA"
             ],
             [
-              "Sự kiện lịch sử",
-              "Chở Hòa thượng Thích Quảng Đức tới Sài Gòn năm 1963"
+              "Phần số",
+              "599"
             ]
           ],
           "subTag": null,
@@ -1493,7 +1498,8 @@
           "quiz": null,
           "factCheckStatus": "verified",
           "sources": [
-            "https://vnexpress.net/di-vat-cua-bo-tat-thich-quang-duc-trong-chua-thien-mu-4882979.html"
+            "https://vnexpress.net/di-vat-cua-bo-tat-thich-quang-duc-trong-chua-thien-mu-4882979.html",
+            "https://vietnamnet.vn/can-canh-chiec-xe-dua-bo-tat-thich-quang-duc-den-noi-vi-phap-thieu-than-2540370.html"
           ],
           "factCheckTodo": "",
           "infoType": "su_kien"
@@ -1923,16 +1929,16 @@
           "title": "Cà phê muối",
           "subtitle": "Cà phê muối Cố đô",
           "icon": "coffee",
-          "spot": "Thử nhấp riêng lớp kem mặn trên mặt ly trước khi khuấy rồi cảm nhận xem vị đắng của cà phê phin dịu đi hay nổi bật hơn.",
-          "decode": "Cà phê muối Huế là thức uống đương đại ra đời khoảng năm 2010 tại quán số 10 Nguyễn Lương Bằng (sau mở thêm cơ sở 142 Đặng Thái Thân), do vợ chồng anh Trần Nguyên Hữu Phong và chị Hồ Thị Thanh Hương sáng tạo. Một lượng muối nhỏ đánh cùng lớp kem sữa giúp tiết chế vị đắng gắt của cà phê phin, đồng thời nâng hậu vị ngọt béo đặc trưng.",
+          "spot": "Trước khi khuấy ly cà phê muối, màu kem sữa khác màu cà phê như thế nào?",
+          "decode": "Ở quán của anh Phong và chị Hương trên đường Nguyễn Lương Bằng, muối được hòa vào kem sữa. Khoảng năm 2010, khi hai vợ chồng đang tính chuyện mở quán, một câu chuyện tình về cà phê pha muối đã gợi cho chị Hương ý tưởng thử pha món này.",
           "answerKey": [
             [
-              "Tác dụng lớp kem mặn",
-              "Làm dịu hẳn vị đắng gắt & tôn hương rang cà phê phin"
+              "Kem sữa",
+              "Trắng hoặc trắng ngà"
             ],
             [
-              "Mốc ra đời tại Huế",
-              "Khoảng năm 2010 tại một quán nhỏ đất Cố đô"
+              "Cà phê",
+              "Nâu sẫm, đậm hơn lớp kem"
             ]
           ],
           "subTag": "uong-chay",
@@ -1940,7 +1946,9 @@
           "quiz": null,
           "factCheckStatus": "verified",
           "sources": [
-            "https://vnexpress.net/ca-phe-muoi-xu-hue-4149177.html"
+            "https://vnexpress.net/ca-phe-muoi-xu-hue-4149177.html",
+            "https://huetourism.gov.vn/lo-say-nang-chuyen-ca-phe-muoi-doi-vo-chong-sang-tao-ra-thuc-uong-vang-danh-dat-co-do/?pid=MjEzODN8Y3NkbGRs0",
+            "https://thanhnien.vn/che-nau-voi-thit-heo-quay-bun-bo-an-cung-com-nhung-cach-an-la-o-hue-185260922150534126.htm"
           ],
           "factCheckTodo": "",
           "infoType": "su_kien"
@@ -2254,16 +2262,16 @@
           "title": "Cầu gỗ lim",
           "subtitle": "Hoàng hôn cầu gỗ lim",
           "icon": "bridge",
-          "spot": "Đi dọc sàn cầu đi bộ gỗ lim bên bờ Nam sông Hương (đoạn giữa cầu Trường Tiền và cầu Phú Xuân), hãy nhìn sang cầu Trường Tiền để đếm riêng số nhịp vòm lớn qua các trụ cầu và số vài thép hình vành lược ghép trên mỗi nhịp.",
-          "decode": "Về kỹ thuật, cầu Trường Tiền có 6 nhịp chính và 12 vài thép hình vành lược (2 vài mỗi nhịp), ngược với câu ca dao 'sáu vài, mười hai nhịp' được đảo lại cho thuận vần. Cầu khởi công tháng 5/1899 và hoàn thành cuối năm 1900 do hãng Schneider et Cie et Letellier thực hiện (hãng Eiffel chỉ mở rộng hành lang năm 1937–1939). Tuyến cầu đi bộ gỗ lim bờ Nam dài gần 400m do KOICA (Hàn Quốc) tài trợ khởi công năm 2018, khánh thành tháng 1/2019, tạo góc ngắm trọn vẹn cầu Trường Tiền soi bóng sông Hương.",
+          "spot": "Từ cầu gỗ lim nhìn sang cầu Trường Tiền, đếm từng khoảng giữa hai trụ hoặc mố liền kề. Có bao nhiêu nhịp lớn từ bờ này sang bờ kia?",
+          "decode": "Mỗi nhịp lớn của cầu Trường Tiền hiện lên như một vòm cong. Câu ca quen thuộc có cách gọi “sáu vài, mười hai nhịp”. Trong dân gian cũng có bản “mười hai vài, sáu nhịp”. Đếm khoảng giữa các điểm tựa giúp nhận ra sáu nhịp qua sông.",
           "answerKey": [
             [
-              "Số vài & nhịp cầu",
-              "6 vài, 12 nhịp vòm thép (xây năm 1899)"
+              "Số nhịp lớn",
+              "6 nhịp"
             ],
             [
-              "Góc ngắm đẹp nhất",
-              "Từ sàn gỗ lim bờ Nam hướng thẳng cầu lúc hoàng hôn"
+              "Cách tính",
+              "Tính cả hai khoảng từ mố ở bờ đến trụ gần nhất"
             ]
           ],
           "subTag": null,
@@ -2271,7 +2279,9 @@
           "quiz": null,
           "factCheckStatus": "verified",
           "sources": [
-            "https://vnexpress.net/cau-di-bo-lot-san-go-lim-tren-song-huong-hut-khach-tham-quan-3870661.html"
+            "https://vnexpress.net/cau-di-bo-lot-san-go-lim-tren-song-huong-hut-khach-tham-quan-3870661.html",
+            "https://huetourism.gov.vn/cau-truong-tien-diem-den-khong-the-bo-qua-khi-den-hue/?pid=MjMyNTJ8Y3NkbGRs0",
+            "https://tuoitre.vn/saigontimes/cau-truong-tien-may-vai-may-nhip-106168584.htm"
           ],
           "factCheckTodo": "",
           "infoType": "su_kien"
@@ -2309,18 +2319,18 @@
           "id": "ls-03",
           "order": 3,
           "title": "Nhã nhạc",
-          "subtitle": "Ca Huế hoặc Nhã nhạc",
+          "subtitle": "Tiết mục Nhã nhạc có trống",
           "icon": "music",
-          "spot": "Khi nghe một trích đoạn Nhã nhạc cung đình Huế (phân biệt với dòng Ca Huế dân gian – thính phòng), hãy quan sát dàn nhạc để nhận ra các nhóm nhạc cụ gõ (trống), hơi (kèn bầu, sáo) và dây (đàn tỳ bà, đàn nguyệt, đàn nhị) cùng góp mặt như thế nào.",
-          "decode": "Nhã nhạc cung đình Huế (nghĩa là 'âm nhạc tao nhã') được UNESCO ghi danh năm 2003 (mã hồ sơ 00074) là Kiệt tác Di sản Truyền khẩu và Phi vật thể của Nhân loại, đạt đỉnh cao về quy chế và nghệ thuật dưới triều Nguyễn (1802–1945). Nhã nhạc từng là phần thiết yếu mở đầu và kết thúc các đại lễ triều đình như lễ đăng quang, tế tự, đón tiếp quốc khách và quốc tang nhằm giao cảm với thần linh và biểu đạt trật tự vũ trụ. Hệ thống biểu diễn gồm dàn Đại nhạc trang nghiêm nổi bật với trống, kèn bầu và dàn Tiểu nhạc tao nhã hơn cùng các nhạc cụ dây và sáo trúc.",
+          "spot": "Khi xem một tiết mục Nhã nhạc có trống, nhạc công dùng gì và gõ vào đâu để tạo tiếng trống?",
+          "decode": "Trong những dàn Nhã nhạc quy mô lớn, tiếng trống nổi bật giữa các nhạc cụ gõ, hơi và dây. Nhã nhạc từng vang lên trong lễ đăng quang và nhiều nghi lễ triều đình. Năm 2003, UNESCO công bố Nhã nhạc là Kiệt tác di sản truyền khẩu và phi vật thể của nhân loại. Năm 2008, UNESCO ghi danh Nhã nhạc vào Danh sách đại diện của di sản văn hóa phi vật thể của nhân loại.",
           "answerKey": [
             [
-              "Nhạc cụ dẫn nhịp chính",
-              "Bộ gõ (trống chầu, phách) giữ nhịp cho dàn dây – kèn"
+              "Dụng cụ",
+              "Dùi trống"
             ],
             [
-              "Mốc UNESCO",
-              "Di sản phi vật thể đầu tiên của VN được ghi danh (2003)"
+              "Vị trí gõ",
+              "Mặt trống"
             ]
           ],
           "subTag": null,
@@ -2328,7 +2338,8 @@
           "quiz": null,
           "factCheckStatus": "verified",
           "sources": [
-            "https://ich.unesco.org/en/RL/nha-nhac-00074"
+            "https://ich.unesco.org/en/RL/nha-nhac-00074",
+            "https://ich.unesco.org/en/RL/nha-nhac-vietnamese-court-music-00074?RL=00074"
           ],
           "factCheckTodo": "",
           "infoType": "su_kien"

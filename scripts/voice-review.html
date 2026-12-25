@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nghe duyệt · Sổ Ấn Huế</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap&subset=vietnamese");
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f3f6f7;
+      color: #14283a;
+      font:
+        15px/1.6 "Be Vietnam Pro",
+        sans-serif;
+      max-width: 1160px;
+      margin: auto;
+      padding: 20px;
+    }
+    h1,
+    h2 {
+      font:
+        700 30px/1.4 "Source Serif 4",
+        serif;
+      margin: 0;
+    }
+    header,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 18px;
+    }
+    section,
+    button,
+    textarea,
+    select,
+    input {
+      background: white;
+      color: inherit;
+      border: 2px solid #d5dee3;
+      border-radius: 6px;
+      padding: 9px;
+      font: inherit;
+    }
+    button,
+    select {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    button:hover,
+    button.active {
+      background: #e3ecf6;
+      border-color: #2b5c94;
+    }
+    .primary,
+    .primary:hover {
+      background: #2b5c94;
+      color: white;
+    }
+    small,
+    #meta,
+    #summary {
+      color: #52606d;
+      font-size: 13px;
+    }
+    button small {
+      display: block;
+    }
+    #list {
+      max-height: 70vh;
+      overflow: auto;
+    }
+    #list button,
+    input,
+    textarea,
+    audio,
+    progress {
+      display: block;
+      width: 100%;
+      margin: 6px 0;
+      text-align: left;
+      accent-color: #2b5c94;
+    }
+    section {
+      padding: 20px;
+      min-width: 0;
+    }
+    #script {
+      white-space: pre-line;
+      line-height: 1.85;
+      font-size: 17px;
+    }
+    #message,
+    #warning {
+      color: #b8332b;
+    }
+    #previous {
+      white-space: pre-wrap;
+    }
+    #detail {
+      align-self: start;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 760px) {
+      main {
+        display: block;
+      }
+      #list {
+        max-height: 150px;
+      }
+      section,
+      body {
+        padding: 12px;
+      }
+      aside {
+        margin-bottom: 12px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <h1>Nghe duyệt thuyết minh</h1>
+      Huế · Diệu Ly · 1.0×
+    </div>
+    <div>
+      <div id="summary">Đang kiểm tra MP3…</div>
+      <progress id="progress" aria-label="Bài đạt"></progress>
+    </div>
+  </header>
+  <main>
+    <aside>
+      <div class="row">
+        <select id="filter" aria-label="Trạng thái">
+          <option value="">Tất cả</option>
+          <option>Ưu tiên</option>
+          <option>Chờ nghe</option>
+          <option>Cần sửa</option>
+          <option>Đã tạo lại</option>
+          <option>Đạt</option>
+          <option>Chưa tạo</option>
+        </select>
+        <select id="site" aria-label="Nhóm">
+          <option value="">Mọi nhóm</option>
+        </select>
+      </div>
+      <input
+        type="search"
+        id="query"
+        placeholder="Tìm mã hoặc tên bài"
+        aria-label="Tìm bài"
+      />
+      <div id="list"></div>
+    </aside>
+    <section id="detail" hidden>
+      <small id="code"></small>
+      <h2 id="title"></h2>
+      <div id="versions" class="row"></div>
+      <div id="meta"></div>
+      <div id="player">
+        <audio controls preload="metadata"></audio>
+        <div class="row">
+          <button id="back">−10 giây</button
+          ><button id="forward">+10 giây</button
+          ><button id="stamp">Chèn mốc thời gian</button>
+        </div>
+        <p id="warning"></p>
+        <p id="previous"></p>
+        <label
+          >Ghi chú<textarea rows="3" id="notes" maxlength="5000"></textarea>
+        </label>
+        <div class="row">
+          <select id="status" aria-label="Kết luận"></select
+          ><button id="save" class="primary">Lưu phiếu</button
+          ><span role="status" id="message"></span>
+        </div>
+      </div>
+      <p id="focus"></p>
+      <p id="terms"></p>
+      <h2>Lời đọc</h2>
+      <div id="script"></div>
+    </section>
+  </main>
+  <script type="module">
+    const $ = (id) => document.getElementById(id),
+      audio = document.querySelector("audio");
+    const sites = {
+      "dai-noi": "Đại Nội",
+      "tu-duc": "Lăng Tự Đức",
+      "minh-mang": "Lăng Minh Mạng",
+      "khai-dinh": "Lăng Khải Định",
+      "thien-mu": "Chùa Thiên Mụ",
+      architecture: "Kiến trúc",
+      cuisine: "Ẩm thực",
+      lifestyle: "Nhịp sống",
+    };
+    for (const [key, label] of Object.entries(sites))
+      $("site").add(new Option(label, key));
+    const time = (n) =>
+      [Math.floor(n / 60), Math.floor(n % 60)]
+        .map((x) => String(x).padStart(2, "0"))
+        .join(":");
+    const status = (r) => r.takes[0]?.status ?? "Chưa tạo";
+    const rank = (r) =>
+      ({
+        "Đã tạo lại": 0,
+        "Cần sửa": 1,
+        "Chờ nghe": r.flags.length ? 2 : 3,
+        Đạt: 4,
+        "Chưa tạo": 5,
+      })[status(r)];
+    const normalize = (s) =>
+      s
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/\p{M}/gu, "")
+        .replaceAll("đ", "d");
+    let rows = [],
+      current,
+      take,
+      busy = false;
+    function button(parent, label, active, click) {
+      const b = document.createElement("button");
+      b.textContent = label;
+      b.classList.toggle("active", active);
+      b.onclick = click;
+      $(parent).append(b);
+      return b;
+    }
+    function list() {
+      const count = (s) => rows.filter((r) => status(r) === s).length;
+      $("summary").textContent =
+        count("Đạt") +
+        "/" +
+        rows.length +
+        " đạt · " +
+        count("Chờ nghe") +
+        " chờ nghe · " +
+        count("Cần sửa") +
+        " cần sửa · " +
+        count("Đã tạo lại") +
+        " tạo lại · " +
+        count("Chưa tạo") +
+        " chưa tạo";
+      $("progress").max = rows.length;
+      $("progress").value = count("Đạt");
+      $("list").replaceChildren();
+      const f = $("filter").value;
+      const visible = rows
+        .filter(
+          (r) =>
+            (!f || status(r) === f || (f === "Ưu tiên" && rank(r) < 3)) &&
+            (!$("site").value || r.site === $("site").value) &&
+            normalize(r.id + " " + r.title).includes(
+              normalize($("query").value.trim()),
+            ),
+        )
+        .sort((a, b) => rank(a) - rank(b));
+      for (const r of visible) {
+        const b = button("list", r.id + " · " + r.title, r === current, () =>
+          show(r),
+        );
+        const info = document.createElement("small");
+        info.textContent =
+          status(r) +
+          (r.takes.length ? " · " + time(r.takes[0].seconds) : "") +
+          (rank(r) === 2 ? " · Ưu tiên" : "");
+        b.append(info);
+      }
+      if (!visible.length) $("list").textContent = "Không có bài phù hợp.";
+      return visible;
+    }
+    function dirty() {
+      return (
+        take &&
+        ($("notes").value !== take.notes || $("status").value !== take.status)
+      );
+    }
+    window.onbeforeunload = (e) => {
+      if (dirty()) {
+        e.preventDefault();
+        e.returnValue = true;
+      }
+    };
+    function show(r, t = r.takes[0]) {
+      if (busy || (dirty() && !confirm("Bỏ thay đổi chưa lưu?"))) return;
+      current = r;
+      take = t;
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+      $("detail").hidden = false;
+      $("title").textContent = r.title;
+      $("code").textContent = sites[r.site] + " · " + r.id;
+      $("script").textContent = t?.text ?? r.text;
+      $("terms").textContent = r.terms.length
+        ? "Chú ý phát âm · " + r.terms.join(", ")
+        : "";
+      $("focus").textContent = r.focus ? "Ưu tiên nghe · " + r.focus : "";
+      $("versions").replaceChildren();
+      $("player").hidden = !t;
+      $("meta").textContent = "Chưa tạo MP3";
+      list();
+      if (!t) return;
+      for (const v of r.takes)
+        button("versions", v.label + " · " + v.status, t === v, () =>
+          show(r, v),
+        );
+      $("meta").textContent =
+        time(t.seconds) + " · " + (t.bytes / 1e6).toFixed(2) + " MB";
+      $("warning").textContent = (t.flags ?? r.flags).length
+        ? "Kiểm tra thêm · " + (t.flags ?? r.flags).join(", ")
+        : "";
+      $("previous").textContent =
+        r.takes.length > 1 && t === r.takes[0]
+          ? "Ghi chú bản đầu · " + r.takes[1].notes
+          : "";
+      $("message").textContent = "";
+      $("notes").value = t.notes;
+      $("status").replaceChildren();
+      for (const s of [
+        t.initial === "Đã tạo lại" ? "Đã tạo lại" : "Chờ nghe",
+        "Cần sửa",
+        "Đạt",
+      ])
+        $("status").add(new Option(s, s));
+      $("status").value = t.status;
+      audio.src = "/mp3/" + t.key;
+    }
+    for (const id of ["query", "filter", "site"])
+      $(id).oninput = () => {
+        const matches = list();
+        if (matches.length && !matches.includes(current) && !dirty() && !busy)
+          show(matches[0]);
+      };
+    $("back").onclick = () =>
+      (audio.currentTime = Math.max(0, audio.currentTime - 10));
+    $("forward").onclick = () => (audio.currentTime += 10);
+    $("stamp").onclick = () => {
+      const n = $("notes");
+      n.setRangeText(
+        "[" + time(audio.currentTime) + "] ",
+        n.selectionStart,
+        n.selectionEnd,
+        "end",
+      );
+      n.focus();
+    };
+    $("save").onclick = async () => {
+      busy = true;
+      $("save").disabled = true;
+      try {
+        const response = await fetch("/mp3/" + take.key, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            status: $("status").value,
+            notes: $("notes").value,
+            updated: take.updated,
+          }),
+        });
+        if (!response.ok)
+          throw Error(
+            response.status === 409
+              ? "Phiếu đã đổi ở tab khác. Sao chép ghi chú rồi tải lại."
+              : "Chưa lưu được phiếu.",
+          );
+        Object.assign(take, await response.json());
+        $("versions").children[current.takes.indexOf(take)].textContent =
+          take.label + " · " + take.status;
+        list();
+        $("message").textContent = "Đã lưu";
+      } catch (e) {
+        $("message").textContent = e.message;
+      } finally {
+        busy = false;
+        $("save").disabled = false;
+      }
+    };
+    try {
+      const response = await fetch("/tracks");
+      if (!response.ok) throw Error(await response.text());
+      rows = await response.json();
+      show(list()[0]);
+    } catch (e) {
+      $("summary").textContent = e.message;
+    }
+  </script>
+</html>

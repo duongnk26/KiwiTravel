@@ -463,3 +463,142 @@ body {
   background: transparent;
   border-color: transparent;
 }
+
+.route-map {
+  width: 100%;
+  position: relative;
+  min-height: 418px;
+  border: 2px solid var(--vien);
+  border-radius: 6px;
+  color: var(--lam);
+  background: var(--nen);
+}
+.route-map[data-site="dai-noi"] {
+  min-height: 530px;
+}
+.route-map > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.route-map .water {
+  fill: #98bee2;
+}
+.route-map .court {
+  fill: white;
+}
+.route-stop {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--lam);
+}
+.route-stop b {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  background: white;
+  border: 2px solid;
+  border-radius: 50%;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.route-stop span {
+  position: absolute;
+  top: 37px;
+  width: max-content;
+  max-width: 92px;
+  border-radius: 4px;
+  background: white;
+  padding: 0 2px;
+  color: var(--muc);
+}
+.route-stop.west span,
+.route-stop.east span {
+  top: auto;
+  max-width: 113px;
+}
+.route-stop.west span {
+  right: 42px;
+}
+.route-stop.east span {
+  left: 42px;
+}
+.route-stop[aria-current] b,
+.route-stop.p2 b,
+.route-stop.p1 b {
+  background: var(--lam);
+  color: white;
+  border-color: var(--lam);
+}
+.route-stop[aria-current] b {
+  outline: 2px solid var(--lam);
+  outline-offset: 2px;
+}
+.route-stop[aria-current] span {
+  color: var(--lam);
+  font-weight: 700;
+}
+.route-stop.p1 b {
+  background: var(--do-son);
+  border-color: var(--do-son);
+}
+.route-stop.p2 b {
+  border-radius: 6px;
+}
+.route-stop.rescue b {
+  border-style: dashed;
+  border-color: var(--lam);
+  background: var(--lam-nhat);
+  color: var(--lam);
+}
+.route-stop.locked b {
+  background: var(--khoa);
+  color: var(--muc-phu);
+}
+.route-stop.locked b::after {
+  content: "×";
+  position: absolute;
+  right: 0;
+  top: 0;
+  background: var(--muc);
+  color: white;
+  border-radius: 50%;
+  width: 16px;
+  line-height: 16px;
+}
+.route-stop:focus-visible {
+  outline: 3px solid var(--muc);
+  border-radius: 6px;
+}
+.walk-scroll {
+  overflow: auto;
+  margin-top: 8px;
+}
+.walk.zoomed .walk-scroll {
+  max-height: 58dvh;
+}
+.walk.zoomed .route-map {
+  width: 175%;
+}
+.walk [data-zoom] {
+  min-height: 44px;
+  color: var(--lam);
+  border: 2px solid var(--vien);
+  background: white;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.route-map[data-site="minh-mang"] {
+  min-height: 458px;
+}

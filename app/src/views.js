@@ -1,4 +1,6 @@
+import {stepNumber,walkingOrder} from "../../shared/routes";
 // Original mobile templates from P0. Only trusted SVG and escaped user text enter markup.
+import { routeMap } from "./routeMap";
 import data from "../../data/hue-stations.json";
 import { portraits as CHARACTERS } from "./portraits";
 import {
@@ -490,7 +492,7 @@ export function renderPages(state) {
               <button type="button" data-open-item="${nextStop.id}" class="w-full text-left px-3.5 py-3 rounded-[6px] flex items-center justify-between gap-3 cursor-pointer" style="background:var(--lam-nhat);border:3px solid var(--lam);">
                 <div class="min-w-0 space-y-0.5">
                   <div class="hue-kicker text-xs" style="color:var(--lam);">Trạm kế tiếp · ${activeSite.shortName}</div>
-                  <div class="hue-serif text-base font-semibold break-words" style="color:var(--muc);"><span class="tabular-nums">${String(nextStop.order).padStart(2, "0")}</span> · ${nextStop.title}</div>
+                  <div class="hue-serif text-base font-semibold break-words" style="color:var(--muc);"><span class="tabular-nums">${String(stepNumber(activeSite,nextStop.id)).padStart(2, "0")}</span> · ${nextStop.title}</div>
                   <div class="text-xs break-words" style="color:var(--muc-phu);">${oneFail ? `${esc(failedInf.name)} chưa đạt · Chờ ${esc(rescueInf.name)} cứu ô` : nextStop.subtitle}</div>
                 </div>
                 <span class="text-xs font-bold shrink-0 px-2.5 py-1.5 rounded-[6px]" style="background:var(--lam);color:var(--the);">Mở →</span>
@@ -667,11 +669,11 @@ export function renderPages(state) {
             </div>
 
             <div class="flex items-center gap-5 whitespace-nowrap" style="border-bottom:2px solid var(--vien);">
-              <button type="button" data-history-mode="bingo" class="text-xs font-bold pb-1.5 cursor-pointer" style="color:${state.historyViewMode === "bingo" ? "var(--lam)" : "var(--muc-phu)"};border-bottom:${state.historyViewMode === "bingo" ? "3px solid var(--lam)" : "3px solid transparent"};">
-                Bảng Bingo
-              </button>
-              <button type="button" data-history-mode="route" class="text-xs font-bold pb-1.5 cursor-pointer" style="color:${state.historyViewMode === "route" ? "var(--lam)" : "var(--muc-phu)"};border-bottom:${state.historyViewMode === "route" ? "3px solid var(--lam)" : "3px solid transparent"};">
+              <button type="button" data-history-mode="route" aria-pressed="${state.historyViewMode === "route"}" class="text-xs font-bold pb-1.5 cursor-pointer" style="color:${state.historyViewMode === "route" ? "var(--lam)" : "var(--muc-phu)"};border-bottom:${state.historyViewMode === "route" ? "3px solid var(--lam)" : "3px solid transparent"};">
                 Lộ trình
+              </button>
+              <button type="button" data-history-mode="bingo" aria-pressed="${state.historyViewMode === "bingo"}" class="text-xs font-bold pb-1.5 cursor-pointer" style="color:${state.historyViewMode === "bingo" ? "var(--lam)" : "var(--muc-phu)"};border-bottom:${state.historyViewMode === "bingo" ? "3px solid var(--lam)" : "3px solid transparent"};">
+                Bảng Bingo
               </button>
             </div>
           `;
@@ -716,78 +718,33 @@ export function renderPages(state) {
           `;
     }
 
-    // Content: Walking Route Timeline OR Row-Grouped Bingo Grid
-    if (cfg.isHistory && state.historyViewMode === "route") {
-      html += `
-            <div class="space-y-2">
-              ${cfg.items
-                .map((item) => {
-                  const e = state.entries[item.id];
-                  const stamped = isTileComplete(e);
-                  const bothFailed = isTileBothFailed(e);
-                  const oneFailed = isTileOneFailed(e);
-                  const inf = stamped ? pInfo(e.stampedBy) : null;
-                  const failedSlot = oneFailed
-                    ? e.playerStatus.p1 === "failed"
-                      ? "p1"
-                      : "p2"
-                    : null;
-                  const failedInf = failedSlot ? pInfo(failedSlot) : null;
-                  const rescueInf = failedSlot
-                    ? pInfo(otherSlot(failedSlot))
-                    : null;
-                  const isNext = nextStop && nextStop.id === item.id;
-                  let statusText = isNext
-                    ? "Trạm kế tiếp · Chạm mở"
-                    : "Chưa đối chiếu";
-                  let statusColor = isNext ? "var(--lam)" : "var(--muc-phu)";
-                  let rowBg = "var(--the)";
-                  let rowBorder = "2px solid var(--vien)";
-                  if (stamped) {
-                    statusText = `Đã đóng ấn · ${esc(inf.name)}`;
-                    statusColor = inf.color;
-                    rowBg = inf.soft;
-                    rowBorder = `2px solid ${inf.border}`;
-                  } else if (bothFailed) {
-                    statusText = "Đã khóa ô";
-                    statusColor = "var(--khoa-chu)";
-                    rowBg = "var(--khoa)";
-                  } else if (oneFailed) {
-                    statusText = `${esc(failedInf.name)} chưa đạt · Chờ ${esc(rescueInf.name)}`;
-                    statusColor = "var(--lam)";
-                    rowBg = "var(--lam-nhat)";
-                    rowBorder = "2px dashed var(--lam)";
-                  } else if (isNext) {
-                    rowBg = "var(--lam-nhat)";
-                    rowBorder = "3px solid var(--lam)";
-                  }
-                  return `
-                  <div class="p-2.5 rounded-[6px] flex items-start gap-2.5" style="background:${rowBg};border:${rowBorder};">
-                    <div class="w-7 shrink-0 text-center">
-                      <div class="text-xs tabular-nums font-bold" style="color:${bothFailed ? "var(--khoa-chu)" : isNext ? "var(--lam)" : "var(--muc-phu)"};">${String(item.order).padStart(2, "0")}</div>
-                    </div>
-                    <button type="button" data-open-item="${item.id}" class="flex-1 text-left min-w-0 cursor-pointer space-y-0.5 pr-1">
-                      <div class="hue-serif text-sm font-semibold" style="color:${bothFailed ? "var(--khoa-chu)" : "var(--muc)"};">${item.title}</div>
-                      <div class="text-xs" style="color:${bothFailed ? "var(--khoa-chu)" : "var(--muc-phu)"};">${item.subtitle}</div>
-                      <div class="hue-kicker text-xs" style="color:${statusColor};">${statusText}</div>
-                    </button>
-                    <button type="button" data-open-item="${item.id}" aria-label="Mở đối chiếu ${item.title}" class="shrink-0 w-10 h-10 flex items-center justify-center rounded-[6px] cursor-pointer" style="border:${stamped || bothFailed ? "0" : "2px solid var(--vien)"};background:${stamped || bothFailed ? "transparent" : "var(--the)"};">
-                      ${
-                        stamped
-                          ? `<span class="seal-ink" style="transform:rotate(${inf.slot === "p1" ? "-9deg" : "7deg"});">${renderSealStamp(inf.slot, inf.name, "w-9 h-9")}</span>`
-                          : bothFailed
-                            ? renderFailedStampSvg("w-8 h-8")
-                            : oneFailed
-                              ? `<span class="text-xs font-bold" style="color:var(--lam);">Chờ</span>`
-                              : `<span class="text-xs font-bold" style="color:${isNext ? "var(--lam)" : "var(--muc-phu)"};">${isNext ? "→" : "+"}</span>`
-                      }
-                    </button>
-                  </div>
-                `;
-                })
-                .join("")}
-            </div>
-          `;
+    const onRoute = cfg.isHistory && state.historyViewMode === "route";
+    if (onRoute) {
+      const markers = cfg.items.map(({ id }) => {
+        const entry = state.entries[id];
+        const next = nextStop?.id === id;
+        if (isTileComplete(entry))
+          return {
+            kind: entry.stampedBy,
+            status: "Đã đóng ấn · " + esc(pInfo(entry.stampedBy).name),
+          };
+        if (isTileBothFailed(entry))
+          return { kind: "locked", status: "Không đạt" };
+        if (isTileOneFailed(entry)) {
+          const waiting = entry.playerStatus.p1 === "failed" ? "p2" : "p1";
+          return {
+            kind: "rescue",
+            next,
+            status: "Chờ " + esc(pInfo(waiting).name),
+          };
+        }
+        return { kind: "", next, status: next ? "Kế tiếp" : "Chưa đối chiếu" };
+      });
+      const pending = markers.find((m) => m.next);
+      html += `<div class="text-xs flex justify-between gap-2 flex-wrap">
+        <button type="button" class="font-bold" ${nextStop ? `data-open-item="${nextStop.id}"` : "disabled"} style="color:var(--lam)">${nextStop ? `${pending.status} · ${stepNumber(cfg.site,nextStop.id)}. ${nextStop.title}` : "Đã đi hết các trạm"}</button>
+        <span style="color:var(--muc-phu)">Chạm số để mở trạm</span>
+      </div>${routeMap(cfg.site, markers)}`;
     } else {
       // Row-grouped Bingo grid so winning rows get a thick --muc border + solid --muc header bar
       const minH =
@@ -813,7 +770,7 @@ export function renderPages(state) {
           state.activeSection === "cuisine" &&
           state.cuisineFilter !== "all" &&
           item.subTag !== state.cuisineFilter;
-        const seqNum = String(item.order || idx + 1).padStart(2, "0");
+        const seqNum = String(cfg.isHistory ? stepNumber(cfg.site,item.id) : item.order || idx + 1).padStart(2, "0");
 
         let stateClass = "bingo-cell";
         if (stamped && inf.slot === "p1") stateClass += " bingo-cell-p1";
@@ -936,7 +893,7 @@ export function renderPages(state) {
                 <span class="flex items-center gap-1.5"><span class="seal-ink">${renderSealStamp("p1", p1.name, "w-5 h-5", { rough: false })}</span>${esc(p1.name)}</span>
                 <span class="flex items-center gap-1.5"><span class="seal-ink">${renderSealStamp("p2", p2.name, "w-5 h-5", { rough: false })}</span>${esc(p2.name)}</span>
               </div>
-              <span class="font-medium" style="color:var(--muc-phu);">Chạm vào ô để mở nhiệm vụ</span>
+              <span class="font-medium" style="color:var(--muc-phu);">${onRoute ? "Sơ đồ minh họa, không theo tỷ lệ" : "Chạm vào ô để mở nhiệm vụ"}</span>
             </div>
           </div>
         `;
@@ -1301,8 +1258,8 @@ export function renderPages(state) {
     const isSite = groupType === "history";
     const site = isSite ? HISTORICAL_SITES.find((s) => s.id === groupId) : null;
     const nextInSite = site
-      ? site.items.find(
-          (x) => x.order > item.order && !isTileResolved(state.entries[x.id]),
+      ? walkingOrder(site).find(
+          (x,i) => i >= stepNumber(site,item.id) && !isTileResolved(state.entries[x.id]),
         )
       : null;
 
@@ -1330,7 +1287,7 @@ export function renderPages(state) {
     const chosenQuiz = state.quizAnswers[itemId];
 
     const microHeader = isSite
-      ? `${groupName} · Trạm ${String(item.order).padStart(2, "0")}`
+      ? `${groupName} · Trạm ${String(stepNumber(site,item.id)).padStart(2, "0")}`
       : groupName;
 
     const rot = inf && inf.slot === "p1" ? "-9deg" : "7deg";
@@ -1519,7 +1476,7 @@ export function renderPages(state) {
     }
 
     const showDecode = curStatus === "passed" || curStatus === "failed";
-    return `
+    const sheetHeader = `
           <!-- Clean Editorial Header -->
           <div class="relative pb-3 pr-10 space-y-1.5" style="border-bottom:2px solid var(--vien);">
             <button type="button" id="btnCloseSheet" aria-label="Đóng thẻ" class="absolute top-0 right-0 w-7 h-7 rounded-[6px] flex items-center justify-center text-xs font-bold cursor-pointer" style="background:var(--nen);border:2px solid var(--vien);color:var(--muc);z-index:25;">
@@ -1551,7 +1508,8 @@ export function renderPages(state) {
                   : ""
             }
           </div>
-
+    `;
+    const sheet = `
           <!-- Step 01: Observation Puzzle -->
           <section class="space-y-2.5">
             <div class="hue-kicker text-xs" style="color:var(--lam);">Quan sát tại chỗ</div>
@@ -1677,12 +1635,13 @@ export function renderPages(state) {
             nextInSite
               ? `
             <button type="button" id="btnNextStop" data-open-item="${nextInSite.id}" class="w-full py-2.5 rounded-[6px] text-xs font-bold cursor-pointer" style="border:2px solid var(--lam);color:var(--lam);background:var(--the);">
-              Trạm tiếp theo · <span class="tabular-nums">${String(nextInSite.order).padStart(2, "0")}</span> ${nextInSite.title} →
+              Trạm tiếp theo · <span class="tabular-nums">${String(stepNumber(site,nextInSite.id)).padStart(2, "0")}</span> ${nextInSite.title} →
             </button>
           `
               : ""
           }
         `;
+    return { sheetHeader, sheet };
   }
   function openDiploma(id) {
     const d = getDiplomas().find((x) => x.id === id);
@@ -1750,10 +1709,13 @@ export function renderPages(state) {
     seals: renderSeals,
     recap: renderRecap,
   };
+  const { sheetHeader = "", sheet = "" } =
+    (state.openItemId && renderSheetContent(state.openItemId)) || {};
   return {
     body: screens[state.screen](),
     nav: state.screen === "setup" ? "" : navigation(),
-    sheet: state.openItemId ? renderSheetContent(state.openItemId) : "",
+    sheetHeader,
+    sheet,
     diploma: state.openDiplomaId ? openDiploma(state.openDiplomaId) : "",
   };
 }

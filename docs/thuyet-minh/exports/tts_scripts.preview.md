@@ -1,0 +1,842 @@
+# Bản chờ duyệt · VieNeu · Diệu Linh · 1.0x
+
+Chỉ phần lời kể dùng để tạo giọng. Đối chiếu từng mã với [hồ sơ](../tien-do.md).
+
+## dn-01 · Kỳ Đài
+
+dai-noi · audio/dai-noi/dn-01-ky-dai.mp3 · 928 ký tự · 1113.6 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Kỳ Đài, Thể Nhơn, Quảng Đức, Cửu Vị Thần Công, ngũ hành, Kinh thành Huế, sông Hương, Gia Long
+
+Bên bờ bắc sông Hương, lá cờ trên Kỳ Đài bay cao hơn những dải tường thành. Từ bên kia sông, giữa một khoảng trời rộng, dáng cột cờ thanh mảnh nổi lên trên nền đài vững chãi.
+
+Kỳ Đài nằm chính giữa mặt nam Kinh thành Huế. Năm một nghìn tám trăm linh bảy, dưới triều vua Gia Long, người ta dựng đài ở vị trí này.
+
+Ba tầng đài xếp chồng lên nhau, tầng trên thu vào so với tầng dưới. Riêng phần đài đã cao khoảng mười bảy mét rưỡi. Từ mặt đài trên cùng, thân cột vươn thẳng lên giữa khoảng trời ven sông.
+
+Ở hai cửa thành gần đó, Thể Nhơn và Quảng Đức, còn có chín khẩu súng đồng mang tên Cửu Vị Thần Công. Bộ súng ra đời trước cả Kỳ Đài. Công việc đúc súng bắt đầu năm một nghìn tám trăm linh ba và kéo dài sang năm sau.
+
+Có một nét thật dịu dàng trong cách đặt tên cho những khẩu súng này. Năm khẩu mang tên các yếu tố trong ngũ hành. Còn tên của bốn khẩu kia, đọc liền với nhau, là Xuân, Hạ, Thu, Đông, vừa đủ bốn mùa trong năm.
+
+## dn-02 · Ngọ Môn
+
+dai-noi · audio/dai-noi/dn-02-ngo-mon.mp3 · 1314 ký tự · 1576.8 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Ngọ Môn, Hoàng thành Huế, Ngũ Phụng, triều Nguyễn, Ban Sóc, Minh Mạng, Tả Giáp Môn, Hữu Giáp Môn, Tả Dịch Môn, Hữu Dịch Môn, Thái Hòa, Tân Sửu, Khâm Thiên Giám
+
+Phía nam Hoàng thành Huế, lầu Ngũ Phụng nổi bật trên nền đài Ngọ Môn. Dưới những mái ngói xanh và vàng ấy, triều Nguyễn từng làm lễ ban lịch năm mới.
+
+Người xưa gọi ngày lễ ấy là lễ Ban Sóc. Ở kinh đô, lễ được cử hành trang trọng ngay tại cửa chính của Hoàng thành. Còn ở làng quê, bản lịch gắn với mùa màng và công việc của từng nhà.
+
+Ngọ Môn được dựng vào năm một nghìn tám trăm ba mươi ba, dưới triều vua Minh Mạng. Nền đài bằng gạch và đá có năm lối đi, mỗi lối dành cho những người có phận sự riêng.
+
+Lối rộng ở giữa dành riêng cho nhà vua. Các quan văn võ theo hầu đi qua hai cửa liền bên, là Tả Giáp Môn và Hữu Giáp Môn. Xa hơn về hai cánh đài, binh lính cùng voi ngựa đi qua Tả Dịch Môn và Hữu Dịch Môn.
+
+Trước kia, lễ Ban Sóc diễn ra ở sân điện Thái Hòa. Đến năm một nghìn tám trăm bốn mươi, vua Minh Mạng cho chuyển lễ ra Ngọ Môn. Bản lịch ban trong dịp ấy là lịch năm Tân Sửu.
+
+Để có lịch phát vào cuối năm, triều đình đã lo liệu từ mùa xuân. Ngay từ tháng hai âm lịch, các quan ở Khâm Thiên Giám đã bắt tay vào việc tính lịch. Đến tháng năm, bản thảo cho cả năm sau đã xong.
+
+Có thời, các địa phương nhận bản mẫu từ kinh đô rồi in lịch cho dân. Với người làm ruộng, từng tiết trong năm là một mốc để liệu việc đồng áng. Ngày lễ ở Ngọ Môn qua đi, cuốn lịch vẫn theo người nông dân suốt một năm mưa nắng.
+
+## dn-03 · Trung Đạo
+
+dai-noi · audio/dai-noi/dn-03-trung-dao.mp3 · 440 ký tự · 528 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Ngọ Môn, Thái Hòa, Trung Đạo, nghi môn, Đại Triều Nghi
+
+Giữa Ngọ Môn và sân Đại Triều Nghi có một nhịp cầu mang tên Trung Đạo. Hai đầu cầu, mỗi đầu có một nghi môn, tức là một cổng dùng trong nghi lễ.
+
+Trên những cột đồng, hình rồng nổi lên giữa mây. Đôi rồng ở hai cột cao nhất có dáng khác nhau, một con vươn đầu lên, một con chúc đầu xuống.
+
+Qua khoảng trống giữa đôi cột ấy là lối đi chính trên cầu. Hai bên còn có hai lối nhỏ hơn. Cả ba lối cùng mở về phía sân chầu rộng trước điện Thái Hòa.
+
+## dn-04 · Sân Đại Triều
+
+dai-noi · audio/dai-noi/dn-04-san-dai-trieu.mp3 · 873 ký tự · 1047.6 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Đại Triều Nghi, phẩm sơn, Thái Hòa, Trung Đạo, tả văn, hữu võ, nhất phẩm, tam phẩm, tứ phẩm, phẩm trật, khánh tiết, hương lão, đại triều, ngày rằm, mồng một
+
+Sáng mồng một và ngày rằm, triều đình nhà Nguyễn làm lễ đại triều. Trên sân Đại Triều Nghi trước điện Thái Hòa, mỗi vị quan đến dự đều có một chỗ đứng đã định sẵn.
+
+Dọc hai bên sân là những tấm bia đá nhỏ, gọi là phẩm sơn. Thay cho tên từng người, trên mặt bia khắc phẩm trật của các quan.
+
+Từ trong điện nhìn ra, ban văn đứng bên trái, ban võ đứng bên phải. Cách chia này thường được gọi là tả văn hữu võ.
+
+Ngay trong mỗi ban, chỗ đứng gần hay xa nhà vua còn tùy vào cấp bậc. Quan từ nhất phẩm đến tam phẩm đứng trên phần sân cao gần điện. Từ tứ phẩm trở xuống, các quan đứng ở phần sân thấp hơn.
+
+Vào những dịp khánh tiết, sân chầu còn đón cả những bậc cao niên ở làng quê. Phần sân gần cầu Trung Đạo dành cho các vị hương lão ấy.
+
+Khi buổi lễ đã tan, trên sân chỉ còn hai hàng bia lặng lẽ. Những dòng chữ ngắn trên đá vẫn giữ lại trật tự của cả một buổi chầu đông người.
+
+## dn-05 · Điện Thái Hòa
+
+dai-noi · audio/dai-noi/dn-05-dien-thai-hoa.mp3 · 1204 ký tự · 1444.8 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Thái Hòa, trùng thiềm điệp ốc, hoàng lưu ly, Minh Mạng, bửu tán, Vạn Thọ, đăng quang, gỗ lim, đại triều
+
+Dưới mái điện Thái Hòa, chín con rồng vàng hiện trên bửu tán. Đó là tấm tán lớn che phía trên ngai vua, ở gian giữa ngôi điện.
+
+Trong những buổi đại triều, nhà vua ngự ở đây. Chỉ một số ít hoàng thân được đứng chầu hai bên ngai. Còn ngoài sân, cả hai ban văn võ đều hướng về gian giữa ấy.
+
+Ngôi điện từng chứng kiến những giờ phút mở đầu một triều vua. Đó là lễ đăng quang, khi vị vua mới lên ngôi. Cũng tại đây, trong lễ Vạn Thọ, triều đình làm lễ mừng sinh nhật nhà vua.
+
+Điện Thái Hòa được dựng lần đầu vào năm một nghìn tám trăm linh năm. Năm một nghìn tám trăm ba mươi ba, vua Minh Mạng cho dời điện về phía nam.
+
+Những lớp ngói hoàng lưu ly vàng óng phủ lên hai bộ mái, một phía trước, một phía sau. Dưới các lớp mái ấy, hai nếp nhà nối liền nhau trên cùng một mặt nền. Người xưa gọi lối kiến trúc này là trùng thiềm điệp ốc.
+
+Bên trong điện, tám mươi cột gỗ lim nâng đỡ bộ mái. Trên nền son đỏ của những hàng cột, sắc vàng lại hiện lên trong từng nét rồng mây.
+
+Ở ngoài trời, màu vàng của ngói trải rộng theo chiều dài mái điện. Vào đến gian giữa, ánh vàng tụ lại trên những con rồng của chiếc bửu tán. Bên dưới là chỗ ngồi của một người, cũng là nơi cả triều đình cùng hướng về trong ngày đại lễ.
+
+## dn-06 · Nhất Thi Họa
+
+dai-noi · audio/dai-noi/dn-06-nhat-thi-hoa.mp3 · 703 ký tự · 843.6 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Thái Hòa, cổ diêm, chữ Hán, nhất thi nhất họa, pháp lam, Ngọ Môn, văn hiến
+
+Có những bài thơ ở Huế được viết ngay dưới mái cung điện. Ở điện Thái Hòa, thơ chữ Hán nằm xen với tranh, mỗi bài thơ có một bức tranh bên cạnh.
+
+Cách bày thơ và tranh thành từng đôi như thế gọi là nhất thi nhất họa. Giữa hai tầng mái điện có một dải hẹp chạy quanh, gọi là cổ diêm. Trên dải này, người thợ chia sẵn từng ô để đặt thơ và tranh.
+
+Màu sắc của những ô nhỏ ngoài trời đến từ kỹ thuật pháp lam. Người thợ phủ men lên nền đồng, tạo nên những nét chữ và hình vẽ có màu.
+
+Bên trong điện, giữa các hàng cột cũng có những ô thơ. Nhiều bài trong khu vực từ Ngọ Môn đến điện Thái Hòa ngợi ca non sông và truyền thống văn hiến. Ở nơi triều đình cử hành đại lễ, thơ đã có chỗ riêng trong từng nếp nhà.
+
+## dn-07 · Tả Hữu Vu
+
+dai-noi · audio/dai-noi/dn-07-ta-huu-vu.mp3 · 646 ký tự · 775.2 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Tả Vu, Hữu Vu, Cần Chánh, Khải Định, Tứ Tuần Đại Khánh, hoàng gia
+
+Hai bên sân điện Cần Chánh có hai dãy nhà đối diện nhau. Trước giờ vào chầu, các quan lui tới nơi đây để sửa soạn nghi lễ.
+
+Quan văn tập trung ở Tả Vu, quan võ sang Hữu Vu. Tên hai dãy nhà theo cách gọi trong cung, lấy hướng nhà vua từ trong điện nhìn ra sân. Tả là bên trái, còn hữu là bên phải.
+
+Có những dịp, cả tòa nhà cũng được sửa sang để đón một ngày vui của hoàng gia. Năm một nghìn chín trăm hai mươi ba, triều đình cho tu sửa Tả Vu để chuẩn bị lễ Tứ Tuần Đại Khánh.
+
+Theo cách tính tuổi thời ấy, vua Khải Định vừa tròn bốn mươi. Trong những công việc mừng thọ nhà vua năm đó, có cả việc chăm chút lại nơi các quan vẫn sửa soạn vào chầu.
+
+## dn-09 · Hiển Lâm Các
+
+dai-noi · audio/dai-noi/dn-09-hien-lam-cac.mp3 · 892 ký tự · 1070.4 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Hiển Lâm Các, Thế Miếu, Minh Mạng, công thần, triều Nguyễn, thếp vàng
+
+Trên nền sơn xanh lục, ba chữ Hiển Lâm Các nằm giữa một khung gỗ chạm rồng. Quanh tấm biển tên gác, chín con rồng thếp vàng đang vờn trong mây.
+
+Vua Minh Mạng cho dựng ngôi gác này phía trước Thế Miếu. Đây là nơi triều đình ghi nhớ công lao của các vị công thần đã góp sức gây dựng triều Nguyễn.
+
+Từ nền gạch rộng, ngôi gác gỗ vươn cao qua ba tầng. Tầng dưới có năm gian, đủ rộng để mở cả một dãy cửa vòm. Một chiếc cầu thang gỗ nhỏ nối tầng này với tầng thứ hai.
+
+Càng lên cao, lòng gác càng thu hẹp dần. Tầng giữa còn ba gian, tầng trên cùng chỉ có một gian. Bốn cột chính chạy suốt chiều cao của gác, nối cả ba tầng thành một khối.
+
+Dưới những mái rộng nhất ở tầng dưới, người thợ đã dành nhiều công phu cho từng nét chạm. Cũng hình rồng quen thuộc trên tấm biển tên gác, đến đây lại mang dáng vẻ khác. Thân rồng uốn mềm như một nhánh dây leo, lẫn vào những chiếc lá cuộn tròn trên nền gỗ.
+
+## dn-10 · Cửu Đỉnh
+
+dai-noi · audio/dai-noi/dn-10-cuu-dinh.mp3 · 1226 ký tự · 1471.2 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Cửu Đỉnh, Thế Miếu, Cao Đỉnh, Vĩnh Tế, chữ Hán, Vĩnh Tế hà, Châu Đốc, Hà Tiên, Thoại Ngọc Hầu, Chân Lạp, Gia Long, Tây Nam Bộ
+
+Trên một chiếc đỉnh đồng ở Huế có hình một dòng kênh miền Tây Nam Bộ. Dưới dải núi và những lùm cây, dòng nước uốn lượn bên ba chữ Hán, Vĩnh Tế hà.
+
+Chiếc đỉnh mang hình con kênh ấy là Cao Đỉnh. Trong sân Thế Miếu, Cao Đỉnh đứng ở giữa, hơi nhô ra phía trước so với tám chiếc còn lại. Cả bộ chín chiếc đỉnh đồng có tên chung là Cửu Đỉnh.
+
+Quanh thân mỗi chiếc đỉnh, những hình đúc nổi được sắp thành ba hàng. Mỗi hình có một khoảng riêng trên mặt đồng, tựa như một bức tranh thu nhỏ.
+
+Trước khi hiện lên trên mặt đồng, vùng đất ấy đã có lần được vẽ trên giấy. Dưới thời vua Gia Long, triều đình cử người đi đo đạc vùng đất từ Châu Đốc đến Hà Tiên. Tấm bản đồ vẽ xong được đưa về kinh.
+
+Nhà vua muốn mở một đường thủy nối hai vùng đất ấy. Có đường cho thuyền bè qua lại, người làm ruộng và người đi buôn đều được lợi. Con kênh còn giúp triều đình giữ gìn vùng biên giới phía tây nam.
+
+Từ nét vẽ trên giấy đến ngày dòng nước thông suốt là công sức của hàng vạn người. Dưới sự chỉ huy của Thoại Ngọc Hầu, người Việt và người Chân Lạp cùng góp sức đào kênh qua nhiều mùa mưa nắng.
+
+Ở miền biên giới, công việc đào kênh kéo dài gần nửa thập kỷ. Còn ở Huế, cả dòng nước từ Châu Đốc về Hà Tiên nằm gọn trong một ô nhỏ trên thân đỉnh.
+
+## dn-08 · Thế Miếu
+
+dai-noi · audio/dai-noi/dn-08-the-mieu.mp3 · 850 ký tự · 1020 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Thế Miếu, Thế Tổ Miếu, Gia Long, Hàm Nghi, Thành Thái, Duy Tân, Nguyễn Phúc, Nguyễn Phúc Tộc, triều Nguyễn, án thờ, Hoàng thành
+
+Ở gian giữa Thế Miếu, vua Gia Long được thờ cùng hai hoàng hậu. Khi mới dựng, ngôi miếu này dành để thờ vị vua mở đầu triều Nguyễn. Tên đầy đủ của miếu là Thế Tổ Miếu.
+
+Hai nếp nhà nối liền nhau tạo thành nơi thờ tự rộng lớn. Nếp nhà phía trước trải dài mười một gian. Phía sau là nhà chính có chín gian, với những án thờ đặt dọc theo chiều ngang của miếu.
+
+Qua nhiều đời vua, những án thờ mới dần được đặt thêm ở hai bên gian giữa. Có ba vị vua mãi đến sau khi triều Nguyễn kết thúc mới được đưa về thờ chung ở đây.
+
+Đó là vua Hàm Nghi, vua Thành Thái và vua Duy Tân. Vào tháng mười năm một nghìn chín trăm năm mươi tám, Hội đồng Nguyễn Phúc Tộc làm lễ rước ba án thờ vào miếu.
+
+Hơn một thế kỷ đã trôi qua kể từ ngày ngôi miếu được dựng lên để thờ vua Gia Long. Dưới mái miếu xưa trong Hoàng thành, ba vị vua nay cùng được thờ với các bậc tiền nhân.
+
+## dn-11 · Diên Thọ
+
+dai-noi · audio/dai-noi/dn-11-dien-tho.mp3 · 868 ký tự · 1041.6 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Diên Thọ, Gia Long, Trường Thọ, Tự Đức, Từ Dụ, Gia Thọ, Khải Định, Trường Du, hoàng thái hậu, hoàng gia
+
+Những ngày mưa ở Huế, mái hiên thường là nơi người ta dừng chân đợi tạnh. Trong cung Diên Thọ, từ hiên nhà này sang hiên nhà khác còn có những đoạn hành lang lợp mái.
+
+Theo những lối đi có mái che, các bà hoàng thái hậu có thể qua lại giữa những tòa nhà trong cung. Đây từng là nơi ở của mẹ vua, qua nhiều thế hệ hoàng gia nhà Nguyễn.
+
+Từ đầu triều, vua Gia Long đã cho dựng cung Trường Thọ để mẹ mình ở. Đến đời vua Tự Đức, một cung mới được dựng trên khu đất này, mang tên Gia Thọ.
+
+Mẹ vua Tự Đức là bà Từ Dụ. Khi cung Gia Thọ hoàn thành, bà về sống ở đây. Từ đó đến cuối đời bà là hơn nửa thế kỷ. Mãi sang đời vua Khải Định, nơi này mới mang tên Diên Thọ.
+
+Phía đông chính điện có một mái nhà vươn hẳn ra ngoài hồ. Đó là tạ Trường Du, một ngôi nhà nhỏ dựng trên mặt nước. Vào những hôm mưa, dưới mái tạ, tiếng mưa rơi trên ngói hòa cùng tiếng mưa rơi xuống lòng hồ.
+
+## dn-12 · Trường Sanh
+
+dai-noi · audio/dai-noi/dn-12-truong-sanh.mp3 · 659 ký tự · 790.8 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Trường Sanh, Đào Nguyên, Nội Kim Thủy, Minh Mạng, Trường Ninh, Khải Định, Tiên Cung, giả sơn, triều Nguyễn, Hoàng thái hậu, non bộ
+
+Một lạch nước nhỏ uốn quanh khu vườn trong cung Trường Sanh. Lạch mang tên Đào Nguyên, do người xưa đào để dẫn nước thông với hồ Nội Kim Thủy.
+
+Trong vườn còn có những ngọn núi nhỏ xếp bằng đá, gọi là giả sơn. Bên những hòn non bộ ấy, lạch nước hẹp cũng mang dáng dấp một dòng sông.
+
+Dưới thời vua Minh Mạng, khu vườn mang tên Trường Ninh. Thuở đầu, nhà vua mời mẹ đến đây dạo chơi, thưởng cảnh. Về cuối triều Nguyễn, một số bà hoàng đã về đây sinh sống. Trong số ấy có Hoàng thái hậu Tiên Cung.
+
+Đến đời vua Khải Định, cung được sửa sang và đổi tên thành Trường Sanh. Đầu thế kỷ hai mươi mốt, lạch Đào Nguyên và những hòn non bộ được phục hồi trong vườn xưa.
+
+## dn-13 · Tử Cấm Thành
+
+dai-noi · audio/dai-noi/dn-13-tu-cam-thanh.mp3 · 693 ký tự · 831.6 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Tử Cấm Thành, gạch vồ, sơn son, thếp vàng, thanh lưu ly, hoàng lưu ly
+
+Trong Tử Cấm Thành, có những lối đi cũng được lợp ngói lưu ly. Đó là những dãy hành lang nối các tòa nhà, có mái che và tường chắn mưa gió cho người trong cung.
+
+Ở một số nơi, dấu tích còn lại của cung điện xưa là phần nền móng. Khi phục hồi hai đoạn hành lang, người thợ bắt đầu từ những dấu tích dưới chân cột. Họ dùng những viên gạch lớn, gọi là gạch vồ, để gia cố phần móng.
+
+Trên nền ấy, các bộ phận bằng gỗ được làm lại, rồi sơn son, thếp vàng và thếp bạc. Mái được lợp bằng ngói thanh lưu ly và hoàng lưu ly.
+
+Giữa những khoảng nền cũ, các dãy hành lang dựng lại gợi ra quãng đường từ tòa nhà này sang tòa nhà khác. Đó từng là những lối đi quen thuộc mỗi ngày của người sống trong cung.
+
+## dn-14 · Kiến Trung
+
+dai-noi · audio/dai-noi/dn-14-kien-trung.mp3 · 1328 ký tự · 1593.6 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Kiến Trung, Khải Định, khảm sành sứ, xi măng
+
+Màu men trên đôi rồng ở điện Kiến Trung từng là một điều khó đoán. Trong những bức ảnh xưa còn lưu lại, tòa điện chỉ hiện lên với những sắc độ đen trắng.
+
+Vua Khải Định cho xây điện Kiến Trung vào đầu thế kỷ hai mươi. Trên cùng một tòa nhà, những đường nét kiến trúc châu Âu hòa cùng nghệ thuật khảm sành sứ của người thợ Huế.
+
+Khi công việc phục hồi bắt đầu, phần còn lại của điện là nền móng. Người ta có thể đo đạc ngay trên nền cũ để dựng lại khung nhà. Riêng phần trang trí, ảnh xưa phần nhiều chụp từ xa, khó phân biệt từng đường nét nhỏ.
+
+Để tìm lại màu sắc cho mặt điện, những người làm công tác bảo tồn đã tìm đến lăng Khải Định. Ở đó còn những mảng khảm cùng thời. Họ đối chiếu màu men trên từng họa tiết với những khoảng sáng tối trong ảnh cũ.
+
+Đến lượt người thợ khảm, công việc lại bắt đầu từ những chiếc bát, đĩa và bình hoa. Từ các làng nghề miền Bắc, từng chuyến sành sứ đủ màu được đưa về Huế.
+
+Trên sảnh điện, người thợ đắp cốt bằng xi măng để tạo dáng rồng. Theo từng đường uốn của thân rồng, họ cắt tỉa những mảnh sứ nhỏ, lựa màu rồi mới ghép vào. Mặt men bắt sáng, nên cùng một màu cũng có thể đổi sắc dưới ánh nắng.
+
+Dịp Tết năm hai nghìn không trăm hai mươi tư, điện Kiến Trung đón khách sau đợt phục hồi. Trên đôi rồng trước sảnh, mỗi mảnh men mang theo một chút màu từ những món đồ quen thuộc trong nhà.
+
+## dn-15 · Duyệt Thị Đường
+
+dai-noi · audio/dai-noi/dn-15-duyet-thi-duong.mp3 · 920 ký tự · 1104 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Duyệt Thị Đường, Minh Mạng, Nhã nhạc, đăng quang, hoàng lưu ly, tuồng
+
+Giữa nhà hát Duyệt Thị Đường là khoảng sân khấu dành cho người biểu diễn. Ngay phía trước sân khấu, trong nhà hát xưa, có chỗ dành riêng cho nhà vua ngồi xem.
+
+Duyệt Thị Đường được dựng dưới thời vua Minh Mạng, vào năm một nghìn tám trăm hai mươi sáu. Dưới mái ngói hoàng lưu ly, những hàng cột gỗ chạm trổ bao quanh nơi diễn tuồng trong cung.
+
+Ngày nay, bên cạnh những trích đoạn tuồng, khách đến nhà hát còn có dịp thưởng thức Nhã nhạc. Tên gọi ấy bao gồm nhiều hình thức âm nhạc và múa từng gắn với nghi lễ cung đình.
+
+Trong một lễ đăng quang hay một buổi đón sứ khách, tiếng nhạc có thể báo hiệu lúc mở đầu và kết thúc. Mỗi người trong dàn nhạc phải theo sát diễn tiến của buổi lễ để hòa nhịp đúng lúc.
+
+Trong những dàn nhạc lớn, tiếng trống nổi bật giữa tiếng đàn và tiếng kèn. Ngày trước, tiếng nhạc ấy đi theo nhịp của buổi lễ. Ngày nay, ở Duyệt Thị Đường, chính tiếng nhạc là điều đưa người nghe đến với nhà hát.
+
+## dn-16 · Cửa Hiển Nhơn
+
+dai-noi · audio/dai-noi/dn-16-cua-hien-nhon.mp3 · 617 ký tự · 740.4 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Hiển Nhơn, Hoàng thành, Gia Long, Minh Mạng, Khải Định, Đại Nội, Hoàng thành Huế
+
+Những mảnh sành nhiều màu điểm lên vòm cửa Hiển Nhơn. Cánh cửa phía đông Hoàng thành Huế này xưa là lối ra vào của quan lại và nam giới.
+
+Cửa được dựng từ thời vua Gia Long. Sang đời vua Minh Mạng, người thợ đã dùng mảnh sành để ghép thành hoa văn trang trí. Đến đời vua Khải Định, cửa lại được tu sửa.
+
+Năm một nghìn chín trăm sáu mươi tám, chiến sự phá hủy cửa Hiển Nhơn. Sau năm một nghìn chín trăm bảy mươi lăm, cánh cổng mới được khôi phục.
+
+Cánh cổng đã được dựng lại, còn lối trang trí trên cổng đã có từ gần hai thế kỷ trước. Ở lối ra phía đông Đại Nội, những mảnh sành nhỏ bé vẫn giữ lại một nét xưa của Huế.
+
+## mm-01 · Đại Hồng Môn
+
+minh-mang · audio/minh-mang/mm-01-dai-hong-mon.mp3 · 882 ký tự · 1058.4 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Hiếu Lăng, Minh Mạng, Đại Hồng Môn, Tả Hồng Môn, Hữu Hồng Môn, linh cữu, thần đạo, Bái Đình
+
+Ở lăng vua Minh Mạng, cánh cổng lớn nhất gắn với một lần đưa tiễn. Đó là Đại Hồng Môn, cổng chính của Hiếu Lăng.
+
+Theo lời truyền về nghi lễ ở Hiếu Lăng, cửa chính chỉ mở một lần. Đó là ngày đoàn tang đưa linh cữu nhà vua qua cổng, vào nơi an nghỉ.
+
+Từ đó, người ra vào lăng đi theo hai lối bên. Tên hai cửa phụ cũng gần gũi với tên của cổng lớn ở giữa, Tả Hồng Môn và Hữu Hồng Môn.
+
+Dù lối đi thường ngày ở hai bên, cổng chính vẫn giữ một vị trí đặc biệt trong kiến trúc của lăng. Từ giữa cổng, một đường thẳng chạy sâu vào tận khu mộ. Người xưa gọi con đường ấy là thần đạo.
+
+Ngay sau cổng là Bái Đình, một khoảng sân rộng có hai hàng tượng đá đứng chầu. Giữa hai hàng tượng, lòng sân để rộng, tiếp nối lối đi từ cửa chính.
+
+Ở Hiếu Lăng, nhiều công trình nằm thành từng đôi dọc hai bên đường thần đạo. Cả khu lăng vẫn giữ sự cân xứng ấy từ cánh cổng gắn với ngày đưa tiễn nhà vua.
+
+## mm-02 · Bái Đình
+
+minh-mang · audio/minh-mang/mm-02-bai-dinh.mp3 · 664 ký tự · 796.8 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Bái Đình, Bát Tràng, Đại Hồng Môn, Minh Mạng, nghi trượng
+
+Trên lưng con voi đá ở lăng Minh Mạng có cả một chiếc bành. Đó là chỗ ngồi dành cho người cưỡi voi.
+
+Ở tượng ngựa, người thợ cũng tạc cả bộ yên và tấm áo phủ trên lưng. Đến những pho tượng quan đứng chầu, đá lại mang dáng mềm của từng nếp vải buông trên áo.
+
+Những pho tượng ấy hợp thành đội nghi trượng trong sân chầu, còn gọi là Bái Đình. Sân nằm sau Đại Hồng Môn, lát gạch Bát Tràng, mỗi chiều rộng chừng bốn mươi lăm mét.
+
+Quan văn, quan võ cùng voi và ngựa đứng thành hai hàng dọc hai bên sân. Giữa khoảng sân vuông vức, hàng ngũ nghiêm trang gợi không khí một buổi đại lễ. Riêng chiếc bành trên lưng voi lại gợi dáng một người ngồi cao giữa đoàn nghi trượng.
+
+## mm-03 · Bi Đình
+
+minh-mang · audio/minh-mang/mm-03-bi-dinh.mp3 · 974 ký tự · 1168.8 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Hiếu Lăng, Phụng Thần Sơn, Bi Đình, Minh Mạng, Thánh Đức Thần Công, Thiệu Trị
+
+Cuối sân chầu Hiếu Lăng, trên đồi Phụng Thần Sơn có một ngôi nhà bia. Trong ngôi nhà gọi là Bi Đình ấy, một người con đã để lại lời mình viết về cha.
+
+Tấm bia mang tên Thánh Đức Thần Công. Bài văn khắc trên mặt đá kể về cuộc đời và công đức của vua Minh Mạng. Người soạn văn bia là vua Thiệu Trị, con trai và cũng là người kế vị ông.
+
+Khi sinh thời, vua Minh Mạng đã đích thân xem xét bản vẽ khu lăng do các quan dâng lên. Chính nhà vua đặt tên cho nơi này là Hiếu Lăng.
+
+Công việc xây lăng bắt đầu vào năm một nghìn tám trăm bốn mươi. Chưa đầy một năm sau, vua Minh Mạng qua đời giữa lúc nhiều công trình còn dang dở.
+
+Lên nối ngôi cha, vua Thiệu Trị giao cho các đại thần trông coi việc xây lăng theo bản vẽ cũ. Đến đầu năm một nghìn tám trăm bốn mươi ba, Hiếu Lăng mới hoàn thành.
+
+Trong Bi Đình còn có những ô thơ chạm khắc. Mỗi ô nhỏ vừa đủ cho mấy dòng thơ, còn trên mặt bia trải dài cả một đời vua. Giữa khu lăng do người cha chọn dựng, lời người con vẫn còn trên đá.
+
+## mm-04 · Hiển Đức Môn
+
+minh-mang · audio/minh-mang/mm-04-hien-duc-mon.mp3 · 435 ký tự · 522 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Hiển Đức Môn, tẩm điện, hoành phi, Sùng Ân, triều lễ, Minh Mạng
+
+Giữa sân triều lễ ở lăng Minh Mạng, nền sân cao dần lên theo bốn bậc lớn. Cuối sân, trên nền cao, Hiển Đức Môn mở lối vào khu tẩm điện.
+
+Cổng có dáng một ngôi nhà hai tầng với ba gian. Phía trên cửa giữa có một bức hoành phi, tấm biển nằm ngang chạm nổi ba chữ Hiển Đức Môn.
+
+Bên trong vòng tường khép kín là khu thờ tự, với điện Sùng Ân ở chính giữa. Giữa sân rộng và điện thờ, Hiển Đức Môn vừa là cổng, vừa mang dáng dấp một nếp nhà.
+
+## mm-05 · Điện Sùng Ân
+
+minh-mang · audio/minh-mang/mm-05-dien-sung-an.mp3 · 853 ký tự · 1023.6 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Sùng Ân, Minh Mạng, Tá Thiên Nhân Hoàng hậu, Hồ Thị Hoa, trùng thiềm điệp ốc, Tả Phối Điện, Hữu Phối Điện, Hoằng Trạch Môn, nhà rường, Tùng Phòng, Hiếu Lăng, tẩm điện
+
+Dưới mái điện Sùng Ân có hai nếp nhà nối liền nhau. Từ bên ngoài, từng lớp mái đan xen gợi cảm giác ngôi điện còn sâu hơn khoảng hiên phía trước.
+
+Đây là nơi thờ vua Minh Mạng và Tá Thiên Nhân Hoàng hậu. Bà có tên là Hồ Thị Hoa. Ngôi điện thờ hai người nằm ở trung tâm khu tẩm điện, nơi dành cho việc thờ tự trong Hiếu Lăng.
+
+Để có một khoảng thờ rộng và sâu, người thợ đã ghép hai nếp nhà rường, một trước, một sau. Mỗi nếp nhà có bộ khung gỗ đỡ lấy phần mái của mình. Lối kiến trúc nhà nối nhà, mái chồng mái ấy có tên là trùng thiềm điệp ốc.
+
+Ở hai bên khoảng sân phía trước còn có Tả Phối Điện và Hữu Phối Điện. Về phía sau là hai ngôi nhà khác, cùng mang tên Tùng Phòng. Cuối khu thờ tự là Hoằng Trạch Môn.
+
+Những ngôi nhà chung quanh đều có đôi, nằm cân xứng qua sân. Riêng ở giữa, hai nếp nhà lại nép sát vào nhau, cùng làm nên một ngôi điện thờ.
+
+## mm-06 · Hoằng Trạch
+
+minh-mang · audio/minh-mang/mm-06-hoang-trach.mp3 · 636 ký tự · 763.2 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Hoằng Trạch Môn, Trừng Minh, Trung Đạo, Tả Phù, Hữu Bật, Minh Lâu, Minh Mạng
+
+Bên kia Hoằng Trạch Môn là một khoảng trời in bóng xuống hồ Trừng Minh. Cánh cổng khép lại khu điện thờ vua Minh Mạng, cũng là nơi cảnh đồi cây và mặt nước mở ra.
+
+Trên hồ có ba chiếc cầu cùng bắc từ bờ này sang bờ kia. Cầu giữa mang tên Trung Đạo. Hai chiếc cầu ở hai bên cũng có tên riêng, Tả Phù và Hữu Bật.
+
+Giữa những nhịp cầu song song, mặt hồ chia thành từng dải hẹp. Ra ngoài hai cầu bên, những dải nước ấy lại hòa vào khoảng hồ rộng dưới chân đồi.
+
+Ba chiếc cầu cùng nối khoảng sân bên Hoằng Trạch Môn với chân đồi Minh Lâu. Trên bờ, hàng cây tỏa bóng xuống hồ. Màu xanh của lá theo những gợn sóng lan dần ra giữa các nhịp cầu.
+
+## mm-07 · Minh Lâu
+
+minh-mang · audio/minh-mang/mm-07-minh-lau.mp3 · 860 ký tự · 1032 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Minh Lâu, Tam Tài Sơn, Trừng Minh, Tân Nguyệt, trụ biểu, Bình Sơn, Thành Sơn, Minh Mạng
+
+Trên đỉnh đồi giữa hai hồ nước có một tòa lầu mang tên Minh Lâu. Hai tiếng ấy có nghĩa là lầu sáng.
+
+Ở lăng vua Minh Mạng, ngọn đồi đặt tòa lầu mang tên Tam Tài Sơn. Phía trước đồi là mặt nước hồ Trừng Minh. Từ bờ hồ lên đến nền lầu, độ cao của đồi đã nâng mái nhà lên khỏi khoảng nước rộng.
+
+Tòa lầu dựng trên một nền vuông, có hai tầng. Mỗi tầng, mái tỏa đều ra bốn phía, che lấy cả bốn mặt của ngôi nhà. Tám mái xếp thành hai lớp, một lớp cao, một lớp thấp. Nắng trên mái tầng dưới hắt lên khiến khoảng giữa hai tầng như sáng hơn.
+
+Sau lầu, hai ngọn đồi khác mang tên Bình Sơn và Thành Sơn. Trên mỗi đỉnh đồi lại có một cây trụ cao, gọi là trụ biểu. Hai thân trụ thanh mảnh vươn lên giữa cây xanh.
+
+Từ phía sau Minh Lâu, triền đồi thoải dần xuống hồ Tân Nguyệt. Ở nơi đất nhô cao giữa hai mặt hồ, tòa lầu nhỏ có cả một khoảng trời rộng quanh những mái hiên.
+
+## mm-08 · Cầu Thông Minh
+
+minh-mang · audio/minh-mang/mm-08-cau-thong-minh.mp3 · 627 ký tự · 752.4 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Thông Minh Chính Trực, Minh Lâu, Tân Nguyệt, Bửu Thành, Minh Mạng
+
+Một vầng trăng non nằm giữa đồi cây ở lăng Minh Mạng. Đó là dáng cong của hồ Tân Nguyệt, hồ nước ở phía sau Minh Lâu.
+
+Cầu Thông Minh Chính Trực bắc ngang lòng hồ, nối chân đồi bên tòa lầu với lối lên khu mộ. Bên kia cầu, vòng tường bảo vệ nơi vua yên nghỉ mang tên Bửu Thành.
+
+Có một cách thưởng ngoạn cảnh hồ dựa vào hình dáng của hai công trình. Vòng thành tròn gợi hình mặt trời, còn dải nước cong ôm lấy chân đồi lại gợi vành trăng khuyết. Mặt trời và mặt trăng cùng hiện diện trong một khoảng vườn.
+
+Trên mặt nước phẳng, đường cầu chạy thẳng về chân đồi. Ở cả hai phía của cây cầu, bờ hồ vẫn uốn cong theo dáng trăng non.
+
+## mm-09 · Bửu Thành
+
+minh-mang · audio/minh-mang/mm-09-buu-thanh.mp3 · 979 ký tự · 1174.8 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Bửu Thành, Minh Mạng, Thiệu Trị, Tân Nguyệt, Đại Hồng Môn, Hiếu Lăng, thần đạo, Thông Minh Chính Trực, Minh Lâu
+
+Ba mươi ba bậc đá nối chân đồi với cổng Bửu Thành. Phía sau cánh cổng là nơi yên nghỉ của vua Minh Mạng.
+
+Ở đây, tường thành uốn theo một vòng tròn bao lấy khu mộ trên đồi. Dọc chân đồi, hồ Tân Nguyệt trải một dải nước cong giữa những vòm cây.
+
+Vua Minh Mạng băng hà vào tháng một năm một nghìn tám trăm bốn mươi mốt. Vua Thiệu Trị nối ngôi và tiếp tục xây dựng cho đến khi Hiếu Lăng hoàn thành.
+
+Từ Đại Hồng Môn tới Bửu Thành, đường thần đạo nối hai đầu khu lăng trên một đường thẳng. Dọc theo con đường ấy là những sân rộng, những mái điện và những nhịp cầu qua hồ.
+
+Nhịp cầu cuối cùng mang tên Thông Minh Chính Trực. Cầu bắc qua hồ Tân Nguyệt, nối con đường từ Minh Lâu với những bậc đá lên đồi.
+
+Tên hồ gợi hình vầng trăng non. Hai đầu dải nước cong dần về phía chân đồi, ôm lấy vòng thành tròn bên trên.
+
+Từ những hàng tùng bách bên hồ, đường thần đạo lên đến cổng Bửu Thành rồi dừng lại. Đến đây, nét thẳng tắp của con đường dài nhường chỗ cho đường cong mềm mại của bờ hồ.
+
+## td-01 · Vụ Khiêm
+
+tu-duc · audio/tu-duc/td-01-vu-khiem.mp3 · 871 ký tự · 1045.2 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Vụ Khiêm Môn, Tự Đức, Khiêm Cung Môn, Khiêm Lăng, Bát Tràng, tẩm điện, Hòa Khiêm
+
+Sau cổng Vụ Khiêm Môn, con đường gạch thoáng khuất sau một khúc quanh. Đường vào lăng vua Tự Đức có cái duyên của một lối dạo trong vườn.
+
+Gạch Bát Tràng lát dọc theo lối đi, qua phía trước Khiêm Cung Môn rồi uốn về phía khu mộ. Có đoạn con đường gần với mặt hồ, có đoạn lại men theo những khoảng sân giữa các nếp nhà.
+
+Trong vòng tường thành bao quanh Khiêm Lăng, đất đồi có chỗ cao, chỗ thấp. Gần năm mươi công trình lớn nhỏ quây quần thành từng cụm trên những khoảng đất ấy.
+
+Khu tẩm điện và khu lăng mộ nằm trên hai trục song song. Khi còn sống, vua Tự Đức thường đến khu tẩm điện để nghỉ ngơi. Ông còn có hẳn một ngôi điện để làm việc tại đây, mang tên Hòa Khiêm.
+
+Giữa hai phần của khu lăng có những lối đi mềm mại theo thế đất. Cũng vì thế mà ngay từ Vụ Khiêm Môn, cảnh vật cứ mở dần ra sau mỗi khúc quanh. Xen giữa những mái nhà là màu xanh của một khu vườn rộng.
+
+## td-02 · Lưu Khiêm
+
+tu-duc · audio/tu-duc/td-02-luu-khiem.mp3 · 962 ký tự · 1154.4 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Lưu Khiêm, Tịnh Khiêm, Tự Đức
+
+Hồ Lưu Khiêm ở lăng vua Tự Đức vốn là một dòng suối nhỏ. Người xưa đào rộng lòng suối, cho nước trải ra thành hồ giữa những triền đất cao thấp.
+
+Giữa mặt hồ có đảo Tịnh Khiêm. Từ bên bờ, vòm cây trên đảo như nối liền với màu xanh của khu vườn phía xa. Chỉ một dải nước lấp loáng giữa hai bờ cây cũng đủ làm hiện lên dáng đảo.
+
+Ngày trước, người ta dành một phần đất trên đảo để trồng hoa. Ở đó còn có cả những hang nhỏ để nuôi thú. Giữa khuôn viên rộng của lăng vua, có thêm một khu vườn nhỏ nằm riêng giữa nước.
+
+Những nhịp cầu nối bờ hồ với đảo Tịnh Khiêm. Dưới chân cầu, dòng nước vẫn liền một dải, ôm quanh cả khu vườn trên đảo.
+
+Ở lăng Tự Đức, những con đường lát gạch uốn lượn giữa các triền đồi phủ bóng thông. Dưới thấp, mặt hồ phẳng lặng như làm dịu đi những đường nét nhấp nhô của sườn đồi.
+
+Vào những hôm lặng gió, bóng thông in xuống nước, ngọn cây như chạm vào mây trắng. Giữa hai triền đồi, lòng suối nhỏ ngày xưa giờ có thể soi cả một khoảng trời.
+
+## td-03 · Xung Khiêm Tạ
+
+tu-duc · audio/tu-duc/td-03-xung-khiem-ta.mp3 · 909 ký tự · 1090.8 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Lưu Khiêm, Xung Khiêm Tạ, Tự Đức, Hòa Khiêm, Dũ Khiêm Tạ
+
+Bên hồ Lưu Khiêm có một mái nhà đón gió. Đó là Xung Khiêm Tạ, nơi vua Tự Đức thường đến hóng mát và làm thơ khi còn sống.
+
+Mái tạ vươn ra trên mặt hồ sen. Hai nếp nhà, một trước, một sau, nối liền nhau dưới hai lớp mái. Từ trong nhà, khoảng nước ngoài hiên dường như cũng trở thành một phần của gian phòng.
+
+Vua Tự Đức từng đến khu lăng cả những khi còn bận việc triều đình. Nơi nhà vua làm việc là điện Hòa Khiêm. Còn bên hồ, ông có những giờ thảnh thơi để đọc sách, thưởng trà và ngắm hoa.
+
+Cách đó không xa, Dũ Khiêm Tạ là bến để nhà vua xuống thuyền đi dạo. Trên thuyền, cảnh đôi bờ đổi thay theo từng nhịp chèo.
+
+Ở Xung Khiêm Tạ, cái thú thưởng cảnh lại có phần tĩnh lặng hơn. Chỉ một làn gió nhẹ cũng đủ làm mặt hồ gợn sóng, bóng mái nhà khẽ lay trên nước. Có khi chỉ trong khoảnh khắc ấy, gió đã đưa hương sen vào tận trong nhà. Dưới mái tạ, cảnh và hương của hồ sen cùng đi vào những giờ phút làm thơ.
+
+## td-04 · Khiêm Cung Môn
+
+tu-duc · audio/tu-duc/td-04-khiem-cung-mon.mp3 · 870 ký tự · 1044 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Khiêm Cung Môn, Lưu Khiêm, Vạn Niên Cơ, Tự Đức, Khiêm Lăng, Hòa Khiêm, tẩm điện, Khiêm Cung, Đoàn Trưng, vọng lâu
+
+Từ phía hồ Lưu Khiêm, những bậc đá thanh dẫn lên một cổng cao hai tầng. Cổng mang dáng dấp một vọng lâu, ngôi lầu xưa dùng làm nơi quan sát từ trên cao.
+
+Đây là Khiêm Cung Môn, lối vào khu tẩm điện của vua Tự Đức. Sau cổng là sân điện Hòa Khiêm, nơi nhà vua từng đến làm việc.
+
+Hai tiếng Khiêm Cung trong tên cổng gắn với một thời kỳ nhiều biến động. Thuở mới khởi công, công trình này có tên là Vạn Niên Cơ. Hàng nghìn lính và thợ được huy động để đào hào, đắp lũy và dựng cung điện.
+
+Thời hạn thi công bị rút ngắn, công việc của những người xây lăng ngày càng nặng nhọc. Năm một nghìn tám trăm sáu mươi sáu, nhiều người trong số họ đã tham gia cuộc nổi dậy do Đoàn Trưng lãnh đạo.
+
+Sau cuộc nổi dậy, vua Tự Đức đổi tên Vạn Niên Cơ thành Khiêm Cung. Đến khi vua qua đời, nơi này mới mang tên Khiêm Lăng. Tên xưa của cả khu vẫn còn nguyên trên cánh cổng hai tầng bên hồ.
+
+## td-05 · Hòa Khiêm
+
+tu-duc · audio/tu-duc/td-05-hoa-khiem.mp3 · 847 ký tự · 1016.4 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Hòa Khiêm, Tự Đức, Pháp Khiêm Vu, Lễ Khiêm Vu, Lương Khiêm, Từ Dụ, Minh Khiêm Đường, Ôn Khiêm Đường, bài vị
+
+Có một thời, việc triều chính theo vua Tự Đức đến tận khu vườn bên hồ. Những ngày rời hoàng cung về đây, nhà vua có nơi làm việc riêng ở điện Hòa Khiêm.
+
+Cùng đi với vua còn có các quan văn và quan võ theo hầu. Hai dãy nhà dành cho các quan nằm hai bên chính điện, mang tên Pháp Khiêm Vu và Lễ Khiêm Vu.
+
+Sau chỗ làm việc là điện Lương Khiêm, nơi nhà vua nghỉ ngơi. Bên phải điện có một ngôi nhà dành riêng để cất giữ những đồ dùng của vua. Ngôi nhà ấy mang tên Ôn Khiêm Đường.
+
+Ở phía bên kia điện Lương Khiêm lại có cả một sân khấu. Đó là nhà hát Minh Khiêm Đường, nơi vua Tự Đức đến xem hát. Chuyện triều chính và những giờ thư nhàn từng ở gần nhau đến thế.
+
+Về sau, hai ngôi điện cùng trở thành nơi thờ tự. Điện Hòa Khiêm đặt bài vị vua Tự Đức và hoàng hậu. Còn nơi nhà vua từng ngơi nghỉ phía sau chính điện được dành để thờ mẹ ông, bà Từ Dụ.
+
+## td-06 · Bái Đình
+
+tu-duc · audio/tu-duc/td-06-bai-dinh.mp3 · 672 ký tự · 806.4 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Bái Đình, Tự Đức, Bi Đình
+
+Ở lăng vua Tự Đức, sân chầu có một khoảng trống rộng giữa hai hàng tượng. Các quan văn và quan võ đứng chầu dọc hai bên khoảng sân mang tên Bái Đình.
+
+Trong hàng ngũ trang nghiêm ấy, vóc dáng nhỏ nhắn của những pho tượng quan thường gợi nhiều câu chuyện. Một trong số đó liên quan đến chính nhà vua.
+
+Theo một giai thoại, người thợ đã tạc tượng quan nhỏ đi cho cân xứng với vóc người vua Tự Đức. Đến nay vẫn chưa rõ người thợ có từng nhận lời dặn như thế hay không.
+
+Ở cuối sân chầu là Bi Đình, ngôi nhà che bia đá. Dù vóc người nhỏ bé, những vị quan bằng đá vẫn giữ dáng đứng trang nghiêm của một buổi thiết triều. Hai hàng quan lặng lẽ đối diện nhau qua khoảng sân rộng.
+
+## td-07 · Khiêm Cung Ký
+
+tu-duc · audio/tu-duc/td-07-khiem-cung-ky.mp3 · 1187 ký tự · 1424.4 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Tự Đức, Khiêm Cung Ký, Nam Kỳ, chữ Hán, Pháp
+
+Trong nhà bia ở lăng Tự Đức, lời kể về cuộc đời nhà vua trải dài trên cả hai mặt đá. Người kể chuyện cũng chính là người đang yên nghỉ ở khu lăng này.
+
+Vua Tự Đức đặt tên cho bài văn của mình là Khiêm Cung Ký. Gần năm nghìn chữ Hán được khắc lên bia, kể cả những lần đau ốm và những điều khiến ông day dứt.
+
+Có đoạn, nhà vua kể về bản tính của chính mình, sức vóc yếu đuối, tính tình hay thẹn thùng. Đến khi gánh vác việc nước, ông vẫn canh cánh nỗi lo mình khó làm tròn bổn phận.
+
+Viết về chuyện trong nhà, vua Tự Đức nhắc đến nỗi đau trong mối quan hệ với người anh ruột. Ông tự hỏi vì sao khi ấy mình lại vội vàng quyết định. Giọng tự vấn ấy còn trở lại nhiều lần khi nhà vua kể về việc triều chính.
+
+Đặc biệt, khi nhắc đến việc các tỉnh Nam Kỳ rơi vào tay quân Pháp, lời văn nặng trĩu. Nhà vua kể lại nỗi đau đến mức chỉ biết lặng lẽ nuốt nước mắt. Ông nhận mình có lỗi với tổ tiên và với dân chúng. Từ việc xét người cho đến cách giao từng việc cho các quan, ông đều tự trách mình thiếu sáng suốt.
+
+Đó là cách vua Tự Đức nhìn lại những năm tháng trị vì của chính mình. Giữa những hàng chữ trang trọng trên bia đá, vẫn còn nghe rõ giọng một người đang tự hỏi về trách nhiệm của mình.
+
+## td-08 · Tiểu Khiêm Trì
+
+tu-duc · audio/tu-duc/td-08-tieu-khiem-tri.mp3 · 436 ký tự · 523.2 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Tiểu Khiêm Trì, Bửu Thành, Lưu Khiêm, Tự Đức
+
+Dưới chân đồi ở lăng vua Tự Đức có một hồ nước nhỏ mang tên Tiểu Khiêm Trì.
+
+Hồ nằm giữa nhà bia và đồi Bửu Thành. Dáng hồ cong như nửa vành trăng, nên trong lời tả cảnh lăng thường có hai chữ bán nguyệt.
+
+Trong cùng khu vườn, hồ Lưu Khiêm rộng đến mức giữa lòng hồ có cả một hòn đảo trồng hoa. Bên bờ còn có những nhà tạ dành cho nhà vua ngồi nghỉ.
+
+Còn ở Tiểu Khiêm Trì, chỉ một dải nước nhỏ cũng đủ in bóng cả triền đồi phía bên kia.
+
+## td-09 · Bửu Thành
+
+tu-duc · audio/tu-duc/td-09-buu-thanh.mp3 · 946 ký tự · 1135.2 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Tự Đức, Tiểu Khiêm Trì, Bửu Thành, Đại Nam thực lục, Hòa Khiêm, triều Nguyễn, linh cữu, Khiêm Lăng, Lưu Khiêm
+
+Trên đồi bên kia hồ Tiểu Khiêm Trì, một vòng tường gạch bao quanh khu mộ vua Tự Đức. Vòng tường ấy mang tên Bửu Thành. Ở chính giữa có một ngôi nhà nhỏ xây bằng đá thanh.
+
+Trong tang lễ vua Tự Đức, có một thời gian linh cữu nhà vua được đặt tại điện Hòa Khiêm. Bộ Đại Nam thực lục của triều Nguyễn còn ghi cả trình tự buổi lễ an táng.
+
+Theo nghi thức triều đình đã định, đoàn đưa tang khởi hành lúc sáng sớm. Sau các lễ dâng cúng ở Bửu Thành, đến lượt nghi lễ đặt linh cữu vào huyệt mộ. Còn chuyện nhà vua được chôn ở một nơi bí mật vẫn là giai thoại.
+
+Trong nhà bia của Khiêm Lăng, chính vua Tự Đức đã kể lại cuộc đời mình. Những lời tự thuật ấy còn lưu trên đá, ngay giữa khu vườn nhà vua từng gắn bó.
+
+Con đường lát gạch uốn quanh dưới bóng thông, nối những nếp nhà trong khu lăng. Bên hồ Lưu Khiêm, mỗi mùa sen lại có những bông hoa vươn lên khỏi mặt nước. Giữa khu vườn ấy, vòng tường gạch trên đồi lặng lẽ ôm lấy ngôi nhà nhỏ bằng đá thanh.
+
+## kd-01 · 37 Bậc Đầu
+
+khai-dinh · audio/khai-dinh/kd-01-37-bac-dau.mp3 · 906 ký tự · 1087.2 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Ứng Lăng, Khải Định, Châu Chữ, Tả Tòng Tự, Hữu Tòng Tự, chồng diêm, Bái Đình, vì kèo, bê tông cốt thép
+
+Trên sườn núi Châu Chữ, lăng vua Khải Định vươn cao theo từng tầng sân. Ở chân núi, hai con rồng lớn nằm dọc thành bậc như đang từ trên cao trườn xuống.
+
+Từ chân thang lên khoảng sân đầu tiên có ba mươi bảy bậc. Hai dãy nhà nằm đối diện nhau qua sân, một bên là Tả Tòng Tự, một bên là Hữu Tòng Tự.
+
+Mái nhà ở đây mang dáng dấp quen thuộc của nhiều công trình trong kinh thành Huế. Hai lớp mái xếp lên nhau theo kiểu chồng diêm. Mỗi lớp có bốn mái tỏa ra che cả bốn mặt nhà.
+
+Điều đặc biệt lại nằm dưới những mái hiên. Trong một ngôi nhà gỗ, thợ mộc thường ghép nhiều thanh gỗ thành vì kèo để đỡ mái. Ở đây, những vì kèo lại được làm bằng bê tông cốt thép.
+
+Qua khoảng sân giữa hai dãy nhà, một đoạn thang nữa nối lên Bái Đình, sân chầu của lăng vua. Cứ thế, những quãng bằng phẳng xen giữa những đoạn đường dốc. Nhờ cách chia mặt đồi thành nhiều tầng, mỗi cụm công trình ở Ứng Lăng đều có khoảng sân riêng.
+
+## kd-02 · Trụ Biểu
+
+khai-dinh · audio/khai-dinh/kd-02-tru-bieu.mp3 · 622 ký tự · 746.4 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Ứng Lăng, trụ biểu, phù đồ, Phật giáo, Ấn Độ, Khải Định, Bái Đình
+
+Hai cây trụ cao vươn lên bên khoảng sân chầu của lăng Khải Định. Đôi trụ lớn này được gọi là trụ biểu.
+
+Từ phần chân rộng, mỗi thân trụ thu dần về phía ngọn. Đường nét thanh mảnh ấy gợi dáng một ngôi tháp trong kiến trúc Phật giáo. Trong tiếng Việt, tháp Phật còn có một tên gọi khác là phù đồ.
+
+Ngay lối vào Ứng Lăng, những trụ cổng cũng mang hình tháp. Nguồn cảm hứng ở đó lại đến từ kiến trúc Ấn Độ. Hai dáng tháp có mặt ở hai khoảng sân khác nhau trên cùng một triền núi.
+
+Giữa sân Bái Đình là ngôi nhà che bia đá. Mái nhà trải rộng theo chiều ngang, còn hai trụ biểu ở hai bên như kéo dài khoảng sân lên tận trời cao.
+
+## kd-03 · Sân Chầu
+
+khai-dinh · audio/khai-dinh/kd-03-san-chau.mp3 · 661 ký tự · 793.2 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Bái Đình, Khải Định, túc vệ, nghi trượng
+
+Giữa sân chầu lăng Khải Định, những gương mặt bằng đá hướng về nhau qua một khoảng sân rộng. Sân chầu còn có tên gọi là Bái Đình.
+
+Mỗi bên sân có đến hai hàng tượng, cùng quay vào giữa. Trong đội nghi trượng ấy có sáu đôi lính túc vệ, những người làm nhiệm vụ canh giữ bên nhà vua.
+
+Người thợ đã sắp những người lính đứng thành từng đôi. Hai người đứng cạnh nhau có dáng cân xứng, và bên kia sân lại có một đôi tương ứng. Cả hàng quân vì thế mang vẻ chỉnh tề của một buổi lễ trong triều.
+
+Giữa những dáng đứng ngay ngắn ấy, mỗi gương mặt vẫn có thần sắc riêng. Chỉ một chút khác biệt nơi khóe miệng hay đường chân mày cũng đem lại nét riêng cho từng người lính.
+
+## kd-04 · Bi Đình
+
+khai-dinh · audio/khai-dinh/kd-04-bi-dinh.mp3 · 882 ký tự · 1058.4 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Bi Đình, Bái Đình, bát giác, Khải Định, bê tông cốt thép
+
+Một tấm bia đá lớn đứng dưới mái nhà giữa sân chầu lăng Khải Định. Ngôi nhà dành riêng để che chở tấm bia ấy có tên là Bi Đình.
+
+Trên khoảng sân rộng của Bái Đình, nhà bia có một dáng vẻ khá thanh thoát. Nền nhà trải ra quanh chân bia theo hình bát giác. Tám cạnh của nền tạo thành tám mặt nhà, cùng bao quanh một khoảng giữa.
+
+Ở mỗi mặt nhà, phần trên của lối mở uốn cong thành vòm. Những vòm cửa nối nhau quanh nhà bia, để ngỏ nhiều khoảng trống cho ánh sáng ngoài sân tràn vào. Cả những cây cột đỡ vòm cũng có tám cạnh.
+
+Người xây lăng đã dùng bê tông cốt thép để dựng ngôi nhà. Còn bên dưới mái che, chất liệu được chọn để lưu lại những hàng chữ vẫn là đá.
+
+Có một vẻ dịu nhẹ trong cách ánh sáng rọi qua những vòm cửa ấy. Tùy theo giờ trong ngày, bóng cột lại ngả sang một phía khác trên nền nhà. Giữa những khoảng sáng tối đổi thay, tấm bia vẫn ở nguyên giữa lòng nhà bát giác.
+
+## kd-05 · Bậc Rồng
+
+khai-dinh · audio/khai-dinh/kd-05-bac-rong.mp3 · 480 ký tự · 576 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Ứng Lăng, Thiên Định, Khải Định, Châu Chữ
+
+Dọc đường lên cung Thiên Định, thân rồng uốn lượn theo độ dốc của lan can. Một khúc lưng rồng nhô cao rồi hạ xuống, trải dài qua nhiều bậc đá.
+
+Ở Ứng Lăng, hình rồng đã có từ đoạn thang đầu tiên dưới chân núi. Đến gần nơi thờ vua Khải Định, những đường cong ấy lại hiện ra bên mép bậc.
+
+Trên sườn núi Châu Chữ, cả đường lên lăng có một trăm hai mươi bảy bậc. Riêng đoạn từ sân trước điện lên tới cửa điện có mười lăm bậc. Xen giữa những đường thẳng song song là dáng rồng mềm mại.
+
+## kd-06 · Thiên Định
+
+khai-dinh · audio/khai-dinh/kd-06-thien-dinh.mp3 · 1274 ký tự · 1528.8 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Châu Chữ, Ứng Lăng, Thiên Định, Khải Định, bê tông cốt thép, Tả Trực Phòng, Hữu Trực Phòng, Khải Thành, chính tẩm, khám thờ, bài vị, án thờ
+
+Trên triền núi Châu Chữ, cung Thiên Định nằm ở vị trí cao nhất của Ứng Lăng. Từ bên ngoài, cả mặt tiền của cung mang sắc xám trầm của bê tông cốt thép.
+
+Bên trong nơi thờ vua Khải Định lại là cả một khoảng màu rực rỡ. Sắc màu trải rộng trên nền gạch hoa, lan theo những mảng tường khảm và những bức vẽ trên trần.
+
+Cung Thiên Định gồm năm phần nối liền nhau. Hai bên cung là nơi dành cho những người lính làm nhiệm vụ canh giữ lăng vua. Hai phòng ấy mang tên Tả Trực Phòng và Hữu Trực Phòng.
+
+Nằm giữa hai phòng là ba gian nối tiếp nhau từ trước ra sau. Gian giữa là chính tẩm, phần trung tâm của cung Thiên Định.
+
+Ở điện Khải Thành phía trước, bên án thờ có bức chân dung vua Khải Định. Còn ở gian trong cùng, bài vị của nhà vua được đặt trang trọng trong khám thờ.
+
+Cả ba gian giữa đều được trang trí công phu. Trên nền nhà, những viên gạch men hoa ghép thành từng mảng phẳng. Còn trên tường, hoa văn lại nổi lên thành những bức tranh có cả chiều sâu.
+
+Đến khoảng trần cao, màu sắc hiện ra trong những nét vẽ. Từ mặt gạch dưới nền đến tranh trên trần, mỗi chất liệu đem lại một vẻ riêng cho gian thờ.
+
+Ranh giới giữa sắc xám của mặt tiền và bao màu sắc trong cung chỉ là một ngưỡng cửa. Qua ngưỡng cửa ấy, vẻ trầm mặc của núi đồi nhường chỗ cho sắc màu rực rỡ của gian thờ.
+
+## kd-07 · Khảm sành sứ
+
+khai-dinh · audio/khai-dinh/kd-07-kham-sanh-su.mp3 · 912 ký tự · 1094.4 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Thiên Định, Khải Định, tứ quý, bát bửu, Tự Đức, long mã, án thờ, Trung Hoa, Nhật Bản, bình phong, khảm sành sứ
+
+Trên án thờ trong cung Thiên Định có một con rồng được ghép từ nhiều mảnh nhỏ. Ngay cả nét uốn mềm của một sợi râu rồng cũng được tạo nên từ những mảnh men cứng.
+
+Người thợ Huế dùng cả sành sứ lẫn thủy tinh màu để khảm lên tường, lên cột và lên đồ thờ. Khi xây lăng, vua Khải Định còn cho mua những vật liệu trang trí ấy từ Trung Hoa và Nhật Bản.
+
+Trong những bức phù điêu ghép mảnh, có bộ tranh tứ quý gợi bốn mùa trong năm. Có bộ bát bửu, lấy hình ảnh tám món quý làm đề tài. Giữa những hình ảnh trang trọng ấy, còn có cả một bộ khay trà rất đỗi thân quen.
+
+Nghề khảm sành sứ đã có ở Huế từ trước thời vua Khải Định. Trên một bức bình phong ở lăng Tự Đức, những mảnh sứ men xanh từng được ghép thành hình long mã. Con vật ấy mang đầu rồng và mình ngựa.
+
+Ở cung Thiên Định, sắc men và ánh thủy tinh hòa vào nhau. Khi ánh sáng đổi chiều, từng mảnh nhỏ bắt sáng khiến cả hình rồng trên án thờ như khẽ chuyển mình.
+
+## kd-08 · Cửu Long
+
+khai-dinh · audio/khai-dinh/kd-08-cuu-long.mp3 · 876 ký tự · 1051.2 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Cửu long ẩn vân, Thiên Định, Phan Văn Tánh, Khải Định, Ứng Lăng
+
+Trên trần cung Thiên Định, có những con rồng chỉ hiện ra từng phần giữa các tầng mây. Một chiếc đầu vừa nhô khỏi đám mây, thân rồng đã lẩn vào một khoảng mờ khác.
+
+Cửu long ẩn vân là tên đề tài của những bức tranh ấy. Đọc theo nghĩa từng tiếng, đó là cảnh chín con rồng ẩn mình trong mây. Ở ba gian giữa của cung có ba bức tranh trần cùng mang đề tài này.
+
+Người vẽ những bức tranh rồng ở Ứng Lăng là nghệ nhân Phan Văn Tánh. Ông đã đưa cả một trời mây lên mặt trần cao của cung Thiên Định. Trong dân gian còn lưu truyền một câu chuyện về ông.
+
+Theo giai thoại, một hôm vua Khải Định đến xem công trình và bắt gặp ông Tánh đang dùng chân vẽ rồng. Chuyện người nghệ nhân cầm cọ bằng cách nào đến nay vẫn là lời truyền kể.
+
+Còn trong tranh, mây cũng góp phần làm nên dáng rồng. Có khi chỉ một đoạn lưng cong hiện lên giữa hai cụm mây cũng gợi được cả một vòng uốn lượn trên cao.
+
+## kd-09 · Tượng đồng
+
+khai-dinh · audio/khai-dinh/kd-09-tuong-dong.mp3 · 893 ký tự · 1071.6 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Khải Định, chính tẩm, long bào, mão cửu long, hốt, bửu tán, Thiên Định, Ứng Lăng, Pháp, Huế, bê tông cốt thép
+
+Ở chính tẩm cung Thiên Định, tượng vua Khải Định ngồi trên ngai, hai tay nâng một chiếc hốt. Đó là tấm thẻ dài nhà vua cầm trước ngực trong bộ lễ phục. Trên đầu vua là chiếc mão cửu long, bên dưới là những nếp áo long bào.
+
+Trước khi được đặt vào gian thờ này, pho tượng đã đi một chặng đường xa. Một nhà điêu khắc người Pháp tạo mẫu, rồi những người thợ ở thủ đô nước Pháp đúc tượng bằng đồng. Từ đó, pho tượng theo đường biển về Huế.
+
+Ngay dưới vị trí đặt pho tượng là nơi an táng vua Khải Định. Phía trên ngai có một chiếc tán lớn che cho nhà vua, thường được gọi là bửu tán.
+
+Dọc mép tán, những nếp rủ xuống nom mềm như nhung lụa. Dáng vẻ nhẹ nhàng ấy được tạo nên từ một khối bê tông cốt thép nặng gần một tấn.
+
+Ở Ứng Lăng, bàn tay người thợ đã uốn vật liệu cứng thành những đường cong thật mềm. Ngoài trời là thân rồng dọc bậc thang, còn trong gian thờ tĩnh lặng là nếp tán rủ trên ngai.
+
+## tm-01 · Bến sông
+
+thien-mu · audio/thien-mu/tm-01-ben-song.mp3 · 1192 ký tự · 1430.4 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> sông Hương, Hà Khê, Thiên Mụ, Nguyễn Hoàng, trụ biểu, Đại Nam thực lục, Phước Duyên, Nguyễn Phúc Chu, Thiệu Trị
+
+Từ bến sông Hương, những bậc thềm nối bờ nước với đồi Hà Khê. Trên đồi, chùa Thiên Mụ quay mặt ra sông. Giữa lối lên chùa và bến thuyền có bốn trụ biểu vươn cao, in bóng trên nền trời.
+
+Tên chùa gắn với một giai thoại được người dân ven sông kể lại qua nhiều đời. Chuyện kể rằng thuở ấy, trên đồi thường xuất hiện một bà lão mặc áo đỏ.
+
+Bà báo trước rằng rồi sẽ có một vị chúa đến đây dựng chùa, để tụ linh khí cho vùng đất này. Trong lời truyền ấy, người báo tin là một bà tiên trên trời. Hai tiếng Thiên Mụ gợi lại hình ảnh bà lão của câu chuyện xưa.
+
+Còn trong bộ sử Đại Nam thực lục, người cho dựng chùa trên đồi Hà Khê là chúa Nguyễn Hoàng. Chùa được khởi dựng vào năm một nghìn sáu trăm linh một.
+
+Qua nhiều thế hệ, các chúa rồi các vua nhà Nguyễn tiếp tục chăm lo cho ngôi chùa bên sông. Thời chúa Nguyễn Phúc Chu, chùa có thêm một quả chuông đồng lớn. Hơn một thế kỷ sau, dưới triều vua Thiệu Trị, ngọn tháp bảy tầng mới được dựng lên.
+
+Từ một con thuyền trên sông Hương, dáng tháp Phước Duyên trên đồi đã trở thành hình ảnh thân thuộc của Huế. Dưới chân đồi vẫn là bến nước, nơi những bậc thềm bắt đầu từ rất gần mặt sông. Và trong tên ngôi chùa vẫn còn bóng dáng người đàn bà áo đỏ.
+
+## tm-02 · Phước Duyên
+
+thien-mu · audio/thien-mu/tm-02-phuoc-duyen.mp3 · 880 ký tự · 1056 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Phước Duyên, Thiên Mụ, Thiệu Trị, Từ Nhân, bát giác, Nguyễn Hoàng, sông Hương, Phúc Duyên, triều Nguyễn
+
+Bên dòng sông Hương, những vành mái của tháp Phước Duyên nhỏ dần khi lên cao. Bảy tầng tháp nối nhau, cao khoảng hai mươi mốt mét tính từ nền lên đến đỉnh.
+
+Tháp xây bằng gạch, có mặt bằng hình bát giác. Tám mặt tường gặp nhau ở tám góc, mỗi góc lại có một đường mái nhô ra. Mỗi tầng tháp là nơi thờ một pho tượng Phật.
+
+Khi chúa Nguyễn Hoàng cho lập chùa Thiên Mụ, trên ngọn đồi này chưa có tháp. Phải hơn hai thế kỷ sau, vào năm một nghìn tám trăm bốn mươi tư, vua Thiệu Trị mới cho khởi công xây dựng.
+
+Thuở mới đặt những lớp gạch đầu tiên, ngọn tháp bên sông có một cái tên khác, tháp Từ Nhân. Đến mùa thu năm một nghìn tám trăm bốn mươi lăm, công việc xây tháp hoàn thành. Cũng trong dịp ấy, vua cho đổi tên tháp.
+
+Sử triều Nguyễn ghi lại tên mới là Phúc Duyên bảo tháp. Ngày nay, người dân Huế quen gọi ngọn tháp bảy tầng soi bóng bên dòng sông Hương ấy là tháp Phước Duyên.
+
+## tm-03 · Hồng Chung
+
+thien-mu · audio/thien-mu/tm-03-hong-chung.mp3 · 869 ký tự · 1042.8 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Đại Hồng Chung, Nguyễn Phúc Chu, Phật nhật tăng huy, sông Hương, Tam bảo, cúng dường, Thiên Mụ, bồ lao, chữ Hán
+
+Trên đỉnh quả chuông đồng ở chùa Thiên Mụ có một bông sen. Bông sen nằm ngay trên lưng một linh vật mang tên bồ lao. Thân con vật uốn cong thành quai chuông, hai đầu quay về hai phía.
+
+Quả chuông lớn ấy mang tên Đại Hồng Chung. Năm một nghìn bảy trăm mười, chúa Nguyễn Phúc Chu cho đúc chuông để cúng dường Tam bảo.
+
+Trên mặt chuông hướng ra sông Hương có bốn chữ lớn, Phật nhật tăng huy. Hai bên là những hàng chữ Hán nhỏ hơn. Trong đó có tên vị chúa đã cho đúc chuông và cả cân nặng của quả chuông khi ấy.
+
+Con số được ghi lại là ba nghìn hai trăm tám mươi lăm cân. Đó là đơn vị cân thời chúa Nguyễn. Quy đổi ra đơn vị ngày nay, quả chuông đồng này nặng gần hai tấn.
+
+Trên thân chuông đồng còn khắc lời nguyện cho mưa thuận gió hòa, đất nước yên bình, dân chúng an vui. Hơn ba trăm năm đã trôi qua, lời nguyện ấy vẫn ở đây, trên mặt đồng dưới mái nhà chuông sáu cạnh.
+
+## tm-04 · Điện Đại Hùng
+
+thien-mu · audio/thien-mu/tm-04-dien-dai-hung.mp3 · 879 ký tự · 1054.8 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Tam Quan, Hộ Pháp, Đại Hùng, Nguyễn Phúc Chu, Thiên Mụ, nhà rường, chánh điện, Phước Duyên
+
+Giữa tháp Phước Duyên và điện Đại Hùng có một cổng lớn mở ra ba lối đi. Đó là cổng Tam Quan của chùa Thiên Mụ.
+
+Các pho tượng thần Hộ Pháp uy nghi đứng canh giữ hai bên lối vào cửa Phật. Những vị thần bảo vệ đạo Phật được đặt ngay nơi ra vào. Qua khỏi cổng là khoảng sân rộng dẫn đến điện Đại Hùng, chánh điện của chùa.
+
+Dưới hai lớp mái ngói chồng lên nhau là một ngôi nhà rường theo lối Huế. Bộ khung gỗ nâng những mái hiên vươn rộng ra phía sân. Ở đầu mái, dáng rồng uốn cong làm cho đường viền của mái ngói như nhẹ đi.
+
+Năm một nghìn bảy trăm mười bốn, chúa Nguyễn Phúc Chu cho trùng tu chùa trên quy mô lớn. Trong số các công trình được nhắc đến từ đợt trùng tu ấy đã có tên điện Đại Hùng.
+
+Từ những pho tượng uy nghi ở Tam Quan đến mái hiên thấp thoáng bóng rồng là một khoảng sân đầy ánh sáng. Phía trong bóng mát của mái hiên là nơi thờ Phật chính của ngôi chùa bên sông.
+
+## tm-05 · Xe Austin
+
+thien-mu · audio/thien-mu/tm-05-xe-austin.mp3 · 1008 ký tự · 1209.6 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Thiên Mụ, Austin, Hòa thượng Thích Quảng Đức, Sài Gòn, cư sĩ, Trần Quang Thuận, Phan Đình Phùng, Lê Văn Duyệt, Phật giáo, Ngô Đình Diệm, cúng dường, Huế
+
+Trong khuôn viên chùa Thiên Mụ, chiếc Austin màu xanh nằm bên những bức ảnh cũ. Chiếc xe gắn với chuyến đi cuối cùng của Hòa thượng Thích Quảng Đức tại Sài Gòn.
+
+Đó là mùa hè năm một nghìn chín trăm sáu mươi ba. Khi ấy, chiếc xe thuộc về gia đình cư sĩ Trần Quang Thuận. Gia đình ông đã cho đoàn mượn xe để đưa Hòa thượng đi.
+
+Ngày mười một tháng sáu, xe đưa ngài đến ngã tư đường Phan Đình Phùng và đường Lê Văn Duyệt. Tại ngã tư ấy, Hòa thượng Thích Quảng Đức đã tự thiêu. Ngài phản đối chính sách đàn áp Phật giáo của chính quyền Ngô Đình Diệm.
+
+Hình ảnh về sự kiện này lan đi khắp thế giới. Với nhiều người, ngài trở thành biểu tượng của cuộc đấu tranh cho tự do tín ngưỡng và bình đẳng tôn giáo.
+
+Sau sự kiện ấy, chiếc xe bị giữ lại làm vật chứng rồi được trả về cho gia đình ông Thuận. Năm một nghìn chín trăm sáu mươi tư, ông cúng dường chiếc xe cho chùa Thiên Mụ.
+
+Từ Sài Gòn, chiếc Austin được đưa ra Huế. Cùng với chiếc xe, nhà chùa còn lưu giữ những tư liệu về cuộc đời Hòa thượng Thích Quảng Đức.
+
+## tm-06 · Vườn thông
+
+thien-mu · audio/thien-mu/tm-06-vuon-thong.mp3 · 899 ký tự · 1078.8 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Thích Đôn Hậu, Thiên Mụ, Linh Mụ, Phước Duyên, sông Hương, Hòa thượng, Báo Quốc, Diệu Đức, Quốc tự Linh Mụ, Phật tử, Tây Thiên, Phật học đường Báo Quốc, Ni viện Diệu Đức, chánh điện
+
+Sau chánh điện chùa Thiên Mụ có một khu vườn nhiều bóng thông. Ở cuối vườn, giữa những tán cây là mộ tháp của Hòa thượng Thích Đôn Hậu.
+
+Trước khi về trụ trì ở đây, ngài từng có nhiều năm theo học Phật pháp. Có một quãng thời gian ở Huế, ngài vừa là học trò, vừa là thầy giáo. Trong khi còn theo học ở Tây Thiên, ngài đã giảng dạy tại Phật học đường Báo Quốc và Ni viện Diệu Đức.
+
+Năm một nghìn chín trăm bốn mươi lăm, Hòa thượng nhận trách nhiệm trụ trì Quốc tự Linh Mụ. Linh Mụ cũng là một tên gọi khác của chùa Thiên Mụ bên dòng sông Hương.
+
+Trong lễ tưởng niệm Hòa thượng, chư tăng ni và Phật tử về đây dâng hương. Mọi người đi vòng quanh tháp để tỏ lòng kính nhớ vị thầy từng gắn bó với ngôi chùa.
+
+Ở phía bến sông, tháp Phước Duyên vươn cao trên nền trời, từ xa đã có thể nhận ra. Còn ở cuối vườn, giữa bóng thông, ngọn tháp tưởng niệm lưu lại tên một người đã dành nhiều năm chăm lo cho chùa.
+
+Tổng est_tokens 50404.8
