@@ -1,6 +1,6 @@
 # VieNeu · Diệu Linh · 1.0x
 
-Đủ điều kiện 0/49. Tổng est_tokens 50404.8 / 150000. 
+Đủ điều kiện 0/67. Tổng est_tokens 74722.8 / 150000. 
 
 | Trạm | Ký tự | Token ước tính | Kiểm tra |
 |---|---:|---:|---|
@@ -53,3 +53,21 @@
 | tm-04 · Điện Đại Hùng | 879 | 1054.8 | Chưa duyệt |
 | tm-05 · Xe Austin | 1008 | 1209.6 | Chưa duyệt |
 | tm-06 · Vườn thông | 899 | 1078.8 | Chưa duyệt |
+| ad-01 · Cổng chính | 1159 | 1390.8 | Chưa duyệt |
+| ad-02 · Đình Trung Lập | 1166 | 1399.2 | Chưa duyệt |
+| ad-03 · Lầu Khải Tường | 1035 | 1242 | Chưa duyệt |
+| ad-04 · 6 Bức Bích Họa | 1242 | 1490.4 | Chưa duyệt |
+| ad-05 · Tầng 2 Hoàng Gia | 1197 | 1436.4 | Chưa duyệt |
+| ad-06 · Cửu Tư Đài | 1100 | 1320 | Chưa duyệt |
+| qh-01 · Bia Quốc Học | 1119 | 1342.8 | Chưa duyệt |
+| qh-02 · Cổng Quốc Học | 1181 | 1417.2 | Chưa duyệt |
+| qh-03 · Bình phong cổ | 1144 | 1372.8 | Chưa duyệt |
+| qh-04 · Tượng Tất Thành | 1200 | 1440 | Chưa duyệt |
+| qh-05 · Dãy lớp đỏ thắm | 1228 | 1473.6 | Chưa duyệt |
+| qh-06 · Nhà truyền thống | 1241 | 1489.2 | Chưa duyệt |
+| bt-01 · Điện Long An | 1052 | 1262.4 | Chưa duyệt |
+| bt-02 · 128 cột & Thơ cổ | 1129 | 1354.8 | Chưa duyệt |
+| bt-03 · Vạc đồng & Pháp lam | 1024 | 1228.8 | Chưa duyệt |
+| bt-04 · Đồ sứ ký kiểu | 954 | 1144.8 | Chưa duyệt |
+| bt-05 · Ngai vua Duy Tân | 1137 | 1364.4 | Chưa duyệt |
+| bt-06 · Kho Chàm cổ | 957 | 1148.4 | Chưa duyệt |

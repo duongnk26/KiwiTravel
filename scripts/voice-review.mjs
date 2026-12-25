@@ -10,7 +10,7 @@ const read = (file, fallback) =>
 // Fields in the locked sheets are single-line, with optional CSV quoting.
 function sheet(name) {
   return fs
-    .readFileSync("docs/thuyet-minh/dot-20/" + name + ".csv", "utf8")
+    .readFileSync("docs/thuyet-minh/dot-27/" + name + ".csv", "utf8")
     .trimEnd()
     .split(/\r?\n/)
     .slice(1)
@@ -22,7 +22,7 @@ function sheet(name) {
 }
 export function inventory(root, media) {
   const verdicts = new Map(sheet("phieu-duyet").map((r) => [r[0], r]));
-  const terms = sheet("79/pronunciation");
+  const terms = sheet("97/pronunciation");
   const audit = read(root + "/audit.json", []);
   const quality = read(root + "/quality.json", null);
   const variants = retakes();

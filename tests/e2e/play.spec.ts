@@ -93,7 +93,7 @@ test("profile, two misses and persistent center lock", async ({ page }) => {
     /Nho Sinh/i,
   );
 });
-test("all eight boards on narrow phones", async ({ page }) => {
+test("all eleven boards on narrow phones", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/");
   await openTrial(page);
@@ -104,6 +104,9 @@ test("all eight boards on narrow phones", async ({ page }) => {
     "tu-duc": 9,
     "khai-dinh": 9,
     "thien-mu": 6,
+    "an-dinh": 6,
+    "quoc-hoc": 6,
+    "bao-tang-co-vat": 6,
     architecture: 12,
     cuisine: 12,
     lifestyle: 6,

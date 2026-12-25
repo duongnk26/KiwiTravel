@@ -9,6 +9,7 @@
     "extract-data": "node scripts/extract-data.mjs",
     "tts:check:all": "node scripts/tts.mjs --all",
     "tts:verify:20": "node scripts/tts-dot-20.mjs",
+    "tts:verify:27": "node scripts/tts-dot-27.mjs",
     "tts:check": "node scripts/tts.mjs",
     "tts:export": "node scripts/tts.mjs --export",
     "test:tts": "node --test scripts/tts.test.mjs",

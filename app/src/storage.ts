@@ -21,6 +21,12 @@ const profile = z.object({
   name: z.string().max(14),
   char: z.string().refine((id) => portraits.some((c) => c.id === id)),
 });
+const entrySchema = progress.safeExtend({
+  completedAt: z.iso.datetime().optional(),
+  ratings: z
+    .partialRecord(player, z.number().int().min(1).max(5))
+    .optional(),
+});
 export const schema = z
   .object({
     version: z.literal(2),
@@ -36,15 +42,7 @@ export const schema = z
     mode: z.enum(["bingo", "route"]),
     active: player,
     open: station.nullable(),
-    entries: z.record(
-      station,
-      progress.safeExtend({
-        completedAt: z.iso.datetime().optional(),
-        ratings: z
-          .partialRecord(player, z.number().int().min(1).max(5))
-          .optional(),
-      }),
-    ),
+    entries: z.record(station, entrySchema),
   })
   .refine((t) => items.every((i) => t.entries[i.id]?.stationId === i.id));
 export type Trip = z.infer<typeof schema>;
@@ -97,15 +95,44 @@ export function restore(value: unknown): Trip {
     .object({ version: z.literal(1), entries: z.record(z.string(), progress) })
     .passthrough()
     .safeParse(value);
-  if (!old.success) return schema.parse(value);
-  if (!board.items.every((i) => old.data.entries[i.id]?.stationId === i.id))
-    throw Error("Thiếu tiến độ");
-  return schema.parse({
-    ...old.data,
-    version: 2,
-    site: "minh-mang",
-    section: "history",
-    mode: "route",
-    entries: { ...empty(), ...old.data.entries },
-  });
+  if (old.success) {
+    if (!board.items.every((i) => old.data.entries[i.id]?.stationId === i.id))
+      throw Error("Thiếu tiến độ");
+    return schema.parse({
+      ...old.data,
+      version: 2,
+      contentVersion: content.meta.version,
+      site: "minh-mang",
+      section: "history",
+      mode: "route",
+      entries: { ...empty(), ...old.data.entries },
+    });
+  }
+  const old2 = z
+    .object({
+      version: z.literal(2),
+      contentVersion: z.literal("0.3.2"),
+      entries: z.record(z.string(), entrySchema),
+    })
+    .passthrough()
+    .safeParse(value);
+  if (old2.success) {
+    const keys = Object.keys(old2.data.entries);
+    if (
+      keys.length !== 79 ||
+      !board.items.every((i) => old2.data.entries[i.id]?.stationId === i.id) ||
+      !keys.every(
+        (k) =>
+          items.some((i) => i.id === k) &&
+          old2.data.entries[k].stationId === k,
+      )
+    )
+      throw Error("Thiếu tiến độ");
+    return schema.parse({
+      ...old2.data,
+      contentVersion: content.meta.version,
+      entries: { ...empty(), ...old2.data.entries },
+    });
+  }
+  return schema.parse(value);
 }

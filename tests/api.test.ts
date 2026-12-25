@@ -589,7 +589,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
   await original.getByText("Xuất bản sao cá nhân").click();
   const buffer = await readFile(await (await download).path());
   const backup = JSON.parse(buffer.toString());
-  assert.equal(Object.keys(backup.trip.entries).length, 79);
+  assert.equal(Object.keys(backup.trip.entries).length, 97);
   assert.equal(backup.pending.length, 1);
   assert.deepEqual(Object.keys(backup).sort(), [
     "created",

@@ -1034,5 +1034,239 @@
       "p1": "",
       "p2": ""
     }
+  },
+  "ad-01": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "ad-02": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "ad-03": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "ad-04": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "ad-05": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "ad-06": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "qh-01": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "qh-02": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "qh-03": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "qh-04": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "qh-05": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "qh-06": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "bt-01": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "bt-02": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "bt-03": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "bt-04": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "bt-05": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
+  },
+  "bt-06": {
+    "stampedBy": null,
+    "ratings": {},
+    "hasPhoto": false,
+    "playerStatus": {
+      "p1": "pending",
+      "p2": "pending"
+    },
+    "notes": {
+      "p1": "",
+      "p2": ""
+    }
   }
 }

@@ -5,11 +5,14 @@ import os from "node:os";
 import { productionCatalog, catalog, voiceId, render } from "./voice.mjs";
 test("CSV giữ đoạn, bỏ TOTAL và chọn đúng giọng", () => {
   const rows = catalog();
-  assert.equal(rows.length, 79);
+  assert.equal(rows.length, 97);
   assert.equal(
     rows.reduce((n, r) => n + r.text.length, 0),
-    61424,
+    81689,
   );
+  for (const id of ["ad-01", "qh-01", "bt-01"]) {
+    assert.ok(rows.some((r) => r.id === id), id);
+  }
   assert.equal(
     rows.find((r) => r.id === "tm-05").text.split("Austin").length,
     3,

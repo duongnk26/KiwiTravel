@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed": "2026-12-24",
+  "reviewed": "2026-12-25",
   "sites": {
     "dai-noi": {
       "height": 540,
@@ -528,6 +528,204 @@
           "point": [
             151,
             43
+          ],
+          "access": "field-check"
+        }
+      ]
+    },
+    "an-dinh": {
+      "height": 430,
+      "note": "Từ cổng bên sông An Cựu qua Đình Trung Lập vào Lầu Khải Tường, vòng ra sân sau. Trạm 4–5 cùng trong lầu.",
+      "sources": [
+        "https://hueworldheritage.org.vn",
+        "https://hue.gov.vn"
+      ],
+      "stops": [
+        {
+          "id": "ad-01",
+          "anchorId": "cổng chính",
+          "point": [
+            180,
+            354
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "ad-02",
+          "anchorId": "sân trước",
+          "point": [
+            180,
+            276
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "ad-03",
+          "anchorId": "mặt tiền",
+          "point": [
+            180,
+            198
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "ad-04",
+          "anchorId": "Lầu Khải Tường",
+          "point": [
+            112,
+            128
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "ad-05",
+          "anchorId": "Lầu Khải Tường",
+          "point": [
+            248,
+            128
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "ad-06",
+          "anchorId": "sân sau",
+          "point": [
+            180,
+            48
+          ],
+          "access": "field-check"
+        }
+      ]
+    },
+    "quoc-hoc": {
+      "height": 436,
+      "note": "Từ Bia bên sông Hương qua đường Lê Lợi vào cổng chính, rẽ tường trái rồi vào sân giữa và cánh phải.",
+      "sources": [
+        "https://hue.gov.vn",
+        "https://www.tapchikientruc.com.vn"
+      ],
+      "stops": [
+        {
+          "id": "qh-01",
+          "anchorId": "bờ sông",
+          "point": [
+            180,
+            368
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "qh-02",
+          "anchorId": "cổng chính",
+          "point": [
+            180,
+            290
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "qh-03",
+          "anchorId": "tường trái",
+          "point": [
+            68,
+            290
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "qh-04",
+          "anchorId": "sân giữa",
+          "point": [
+            180,
+            198
+          ],
+          "access": "field-check",
+          "via": [
+            [
+              148,
+              256
+            ]
+          ]
+        },
+        {
+          "id": "qh-05",
+          "anchorId": "dãy lớp",
+          "point": [
+            100,
+            102
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "qh-06",
+          "anchorId": "cánh phải",
+          "point": [
+            274,
+            146
+          ],
+          "access": "field-check"
+        }
+      ]
+    },
+    "bao-tang-co-vat": {
+      "height": 432,
+      "note": "Từ cổng 3 Lê Trực vào Điện Long An, ra khu trưng bày phía sau. Trạm 2–5 cùng trong chính điện.",
+      "sources": [
+        "https://hueworldheritage.org.vn",
+        "https://hue.gov.vn"
+      ],
+      "stops": [
+        {
+          "id": "bt-01",
+          "anchorId": "sân trước",
+          "point": [
+            180,
+            358
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "bt-02",
+          "anchorId": "Điện Long An",
+          "point": [
+            102,
+            260
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "bt-03",
+          "anchorId": "Điện Long An",
+          "point": [
+            258,
+            260
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "bt-04",
+          "anchorId": "Điện Long An",
+          "point": [
+            258,
+            158
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "bt-05",
+          "anchorId": "Điện Long An",
+          "point": [
+            102,
+            158
+          ],
+          "access": "field-check"
+        },
+        {
+          "id": "bt-06",
+          "anchorId": "nhà trưng bày sau",
+          "point": [
+            180,
+            56
           ],
           "access": "field-check"
         }

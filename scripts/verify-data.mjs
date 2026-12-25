@@ -10,13 +10,14 @@ export const demo = JSON.parse(read("fixtures/demo-progress.json"));
 
 const layout = [
   ["dai-noi","dn",4,4], ["minh-mang","mm",3,3], ["tu-duc","td",3,3],
-  ["khai-dinh","kd",3,3], ["thien-mu","tm",2,3], ["architecture","ar",3,4],
-  ["cuisine","cu",3,4], ["lifestyle","ls",2,3]
+  ["khai-dinh","kd",3,3], ["thien-mu","tm",2,3],
+  ["an-dinh","ad",2,3], ["quoc-hoc","qh",2,3], ["bao-tang-co-vat","bt",2,3],
+  ["architecture","ar",3,4], ["cuisine","cu",3,4], ["lifestyle","ls",2,3]
 ];
 const filled = value => typeof value === "string" && !!value.trim();
 export function validate(d, progress) {
-  assert.equal(d.historicalSites.length, 5);
-  assert.deepEqual(Object.keys(d.extraCategories), layout.slice(5).map(([id]) => id));
+  assert.equal(d.historicalSites.length, 8);
+  assert.deepEqual(Object.keys(d.extraCategories), layout.slice(8).map(([id]) => id));
   assert.equal(d.characters.length, 4);
   assert.equal(new Set(d.characters.map(c => c.id)).size, 4);
   assert.match(d.meta.version, /^\d+\.\d+\.\d+$/);
@@ -48,8 +49,8 @@ export function validate(d, progress) {
   }
   assert.equal(legends, 7);
   assert.deepEqual(new Set(Object.keys(progress)), ids);
-  assert.deepEqual(d.meta.counts, { totalItems:79, historicalSites:5, historicalItems:49,
-    extraCategories:3, extraItems:30, flaggedTodos:0, verifiedItems:79 });
+  assert.deepEqual(d.meta.counts, { totalItems:97, historicalSites:8, historicalItems:67,
+    extraCategories:3, extraItems:30, flaggedTodos:0, verifiedItems:97 });
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -62,5 +63,5 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     corrupt(copy.historicalSites[0].items);
     assert.throws(() => validate(copy, demo), assert.AssertionError);
   }
-  console.log("PASS data · 79 verified · 8 boards · 7 legends");
+  console.log("PASS data · 97 verified · 11 boards · 7 legends");
 }

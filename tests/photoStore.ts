@@ -61,6 +61,7 @@ export async function fullAlbum(
   stations: string[],
   files: Map<string, Buffer>,
 ) {
+  const totalPhotos = stations.length * 2;
   assert.equal(files.size, 0);
   await db.query(
     `INSERT INTO station_progress(trip,station,state)
@@ -74,7 +75,7 @@ export async function fullAlbum(
     WHERE trip=$1 RETURNING slot,station,id`,
     [trip],
   );
-  assert.equal(rows.length, 158);
+  assert.equal(rows.length, totalPhotos);
   await db.query(
     "UPDATE photos SET visit_day=CASE slot WHEN 'p1' THEN 1 ELSE 2 END WHERE trip=$1 AND station IN ('mm-01','cu-01')",
     [trip],
@@ -109,7 +110,7 @@ export async function fullAlbum(
   await db.query("UPDATE trips SET revision=revision+1 WHERE id=$1", [trip]);
   await page.reload();
   await page.locator("[data-online=true] [data-phone-nav=recap]").click();
-  await expect(page.locator("#btnAlbum")).toContainText("158 ảnh");
+  await expect(page.locator("#btnAlbum")).toContainText(`${totalPhotos} ảnh`);
   let active = 0,
     peak = 0,
     thumbs = 0,
@@ -153,14 +154,14 @@ export async function fullAlbum(
     await route.fulfill({ response });
   });
   await page.locator("#btnAlbum").click();
-  await expect(page.locator("dialog figure")).toHaveCount(158);
+  await expect(page.locator("dialog figure")).toHaveCount(totalPhotos);
   await expect(page.locator("dialog figure img").first()).toBeVisible();
   await expect(page.locator("dialog figure img").nth(3)).toBeVisible();
   await page.waitForLoadState("networkidle");
   await expect.poll(() => active).toBe(0);
   assert.equal(large, 0);
   assert(bytes >= thumbs * small.toString("base64").length);
-  assert(thumbs > 0 && thumbs < 158 && peak <= 3);
+  assert(thumbs > 0 && thumbs < totalPhotos && peak <= 3);
   assert(
     await page
       .locator("dialog")
@@ -171,8 +172,8 @@ export async function fullAlbum(
     peak,
     large,
     bytes,
-    originalBytes: 158 * original.length,
-    thumbBytes: 158 * small.length,
+    originalBytes: totalPhotos * original.length,
+    thumbBytes: totalPhotos * small.length,
   });
   const filter = page.getByRole("group", { name: "Lọc theo ngày" });
   await filter.getByText("Ngày 1").click();
@@ -183,7 +184,7 @@ export async function fullAlbum(
   await expect(page.locator(".photo-viewer")).toContainText("Ngày 1 · 2 / 2");
   await page.keyboard.press("Escape");
   await filter.getByText("Chưa phân ngày").click();
-  await expect(page.locator("dialog figure")).toHaveCount(154);
+  await expect(page.locator("dialog figure")).toHaveCount(totalPhotos - 4);
   await filter.getByText("Tất cả").click();
   await page.getByText("Sổ hành trình", { exact: true }).click();
   await expect(page.locator(".photo-album section > h3")).toHaveText([
@@ -192,7 +193,7 @@ export async function fullAlbum(
     "Chưa phân ngày",
   ]);
   await page.getByText("Lưới ảnh", { exact: true }).click();
-  await expect(page.locator(".photo-row")).toHaveCount(79);
+  await expect(page.locator(".photo-row")).toHaveCount(stations.length);
   await page.waitForLoadState("networkidle");
   await expect.poll(() => active).toBe(0);
   const previousLarge = large;
@@ -237,7 +238,7 @@ export async function fullAlbum(
   holdNext = true;
   await last.click();
   await expect.poll(() => held).toBe(true);
-  await expect(viewer).toContainText("158 / 158");
+  await expect(viewer).toContainText(`${totalPhotos} / ${totalPhotos}`);
   await expect(viewer.getByText("Ảnh sau")).toBeDisabled();
   const box = await viewer.locator(".photo-stage").boundingBox();
   assert(box);
@@ -247,8 +248,10 @@ export async function fullAlbum(
     await page.mouse.move(box.x + 160, box.y + 50);
     await page.mouse.up();
   }
-  await expect(viewer).toContainText("156 / 158");
-  const expected = await frames.nth(155).getAttribute("aria-label");
+  await expect(viewer).toContainText(`${totalPhotos - 2} / ${totalPhotos}`);
+  const expected = await frames
+    .nth(totalPhotos - 3)
+    .getAttribute("aria-label");
   await expect(viewer.locator("img")).toHaveAttribute(
     "alt",
     expected!.slice("Xem · ".length),
@@ -263,7 +266,7 @@ export async function fullAlbum(
     )
     .toBe(1280);
   await viewer.getByText("Ảnh sau").click();
-  await expect(viewer).toContainText("157 / 158");
+  await expect(viewer).toContainText(`${totalPhotos - 1} / ${totalPhotos}`);
   await expect(viewer.locator("img")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(viewer).toHaveCount(0);
@@ -278,7 +281,7 @@ export async function fullAlbum(
     removed,
   ]);
   await viewer.getByText("Làm mới").click();
-  await expect(viewer).toContainText("/ 157");
+  await expect(viewer).toContainText(`/ ${totalPhotos - 1}`);
   await expect(viewer.locator("img")).toBeVisible();
   assert.notEqual(lastId, removed);
   console.log("Photo viewer swipe + stale response + focus + refresh OK");

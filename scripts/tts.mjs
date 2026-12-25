@@ -31,10 +31,10 @@ export const stations = sites.flatMap(({ id: site, items }) => {
   });
 });
 const ids = new Set(stations.map((s) => s.id));
-assert.equal(sites.length, 5);
-assert.equal(stations.length, 49);
-assert.equal(ids.size, 49);
-assert.equal(new Set(stations.map((s) => s.path)).size, 49);
+assert.equal(sites.length, 8);
+assert.equal(stations.length, 67);
+assert.equal(ids.size, 67);
+assert.equal(new Set(stations.map((s) => s.path)).size, 67);
 
 export function problems(text) {
   const errors = [];
@@ -224,7 +224,7 @@ export function portfolio() {
     assert(doc.includes("https://"), id + " thiếu liên kết nguồn");
     files.set(id, { file, version });
   }
-  assert.equal(files.size, 79);
+  assert.equal(files.size, 97);
   const catalog = [...stations];
   for (const site of ["architecture", "cuisine", "lifestyle"]) {
     for (const { id, title } of extraCategories[site].items) {
@@ -233,7 +233,7 @@ export function portfolio() {
       catalog.push({ site, id, title, path: `audio/${site}/${slug}.mp3` });
     }
   }
-  assert.equal(catalog.length, 79);
+  assert.equal(catalog.length, 97);
   const themes = read(dir + "tts-chuyen-de.json");
   assert.equal(themes.length, 30);
   assert(themes.every((d) => !ids.has(d.station_id)));
@@ -241,7 +241,7 @@ export function portfolio() {
   const result = prepare(input, catalog);
   const seen = new Map();
   const audit = [
-    "# Đối chiếu 79 bài · VieNeu · Diệu Linh · 1.0x",
+    "# Đối chiếu 97 bài · VieNeu · Diệu Linh · 1.0x",
     "",
     "Mỗi phiên bản dẫn tới hồ sơ nguồn và ghi chú khảo sát. Độ dài câu tính theo khoảng trắng.",
     "",
@@ -294,7 +294,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   console.log(result.report.split("\n")[2]);
   if (process.argv.includes("--all")) {
     const all = portfolio();
-    const folder = "exports/79/";
+    const folder = "exports/97/";
     mkdirSync(dir + folder, { recursive: true });
     save(folder + "validation-report.md", all.report);
     save(folder + "pronunciation.csv", all.dictionary);

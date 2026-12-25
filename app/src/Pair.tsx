@@ -13,7 +13,8 @@ import {
 import { useState, useRef, useEffect } from "react";
 import { initBotId } from "botid/client/core";
 import { Context, useTrip } from "./session";
-import { fresh, type Trip } from "./storage";
+import { boards, fresh, type Trip } from "./storage";
+const totalStations = boards.reduce((sum, b) => sum + b.items.length, 0);
 import { portraits } from "./portraits";
 import { HOME_HERO_SVG } from "./views.js";
 import { Phone } from "./Phone";
@@ -632,7 +633,7 @@ export function Pair() {
                 Sổ Ấn Kinh Kỳ
               </h1>
               <p className="mt-1 mb-5 font-semibold text-[var(--lam)]">
-                Huế · 4 ngày 3 đêm · 79 trạm
+                Huế · 4 ngày 3 đêm · {totalStations} trạm
               </p>
               <div dangerouslySetInnerHTML={{ __html: HOME_HERO_SVG }} />
             </header>

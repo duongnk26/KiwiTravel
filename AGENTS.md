@@ -5,16 +5,19 @@ Tài liệu quy tắc dự án được Antigravity (App, IDE, CLI) tự động
 ## 1. Bối cảnh & cấu trúc sản phẩm
 
 - **Mục tiêu:** Web app mobile-first khám phá lịch sử, kiến trúc, ẩm thực và nhịp sống Huế trong **4 ngày 3 đêm**, dành cho **2 người đi cùng nhau trên 2 điện thoại đồng bộ**.
-- **Không giới hạn 5×5 cứng nhắc:** Chia thành 4 mục ngay từ đầu; riêng mục **01 / Di tích & Lịch sử** tách thành **5 di tích**, mỗi di tích là 1 bảng Bingo riêng đi theo **trình tự tham quan thực tế từ cổng vào**:
+- **Không giới hạn 5×5 cứng nhắc:** Chia thành 4 mục ngay từ đầu; riêng mục **01 / Di tích & Lịch sử** tách thành **8 di tích**, mỗi di tích là 1 bảng Bingo riêng đi theo **trình tự tham quan thực tế từ cổng vào**:
   - `Đại Nội Huế` — 4×4 (16 trạm: Kỳ Đài → Ngọ Môn → … → Cửa Hiển Nhơn)
   - `Lăng Minh Mạng` — 3×3 (9 trạm)
   - `Lăng Tự Đức` — 3×3 (9 trạm)
   - `Lăng Khải Định` — 3×3 (9 trạm)
   - `Chùa Thiên Mụ` — 2×3 (6 trạm)
+  - `Cung An Định` — 2×3 (6 trạm)
+  - `Trường Quốc Học Huế` — 2×3 (6 trạm)
+  - `Bảo tàng Cổ vật Cung đình Huế` — 2×3 (6 trạm)
   - `Kiến trúc` — 3×4 (12 mục)
   - `Ẩm thực` — 3×4 (12 món, chấm sao độc lập cho từng người)
   - `Nhịp sống` — 2×3 (6 trải nghiệm)
-  - Tổng cộng: **79 trạm/mục** (lưu chuẩn hóa ở `data/hue-stations.json`).
+  - Tổng cộng: **97 trạm/mục** (lưu chuẩn hóa ở `data/hue-stations.json`).
 - **Nhân vật:** 4 chân dung Nam/Nữ mang dấu ấn Huế (chọn ở màn Onboarding, gắn với ấn triện riêng).
 
 ## 2. Ngôn ngữ thiết kế đã chốt ("Men lam Huế — Sổ Ấn Huế")
@@ -66,8 +69,8 @@ Mỗi trạm đi qua đúng 3 bước chặt chẽ:
 
 ## 4. Chất lượng dữ liệu & lộ trình phát triển tiếp trên Mac
 
-- **v0.3.1** có 79/79 trạm verified, gồm 7 mục có giai thoại. Giữ nguyên nguồn và nhãn. Dùng skill `.agents/skills/hue-fact-check/SKILL.md` khi cập nhật sử liệu.
-- Chỉ sửa trạm tại `data/hue-stations.json`. Năm file cụm lưu hồ sơ kiểm chứng đợt đầu. Tiến độ giả lập nằm trong `fixtures/demo-progress.json`.
+- **v0.4.0** có 97/97 trạm verified, gồm 7 mục có giai thoại. Giữ nguyên nguồn và nhãn. Dùng skill `.agents/skills/hue-fact-check/SKILL.md` khi cập nhật sử liệu.
+- Chỉ sửa trạm tại `data/hue-stations.json`. Sáu file cụm (`data/cum-1..6.json`) lưu hồ sơ kiểm chứng. Tiến độ giả lập nằm trong `fixtures/demo-progress.json`.
 - Chạy `npm run sync:data` rồi `npm test`. Không chỉnh trực tiếp vùng BEGIN STATIONS đến END STATIONS trong HTML.
 - Prototype cho phép mở file trực tiếp và giả lập hai người. Font và Tailwind vẫn dùng CDN. Giữ nguyên các bản mẫu trong `prototypes/` và ảnh tham khảo trong `docs/references/`.
 - Phase 1 chuyển sang React, Vite, TypeScript và Tailwind. Phase 2 dùng Vercel Functions và Neon Postgres cho hai máy. Phase 3 bổ sung cache offline. Xem `docs/ke-hoach-trien-khai.md`.

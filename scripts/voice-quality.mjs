@@ -56,7 +56,8 @@ const queue = rows
   .filter((r) => priority(r) < 4)
   .sort((a, b) => priority(a) - priority(b));
 if (final) {
-  if (approved.length !== catalog.length) errors.push("Chưa duyệt đủ 79 bài");
+  if (approved.length !== catalog.length)
+    errors.push("Chưa duyệt đủ " + catalog.length + " bài");
   try {
     manifest(".voice", true);
   } catch (e) {

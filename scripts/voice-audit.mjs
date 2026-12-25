@@ -23,7 +23,8 @@ function read(row, root = ".voice") {
     throw Error("Sai mã băm hoặc cấu hình " + file);
   return { id: row.id, title: row.title, ...inspect(file, row, analyze) };
 }
-const rows = productionCatalog()
+const allRows = productionCatalog();
+const rows = allRows
   .filter((r) => fs.existsSync(".voice/" + r.file))
   .map((r) => read(r));
 if (!rows.length) throw Error("Chưa có MP3");
@@ -51,7 +52,9 @@ const lines = [
   "# Đợt 22A · Kiểm tra MP3 trên máy",
   "",
   rows.length +
-    "/79 bài đã giải mã và khớp SHA-256 cùng cấu hình kịch bản Diệu Ly v4, 1.0x. Tổng " +
+    "/" +
+    allRows.length +
+    " bài đã giải mã và khớp SHA-256 cùng cấu hình kịch bản Diệu Ly v4, 1.0x. Tổng " +
     round(rows.reduce((s, r) => s + r.seconds, 0)) +
     " giây.",
   "",

@@ -42,7 +42,38 @@ it("upgrades an existing Minh Mang trial without replacing its notes or stamps",
   expect(upgraded.site).toBe("minh-mang");
   expect(upgraded.open).toBe("mm-01");
   expect(upgraded.entries).toMatchObject(entries);
-  expect(Object.keys(upgraded.entries)).toHaveLength(79);
+  expect(Object.keys(upgraded.entries)).toHaveLength(97);
   expect(upgraded.entries["dn-01"].stampedBy).toBeNull();
   expect(() => storage.restore({ ...legacy, entries: {} })).toThrow();
+});
+it("upgrades a 0.3.2 trial (79 stations) to 0.4.0 (97 stations) preserving stamps, notes and ratings", () => {
+  const t = storage.fresh();
+  const entries = { ...t.entries };
+  for (const id of Object.keys(entries)) {
+    if (/^(ad|qh|bt)-\d{2}$/.test(id)) delete entries[id];
+  }
+  expect(Object.keys(entries)).toHaveLength(79);
+  entries["mm-01"].playerStatus.p1 = "passed";
+  entries["mm-01"].stampedBy = "p1";
+  entries["mm-01"].notes.p1 = "Ghi chú 0.3.2";
+  entries["cu-01"].ratings = { p1: 5, p2: 4 };
+  const legacy = { ...t, version: 2, contentVersion: "0.3.2", entries };
+  const upgraded = storage.restore(legacy);
+  expect(upgraded.contentVersion).toBe("0.4.0");
+  expect(Object.keys(upgraded.entries)).toHaveLength(97);
+  expect(upgraded.entries["mm-01"].stampedBy).toBe("p1");
+  expect(upgraded.entries["mm-01"].notes.p1).toBe("Ghi chú 0.3.2");
+  expect(upgraded.entries["cu-01"].ratings).toEqual({ p1: 5, p2: 4 });
+  for (const id of ["ad-01", "qh-01", "bt-01"]) {
+    expect(upgraded.entries[id].stampedBy).toBeNull();
+    expect(upgraded.entries[id].playerStatus).toEqual({
+      p1: "pending",
+      p2: "pending",
+    });
+  }
+  const incomplete = { ...entries };
+  delete incomplete["dn-01"];
+  expect(() =>
+    storage.restore({ ...legacy, entries: incomplete }),
+  ).toThrow();
 });

@@ -402,7 +402,7 @@ export function Phone({
               >
                 <Panel
                   id="stationTitle"
-                  className="contents"
+                  className=""
                   html={pages.sheetHeader}
                 />
                 <div ref={setAudioSlot} className="contents" />
@@ -413,7 +413,7 @@ export function Phone({
                 />
                 <Panel
                   id="stationGame"
-                  className="contents"
+                  className="space-y-4"
                   html={pages.sheet}
                 />
               </div>

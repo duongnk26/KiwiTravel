@@ -48,7 +48,7 @@ test("review separates retakes, protects private files and persists notes", asyn
   const origin = "http://127.0.0.1:" + server.address().port;
   const get = (path, options) => fetch(origin + path, options);
   const rows = await (await get("/tracks")).json();
-  assert.equal(rows.length, 79);
+  assert.equal(rows.length, 97);
   assert.ok(!JSON.stringify(rows).includes("private"));
   const [second, first] = rows.find((r) => r.id === "dn-06").takes;
   assert.equal(second.status, "Đã tạo lại");
@@ -62,8 +62,8 @@ test("review separates retakes, protects private files and persists notes", asyn
     "ak",
   );
   const pending = manifest(root);
-  assert.equal(pending.length, 79);
-  assert.equal(pending.filter((t) => t.status === "missing").length, 78);
+  assert.equal(pending.length, 97);
+  assert.equal(pending.filter((t) => t.status === "missing").length, 96);
   assert.ok(pending.every((t) => t.audioUrl === null));
   assert.equal(
     pending.find((t) => t.stationId === "dn-06").status,

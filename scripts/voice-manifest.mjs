@@ -47,7 +47,7 @@ export function manifest(root = ".voice", check = false) {
       (g) => g.items.map((item) => item.id),
     ),
   );
-  if (ids.size !== rows.length || rows.some((r) => !ids.has(r.id)))
+  if (rows.length !== ids.size || rows.some((r) => !ids.has(r.id)))
     throw Error("Danh sách trạm không khớp");
   const sources = new Map();
   const tracks = rows.map(({ id, site, takes }) => {

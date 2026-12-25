@@ -1,8 +1,8 @@
-# Tiến độ biên soạn 79 trạm
+# Tiến độ biên soạn 97 trạm
 
-[Đợt 20 · Bản cố định](dot-20/README.md) · [Đợt 19 · Sửa tám thử thách](ra-soat-dot-19.md) · [Đợt 18 · Duyệt văn bản](ra-soat-dot-18.md) · [Đợt 17 · Rà soát 79 bài](ra-soat-dot-17.md) · [Bộ CSV chờ duyệt](exports/79/tts_scripts.preview.csv)
+[Đợt 27 · Bản cố định 97 bài](dot-27/README.md) · [Đợt 20 · Bản cố định](dot-20/README.md) · [Đợt 19 · Sửa tám thử thách](ra-soat-dot-19.md) · [Đợt 18 · Duyệt văn bản](ra-soat-dot-18.md) · [Đợt 17 · Rà soát 79 bài](ra-soat-dot-17.md) · [Bộ CSV chờ duyệt](exports/97/tts_scripts.preview.csv)
 
-Từ [đợt 8](ra-soat-dot-8.md), trạng thái dưới đây theo dõi hồ sơ nguồn. Đã biên tập 49/49 bài di tích theo [quy chuẩn kể độc lập](quy-chuan-tts.md). [Bản tổng hợp đợt 15](ra-soat-dot-15.md) đang chờ duyệt. [Đợt 16a](kien-truc-dot-16a.md) bổ sung 12 bài Kiến trúc và Mỹ thuật. [Đợt 16b](am-thuc-dot-16b.md) bổ sung 12 bài Ẩm thực. [Đợt 16c](nhip-song-dot-16c.md) bổ sung 6 bài Nhịp sống. Tổng 79/79 trạm có bản thảo, 0 đã duyệt.
+Từ [đợt 8](ra-soat-dot-8.md), trạng thái dưới đây theo dõi hồ sơ nguồn. Đã biên tập 67/67 bài di tích theo [quy chuẩn kể độc lập](quy-chuan-tts.md). [Bản tổng hợp đợt 15](ra-soat-dot-15.md) đang chờ duyệt. [Đợt 16a](kien-truc-dot-16a.md) bổ sung 12 bài Kiến trúc và Mỹ thuật. [Đợt 16b](am-thuc-dot-16b.md) bổ sung 12 bài Ẩm thực. [Đợt 16c](nhip-song-dot-16c.md) bổ sung 6 bài Nhịp sống. Tổng 97/97 trạm có bản thảo, 0 đã duyệt.
 
 Theo [kế hoạch biên tập](../thuyet-minh.md). Mỗi dòng là một trạm, kể cả khi dùng chung bài. Cột trọng tâm là đề bài nghiên cứu, chưa phải kết luận. Dấu † nhắc rà nhãn giai thoại trong dữ liệu trò chơi.
 
@@ -82,7 +82,40 @@ Nguồn khởi đầu nằm trong trường `sources` theo mã ở [dữ liệu 
 | tm-05 | Xe Austin | Đối chiếu chú thích hiện vật và trình tự sự kiện năm 1963. | [Bản v3](ban-nhap/tm-austin.md) | Chờ duyệt |
 | tm-06 | Vườn thông | Xác định danh tính người được tưởng niệm và lối tiếp cận. | [Bản v2](ban-nhap/tm-vuon-thong.md) | Chờ duyệt |
 
-## 6 · Kiến trúc & Mỹ thuật (12)
+## 6 · Cung An Định (6)
+
+| Mã | Trạm | Trọng tâm kiểm chứng | Hồ sơ | Trạng thái |
+|---|---|---|---|---|
+| ad-01 | Cổng chính | Đối chiếu mốc phủ Phụng Hóa Công (1902), cải tạo 1917–1919 và ba công trình còn lại. | [Bản v1](ban-nhap/ad-01-cong-chinh.md) | Chờ duyệt |
+| ad-02 | Đình Trung Lập | Xác định kết cấu bát giác hai tầng mái và hiện trạng lòng đình trống sau di dời tượng đồng. | [Bản v1](ban-nhap/ad-02-dinh-trung-lap.md) | Chờ duyệt |
+| ad-03 | Lầu Khải Tường | Đối chiếu kết cấu ba tầng 22 phòng, vật liệu hiện đại và phạm vi mở cửa tầng 1–2. | [Bản v1](ban-nhap/ad-03-lau-khai-tuong.md) | Chờ duyệt |
+| ad-04 | 6 Bức Bích Họa | Xác thực tranh sơn dầu trực tiếp trên tường xi măng, đề tài lăng vua và đợt phục hồi cùng chuyên gia Đức. | [Bản v1](ban-nhap/ad-04-sau-buc-bich-hoa.md) | Chờ duyệt |
+| ad-05 | Tầng 2 Hoàng Gia | Đối chiếu giai đoạn gia đình cựu hoàng Bảo Đại, Đức Từ Cung từ 1945 và việc hiến tặng sau 1975. | [Bản v1](ban-nhap/ad-05-tang-hai-hoang-gia.md) | Chờ duyệt |
+| ad-06 | Cửu Tư Đài | Xác thực nhà hát 1922–1923, sự kiện phá hủy tháng 2/1947 và hiện trạng sân vườn ngày nay. | [Bản v1](ban-nhap/ad-06-cuu-tu-dai.md) | Chờ duyệt |
+
+## 7 · Trường Quốc Học Huế (6)
+
+| Mã | Trạm | Trọng tâm kiểm chứng | Hồ sơ | Trạng thái |
+|---|---|---|---|---|
+| qh-01 | Bia Quốc Học | Đối chiếu tên gốc Đài Chiến sĩ trận vong (1920), góp ý Nguyễn Đình Hòe và đồ án Tôn Thất Sa. | [Bản v1](ban-nhap/qh-01-bia-quoc-hoc.md) | Chờ duyệt |
+| qh-02 | Cổng Quốc Học | Xác thực đạo dụ 1896 của vua Thành Thái, nền cũ Dinh Thủy sư và dáng cổng tam quan. | [Bản v1](ban-nhap/qh-02-cong-quoc-hoc.md) | Chờ duyệt |
+| qh-03 | Bình phong cổ | Đối chiếu niên đại cuối 1896 trên chữ Hán, hình tượng Long Mã và biểu tượng Festival Huế. | [Bản v1](ban-nhap/qh-03-binh-phong-co.md) | Chờ duyệt |
+| qh-04 | Tượng Tất Thành | Xác thực tác giả Vương Học Báo (1990), niên khóa 1908–1909 và cây xanh quanh sân trường. | [Bản v1](ban-nhap/qh-04-tuong-tat-thanh.md) | Chờ duyệt |
+| qh-05 | Dãy lớp đỏ thắm | Đối chiếu quá trình thay nhà tranh bằng giảng đường gạch từ 1915 và giải pháp khí hậu Đông Dương. | [Bản v1](ban-nhap/qh-05-day-lop-do-tham.md) | Chờ duyệt |
+| qh-06 | Nhà truyền thống | Xác thực mốc xếp hạng di tích 1990, di tích quốc gia đặc biệt 2020 và danh sách cựu học sinh. | [Bản v1](ban-nhap/qh-06-nha-truyen-thong.md) | Chờ duyệt |
+
+## 8 · Bảo tàng Cổ vật Cung đình Huế (6)
+
+| Mã | Trạm | Trọng tâm kiểm chứng | Hồ sơ | Trạng thái |
+|---|---|---|---|---|
+| bt-01 | Điện Long An | Đối chiếu ba chặng 1845 (cung Bảo Định), 1909 (Tân Thơ Viện) và 1923 (Bảo tàng Khải Định). | [Bản v1](ban-nhap/bt-01-dien-long-an.md) | Chờ duyệt |
+| bt-02 | 128 cột & Thơ cổ | Xác thực 128 cột gỗ lim để mộc, hai bài thơ hồi văn của vua Thiệu Trị và giải mã năm 1998. | [Bản v1](ban-nhap/bt-02-cot-lim-tho-co.md) | Chờ duyệt |
+| bt-03 | Vạc đồng & Pháp lam | Đối chiếu vạc đồng thời chúa Nguyễn từ 1631 (Bảo vật quốc gia) và Pháp lam tượng cục năm 1827. | [Bản v1](ban-nhap/bt-03-vac-dong-phap-lam.md) | Chờ duyệt |
+| bt-04 | Đồ sứ ký kiểu | Xác thực cơ chế đặt hàng Cảnh Đức Trấn từ Nội Phủ đến triều Nguyễn và chi tiết bịt đồng, bọc bạc. | [Bản v1](ban-nhap/bt-04-do-su-ky-kieu.md) | Chờ duyệt |
+| bt-05 | Ngai vua Duy Tân | Đối chiếu nguồn gốc năm 1907, quá trình trả lại chính danh năm 2023 và Bảo vật quốc gia 2024. | [Bản v1](ban-nhap/bt-05-ngai-vua-duy-tan.md) | Chờ duyệt |
+| bt-06 | Kho Chàm cổ | Xác thực năm lập Kho Chàm 1927, hơn 70 năm đóng cửa sau 1945 và mốc mở lại năm 2016. | [Bản v1](ban-nhap/bt-06-kho-cham-co.md) | Chờ duyệt |
+
+## 9 · Kiến trúc & Mỹ thuật (12)
 
 | Mã | Trạm | Trọng tâm kiểm chứng | Hồ sơ | Trạng thái |
 |---|---|---|---|---|
@@ -99,7 +132,7 @@ Nguồn khởi đầu nằm trong trường `sources` theo mã ở [dữ liệu 
 | ar-11 | Tam Quan | Đối chiếu hình thức ba lối với cách sử dụng ở từng nơi. | [Bản v1](ban-nhap/ar-11-tam-quan.md) | Chờ duyệt |
 | ar-12 | Đông – Tây | So sánh hai chi tiết cụ thể có nguồn xác định phong cách. | [Bản v2](ban-nhap/ar-12-dong-tay.md) | Chờ duyệt |
 
-## 7 · Bản đồ Ẩm thực (12)
+## 10 · Bản đồ Ẩm thực (12)
 
 | Mã | Trạm | Trọng tâm kiểm chứng | Hồ sơ | Trạng thái |
 |---|---|---|---|---|
@@ -116,7 +149,7 @@ Nguồn khởi đầu nằm trong trường `sources` theo mã ở [dữ liệu 
 | cu-11 | Đồ chay | Tách tập quán ăn chay với động cơ của từng người. | [Bản v1](ban-nhap/cu-11-do-chay.md) | Chờ duyệt |
 | cu-12 | Mè xửng | Mô tả kết cấu kẹo và cách thưởng thức cùng trà. | [Bản v1](ban-nhap/cu-12-me-xung.md) | Chờ duyệt |
 
-## 8 · Nhịp sống & Văn hóa (6)
+## 11 · Nhịp sống & Văn hóa (6)
 
 | Mã | Trạm | Trọng tâm kiểm chứng | Hồ sơ | Trạng thái |
 |---|---|---|---|---|

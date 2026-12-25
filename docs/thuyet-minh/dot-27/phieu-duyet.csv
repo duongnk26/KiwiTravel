@@ -1,0 +1,98 @@
+station_id,version,title,audio_file,ưu tiên nghe,đọc liền mạch,tên riêng và phát âm,nhịp nghỉ,ghi chú,người duyệt,ngày duyệt,kết luận
+tm-05,v3,Xe Austin,audio/thien-mu/tm-05-xe-austin.mp3,"Austin ở đoạn 1, Austin ở đoạn 6",,,,,,,Đạt
+kd-02,v3,Trụ Biểu,audio/khai-dinh/kd-02-tru-bieu.mp3,"phù đồ ở đoạn 2, 23 từ ở đoạn 4",,,,,,,Đạt
+ls-03,v2,Nhã nhạc,audio/lifestyle/ls-03-nha-nhac.mp3,"Nhịp mở bài, Long ngâm",,,,Bản đầu bị lớ tiếng và lệch nhịp ở bốn câu đầu. Từ câu thứ năm nhịp bình thường.,,,Đạt bản 2
+ls-05,v1,Tiếng Huế,audio/lifestyle/ls-05-tieng-hue.mp3,o ruột ở đoạn 4,,,,Người nghe xác nhận bản Tiếng Huế ổn.,,,Đạt
+dn-01,v3,Kỳ Đài,audio/dai-noi/dn-01-ky-dai.mp3,23 từ ở đoạn 4,,,,,,2026-12-25,Đạt
+dn-02,v4,Ngọ Môn,audio/dai-noi/dn-02-ngo-mon.mp3,,,,,,,,Đạt
+dn-03,v3,Trung Đạo,audio/dai-noi/dn-03-trung-dao.mp3,,,,,,,2026-12-25,Đạt
+dn-04,v3,Sân Đại Triều,audio/dai-noi/dn-04-san-dai-trieu.mp3,,,,,,,2026-12-25,Đạt
+dn-05,v3,Điện Thái Hòa,audio/dai-noi/dn-05-dien-thai-hoa.mp3,,,,,,,2026-12-25,Đạt
+dn-06,v3,Nhất Thi Họa,audio/dai-noi/dn-06-nhat-thi-hoa.mp3,,,,Vào nhịp gấp,Đầu bài dồn nhịp nhưng không lớ giọng. Tạo bản hai ngày 26/12 rồi nghe lại.,,2026-12-25,Chưa hoàn thành
+dn-07,v2,Tả Hữu Vu,audio/dai-noi/dn-07-ta-huu-vu.mp3,"23 từ ở đoạn 3, 24 từ ở đoạn 4",,,,,,2026-12-25,Đạt
+dn-09,v2,Hiển Lâm Các,audio/dai-noi/dn-09-hien-lam-cac.mp3,,,,,,,2026-12-25,Đạt
+dn-10,v2,Cửu Đỉnh,audio/dai-noi/dn-10-cuu-dinh.mp3,24 từ ở đoạn 6,,,,,,2026-12-25,Đạt
+dn-08,v3,Thế Miếu,audio/dai-noi/dn-08-the-mieu.mp3,24 từ ở đoạn 4,,,,,,2026-12-25,Đạt
+dn-11,v2,Diên Thọ,audio/dai-noi/dn-11-dien-tho.mp3,,,,,,,2026-12-25,Đạt
+dn-12,v3,Trường Sanh,audio/dai-noi/dn-12-truong-sanh.mp3,,,,,,,2026-12-25,Đạt
+dn-13,v2,Tử Cấm Thành,audio/dai-noi/dn-13-tu-cam-thanh.mp3,23 từ ở đoạn 4,,,,,,2026-12-25,Đạt
+dn-14,v2,Kiến Trung,audio/dai-noi/dn-14-kien-trung.mp3,23 từ ở đoạn 2,,,,,,2026-12-25,Đạt
+dn-15,v2,Duyệt Thị Đường,audio/dai-noi/dn-15-duyet-thi-duong.mp3,23 từ ở đoạn 4,,,,,,2026-12-25,Đạt
+dn-16,v2,Cửa Hiển Nhơn,audio/dai-noi/dn-16-cua-hien-nhon.mp3,,,,,,,2026-12-25,Đạt
+mm-01,v2,Đại Hồng Môn,audio/minh-mang/mm-01-dai-hong-mon.mp3,,,,,,,2026-12-25,Đạt
+mm-02,v3,Bái Đình,audio/minh-mang/mm-02-bai-dinh.mp3,,,,,,,2026-12-25,Đạt
+mm-03,v3,Bi Đình,audio/minh-mang/mm-03-bi-dinh.mp3,,,,,,,2026-12-25,Đạt
+mm-04,v3,Hiển Đức Môn,audio/minh-mang/mm-04-hien-duc-mon.mp3,,,,,,,2026-12-25,Đạt
+mm-05,v2,Điện Sùng Ân,audio/minh-mang/mm-05-dien-sung-an.mp3,,,,,,,2026-12-25,Đạt
+mm-06,v3,Hoằng Trạch,audio/minh-mang/mm-06-hoang-trach.mp3,,,,,,,2026-12-25,Đạt
+mm-07,v2,Minh Lâu,audio/minh-mang/mm-07-minh-lau.mp3,,,,,,,2026-12-25,Đạt
+mm-08,v2,Cầu Thông Minh,audio/minh-mang/mm-08-cau-thong-minh.mp3,,,,,,,2026-12-25,Đạt
+mm-09,v3,Bửu Thành,audio/minh-mang/mm-09-buu-thanh.mp3,,,,,,,2026-12-25,Đạt
+td-01,v2,Vụ Khiêm,audio/tu-duc/td-01-vu-khiem.mp3,,,,,,,2026-12-25,Đạt
+td-02,v3,Lưu Khiêm,audio/tu-duc/td-02-luu-khiem.mp3,,,,,,,2026-12-25,Đạt
+td-03,v5,Xung Khiêm Tạ,audio/tu-duc/td-03-xung-khiem-ta.mp3,,,,,,,2026-12-25,Đạt
+td-04,v2,Khiêm Cung Môn,audio/tu-duc/td-04-khiem-cung-mon.mp3,24 từ ở đoạn 4,,,,,,2026-12-25,Đạt
+td-05,v2,Hòa Khiêm,audio/tu-duc/td-05-hoa-khiem.mp3,,,,Vào nhịp gấp,Nhịp mở bài hơi đập. Tạo bản hai ngày 26/12 rồi nghe lại.,,2026-12-25,Chưa hoàn thành
+td-06,v3,Bái Đình,audio/tu-duc/td-06-bai-dinh.mp3,,,,,,,2026-12-25,Đạt
+td-07,v2,Khiêm Cung Ký,audio/tu-duc/td-07-khiem-cung-ky.mp3,24 từ ở đoạn 6,,,,,,2026-12-25,Đạt
+td-08,v2,Tiểu Khiêm Trì,audio/tu-duc/td-08-tieu-khiem-tri.mp3,,,,,,,2026-12-25,Đạt
+td-09,v4,Bửu Thành,audio/tu-duc/td-09-buu-thanh.mp3,,,,,,,2026-12-25,Đạt
+kd-01,v2,37 Bậc Đầu,audio/khai-dinh/kd-01-37-bac-dau.mp3,,,,,,,2026-12-25,Đạt
+kd-03,v2,Sân Chầu,audio/khai-dinh/kd-03-san-chau.mp3,,,,,,,2026-12-25,Đạt
+kd-04,v2,Bi Đình,audio/khai-dinh/kd-04-bi-dinh.mp3,,,,,,,2026-12-25,Đạt
+kd-05,v2,Bậc Rồng,audio/khai-dinh/kd-05-bac-rong.mp3,,,,,,,2026-12-25,Đạt
+kd-06,v4,Thiên Định,audio/khai-dinh/kd-06-thien-dinh.mp3,,,,,,,2026-12-25,Đạt
+kd-07,v2,Khảm sành sứ,audio/khai-dinh/kd-07-kham-sanh-su.mp3,,,,,,,2026-12-25,Đạt
+kd-08,v2,Cửu Long,audio/khai-dinh/kd-08-cuu-long.mp3,23 từ ở đoạn 5,,,,,,2026-12-25,Đạt
+kd-09,v2,Tượng đồng,audio/khai-dinh/kd-09-tuong-dong.mp3,,,,,,,2026-12-25,Đạt
+tm-01,v2,Bến sông,audio/thien-mu/tm-01-ben-song.mp3,,,,,,,2026-12-25,Đạt
+tm-02,v3,Phước Duyên,audio/thien-mu/tm-02-phuoc-duyen.mp3,24 từ ở đoạn 3,,,,,,2026-12-25,Đạt
+tm-03,v3,Hồng Chung,audio/thien-mu/tm-03-hong-chung.mp3,,,,,,,,
+tm-04,v3,Điện Đại Hùng,audio/thien-mu/tm-04-dien-dai-hung.mp3,23 từ ở đoạn 5,,,,,,,
+tm-06,v2,Vườn thông,audio/thien-mu/tm-06-vuon-thong.mp3,"23 từ ở đoạn 2, 24 từ ở đoạn 5",,,,,,,
+ar-01,v1,Rồng 5 móng,audio/architecture/ar-01-rong-nam-mong.mp3,,,,,,,,
+ar-02,v1,Ngói lưu ly,audio/architecture/ar-02-ngoi-luu-ly.mp3,,,,,,,,
+ar-03,v1,Bình phong,audio/architecture/ar-03-binh-phong.mp3,,,,,,,,
+ar-04,v1,Pháp lam,audio/architecture/ar-04-phap-lam.mp3,24 từ ở đoạn 4,,,,,,,
+ar-05,v1,Khảm sành,audio/architecture/ar-05-kham-sanh.mp3,,,,,,,,
+ar-06,v1,Nhất thi họa,audio/architecture/ar-06-nhat-thi-nhat-hoa.mp3,,,,,,,,
+ar-07,v1,Nhà rường,audio/architecture/ar-07-nha-ruong.mp3,,,,,,,,
+ar-08,v1,Chữ Thọ,audio/architecture/ar-08-chu-tho.mp3,,,,,,,,
+ar-09,v1,Tứ Linh,audio/architecture/ar-09-tu-linh.mp3,,,,,,,,
+ar-10,v1,Ngự Bình,audio/architecture/ar-10-ngu-binh.mp3,,,,,,,,
+ar-11,v1,Tam Quan,audio/architecture/ar-11-tam-quan.mp3,,,,,,,,
+ar-12,v2,Đông – Tây,audio/architecture/ar-12-dong-tay.mp3,,,,,,,,
+cu-01,v1,Bún bò gốc,audio/cuisine/cu-01-bun-bo.mp3,,,,,,,,
+cu-02,v1,Cà phê muối,audio/cuisine/cu-02-ca-phe-muoi.mp3,,,,,,,,
+cu-03,v1,Bánh bèo,audio/cuisine/cu-03-banh-beo.mp3,,,,,,,,
+cu-04,v1,Nậm & Lọc,audio/cuisine/cu-04-nam-loc.mp3,,,,,,,,
+cu-05,v2,Cơm hến,audio/cuisine/cu-05-com-hen.mp3,,,,,,,,
+cu-06,v1,Bánh khoái,audio/cuisine/cu-06-banh-khoai.mp3,,,,,,,,
+cu-07,v1,Chè heo quay,audio/cuisine/cu-07-che-heo-quay.mp3,,,,,,,,
+cu-08,v1,Bánh ép,audio/cuisine/cu-08-banh-ep.mp3,,,,,,,,
+cu-09,v1,Bánh canh,audio/cuisine/cu-09-banh-canh.mp3,,,,,,,,
+cu-10,v1,Nem lụi,audio/cuisine/cu-10-nem-lui.mp3,,,,,,,,
+cu-11,v1,Đồ chay,audio/cuisine/cu-11-do-chay.mp3,,,,,,,,
+cu-12,v1,Mè xửng,audio/cuisine/cu-12-me-xung.mp3,,,,,,,,
+ls-01,v1,Cầu gỗ lim,audio/lifestyle/ls-01-cau-go-lim.mp3,,,,,,,,
+ls-02,v1,Chợ Đông Ba,audio/lifestyle/ls-02-cho-dong-ba.mp3,,,,,,,,
+ls-04,v1,Nhà vườn,audio/lifestyle/ls-04-nha-vuon.mp3,23 từ ở đoạn 3,,,,,,,
+ls-06,v1,Làng nghề,audio/lifestyle/ls-06-lang-nghe.mp3,,,,,,,,
+ad-01,v1,Cổng chính,audio/an-dinh/ad-01-cong-chinh.mp3,"Phụng Hóa Công, tiềm để, Vĩnh Thụy",,,,,,,
+ad-02,v1,Đình Trung Lập,audio/an-dinh/ad-02-dinh-trung-lap.mp3,tôn trí,,,,,,,
+ad-03,v1,Lầu Khải Tường,audio/an-dinh/ad-03-lau-khai-tuong.mp3,"Bắc Đẩu bội tinh, bát bửu",,,,,,,
+ad-04,v1,6 Bức Bích Họa,audio/an-dinh/ad-04-6-buc-bich-hoa.mp3,"bích họa, viễn cận",,,,,,,
+ad-05,v1,Tầng 2 Hoàng Gia,audio/an-dinh/ad-05-tang-2-hoang-gia.mp3,Đoan Huy Hoàng thái hậu,,,,,,,
+ad-06,v1,Cửu Tư Đài,audio/an-dinh/ad-06-cuu-tu-dai.mp3,"Cửu Tư Đài, tiêu thổ kháng chiến",,,,,,,
+qh-01,v1,Bia Quốc Học,audio/quoc-hoc/qh-01-bia-quoc-hoc.mp3,"Nguyễn Đình Hòe, Tôn Thất Sa, kim khánh, 23 từ ở đoạn 5",,,,,,,
+qh-02,v1,Cổng Quốc Học,audio/quoc-hoc/qh-02-cong-quoc-hoc.mp3,"Pháp tự Quốc học đường, Dinh Thủy sư",,,,,,,
+qh-03,v1,Bình phong cổ,audio/quoc-hoc/qh-03-binh-phong-co.mp3,"Festival Huế ở đoạn 5, Long Mã phụ Hà đồ",,,,,,,
+qh-04,v1,Tượng Tất Thành,audio/quoc-hoc/qh-04-tuong-tat-thanh.mp3,"Vương Học Báo, điệp anh đào",,,,,,,
+qh-05,v1,Dãy lớp đỏ thắm,audio/quoc-hoc/qh-05-day-lop-do-tham.mp3,"cửa chớp lá sách, 24 từ ở đoạn 2",,,,,,,
+qh-06,v1,Nhà truyền thống,audio/quoc-hoc/qh-06-nha-truyen-thong.mp3,Chuỗi tên cựu học sinh ở đoạn 3 và đoạn 4,,,,,,,
+bt-01,v1,Điện Long An,audio/bao-tang-co-vat/bt-01-dien-long-an.mp3,"Tân Thơ Viện, Hội Đô thành Hiếu cổ, 23 từ ở đoạn 5",,,,,,,
+bt-02,v1,128 cột & Thơ cổ,audio/bao-tang-co-vat/bt-02-128-cot-tho-co.mp3,"Phước viên văn hội lương dạ mạn ngâm, Vũ trung sơn thủy, 23 từ ở đoạn 2, 24 từ ở đoạn 3, 23 từ ở đoạn 6",,,,,,,
+bt-03,v1,Vạc đồng & Pháp lam,audio/bao-tang-co-vat/bt-03-vac-dong-phap-lam.mp3,"Pháp lam tượng cục, Tân Mùi, quả bồng, 23 từ ở đoạn 5",,,,,,,
+bt-04,v1,Đồ sứ ký kiểu,audio/bao-tang-co-vat/bt-04-do-su-ky-kieu.mp3,"Cảnh Đức Trấn, đồ sứ ký kiểu, Nội Phủ, 23 từ ở đoạn 3",,,,,,,
+bt-05,v1,Ngai vua Duy Tân,audio/bao-tang-co-vat/bt-05-ngai-vua-duy-tan.mp3,"Ngai Hoàng đế Duy Tân, gỗ dổi, 23 từ ở đoạn 3",,,,,,,
+bt-06,v1,Kho Chàm cổ,audio/bao-tang-co-vat/bt-06-kho-cham-co.mp3,"Trường Viễn Đông Bác cổ, Tháp Mẫm, 23 từ ở đoạn 5",,,,,,,

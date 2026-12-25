@@ -839,4 +839,318 @@ Trong lễ tưởng niệm Hòa thượng, chư tăng ni và Phật tử về đ
 
 Ở phía bến sông, tháp Phước Duyên vươn cao trên nền trời, từ xa đã có thể nhận ra. Còn ở cuối vườn, giữa bóng thông, ngọn tháp tưởng niệm lưu lại tên một người đã dành nhiều năm chăm lo cho chùa.
 
-Tổng est_tokens 50404.8
+## ad-01 · Cổng chính
+
+an-dinh · audio/an-dinh/ad-01-cong-chinh.mp3 · 1159 ký tự · 1390.8 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> An Cựu, An Định, tam quan, An Định Cung, trân châu, Nguyễn Phúc Bửu Đảo, Phụng Hóa Công, Khải Định, tiềm để, Đông cung Thái tử Vĩnh Thụy, Bảo Đại
+
+Bên bờ sông An Cựu, cổng chính của cung An Định quay mặt về phía nam. Ngôi cổng xây theo lối tam quan hai tầng với ba lối đi. Khắp mặt cổng phủ kín hoa văn đắp nổi bằng sành sứ và thủy tinh màu.
+
+Trên vòm cửa giữa là hàng chữ Hán An Định Cung, hai bên có đôi câu đối. Rồng, phượng và hoa lá nối nhau trên tường gạch vữa. Đỉnh mái cao nhất gắn một viên trân châu lớn.
+
+Khu đất rộng hơn hai mươi ba nghìn mét vuông này vốn chưa phải cung điện. Năm một nghìn chín trăm linh hai, hoàng tử Nguyễn Phúc Bửu Đảo lập phủ riêng tại đây. Khi ấy, ngài mang tước Phụng Hóa Công.
+
+Sau khi lên ngôi lấy niên hiệu Khải Định, nhà vua dùng tiền riêng cải tạo phủ cũ. Công việc kéo dài từ năm một nghìn chín trăm mười bảy đến năm một nghìn chín trăm mười chín. Năm một nghìn chín trăm hai mươi hai, cung trở thành tiềm để của Đông cung Thái tử Vĩnh Thụy. Tiềm để là nơi ở dành cho thái tử khi chưa lên ngôi. Đó chính là vị vua Bảo Đại sau này.
+
+Xưa kia, khuôn viên này từng có khoảng mười công trình nối tiếp nhau. Qua biến cố chiến tranh, nay chỉ còn ba công trình chính tương đối nguyên vẹn. Cánh cổng rực rỡ bên sông vẫn mở ra câu chuyện của khu biệt cung cuối triều Nguyễn.
+
+## ad-02 · Đình Trung Lập
+
+an-dinh · audio/an-dinh/ad-02-dinh-trung-lap.mp3 · 1166 ký tự · 1399.2 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Trung Lập, Khải Tường, bát giác, bình phong, chồng diêm, Khải Định, tôn trí
+
+Qua cổng chính vào sân trước, đình Trung Lập đứng ngay trên trục giữa hướng vào lầu Khải Tường. Ngôi đình dựng trên nền cao theo dáng bát giác tám cạnh. Công trình đóng vai trò như bức bình phong án ngữ phía trước tòa lầu chính.
+
+Đình có hai tầng mái chồng diêm. Phần mái dưới tám cạnh nâng đỡ phần mái trên bốn cạnh. Trên các bờ mái, mười hai con rồng đắp nổi uốn lượn về bốn phương tám hướng.
+
+Ngày nay, bên trong lòng đình Trung Lập hoàn toàn để trống. Xưa kia, chính giữa khoảng trống ấy từng đặt một pho tượng đồng vua Khải Định. Pho tượng cao khoảng một mét sáu, đúc theo tỷ lệ bằng người thật.
+
+Khác với pho tượng ngồi ngai tại lăng Khải Định, pho tượng này tạc nhà vua đứng thẳng. Trang phục hòa trộn nét phương Đông và phương Tây rất rõ. Đầu vua đội khăn xếp, mình mặc áo kiểu Tây thêu rồng mây, ngực đeo huân chương và tay chống gươm.
+
+Tượng được tôn trí khoảng năm một nghìn chín trăm hai mươi. Đến năm một nghìn chín trăm sáu mươi, pho tượng chuyển vào khu vực lăng Khải Định. Từ sau năm một nghìn chín trăm bảy mươi lăm, tượng được bảo quản trong kho của lăng.
+
+Giữa lòng đình bát giác yên ắng, khoảng trống dưới mái rồng vẫn gợi dáng đứng chủ nhân xưa.
+
+## ad-03 · Lầu Khải Tường
+
+an-dinh · audio/an-dinh/ad-03-lau-khai-tuong.mp3 · 1035 ký tự · 1242 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Khải Tường, Khải Định, nhà rường, xi măng, bê tông, Bắc Đẩu bội tinh, tứ linh, bát bửu, tân cổ điển
+
+Qua khoảng sân trước, lầu Khải Tường hiện ra như một lâu đài châu Âu giữa đất Huế. Tên gọi Khải Tường do chính vua Khải Định đặt, mang nghĩa nơi khởi phát điềm lành.
+
+Tòa lầu được xây trong hai năm một nghìn chín trăm mười bảy và một nghìn chín trăm mười tám. Công trình đánh dấu một bước ngoặt lớn của kiến trúc cung đình Huế. Thay cho khung gỗ nhà rường, người thợ dùng gạch, xi măng, bê tông và sắt thép. Mặt nền tòa nhà rộng khoảng bảy trăm bốn mươi lăm mét vuông.
+
+Lầu cao ba tầng với tổng cộng hai mươi hai phòng lớn nhỏ. Tầng một có bảy phòng, tầng hai có tám phòng và tầng ba có bảy phòng. Hiện nay, khách tham quan chỉ vào hai tầng dưới.
+
+Trên mặt tiền, hai dòng họa tiết được đặt ngay cạnh nhau. Quanh vòm cửa và trụ cột có phù điêu thiên thần và hình huân chương Bắc Đẩu bội tinh. Xen kẽ bên cạnh là rồng, phượng, tứ linh và bát bửu quen thuộc của cung đình Việt.
+
+Hình khối lâu đài tân cổ điển phương Tây không làm mờ đi ngôn ngữ tạo hình bản địa. Lầu Khải Tường vì thế ghi dấu buổi mỹ thuật Huế mở cửa đầu thế kỷ hai mươi.
+
+## ad-04 · 6 Bức Bích Họa
+
+an-dinh · audio/an-dinh/ad-04-6-buc-bich-hoa.mp3 · 1242 ký tự · 1490.4 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Khải Tường, bích họa, xi măng, thếp vàng, viễn cận, Gia Long, Minh Mạng, Thiệu Trị, Tự Đức, Đồng Khánh, Khải Định, Cộng hòa Liên bang Đức
+
+Trong đại sảnh tầng một của lầu Khải Tường, sáu bức bích họa khổ lớn phủ sáng các mảng tường. Đây là tranh sơn dầu vẽ trực tiếp lên tường xi măng. Bộ tranh ra đời khoảng năm một nghìn chín trăm mười bảy đến năm một nghìn chín trăm mười tám.
+
+Quanh mỗi bức họa có đường khung đắp nổi thếp vàng chạm hoa văn cung đình. Nhờ lớp khung ấy, người xem thoạt đầu dễ ngỡ đây là tranh treo rời. Người vẽ dùng luật phối cảnh viễn cận phương Tây, tạo chiều sâu cho bầu trời, đồi cây và mặt nước.
+
+Đề tài của cả bộ tranh lại hoàn toàn thuộc về đất cố đô. Trên các mảng tường đối xứng, phong cảnh lăng vua triều Nguyễn lần lượt hiện ra. Có lăng Gia Long, lăng Minh Mạng, lăng Thiệu Trị và lăng Tự Đức.
+
+Hai bức phía trước gắn với lăng Đồng Khánh, thân phụ của vua Khải Định. Riêng bức tranh thứ sáu từng gợi ra nhiều trao đổi trong giới nghiên cứu. Đây là số ít tác phẩm sơn dầu sớm còn giữ được trong cung đình Việt Nam.
+
+Qua nhiều biến cố và khí hậu ẩm miền Trung, sáu bức họa từng bị lớp vôi quét phủ che khuất. Từ năm hai nghìn không trăm linh ba, chuyên gia bảo tồn của Cộng hòa Liên bang Đức phối hợp cùng Huế. Họ bóc tách từng lớp vôi để phục hồi nguyên trạng bộ tranh.
+
+Nhờ thế, những mảng màu đầu thế kỷ hai mươi lại hiện rõ giữa đại sảnh tòa lầu.
+
+## ad-05 · Tầng 2 Hoàng Gia
+
+an-dinh · audio/an-dinh/ad-05-tang-2-hoang-gia.mp3 · 1197 ký tự · 1436.4 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Khải Tường, Bảo Đại, Đại Nội, An Định, An Cựu, Nam Phương, Đức Từ Cung, Đoan Huy Hoàng thái hậu
+
+Lên tầng hai lầu Khải Tường, không gian tiếp khách nhường chỗ cho khu sinh hoạt riêng tư của hoàng gia. Tám căn phòng nơi đây gắn với những năm tháng cuối cùng của triều Nguyễn.
+
+Tháng tám năm một nghìn chín trăm bốn mươi lăm, vua Bảo Đại thoái vị. Gia đình cựu hoàng rời Đại Nội chuyển về sống tại cung An Định. Trong tòa lầu bên sông An Cựu khi ấy có hoàng hậu Nam Phương cùng các hoàng tử, công chúa. Cùng sống nơi đây còn có Đức Từ Cung, tức Đoan Huy Hoàng thái hậu, thân mẫu của vua Bảo Đại.
+
+Ngày nay, tầng hai mở cửa trưng bày ảnh tư liệu và di ảnh hoàng tộc. Trong các gian phòng vẫn còn dấu ấn không gian sống mang hơi hướng châu Âu. Phía trên là tầng ba gồm bảy phòng, xưa dùng để thờ tự và gắn với Đức Từ Cung. Hiện nay, tầng ba đóng cửa để bảo đảm an toàn và bảo tồn di tích.
+
+Từ giữa thế kỷ hai mươi, cung An Định trải qua nhiều biến động và đổi chủ quản lý. Sau năm một nghìn chín trăm bảy mươi lăm, Đức Từ Cung hiến tặng khu cung điện cho chính quyền cách mạng. Bà là vị hoàng thái hậu cuối cùng của triều Nguyễn.
+
+Nghĩa cử ấy giúp cung An Định được gìn giữ, trùng tu và mở cửa đón khách. Giữa tầng hai lặng lẽ, người ghé thăm như chạm vào trang khép lại sâu lắng của lịch sử cố đô.
+
+## ad-06 · Cửu Tư Đài
+
+an-dinh · audio/an-dinh/ad-06-cuu-tu-dai.mp3 · 1100 ký tự · 1320 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Khải Tường, Cửu Tư Đài, An Định, Khải Định, bê tông cốt thép, Duyệt Thị Đường, Đại Nội, khảm sành sứ, tiêu thổ kháng chiến
+
+Vòng ra phía sau lầu Khải Tường, khung cảnh mở ra thành một khoảng sân vườn rộng phủ cỏ cây. Trên mặt bằng yên tĩnh ấy, xưa kia từng có nhà hát Cửu Tư Đài của cung An Định.
+
+Vua Khải Định cho xây nhà hát bằng bê tông cốt thép. Công trình dựng vào khoảng năm một nghìn chín trăm hai mươi hai đến năm một nghìn chín trăm hai mươi ba. Nhà hát cao hai tầng, nền rộng hơn một nghìn một trăm mét vuông. Sức chứa bên trong lên tới hơn năm trăm khán giả.
+
+Khác với nhà hát gỗ Duyệt Thị Đường trong Đại Nội, Cửu Tư Đài mang dáng dấp nhà hát châu Âu. Dẫu vậy, công trình vẫn rực rỡ phù điêu đắp nổi và khảm sành sứ. Nơi đây từng tổ chức yến tiệc, diễn nghệ thuật cung đình, tuồng và cải lương cho hoàng gia cùng quan khách.
+
+Tháng hai năm một nghìn chín trăm bốn mươi bảy, chiến sự nổ ra tại Huế. Theo chủ trương tiêu thổ kháng chiến, tòa nhà hát bị phá hủy hoàn toàn. Cả công trình bề thế chỉ còn lại dấu tích phần nền móng.
+
+Ngày nay, cơ quan bảo tồn di tích Huế đã dọn dẹp khoảng đất này thành khu vườn thoáng đãng. Không còn tường mái hay ánh đèn, khoảng nền rộng vẫn gợi tầm vóc một nhà hát hoàng gia xưa.
+
+## qh-01 · Bia Quốc Học
+
+quoc-hoc · audio/quoc-hoc/qh-01-bia-quoc-hoc.mp3 · 1119 ký tự · 1342.8 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> sông Hương, Trường Quốc Học Huế, Bia Quốc Học, Đài Chiến sĩ trận vong, Tòa Khâm sứ Trung Kỳ, Nguyễn Đình Hòe, Tôn Thất Sa, Bá Công, bình phong, trụ biểu, chữ Thọ, kim khánh
+
+Bên bờ nam sông Hương, đối diện Trường Quốc Học Huế, có một công trình quen gọi là Bia Quốc Học. Tên nguyên bản của công trình lại là Đài Chiến sĩ trận vong.
+
+Tòa Khâm sứ Trung Kỳ khởi dựng đài vào đầu thế kỷ hai mươi. Công trình khánh thành ngày hai mươi ba tháng chín năm một nghìn chín trăm hai mươi. Đài tưởng niệm binh sĩ người Pháp và người Việt ở Trung Kỳ tử trận trong Chiến tranh thế giới thứ nhất.
+
+Khi bàn kiểu dáng, danh sĩ Nguyễn Đình Hòe góp ý không dựng kiểu nhà bia có mái. Theo lễ chế xưa, lối nhà bia ấy vốn chỉ dành cho hoàng đế. Hội đồng đã chọn đồ án của họa sĩ Tôn Thất Sa, thầy dạy vẽ tại trường Bá Công Huế.
+
+Công trình mang dáng một bức bình phong cung đình hai tầng. Đài có mười hai mái ngói cùng hai trụ biểu vươn cao ở hai bên. Trên thân đài chạm nổi hình rồng, kỳ lân, hoa sen và chữ Thọ. Giữa mặt trước hướng ra sông Hương có tấm kim khánh gắn chiếc huy chương đắp nổi.
+
+Xưa kia, hai mặt đài từng khắc tên các binh sĩ tử trận. Qua những biến động lịch sử, phần chữ khắc ấy đã bị đục xóa. Hơn một thế kỷ bên bến nước, dáng bình phong uy nghi vẫn gắn bó với mái trường đỏ thắm bên kia đường.
+
+## qh-02 · Cổng Quốc Học
+
+quoc-hoc · audio/quoc-hoc/qh-02-cong-quoc-hoc.mp3 · 1181 ký tự · 1417.2 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Lê Lợi, sông Hương, Trường Quốc Học Huế, Thành Thái, Phủ Toàn quyền Đông Dương, Dinh Thủy sư, triều Nguyễn, chữ Hán, Pháp tự Quốc học đường, Khải Định, tam quan, Á Đông, Cố đô
+
+Trên đường Lê Lợi bên bờ nam sông Hương, cổng chính Trường Quốc Học Huế nổi bật với sắc đỏ sẫm. Hành trình hơn một thế kỷ của ngôi trường trung học lâu đời bậc nhất miền Trung mở ra từ đây.
+
+Trường Quốc Học Huế ra đời theo đạo dụ của vua Thành Thái. Ngày thành lập là hai mươi ba tháng mười năm một nghìn tám trăm chín mươi sáu. Ngày mười tám tháng mười một cùng năm, Phủ Toàn quyền Đông Dương ra nghị định chuẩn y. Vị trí dựng trường là nền cũ của Dinh Thủy sư, nơi đóng quân của thủy binh triều Nguyễn.
+
+Thuở ban đầu, trường mang tên chữ Hán là Pháp tự Quốc học đường. Nhà trường giảng dạy cả chữ Pháp, chữ Quốc ngữ cùng chữ Nho. Qua nhiều chặng đường, trường từng mang tên Trường Trung học Khải Định trước khi trở lại tên Quốc Học.
+
+Từ năm một nghìn chín trăm mười lăm, các dãy nhà tranh cũ được thay bằng giảng đường gạch kiểu Pháp. Giữa sự đổi thay ấy, tòa cổng chính vẫn giữ dáng lầu tam quan hai tầng của kiến trúc Á Đông. Hai tầng mái ngói uốn cong nối nhịp hài hòa giữa cảnh quan Cố đô với khu trường học phía sau.
+
+Sắc đỏ trầm ấm của tòa cổng vẫn đón bao thế hệ học trò bước qua mỗi ngày. Nơi ngưỡng cửa ấy, vẻ trang nghiêm mà thân thuộc vẫn đọng lại bên dòng sông Hương.
+
+## qh-03 · Bình phong cổ
+
+quoc-hoc · audio/quoc-hoc/qh-03-binh-phong-co.mp3 · 1144 ký tự · 1372.8 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Trường Quốc Học Huế, Lê Lợi, bình phong, Long Mã, chữ Hán, Thành Thái, khảm sành sứ, tiền án, Long Mã phụ Hà đồ, Festival Huế
+
+Bên trái cổng chính Trường Quốc Học Huế có một bức bình phong cổ mang hình tượng Long Mã. Bức bình phong đứng áp sát đoạn tường rào hướng ra đường Lê Lợi. Dù nép bên lối đi, công trình có tuổi đời gần như song hành cùng ngôi trường.
+
+Trên bình phong còn lưu dòng chữ Hán ghi rõ thời điểm tạo tác. Công trình dựng vào tháng mười một năm Thành Thái thứ tám, tức cuối năm một nghìn tám trăm chín mươi sáu. Bức bình phong ra đời chỉ ít tuần sau ngày vua Thành Thái ban đạo dụ lập trường.
+
+Người thợ xưa đã kết hợp kỹ thuật đắp nổi vôi vữa với nghệ thuật khảm sành sứ nhiều màu. Linh vật ở chính giữa mang đầu rồng, phủ vảy rồng nhưng có thân ngựa. Long Mã đang tung vó trên sóng mây, đầu ngoái nhìn lại đầy sống động.
+
+Trong không gian truyền thống xứ Huế, bình phong giữ vai trò tiền án che chở theo quan niệm phong thủy. Hình tượng Long Mã gắn với điển tích Long Mã phụ Hà đồ. Linh vật ấy biểu trưng cho điềm lành, trí tuệ sáng suốt và khát vọng vươn lên của học trò.
+
+Vẻ đẹp của bức phù điêu trăm tuổi còn bước ra khỏi khuôn viên trường học. Chính hình tượng Long Mã tại đây đã được cách điệu thành biểu tượng chính thức của các kỳ Festival Huế.
+
+## qh-04 · Tượng Tất Thành
+
+quoc-hoc · audio/quoc-hoc/qh-04-tuong-tat-thanh.mp3 · 1200 ký tự · 1440 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Trường Quốc Học Huế, Nguyễn Tất Thành, Hồ Chí Minh, Đông Ba, sông Hương, Vương Học Báo, long não, phượng vĩ, điệp anh đào
+
+Giữa khoảng sân trung tâm rộng rãi của Trường Quốc Học Huế là tượng đài người thanh niên Nguyễn Tất Thành. Bức tượng đứng ở vị trí trang trọng nhất trong khuôn viên, dưới tán cây cổ thụ xanh mát.
+
+Chủ tịch Hồ Chí Minh từng theo học nơi đây khi còn trẻ. Người học niên khóa một nghìn chín trăm linh tám đến một nghìn chín trăm linh chín. Trước đó, cậu học trò xứ Nghệ đã vượt qua kỳ thi từ trường Tiểu học Đông Ba. Dưới mái trường bên sông Hương, Người tiếp thu tri thức mới và hun đúc lòng yêu nước.
+
+Tượng đài là tác phẩm của nhà điêu khắc Vương Học Báo. Công trình khánh thành năm một nghìn chín trăm chín mươi, dịp kỷ niệm một trăm năm ngày sinh của Người. Bức tượng khắc họa dáng đứng thẳng của người thanh niên mặc áo dài, tay cầm sách. Tư thế giản dị ấy toát lên vẻ điềm đạm và tinh thần hiếu học.
+
+Quanh bệ tượng là sân trường rợp bóng những tán long não tỏa hương nhẹ cùng những gốc phượng vĩ lâu năm. Mỗi độ đầu xuân vào khoảng tháng hai và tháng ba, hàng cây điệp anh đào lại nở rộ sắc hồng.
+
+Giữa nhịp học tập hằng ngày, hình ảnh chàng thanh niên cầm sách vẫn đứng lặng lẽ giữa sân trường. Bức tượng nhắc nhớ một chặng đường tuổi trẻ giàu ý nghĩa trước ngày Người ra đi tìm đường cứu nước.
+
+## qh-05 · Dãy lớp đỏ thắm
+
+quoc-hoc · audio/quoc-hoc/qh-05-day-lop-do-tham.mp3 · 1228 ký tự · 1473.6 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Trường Quốc Học Huế, Quốc Học, Đông Dương, vòm cuốn, cửa chớp lá sách, sông Hương
+
+Bao quanh khoảng sân trung tâm Trường Quốc Học Huế là hai dãy giảng đường hai tầng đối xứng nhau. Sắc tường đỏ thắm cùng mái ngói đỏ đã trở thành dấu ấn riêng của ngôi trường hơn một thế kỷ qua.
+
+Gần hai thập kỷ đầu, trường Quốc Học chỉ có các dãy nhà tranh vách đất. Những lớp học sơ khai ấy được cải tạo từ trại lính thủy quân cũ sau năm một nghìn tám trăm chín mươi sáu. Từ năm một nghìn chín trăm mười lăm, các dãy nhà cũ được tháo dỡ để xây mới bằng gạch ngói. Công trình mới mang phong cách kiến trúc Pháp giao thoa với điều kiện nhiệt đới bản địa.
+
+Lối kiến trúc Đông Dương ở đây được tính toán kỹ cho khí hậu miền Trung nắng gắt và mưa dầm. Những dãy hành lang chạy sâu có mái che nối liền các phòng học. Nhờ khoảng hiên rộng ấy, thầy trò đi lại khô ráo trong những ngày mưa Huế kéo dài.
+
+Dọc mặt tiền là hệ cửa vòm cuốn cao rộng, kết hợp với những khung cửa chớp lá sách. Lớp chớp gỗ xoay nghiêng giúp phòng học đón ánh sáng tự nhiên và làn gió mát từ sông Hương. Cùng lúc, kiểu cửa này hạn chế nắng chiếu trực diện hay mưa hắt vào lớp.
+
+Trải hơn trăm năm mưa nắng, hai dãy giảng đường đỏ thắm vẫn ngày ngày vang tiếng giảng bài. Vẻ trang nhã và bền bỉ của công trình học đường cổ kính vẫn còn nguyên vẹn giữa lòng Huế.
+
+## qh-06 · Nhà truyền thống
+
+quoc-hoc · audio/quoc-hoc/qh-06-nha-truyen-thong.mp3 · 1241 ký tự · 1489.2 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Trường Quốc Học Huế, Hồ Chí Minh, Thừa Thiên Huế, sông Hương, Trần Phú, Hà Huy Tập, Phạm Văn Đồng, Võ Nguyên Giáp, Tố Hữu, Xuân Diệu, Huy Cận, Tạ Quang Bửu, Tôn Thất Tùng, Đặng Văn Ngữ, Cố đô
+
+Trong khuôn viên Trường Quốc Học Huế có một khu nhà hai tầng sơn đỏ sẫm. Đây là nơi đặt Nhà truyền thống và Không gian lưu niệm Chủ tịch Hồ Chí Minh. Công trình lưu giữ ký ức hơn một thế kỷ của ngôi trường.
+
+Năm một nghìn chín trăm chín mươi, ngôi trường được công nhận là di tích lịch sử văn hóa cấp quốc gia. Ngày ba mươi mốt tháng mười hai năm hai nghìn không trăm hai mươi đánh dấu một bước ngoặt mới. Thủ tướng Chính phủ xếp hạng nơi này là di tích quốc gia đặc biệt. Trường thuộc Hệ thống di tích lưu niệm Chủ tịch Hồ Chí Minh tại Thừa Thiên Huế.
+
+Vượt lên một công trình kiến trúc cổ, mái trường bên sông Hương là cái nôi của nhiều thế hệ nhân tài. Từ đây đã trưởng thành Chủ tịch Hồ Chí Minh, Tổng Bí thư Trần Phú và Tổng Bí thư Hà Huy Tập. Ngôi trường cũng từng đón Thủ tướng Phạm Văn Đồng và Đại tướng Võ Nguyên Giáp thời niên thiếu.
+
+Quốc Học Huế còn ghi dấu tuổi trẻ của nhiều văn nghệ sĩ và nhà khoa học lớn. Trong số ấy có các nhà thơ Tố Hữu, Xuân Diệu và Huy Cận. Mảng khoa học có các tên tuổi như Tạ Quang Bửu, Tôn Thất Tùng và Đặng Văn Ngữ.
+
+Dù dừng bước ngoài hàng hiên đỏ thắm hay ghé vào những dịp phòng mở cửa, dấu ấn ấy vẫn hiện hữu. Ngôi nhà truyền thống gói trọn niềm tự hào của một mái trường di sản giữa lòng Cố đô.
+
+## bt-01 · Điện Long An
+
+bao-tang-co-vat · audio/bao-tang-co-vat/bt-01-dien-long-an.mp3 · 1052 ký tự · 1262.4 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Lê Trực, Long An, Bảo tàng Cổ vật Cung đình Huế, trùng thiềm điệp ốc, hoàng lưu ly, Thiệu Trị, Bảo Định, Ngự Hà, Duy Tân, Tân Thơ Viện, Quốc Tử Giám, Khải Định, Bảo tàng Khải Định, Hội Đô thành Hiếu cổ
+
+Trên đường Lê Trực, một ngôi điện gỗ mái kép đứng trầm mặc giữa sân rộng. Đó là điện Long An, tòa nhà trưng bày chính của Bảo tàng Cổ vật Cung đình Huế.
+
+Công trình dựng theo lối trùng thiềm điệp ốc, lợp ngói hoàng lưu ly màu vàng. Ngoài sân trước, những cổ vật đồng cỡ lớn như súng thần công và vạc cổ đứng giữa trời.
+
+Năm một nghìn tám trăm bốn mươi lăm, vua Thiệu Trị dựng điện Long An làm chính điện của cung Bảo Định. Ngôi biệt cung bên bờ bắc sông Ngự Hà vốn là nơi nhà vua nghỉ ngơi, đọc sách và làm thơ.
+
+Khi cung Bảo Định bị triệt giải, riêng điện Long An được tháo dỡ để giữ lại. Năm một nghìn chín trăm linh chín, thời vua Duy Tân, điện được dựng lại bên đường Lê Trực. Nơi đây từng trở thành Tân Thơ Viện, thư viện của trường Quốc Tử Giám.
+
+Tháng tám năm một nghìn chín trăm hai mươi ba, vua Khải Định lập Bảo tàng Khải Định ngay tại điện Long An. Với công sức sưu tầm của Hội Đô thành Hiếu cổ, đây là một trong những bảo tàng sớm nhất Việt Nam.
+
+Đi qua phận biệt cung rồi thư viện, chính tòa điện gỗ nay là cổ vật lớn nhất mở đầu bảo tàng.
+
+## bt-02 · 128 cột & Thơ cổ
+
+bao-tang-co-vat · audio/bao-tang-co-vat/bt-02-128-cot-tho-co.mp3 · 1129 ký tự · 1354.8 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Long An, Thái Hòa, trùng thiềm điệp ốc, tứ linh, liên ba, chữ Hán, Thiệu Trị, hồi văn, Vũ trung sơn thủy, Phước viên văn hội lương dạ mạn ngâm, Nguyễn Tài Cẩn
+
+Bước vào điện Long An, sắc nâu trầm của gỗ lim mở ra vẻ đẹp khác hẳn nhiều cung điện Huế. Khác với sắc sơn son thếp vàng ở điện Thái Hòa, toàn bộ hệ cột gỗ nơi đây để mộc tự nhiên.
+
+Ngôi điện dựng theo lối trùng thiềm điệp ốc, gồm tiền điện bảy gian hai chái và chính điện năm gian hai chái. Nâng đỡ bộ mái rộng là một trăm hai mươi tám cột gỗ lim chạm khắc rồng, phượng và tứ linh.
+
+Trên các bức vách và ô liên ba, nhiều bài thơ chữ Hán của vua Thiệu Trị được khảm xà cừ, xương và ngà. Vị hoàng đế thứ ba của triều Nguyễn đặc biệt say mê nghệ thuật chơi chữ tinh vi.
+
+Nổi bật nhất là hai bài thơ hồi văn kiêm liên hoàn của nhà vua. Đó là bài Vũ trung sơn thủy và bài Phước viên văn hội lương dạ mạn ngâm. Mỗi bài có năm mươi sáu chữ Hán, khảm thành năm vòng tròn đồng tâm để đọc xuôi, ngược đều thành thơ.
+
+Vua Thiệu Trị từng thách triều thần tìm ra sáu mươi tư bài thơ. Đến năm một nghìn chín trăm chín mươi tám, giáo sư Nguyễn Tài Cẩn giải mã bài Vũ trung sơn thủy. Ông chứng minh bài thơ ấy có tới một trăm hai mươi tám cách đọc.
+
+Gỗ lim mộc giữ nét điềm tĩnh, còn những vòng thơ xà cừ giữ lại trí tuệ của một vị vua tài hoa.
+
+## bt-03 · Vạc đồng & Pháp lam
+
+bao-tang-co-vat · audio/bao-tang-co-vat/bt-03-vac-dong-phap-lam.mp3 · 1024 ký tự · 1228.8 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Bảo tàng Cổ vật Cung đình Huế, Cửu Đỉnh, Đàng Trong, Phước Yên, Kim Long, Bảo vật quốc gia, Tân Mùi, Nguyễn Phúc Nguyên, pháp lam, Minh Mạng, Pháp lam tượng cục, Long An, lư hương, quả bồng
+
+Tại Bảo tàng Cổ vật Cung đình Huế, nghề luyện kim xưa hiện ra qua hai chặng cách nhau hai thế kỷ. Ngoài hiên điện là vạc đồng trầm nặng, còn bên trong là đồ pháp lam rực rỡ.
+
+Trước bộ Cửu Đỉnh gần hai trăm năm, các chúa Nguyễn ở Đàng Trong đã cho đúc nhiều vạc đồng lớn. Vạc đặt ở phủ chúa Phước Yên và Kim Long xưa để biểu dương uy quyền bền vững.
+
+Mười một vạc đồng thời chúa Nguyễn đã được công nhận Bảo vật quốc gia. Bảo tàng lưu giữ ba chiếc, sớm nhất là chiếc đúc năm Tân Mùi, một nghìn sáu trăm ba mươi mốt. Ra đời thời chúa Nguyễn Phúc Nguyên, vành miệng vạc còn đúc nổi niên đại và trọng lượng.
+
+Sang thế kỷ mười chín, từ cốt đồng quen thuộc, thợ hoàng cung mở ra nhánh đồ pháp lam. Năm một nghìn tám trăm hai mươi bảy, vua Minh Mạng lập Pháp lam tượng cục. Xưởng chuyên chế tác đồ đồng tráng men nhiều màu cho cung đình.
+
+Trong điện Long An, lớp men thủy tinh nung nhiều lửa hiện diện trên lư hương, quả bồng và chậu cảnh thờ tự. Từ vạc đồng trầm hùng đến pháp lam tinh tế là dấu ấn hai trăm năm của nghề đồng Huế.
+
+## bt-04 · Đồ sứ ký kiểu
+
+bao-tang-co-vat · audio/bao-tang-co-vat/bt-04-do-su-ky-kieu.mp3 · 954 ký tự · 1144.8 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Long An, đồ sứ ký kiểu, Cảnh Đức Trấn, Giang Tây, Nội Phủ, Lê Trịnh, nhà Thanh, bình vôi, đôn sứ, chữ Hán, chữ Nôm
+
+Trong gian trưng bày gốm sứ điện Long An, sắc men trắng vẽ lam mang vẻ trang nhã rất riêng. Người nghiên cứu gọi dòng cổ vật đặc biệt ấy là đồ sứ ký kiểu.
+
+Những món sứ mang đậm hồn Huế này lại không được nung ở Huế. Ký kiểu nghĩa là triều đình Việt Nam tự định kiểu dáng, hoa văn và hiệu đề riêng. Sau đó, mẫu vẽ được gửi đặt các lò gốm danh tiếng tại Cảnh Đức Trấn, tỉnh Giang Tây chế tác.
+
+Nếp đặt sứ khởi nguồn từ dòng hiệu đề Nội Phủ thời Lê Trịnh ở thế kỷ mười bảy. Sang triều Nguyễn, các sứ bộ sang nhà Thanh mang mẫu đặt đồ ngự dụng cho từng đời vua. Bát đĩa, đồ trà, bình vôi hay đôn sứ mang hình rồng mây, cảnh đất Việt cùng thơ chữ Hán và chữ Nôm.
+
+Trên nhiều bát đĩa ký kiểu còn có viền kim loại mảnh ôm quanh miệng. Xương sứ mỏng dễ sứt mẻ nên người xưa nhờ thợ kim hoàn bịt đồng hoặc bọc bạc để giữ bền.
+
+Mỗi dòng hiệu đề dưới đáy sứ ghi lại một lớp ký ức hoàng cung. Đồ sứ ký kiểu vì thế là dấu ấn thẩm mỹ Việt Nam gửi vào lò gốm trứ danh.
+
+## bt-05 · Ngai vua Duy Tân
+
+bao-tang-co-vat · audio/bao-tang-co-vat/bt-05-ngai-vua-duy-tan.mp3 · 1137 ký tự · 1364.4 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Long An, Thái Hòa, Nguyễn Phúc Vĩnh San, Duy Tân, gỗ dổi, chữ Thọ, Triệu Miếu, Hoàng thành Huế, Ngai Hoàng đế Duy Tân, Bảo vật quốc gia, ngự dụng
+
+Giữa điện Long An, một chiếc ngai sơn son thếp vàng gây chú ý bởi dáng vẻ nhỏ nhắn lạ thường. So với ngai vua ở điện Thái Hòa, chiếc ngai này cao chưa đầy một mét.
+
+Năm một nghìn chín trăm linh bảy, hoàng tử Nguyễn Phúc Vĩnh San lên ngôi, lấy niên hiệu Duy Tân. Khi làm lễ đăng quang trở thành vị vua thứ mười một của triều Nguyễn, ngài mới bảy tuổi. Triều đình đã đặc chế riêng chiếc ngai cỡ nhỏ cho vừa vóc dáng vị vua thiếu niên.
+
+Ngai làm bằng gỗ dổi sơn son thếp vàng, chạm mặt trời trên đỉnh cùng dáng rồng năm móng uốn quanh tay vịn. Xen giữa đường nét uy quyền là hình chim phượng, mây lành và chữ Thọ cách điệu.
+
+Bảo vật này từng mang nhầm tên suốt gần ba thập kỷ. Trước năm một nghìn chín trăm chín mươi tư, ngai được cất giữ trong kho Triệu Miếu ở Hoàng thành Huế. Về bảo tàng, hiện vật từng bị ghi nhận nhầm là ngai thờ. Mãi đến năm hai nghìn không trăm hai mươi ba, ảnh lễ đăng quang xưa mới giúp trả lại đúng tên gọi.
+
+Cuối năm hai nghìn không trăm hai mươi tư, Ngai Hoàng đế Duy Tân được công nhận là Bảo vật quốc gia. Giữa nhiều ngự dụng, kiệu và trang phục cung đình, chiếc ngai nhỏ gợi lại khí phách vị vua trẻ đất Huế.
+
+## bt-06 · Kho Chàm cổ
+
+bao-tang-co-vat · audio/bao-tang-co-vat/bt-06-kho-cham-co.mp3 · 957 ký tự · 1148.4 token · Chưa duyệt
+
+> Nghe thử riêng các cụm sau khi có giọng đọc
+> Long An, Chăm Pa, Kho Chàm, sa thạch, Bảo tàng Khải Định, Hội Đô thành Hiếu cổ, Trường Viễn Đông Bác cổ, châu Ô, châu Lý, Trà Kiệu, Tháp Mẫm
+
+Phía sau điện Long An, không gian gỗ và gốm triều Nguyễn nhường chỗ cho sắc đá xám nâu cổ kính. Đó là khu trưng bày điêu khắc Chăm Pa, nơi người Huế quen gọi là Kho Chàm.
+
+Những pho tượng thần, sư tử, trụ cửa và đài thờ tại đây đều tạc bằng đá sa thạch. Tác phẩm mang niên đại từ thế kỷ thứ bảy đến thế kỷ mười bốn, giàu nét chạm khỏe khoắn.
+
+Kho Chàm ra đời cuối năm một nghìn chín trăm hai mươi bảy, trong khuôn viên Bảo tàng Khải Định xưa. Bộ sưu tập do Hội Đô thành Hiếu cổ cùng Trường Viễn Đông Bác cổ góp công tìm kiếm. Hiện vật đưa về từ châu Ô, châu Lý, Trà Kiệu và Tháp Mẫm.
+
+Sau năm một nghìn chín trăm bốn mươi lăm, chiến tranh khiến cửa Kho Chàm phải khép lại. Suốt hơn bảy mươi năm, bộ sưu tập đá cổ nằm lặng lẽ sau cánh cửa đóng kín.
+
+Đến năm hai nghìn không trăm mười sáu, khu trưng bày này chính thức mở cửa trở lại đón công chúng. Nằm ngay sau tòa điện triều Nguyễn, Kho Chàm gợi nhắc lớp văn hóa cổ xưa trước khi kinh thành Huế thành hình.
+
+Tổng est_tokens 74722.8

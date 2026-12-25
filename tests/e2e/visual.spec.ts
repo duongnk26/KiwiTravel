@@ -58,9 +58,10 @@ test("P0 phone parity", async ({ page, context }, info) => {
   await page.goto(base);
   await openTrial(page);
   for (const p of [ref, page]) {
+    // P0 prototype does not include narration audio widgets (tested separately in narration.spec.ts).
     await p.addStyleTag({
       content:
-        "*{animation:none!important;transition:none!important}#phoneToast{display:none}",
+        "*{animation:none!important;transition:none!important}#phoneToast,.audio-pack,.station-player{display:none!important}",
     });
     await p.locator("#btnEnterHome").waitFor({ timeout: 3500 });
   }

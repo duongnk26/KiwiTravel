@@ -11,12 +11,12 @@ function requireOk(ok, msg) {
   if (!ok) throw Error(msg);
 }
 export function catalog() {
-  const dir = "docs/thuyet-minh/dot-20/";
-  const csv = fs.readFileSync(dir + "79/tts_scripts.csv", "utf8");
+  const dir = "docs/thuyet-minh/dot-27/";
+  const csv = fs.readFileSync(dir + "97/tts_scripts.csv", "utf8");
   requireOk(
     fs
       .readFileSync(dir + "SHA256SUMS", "utf8")
-      .includes(hash(csv) + "  79/tts_scripts.csv"),
+      .includes(hash(csv) + "  97/tts_scripts.csv"),
     "Sai phiên bản CSV",
   );
   // Frozen exporter quotes every field. Narrations contain no double quotes.
@@ -29,7 +29,7 @@ export function catalog() {
     return { site, id, title, file, text };
   });
   requireOk(
-    rows.length === 79 && new Set(rows.map((r) => r.id)).size === 79,
+    rows.length === 97 && new Set(rows.map((r) => r.id)).size === 97,
     "CSV thiếu trạm",
   );
   return rows;
@@ -271,7 +271,7 @@ async function main([cmd, arg, flag]) {
     "token/ký tự, làm tròn lên từng bài",
   );
   console.table(
-    [sample.slice(0, 1), sample, rows.slice(0, 49), rows].map((list) => ({
+    [sample.slice(0, 1), sample, rows.slice(0, 67), rows].map((list) => ({
       articles: list.length,
       chars: list.reduce((n, r) => n + r.text.length, 0),
       tokens: cost(list),

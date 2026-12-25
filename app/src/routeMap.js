@@ -48,6 +48,34 @@ const plans = {
       ${[0, 1, 2, 3].map((i) => hall(180, 276 - i * 15, 1 - i * 0.14)).join("")}
       ${grove(47, 48)}${grove(273, 37)}${grove(282, 266)}${grove(76, 150)}`,
   },
+  "an-dinh": {
+    ground: `
+      <path class="water" d="M0 378Q180 368 360 378V430H0Z"/>
+      <path class="court" d="M24 18H336V356H24Z"/>
+      <path d="M32 26H328V348H32Z M152 214H208V348H152Z M62 98H298V206H62Z"/>
+      <path stroke-dasharray="4 3" d="M116 24H244V72H116Z"/>
+      <polygon fill="white" points="168,248 192,248 208,264 208,288 192,304 168,304 152,288 152,264"/>
+      <polygon points="172,256 188,256 200,268 200,284 188,296 172,296 160,284 160,268"/>
+      ${hall(180, 344, 0.95)}${hall(180, 122, 1.5)}
+      ${grove(58, 56)}${grove(302, 56)}${grove(56, 268)}${grove(304, 268)}`,
+  },
+  "quoc-hoc": {
+    ground: `
+      <path class="water" d="M0 384Q180 374 360 384V436H0Z"/>
+      <path class="court" d="M22 32H338V306H22Z M154 352H206V374H154Z"/>
+      <path d="M0 324H360 M0 342H360 M30 40H330V298H30Z M52 282H84V298H52Z M162 204H198V298H162Z M118 188H242V208H118Z"/>
+      <circle fill="white" cx="180" cy="198" r="22"/><circle cx="180" cy="198" r="14"/>
+      <path d="M36 52H214V128H36Z M236 96H326V184H236Z"/>
+      ${hall(180, 286, 1.0)}${hall(100, 88, 1.25)}${hall(274, 134, 1.05)}
+      ${grove(60, 186)}${grove(300, 232)}`,
+  },
+  "bao-tang-co-vat": {
+    ground: `
+      <path class="court" d="M24 22H336V386H24Z"/>
+      <path d="M0 398H360 M0 416H360 M32 30H328V378H32Z M48 126H312V304H48Z M106 28H254V84H106Z M158 304H202V378H158Z"/>
+      ${hall(180, 368, 0.9)}${hall(180, 206, 1.8)}${hall(180, 56, 1.1)}
+      ${grove(54, 60)}${grove(306, 60)}${grove(56, 336)}${grove(304, 336)}`,
+  },
 };
 
 function hall(x, y, scale = 1) {

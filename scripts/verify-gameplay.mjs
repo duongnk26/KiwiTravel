@@ -138,7 +138,7 @@ function clickAction(actionName) {
 
 // Initial state assertions
 const totals0 = T.getTotals();
-assert.equal(totals0.total, 79);
+assert.equal(totals0.total, 97);
 assert.equal(totals0.done, 25);
 assert.equal(totals0.p1, 14);
 assert.equal(totals0.p2, 11);
@@ -289,5 +289,5 @@ for (const board of [...T.HISTORICAL_SITES,...Object.values(T.EXTRA_CATEGORIES)]
   assert.equal(bingo().blockedLines.length,blocked);
   assert.equal(bingo().lines.length,expected-blocked);
 }
-assert.equal(total,58);
-console.log("PASS gameplay · G01–G15 · 58 lines");
+assert.equal(total,73);
+console.log("PASS gameplay · G01–G15 · 73 lines");

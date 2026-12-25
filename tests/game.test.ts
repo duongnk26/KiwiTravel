@@ -8,7 +8,7 @@ import {
   getStationView,
 } from "../shared/game";
 const mm = data.historicalSites[1];
-it("counts every line across 79 stations", () => {
+it("counts every line across 97 stations", () => {
   let total = 0;
   for (const b of [
     ...data.historicalSites,
@@ -33,7 +33,7 @@ it("counts every line across 79 stations", () => {
     e[first].playerStatus.p2 = "failed";
     expect(computeBingo(b, e).blocked.length).toBe(b.cols === b.rows ? 3 : 2);
   }
-  expect(total).toBe(58);
+  expect(total).toBe(73);
 });
 it("enforces one stamp, hides answers from partner and blocks four center lines", () => {
   const entries = createInitialProgress(mm),

@@ -25,4 +25,4 @@ if (process.argv.includes("--check")) {
 } else if (next !== html) {
   writeFileSync(new URL("../index.html", import.meta.url), next);
 }
-console.log("PASS sync · 79 stations");
+console.log("PASS sync · 97 stations");
