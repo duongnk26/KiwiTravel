@@ -12,10 +12,22 @@ import {
   type MouseEvent,
   type FormEvent,
 } from "react";
-import { applyGameAction, other, type PlayerId } from "../../shared/game";
+import { applyAnswer, other, type PlayerId } from "../../shared/game";
 import { useTrip } from "./session";
-import { canSwitch, fresh, type Trip } from "./storage";
+import { boards, canSwitch, fresh, type Trip } from "./storage";
 import { renderPages } from "./views.js";
+
+const stationAnswer = new Map(
+  boards.flatMap((b) =>
+    b.items.map((i) => [i.id, i.challenge.answerIndex] as const),
+  ),
+);
+
+const stripInputValue = (html: string, id: string) =>
+  html.replace(
+    new RegExp(`(<input\\b[^>]*\\bid="${id}"[^>]*?)\\svalue="[^"]*"`),
+    "$1",
+  );
 
 // Do not replace the focused input while its draft is persisted.
 const Panel = memo(
@@ -36,11 +48,20 @@ const Panel = memo(
       />
     );
   },
-  (a, b) =>
-    a.html === b.html ||
-    (document.activeElement?.tagName === "INPUT" &&
-      document.activeElement.parentElement?.closest("#" + a.id) != null &&
-      b.html.includes('id="' + document.activeElement.id + '"')),
+  (a, b) => {
+    if (a.html === b.html) return true;
+    const el = document.activeElement;
+    if (
+      el?.tagName === "INPUT" &&
+      el.id &&
+      el.parentElement?.closest("#" + a.id) != null
+    ) {
+      if (el.id === "sheetObsInput")
+        return stripInputValue(a.html, el.id) === stripInputValue(b.html, el.id);
+      return b.html.includes('id="' + el.id + '"');
+    }
+    return false;
+  },
 );
 
 export function Phone({
@@ -65,9 +86,8 @@ export function Phone({
   const [dictTab, tab] = useState("kientruc");
   const [filter, filterBy] = useState("all");
   const [diploma, show] = useState("");
-  const [confirming, ask] = useState(false);
   const [editing, editNote] = useState(false);
-  const [quiz, answer] = useState<Record<string, number>>({});
+  const [picked, pickOption] = useState<number | null>(null);
   const [message, toast] = useState("");
   const panel = useRef<HTMLDivElement>(null);
   const entry = open ? entries[open] : null;
@@ -91,9 +111,8 @@ export function Phone({
     dropdownOpen: dropdown,
     dictTab,
     cuisineFilter: filter,
-    quizAnswers: quiz,
+    selectedOption: picked,
     editingNoteId: editing ? open : null,
-    pendingFailConfirm: confirming ? open + ":" + active : null,
     draftObs: {},
     canSwitch: canSwitch && !online,
     online,
@@ -102,13 +121,13 @@ export function Phone({
     if (readOnly)
       document
         .querySelectorAll<HTMLInputElement | HTMLButtonElement>(
-          "#sheetContent input:not([type=range]),#sheetContent [data-action],#sheetContent [data-rate-slot],#btnEditNote",
+          "#sheetContent input:not([type=range]),#sheetContent [data-action],#sheetContent [data-pick-option],#sheetContent [data-rate-slot],#btnEditNote",
         )
         .forEach((el) => (el.disabled = true));
   });
   function navigate(patch: Partial<Trip>) {
     drop(false);
-    ask(false);
+    pickOption(null);
     editNote(false);
     show("");
     update(patch);
@@ -128,12 +147,12 @@ export function Phone({
       sheet.scrollTop = 0;
       panel.current?.focus({ preventScroll: true });
     }
+    pickOption(null);
   }, [open, diploma, active]);
   useEffect(() => {
     function escape(e: KeyboardEvent) {
       if (photos || e.key !== "Escape") return;
       if (diploma) show("");
-      else if (confirming) ask(false);
       else if (open) navigate({ open: null });
       else drop(false);
     }
@@ -259,8 +278,11 @@ export function Phone({
         return;
     }
     if (!open || !entry) return;
-    if (d.quizChoice || el.id === "btnRetryQuiz")
-      return answer(d.quizChoice ? { [open]: Number(d.quizChoice) } : {});
+    if (d.pickOption !== undefined) {
+      if (document.activeElement?.id === "sheetObsInput")
+        (document.activeElement as HTMLElement).blur();
+      return pickOption(Number(d.pickOption));
+    }
     if (send && d.rateSlot && d.rateStar)
       return d.rateSlot === active
         ? send(open, "rate_food", Number(d.rateStar))
@@ -279,30 +301,22 @@ export function Phone({
       case "switch-to-other":
         if (canSwitch) navigate({ active: other(active) });
         return;
-      case "request-fail":
-        return ask(true);
-      case "cancel-fail":
-        return ask(false);
       case "reset-tile":
         if (online) return;
         if (confirm("Đặt lại lượt của cả hai người tại trạm này?"))
           navigate({ entries: { ...entries, [open]: fresh().entries[open] } });
         return;
-      case "reveal-answer":
-      case "confirm-pass":
-      case "confirm-fail": {
-        if (d.action === "confirm-fail" && !confirming) return;
-        const action =
-          d.action === "reveal-answer"
-            ? "reveal"
-            : d.action === "confirm-pass"
-              ? "pass"
-              : "fail";
+      case "submit-answer": {
+        if (picked === null) return;
+        if (document.activeElement?.id === "sheetObsInput")
+          (document.activeElement as HTMLElement).blur();
         if (send) {
-          ask(false);
-          return send(open, action);
+          send(open, "answer", picked);
+          return pickOption(null);
         }
-        const changed = applyGameAction(entry, active, action);
+        const correct = stationAnswer.get(open);
+        if (correct === undefined) return;
+        const changed = applyAnswer(entry, active, picked, correct);
         navigate({ entries: { ...entries, [open]: { ...entry, ...changed } } });
       }
     }

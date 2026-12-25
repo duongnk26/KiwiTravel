@@ -4,9 +4,21 @@ import { randomBytes, createHash } from "node:crypto";
 import pg from "pg";
 import { z } from "zod";
 import { checkBotId } from "botid/server";
-import { applyGameAction, type PlayerId } from "../shared/game.js";
+import {
+  applyAnswer,
+  other,
+  resolved,
+  type PlayerId,
+  type StationProgress,
+} from "../shared/game.js";
 import { portraits } from "../app/src/portraits.js";
 import data from "../data/hue-stations.json" with { type: "json" };
+
+const stationAnswer = new Map(
+  [...data.historicalSites, ...Object.values(data.extraCategories)].flatMap(
+    (b) => b.items.map((i) => [i.id, i.challenge.answerIndex] as const),
+  ),
+);
 
 const pool = new pg.Pool({
   connectionString: process.env.DATABASE_URL,
@@ -270,8 +282,23 @@ export default async function handler(req: Request, res: ServerResponse) {
           id,
           p,
         );
+        const entries = snapshot.entries
+          ? Object.fromEntries(
+              Object.entries(
+                snapshot.entries as Record<string, StationProgress>,
+              ).map(([k, v]) => {
+                if (!resolved(v) && v.choices) {
+                  const choices = { ...v.choices };
+                  delete choices[other(p)];
+                  return [k, { ...v, choices }];
+                }
+                return [k, v];
+              }),
+            )
+          : null;
         return {
           ...snapshot,
+          entries,
           tripId: id,
           active: p,
           status: t.status,
@@ -346,7 +373,9 @@ export default async function handler(req: Request, res: ServerResponse) {
           };
           const next = (() => {
             try {
-              return applyGameAction(e, p, a.action);
+              const correct = stationAnswer.get(s);
+              if (correct === undefined) throw Error("Thiếu đáp án trạm");
+              return applyAnswer(e, p, a.value, correct);
             } catch {
               return conflict();
             }
@@ -355,10 +384,7 @@ export default async function handler(req: Request, res: ServerResponse) {
             "INSERT INTO station_progress VALUES($1,$2,$3) ON CONFLICT(trip,station) DO UPDATE SET state=excluded.state",
             id,
             s,
-            next.stampedBy ||
-              Object.values(next.playerStatus).every(
-                (status) => status === "failed",
-              )
+            resolved(next)
               ? { ...next, completedAt: new Date().toISOString() }
               : next,
           );

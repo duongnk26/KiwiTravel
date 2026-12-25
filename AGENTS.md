@@ -49,22 +49,20 @@ Mọi thay đổi UI (prototype HTML hiện tại lẫn bản React/PWA sau này
   - Hàng Bingo: khung viền dày `3px solid var(--muc)` bao quanh cả hàng, dải tiêu đề `"BINGO · HÀNG 1"` khối đặc `--muc` chữ trắng; giữ nguyên nền ô, bỏ đường gạch ngang cắt qua chữ.
   - Icon nhỏ góc ô tô đậm bằng `--muc-phu`.
 
-## 3. Luồng Gameplay cốt lõi (2-Player Compare → Seal / Fail-Lock Bingo)
+## 3. Luồng Gameplay cốt lõi (2-Player A/B/C/D Auto-Check → Seal / Fail-Lock Bingo)
 
-Mỗi trạm đi qua đúng 3 bước chặt chẽ:
+Mỗi trạm (toàn bộ 97/97 trạm) đi qua thử thách trắc nghiệm 4 đáp án A/B/C/D do app/server tự chấm:
 
-1. **`Quan sát tại chỗ`:**
-   - Hỏi **1 chi tiết vật lý cụ thể** quan sát được ngay tại hiện trường (đếm gian, so màu ngói, nhận diện chi tiết kiến trúc/món ăn).
-   - Ô ghi chú gạch chân mang tính tùy chọn (có thể giữ đáp án trong đầu) → bấm **`Mở đáp án để đối chiếu (<Tên>)`**.
-   - **Chống lộ (Anti-spoiler):** Khi trạng thái của người đang cầm máy là `pending`, **tuyệt đối không render** `answerKey` hay `decode` trong DOM.
-2. **`Đối chiếu đáp án`:**
-   - Mở khung **`Đáp án chuẩn tại hiện trường`** (các cặp `[Nhãn, Giá trị]` gạch đầu dòng). Chưa mở phần giải mã lịch sử ở bước `reviewing`.
-   - Hai nút quyết định:
-     - **`Đúng rồi · Đóng ấn (<Tên>)`** → `stampedBy = cur`, `playerStatus[cur] = "passed"`, tính vào đường Bingo và mở khóa `Giải mã câu chuyện`.
-     - **`✕ Chưa đúng · Không đóng ấn`** → **bắt buộc** hiện hộp xác nhận cảnh báo rõ (còn lượt cứu ô hay sẽ khóa đường Bingo) → bấm **`Xác nhận không hoàn thành`** để ghi nhận `playerStatus[cur] = "failed"` (không đóng ấn) và mở giải mã cho riêng người vừa thử.
-3. **Cơ chế cứu ô & khóa đường Bingo:**
-   - **1 người `failed`, người kia đang `pending`:** Ô chuyển trạng thái `Chờ <Tên>` (còn 1 lượt cứu ô). Khi chuyển sang người thứ 2, đáp án & giải mã **tự khóa lại chống lộ** để người thứ 2 tự quan sát và cứu ô.
-   - **Cả 2 cùng `failed` (`2/2`):** Ô bị khóa (`Không đạt`, nền gạch chéo + dấu `✕` xám than), **không tính hoàn thành**, và **mọi hàng/cột/đường chéo Bingo đi qua ô đó bị tính là đường bị khóa (không thể hoàn thành)**.
+1. **`Quan sát & Thử thách`:**
+   - Hỏi **1 chi tiết vật lý quan sát được tại chỗ** kèm 4 lựa chọn A/B/C/D cố định (không xáo trộn giữa 2 máy).
+   - Cơ chế **2 chạm** chống bấm nhầm: chạm chọn 1 phương án → bấm **`Chốt đáp án <A–D> · Đóng ấn (<Tên>)`** (hoặc **`Cứu ô (<Tên>)`**). Ghi chú cá nhân là tùy chọn.
+   - **Chống lộ (Anti-spoiler):** Khi ô chưa kết thúc (chưa có người đóng ấn và chưa đủ 2/2 sai), **tuyệt đối không render** `answerIndex` đúng, `answerKey` hay `decode` trong DOM trên cả 2 máy.
+2. **Tự chấm & Đóng ấn:**
+   - Chọn đúng → `stampedBy = cur`, `playerStatus[cur] = "passed"`, `choices[cur] = idx`, đóng ấn ngay, tính vào đường Bingo và mở `Kết quả & Đáp án` + `Giải mã câu chuyện`.
+   - Chọn sai → `playerStatus[cur] = "failed"`, `choices[cur] = idx` (không đóng ấn). Server chấm độc lập dựa trên `challenge.answerIndex` trong `data/hue-stations.json`.
+3. **Cơ chế cứu ô & khóa đường Bingo (giữ nguyên 4 đáp án):**
+   - **1 người `failed`, người kia đang `pending`:** Ô chuyển trạng thái `Lượt cứu ô · Chờ <Tên>`. **Giữ nguyên đủ 4 đáp án A/B/C/D (không tự gạch loại phương án người kia chọn sai)**, chỉ báo rõ người kia đã chọn chưa đúng để 2 người cùng bàn và hợp lực cứu ô. API không trả `choices[other]` khi ô chưa kết thúc.
+   - **Cả 2 cùng `failed` (`2/2`):** Ô bị khóa (`Không hoàn thành · Khóa ô`, nền gạch chéo + dấu `✕` xám than), **mọi hàng/cột/đường chéo Bingo đi qua ô đó bị tính là đường bị khóa**, và lúc này mở đáp án đúng + `answerKey` + `decode`.
    - **`Trạm kế tiếp`:** Bỏ qua ô đã đóng ấn và ô cả 2 đã trượt, nhưng vẫn trỏ vào ô mới trượt 1 người để nhắc người còn lại cứu ô.
 
 ## 4. Chất lượng dữ liệu & lộ trình phát triển tiếp trên Mac

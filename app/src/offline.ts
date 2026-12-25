@@ -1,7 +1,14 @@
 import { openDB } from "idb";
-import { applyGameAction } from "../../shared/game";
+import data from "../../data/hue-stations.json";
+import { applyAnswer } from "../../shared/game";
 import { fresh } from "./storage";
 import type { Snapshot, Op } from "./Pair";
+
+const stationAnswer = new Map(
+  [...data.historicalSites, ...Object.values(data.extraCategories)].flatMap(
+    (b) => b.items.map((i) => [i.id, i.challenge.answerIndex] as const),
+  ),
+);
 
 export type Journal = {
   base: Snapshot;
@@ -56,17 +63,15 @@ export function project({ base: s, pending }: Journal) {
     if (op.action === "save_note") e.notes[p] = String(op.value);
     else if (op.action === "rate_food")
       (e.ratings ??= {})[p] = Number(op.value);
-    else if (
-      op.action === "pass" ||
-      op.action === "fail" ||
-      op.action === "reveal"
-    ) {
+    else if (op.action === "answer") {
       // An action may already have committed when its response was lost.
+      const correct = stationAnswer.get(op.stationId);
       if (
+        correct !== undefined &&
         !e.stampedBy &&
-        e.playerStatus[p] === (op.action === "reveal" ? "pending" : "reviewing")
+        e.playerStatus[p] === "pending"
       )
-        Object.assign(e, applyGameAction(e, p, op.action));
+        Object.assign(e, applyAnswer(e, p, Number(op.value), correct));
     }
   }
   return entries;

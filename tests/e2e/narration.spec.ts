@@ -2,6 +2,15 @@ import { test, expect } from "@playwright/test";
 import { existsSync, readFileSync } from "node:fs";
 import { openTrial } from "./trial";
 import catalog from "../../data/hue-narrations.json" with { type: "json" };
+import stationData from "../../data/hue-stations.json" with { type: "json" };
+
+const stationAnswers = new Map(
+  [
+    ...stationData.historicalSites,
+    ...Object.values(stationData.extraCategories),
+  ].flatMap((b) => b.items.map((i) => [i.id, i.challenge.answerIndex] as const)),
+);
+const answerOf = (id: string) => stationAnswers.get(id)!;
 test("station transcripts are optional and independent of game progress", async ({
   page,
 }) => {
@@ -100,7 +109,8 @@ test("mocked media: failed download, retry, offline chapter, reveal, resume and 
   await expect(media).toHaveJSProperty("currentTime", 90);
   await page.getByText("+15 giây").click();
   await media.dispatchEvent("timeupdate");
-  await page.locator("[data-action=reveal-answer]").click();
+  await page.locator(`[data-pick-option="${answerOf("dn-06")}"]`).click();
+  await page.locator("[data-action=submit-answer]").click();
   await expect(page.getByText("Tạm dừng")).toBeVisible();
   await expect(media).toHaveJSProperty("currentTime", 105);
   await page.locator("#btnCloseSheet").click();
@@ -160,7 +170,8 @@ test("approved station audio stays on the device across sheets", async ({
   await expect
     .poll(() => audio.evaluate((a) => (a as HTMLAudioElement).currentTime))
     .toBeGreaterThan(9);
-  await page.locator("[data-action=reveal-answer]").click();
+  await page.locator(`[data-pick-option="${answerOf("dn-01")}"]`).click();
+  await page.locator("[data-action=submit-answer]").click();
   await expect(page.getByText("Tạm dừng")).toBeVisible();
   await audio.evaluate((a) => {
     const el = a as HTMLAudioElement;

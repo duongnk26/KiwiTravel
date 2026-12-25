@@ -2,7 +2,7 @@ import {walkingOrder} from "./routes.js";
 import { z } from "zod";
 export const players = ["p1", "p2"] as const;
 const player = z.enum(players);
-const status = z.enum(["pending", "reviewing", "passed", "failed"]);
+const status = z.enum(["pending", "passed", "failed"]);
 export type PlayerId = z.infer<typeof player>;
 export type PlayerStatus = z.infer<typeof status>;
 export const progress = z
@@ -11,6 +11,7 @@ export const progress = z
     stampedBy: player.nullable(),
     playerStatus: z.record(player, status),
     notes: z.partialRecord(player, z.string()),
+    choices: z.partialRecord(player, z.number().int().min(0).max(3)).optional(),
   })
   .refine((e) =>
     players.every(
@@ -35,42 +36,48 @@ export function createInitialProgress(board: Board): Entries {
 }
 export const locked = (e: StationProgress) =>
   players.every((p) => e.playerStatus[p] === "failed");
+export const resolved = (e: StationProgress) =>
+  Boolean(e.stampedBy) || locked(e);
 export const other = (p: PlayerId) => (p === "p1" ? "p2" : "p1");
-export type Action = "reveal" | "pass" | "fail";
-export function applyGameAction(
+export function applyAnswer(
   e: StationProgress,
   p: PlayerId,
-  a: Action,
+  choice: number,
+  answerIndex: number,
 ): StationProgress {
-  const expected = a === "reveal" ? "pending" : "reviewing";
-  if (e.stampedBy || e.playerStatus[p] !== expected)
+  if (
+    e.stampedBy ||
+    e.playerStatus[p] !== "pending" ||
+    !Number.isInteger(choice) ||
+    choice < 0 ||
+    choice > 3
+  )
     throw Error("Lượt không hợp lệ");
-  const result = {
-    reveal: "reviewing",
-    pass: "passed",
-    fail: "failed",
-  } as const;
+  const passed = choice === answerIndex;
   return {
     ...e,
-    stampedBy: a === "pass" ? p : null,
-    playerStatus: { ...e.playerStatus, [p]: result[a] },
+    stampedBy: passed ? p : null,
+    playerStatus: { ...e.playerStatus, [p]: passed ? "passed" : "failed" },
+    choices: { ...(e.choices ?? {}), [p]: choice },
   };
 }
 export function getStationView(
   e: StationProgress,
   p: PlayerId,
-  item: { answerKey: string[][]; decode: string },
+  item: {
+    answerKey: string[][];
+    decode: string;
+    challenge: { answerIndex: number };
+  },
 ) {
-  const state = e.playerStatus[p],
-    finished = state === "passed" || state === "failed";
+  const done = resolved(e);
   return {
-    state,
+    state: e.playerStatus[p],
     note: e.notes[p] ?? "",
-    answer:
-      finished || (!e.stampedBy && state === "reviewing")
-        ? item.answerKey
-        : null,
-    decode: finished ? item.decode : null,
+    myChoice: e.choices?.[p] ?? null,
+    correctChoice: done ? item.challenge.answerIndex : null,
+    answer: done ? item.answerKey : null,
+    decode: done ? item.decode : null,
   };
 }
 export function buildBingoLines({ cols, rows, items }: Board) {

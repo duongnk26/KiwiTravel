@@ -15,9 +15,8 @@ export function renderPages(state: {
   dropdownOpen: boolean;
   dictTab: string;
   cuisineFilter: string;
-  quizAnswers: Record<string, number>;
+  selectedOption: number | null;
   editingNoteId: string | null;
-  pendingFailConfirm: string | null;
   draftObs: Record<string, string>;
   photoCount: number;
   waiting: number;

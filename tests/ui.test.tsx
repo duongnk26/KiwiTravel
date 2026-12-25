@@ -4,7 +4,7 @@ import { it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import * as storage from "../app/src/storage";
 import { App } from "../app/src/main";
-it("protects pending DOM and retries a failed write", async () => {
+it("protects pending and single-fail DOM and retries a failed write", async () => {
   HTMLDialogElement.prototype.showModal = function () {
     this.open = true;
   };
@@ -16,18 +16,36 @@ it("protects pending DOM and retries a failed write", async () => {
   t.open = "mm-01";
   await storage.save(t);
   render(<App />);
-  const reveal = await screen.findByRole("button", { name: /Mở đáp án/ });
   const item = storage.board.items[0];
+  const right = item.challenge.answerIndex;
+  const wrong = (right + 1) % 4;
+  await screen.findByText(item.challenge.question);
   expect(document.body.innerHTML).not.toContain(item.answerKey[0][1]);
   expect(document.body.innerHTML).not.toContain(item.decode);
+  expect(
+    document.querySelectorAll("[data-pick-option]"),
+  ).toHaveLength(4);
+  // First try wrong option with write failure + retry
   vi.spyOn(storage, "save").mockRejectedValueOnce(Error("quota"));
-  fireEvent.click(reveal);
+  fireEvent.click(document.querySelector(`[data-pick-option="${wrong}"]`)!);
+  fireEvent.click(document.querySelector('[data-action="submit-answer"]')!);
   fireEvent.click(await screen.findByText("Thử lại"));
-  await screen.findByText("Đáp án chuẩn tại hiện trường");
+  await screen.findByText(/đã chọn chưa đúng/);
+  // Anti-spoiler: still NO answerKey, decode, or correct-option badge after 1/2 wrong
+  expect(document.body.innerHTML).not.toContain(item.answerKey[0][1]);
   expect(document.body.innerHTML).not.toContain(item.decode);
-  fireEvent.click(screen.getByText(/Đúng rồi/));
+  expect(document.body.innerHTML).not.toContain("Đáp án chuẩn tại hiện trường");
+  expect(document.body.innerHTML).not.toContain(">Đáp án đúng<");
+  // Partner rescues with all 4 options intact
+  fireEvent.click(screen.getByText(/Chuyển sang máy/));
+  await screen.findByText(/Lượt cứu ô:/);
+  expect(document.querySelectorAll("[data-pick-option]:not([disabled])")).toHaveLength(4);
+  expect(document.body.innerHTML).not.toContain(item.answerKey[0][1]);
+  expect(document.body.innerHTML).not.toContain(item.decode);
+  fireEvent.click(document.querySelector(`[data-pick-option="${right}"]`)!);
+  fireEvent.click(document.querySelector('[data-action="submit-answer"]')!);
   await screen.findByText("Giải mã câu chuyện");
-  expect((await storage.load()).entries["mm-01"].stampedBy).toBe("p1");
+  expect((await storage.load()).entries["mm-01"].stampedBy).toBe("p2");
 });
 it("upgrades an existing Minh Mang trial without replacing its notes or stamps", () => {
   const t = storage.fresh();
@@ -46,7 +64,7 @@ it("upgrades an existing Minh Mang trial without replacing its notes or stamps",
   expect(upgraded.entries["dn-01"].stampedBy).toBeNull();
   expect(() => storage.restore({ ...legacy, entries: {} })).toThrow();
 });
-it("upgrades a 0.3.2 trial (79 stations) to 0.4.0 (97 stations) preserving stamps, notes and ratings", () => {
+it("upgrades a 0.3.2 trial (79 stations) to 0.5.0 (97 stations) preserving stamps, notes and ratings", () => {
   const t = storage.fresh();
   const entries = { ...t.entries };
   for (const id of Object.keys(entries)) {
@@ -59,7 +77,7 @@ it("upgrades a 0.3.2 trial (79 stations) to 0.4.0 (97 stations) preserving stamp
   entries["cu-01"].ratings = { p1: 5, p2: 4 };
   const legacy = { ...t, version: 2, contentVersion: "0.3.2", entries };
   const upgraded = storage.restore(legacy);
-  expect(upgraded.contentVersion).toBe("0.4.0");
+  expect(upgraded.contentVersion).toBe("0.5.0");
   expect(Object.keys(upgraded.entries)).toHaveLength(97);
   expect(upgraded.entries["mm-01"].stampedBy).toBe("p1");
   expect(upgraded.entries["mm-01"].notes.p1).toBe("Ghi chú 0.3.2");
@@ -76,4 +94,50 @@ it("upgrades a 0.3.2 trial (79 stations) to 0.4.0 (97 stations) preserving stamp
   expect(() =>
     storage.restore({ ...legacy, entries: incomplete }),
   ).toThrow();
+});
+it("upgrades a 0.4.0 trial (97 stations) to 0.5.0 and resets legacy reviewing status to pending", () => {
+  const t = storage.fresh();
+  const entries = {
+    ...t.entries,
+    "mm-01": {
+      ...t.entries["mm-01"],
+      stampedBy: "p1" as const,
+      playerStatus: { p1: "passed" as const, p2: "pending" as const },
+    },
+    "mm-02": {
+      ...t.entries["mm-02"],
+      playerStatus: { p1: "reviewing", p2: "pending" },
+    },
+  };
+  const legacy = { ...t, version: 2, contentVersion: "0.4.0", entries };
+  const upgraded = storage.restore(legacy);
+  expect(upgraded.contentVersion).toBe("0.5.0");
+  expect(upgraded.entries["mm-01"].stampedBy).toBe("p1");
+  expect(upgraded.entries["mm-02"].playerStatus.p1).toBe("pending");
+  expect(() =>
+    storage.restore({ ...t, entries }),
+  ).toThrow();
+});
+it("updates option selection and submit button even when note input is focused", async () => {
+  const t = storage.fresh();
+  t.screen = "board";
+  t.open = "mm-01";
+  await storage.save(t);
+  render(<App />);
+  const input = (await screen.findByPlaceholderText(
+    "Ghi chú riêng (tùy chọn)...",
+  )) as HTMLInputElement;
+  input.focus();
+  fireEvent.input(input, { target: { value: "Đang ghi chú" } });
+  expect(document.activeElement).toBe(input);
+  const submitBefore = document.querySelector(
+    '[data-action="submit-answer"]',
+  ) as HTMLButtonElement;
+  expect(submitBefore.disabled).toBe(true);
+  fireEvent.click(document.querySelector('[data-pick-option="0"]')!);
+  const submitAfter = document.querySelector(
+    '[data-action="submit-answer"]',
+  ) as HTMLButtonElement;
+  expect(submitAfter.disabled).toBe(false);
+  expect(submitAfter.textContent).toContain("Chốt đáp án A");
 });

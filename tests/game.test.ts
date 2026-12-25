@@ -1,11 +1,12 @@
 import { expect, it } from "vitest";
 import data from "../data/hue-stations.json";
 import {
-  applyGameAction as act,
+  applyAnswer as act,
   createInitialProgress,
   computeBingo,
   getBoardStats,
   getStationView,
+  progress,
 } from "../shared/game";
 const mm = data.historicalSites[1];
 it("counts every line across 97 stations", () => {
@@ -16,7 +17,7 @@ it("counts every line across 97 stations", () => {
   ]) {
     const e = createInitialProgress(b);
     for (const i of b.items)
-      e[i.id] = act(act(e[i.id], "p1", "reveal"), "p1", "pass");
+      e[i.id] = act(e[i.id], "p1", i.challenge.answerIndex, i.challenge.answerIndex);
     const stats = getBoardStats(b, e);
     expect(stats.next).toBeNull();
     expect(stats.won.length).toBe(
@@ -35,26 +36,51 @@ it("counts every line across 97 stations", () => {
   }
   expect(total).toBe(73);
 });
-it("enforces one stamp, hides answers from partner and blocks four center lines", () => {
+it("enforces one stamp, keeps answer hidden on single fail, and blocks four center lines", () => {
   const entries = createInitialProgress(mm),
     id = "mm-05",
+    item = mm.items[4],
+    right = item.challenge.answerIndex,
+    wrong = (right + 1) % 4,
     initial = entries[id];
-  expect(() => act(initial, "p1", "pass")).toThrow();
-  const fail = act(act(initial, "p1", "reveal"), "p1", "fail");
-  expect(() => act(fail, "p1", "reveal")).toThrow();
-  const review = act(fail, "p2", "reveal"),
-    pass = act(review, "p2", "pass");
-  expect(pass.stampedBy).toBe("p2");
-  expect(() => act(pass, "p2", "pass")).toThrow();
+  expect(() => act(initial, "p1", 4, right)).toThrow();
   expect(
-    getStationView(
-      act(act(initial, "p1", "reveal"), "p1", "pass"),
-      "p2",
-      mm.items[4],
-    ).answer,
-  ).toBeNull();
-  entries[id] = act(review, "p2", "fail");
+    progress.safeParse({
+      ...initial,
+      playerStatus: { p1: "reviewing", p2: "pending" },
+    }).success,
+  ).toBe(false);
+  const fail = act(initial, "p1", wrong, right);
+  expect(fail.stampedBy).toBeNull();
+  expect(fail.playerStatus).toEqual({ p1: "failed", p2: "pending" });
+  expect(() => act(fail, "p1", right, right)).toThrow();
+  // Strict anti-spoiler: neither player sees answer/decode/correctChoice while only 1 failed
+  for (const p of ["p1", "p2"] as const) {
+    const v = getStationView(fail, p, item);
+    expect(v.answer).toBeNull();
+    expect(v.decode).toBeNull();
+    expect(v.correctChoice).toBeNull();
+  }
+  // Partner rescues tile
+  const rescued = act(fail, "p2", right, right);
+  expect(rescued.stampedBy).toBe("p2");
+  expect(() => act(rescued, "p2", right, right)).toThrow();
+  for (const p of ["p1", "p2"] as const) {
+    const v = getStationView(rescued, p, item);
+    expect(v.answer).toEqual(item.answerKey);
+    expect(v.decode).toBe(item.decode);
+    expect(v.correctChoice).toBe(right);
+  }
+  // Both fail -> blocks 4 center lines and reveals answer/decode
+  const bothFail = act(fail, "p2", wrong, right);
+  entries[id] = bothFail;
   expect(computeBingo(mm, entries).blocked).toHaveLength(4);
+  for (const p of ["p1", "p2"] as const) {
+    const v = getStationView(bothFail, p, item);
+    expect(v.answer).toEqual(item.answerKey);
+    expect(v.decode).toBe(item.decode);
+    expect(v.correctChoice).toBe(right);
+  }
 });
 it("mm-09 asks about observable steps", () => {
   const last = mm.items[8];

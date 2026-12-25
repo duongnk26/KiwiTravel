@@ -11,7 +11,6 @@ const DYNAMIC_SHEET_IDS = new Set([
   "btnSaveEditedNote",
   "btnCancelEditNote",
   "btnEditNote",
-  "btnRetryQuiz",
   "btnTogglePhoto",
   "btnNextStop"
 ]);
@@ -136,6 +135,18 @@ function clickAction(actionName) {
   target.dispatch("click");
 }
 
+function pickOption(idx) {
+  const btns = getEl("sheetContent")._lastQueried?.["[data-pick-option]"] || [];
+  const target = btns.find((b) => Number(b.dataset.pickOption) === idx);
+  assert.ok(target, `Option button "${idx}" not found in sheet`);
+  target.dispatch("click");
+}
+
+function submitAnswer(idx) {
+  pickOption(idx);
+  clickAction("submit-answer");
+}
+
 // Initial state assertions
 const totals0 = T.getTotals();
 assert.equal(totals0.total, 97);
@@ -160,95 +171,92 @@ assert.ok(T.renderSeals().includes("11 ấn · 1 chưa đạt"));
 assert.ok(T.renderHome().includes("1 ô khóa"));
 
 const before = JSON.stringify(T.state.entries);
-// Check each pending viewer, including completed tiles owned by the partner.
+// Strict anti-spoiler check: for every unresolved tile, NEITHER player sees answerKey/decode.
 for (const { item } of T.ALL_ITEMS) {
+  const entry = T.state.entries[item.id];
+  if (entry.stampedBy || T.isTileBothFailed(entry)) continue;
   for (const player of ["p1","p2"]) {
-    if (T.state.entries[item.id].playerStatus[player] !== "pending") continue;
     T.state.activePlayer = player;
     T.openSheet(item.id);
     assert.doesNotMatch(getEl("sheetContent").innerHTML,
-      /Đáp án chuẩn tại hiện trường|Giải mã câu chuyện/, item.id);
+      /Đáp án chuẩn tại hiện trường|Giải mã câu chuyện/, `${item.id}:${player}`);
   }
 }
 T.resetDemo();
 const item = dn.items[7];
+const right = item.challenge.answerIndex;
+const wrong = (right + 1) % 4;
 item.answerKey[0][1] = "ANSWER_MARKER";
 item.decode = "DECODE_MARKER";
 const sheet = () => getEl("sheetContent").innerHTML;
 function checkHidden() {
   assert.doesNotMatch(sheet(), /ANSWER_MARKER|DECODE_MARKER|Đáp án chuẩn tại hiện trường|Giải mã câu chuyện/);
 }
-// Anti-spoiler checks (pending player & rescuing partner)
+// Anti-spoiler checks (pending player & rescuing partner with all 4 options intact)
 T.state.activePlayer = "p1";
 T.openSheet("dn-08");
-assert.ok(!getEl("sheetContent").innerHTML.includes("ANSWER_MARKER"));
-assert.ok(!getEl("sheetContent").innerHTML.includes("DECODE_MARKER"));
+assert.ok(!sheet().includes("ANSWER_MARKER"));
+assert.ok(!sheet().includes("DECODE_MARKER"));
+assert.equal((getEl("sheetContent")._lastQueried?.["[data-pick-option]"] || []).length, 4);
 
 T.state.activePlayer = "p2";
 T.openSheet("dn-09");
-assert.ok(getEl("sheetContent").innerHTML.includes("Lượt cứu ô"));
+assert.ok(sheet().includes("Lượt cứu ô"));
+assert.equal((getEl("sheetContent")._lastQueried?.["[data-pick-option]"] || []).length, 4);
+assert.doesNotMatch(sheet(), /data-pick-option="[^"]*"[^>]*disabled/);
 checkHidden();
 
 
-// Pass flow
+// Correct answer -> instant seal + reveal answerKey & decode for both players
 T.state.activePlayer = "p1";
 T.openSheet("dn-08");
-clickAction("reveal-answer");
-assert.ok(getEl("sheetContent").innerHTML.includes("ANSWER_MARKER"));
-assert.ok(!getEl("sheetContent").innerHTML.includes("DECODE_MARKER"));
-clickAction("confirm-pass");
-assert.ok(getEl("sheetContent").innerHTML.includes("Đã đóng ấn · Minh"));
-assert.ok(getEl("sheetContent").innerHTML.includes("DECODE_MARKER"));
+submitAnswer(right);
+assert.ok(sheet().includes("Đã đóng ấn · Minh"));
+assert.ok(sheet().includes("ANSWER_MARKER"));
+assert.ok(sheet().includes("DECODE_MARKER"));
 assert.equal(T.getTotals().done, 26);
 
 T.state.activePlayer = "p2";
 T.openSheet("dn-08");
-checkHidden();
 assert.match(sheet(), /Đã đóng ấn · Minh/);
+assert.ok(sheet().includes("ANSWER_MARKER"));
+assert.ok(sheet().includes("DECODE_MARKER"));
 T.state.activePlayer = "p1";
 T.openSheet("dn-08");
 
-// Single-fail + partner rescue flow
+// Single-fail (still NO spoiler!) + partner rescue flow with 4 full options
 clickAction("reset-tile");
-clickAction("reveal-answer");
-clickAction("request-fail");
-assert.ok(T.state.pendingFailConfirm);
-assert.equal(T.state.entries["dn-08"].playerStatus.p1, "reviewing");
-clickAction("cancel-fail");
-assert.equal(T.state.pendingFailConfirm, null);
-assert.equal(T.state.entries["dn-08"].playerStatus.p1, "reviewing");
-clickAction("request-fail");
-clickAction("confirm-fail");
-assert.match(sheet(), /DECODE_MARKER/);
+submitAnswer(wrong);
 assert.equal(T.state.entries["dn-08"].playerStatus.p1, "failed");
 assert.equal(T.state.entries["dn-08"].stampedBy, null);
+checkHidden();
 clickAction("switch-to-other");
 assert.equal(T.state.activePlayer, "p2");
 checkHidden();
-assert.ok(!getEl("sheetContent").innerHTML.includes("ANSWER_MARKER"));
-clickAction("reveal-answer");
-clickAction("confirm-pass");
+assert.ok(sheet().includes("Lượt cứu ô"));
+assert.equal((getEl("sheetContent")._lastQueried?.["[data-pick-option]"] || []).length, 4);
+submitAnswer(right);
 assert.equal(T.state.entries["dn-08"].stampedBy, "p2");
 assert.equal(T.isTileComplete(T.state.entries["dn-08"]), true);
+assert.ok(sheet().includes("ANSWER_MARKER"));
+assert.ok(sheet().includes("DECODE_MARKER"));
 
-// Both-fail Bingo line lock flow
+// Both-fail Bingo line lock flow (opens answerKey & decode after 2/2 fail)
 T.state.activePlayer = "p1";
 T.openSheet("dn-07");
-clickAction("reveal-answer");
-clickAction("confirm-pass");
+submitAnswer(dn.items[6].challenge.answerIndex);
 
 T.state.activePlayer = "p2";
 T.openSheet("dn-08");
 clickAction("reset-tile");
 T.state.activePlayer = "p1";
 T.renderSheetContent("dn-08");
-clickAction("reveal-answer");
-clickAction("request-fail");
-clickAction("confirm-fail");
+submitAnswer(wrong);
+checkHidden();
 clickAction("switch-to-other");
-clickAction("reveal-answer");
-clickAction("request-fail");
-clickAction("confirm-fail");
+submitAnswer((right + 2) % 4);
+assert.ok(sheet().includes("ANSWER_MARKER"));
+assert.ok(sheet().includes("DECODE_MARKER"));
 
 assert.equal(T.isTileBothFailed(T.state.entries["dn-08"]), true);
 const dnBingo = T.computeGridBingos(dn.items, dn.cols, dn.rows);
@@ -290,4 +298,4 @@ for (const board of [...T.HISTORICAL_SITES,...Object.values(T.EXTRA_CATEGORIES)]
   assert.equal(bingo().lines.length,expected-blocked);
 }
 assert.equal(total,73);
-console.log("PASS gameplay · G01–G15 · 73 lines");
+console.log("PASS gameplay · A/B/C/D · 73 lines");

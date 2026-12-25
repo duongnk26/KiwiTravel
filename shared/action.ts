@@ -12,7 +12,11 @@ const base = {
 };
 export const action = z
   .discriminatedUnion("action", [
-    z.strictObject({ ...base, action: z.enum(["reveal", "pass", "fail"]) }),
+    z.strictObject({
+      ...base,
+      action: z.literal("answer"),
+      value: z.number().int().min(0).max(3),
+    }),
     z.strictObject({
       ...base,
       action: z.literal("save_note"),

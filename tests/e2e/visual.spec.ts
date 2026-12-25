@@ -5,6 +5,15 @@ import postcss from "postcss";
 import tailwind from "tailwind-reference";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
+import stationData from "../../data/hue-stations.json" with { type: "json" };
+
+const stationAnswers = new Map(
+  [
+    ...stationData.historicalSites,
+    ...Object.values(stationData.extraCategories),
+  ].flatMap((b) => b.items.map((i) => [i.id, i.challenge.answerIndex] as const)),
+);
+const answerOf = (id: string) => stationAnswers.get(id)!;
 
 // Render the real P0 phone with an empty trip. Keep the original layout and
 // framework version, serve the same Vietnamese fonts locally for both pages.
@@ -148,8 +157,8 @@ test("P0 phone parity", async ({ page, context }, info) => {
   await compare("home", "#btnEnterHome");
   await compare("board", '[data-jump-site="minh-mang"]');
   await compare("sheet", '[data-open-item="mm-01"]');
-  await compare("review", '[data-action="reveal-answer"]');
-  await compare("stamp", '[data-action="confirm-pass"]');
+  await compare("pick", `[data-pick-option="${answerOf("mm-01")}"]`);
+  await compare("stamp", '[data-action="submit-answer"]');
   await compare("stampedBoard", "#btnCloseSheet");
   await page.locator("[data-history-mode=route]").click();
   await expect(page.locator(".route-stop.p1")).toHaveCount(1);

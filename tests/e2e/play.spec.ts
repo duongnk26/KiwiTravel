@@ -1,5 +1,15 @@
 import { openTrial } from "./trial";
 import { test, expect } from "@playwright/test";
+import stationData from "../../data/hue-stations.json" with { type: "json" };
+
+const stationAnswers = new Map(
+  [
+    ...stationData.historicalSites,
+    ...Object.values(stationData.extraCategories),
+  ].flatMap((b) => b.items.map((i) => [i.id, i.challenge.answerIndex] as const)),
+);
+const answerOf = (id: string) => stationAnswers.get(id)!;
+
 for (const width of [320, 375, 390, 430])
   test("rescue " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 760 });
@@ -17,22 +27,28 @@ for (const width of [320, 375, 390, 430])
     await fit();
     await page.locator("[data-jump-site=minh-mang]").click();
     await fit();
+    const right = answerOf("mm-01");
+    const wrong = (right + 1) % 4;
     await page.locator(".route-stop").first().click();
     await page.locator("#sheetObsInput").fill("Riêng Minh");
-    await page.locator("[data-action=reveal-answer]").click();
-    await click("Chưa đúng");
-    await click("Quay lại đối chiếu");
-    await click("Chưa đúng");
+    await expect(page.locator("[data-action=submit-answer]")).toBeDisabled();
+    await page.locator(`[data-pick-option="${wrong}"]`).click();
+    await page.locator("[data-action=submit-answer]").click();
+    await page.getByText(/đã chọn chưa đúng/).waitFor();
+    await expect(page.getByText("Giải mã câu chuyện")).toHaveCount(0);
+    await expect(page.getByText("Đáp án chuẩn tại hiện trường")).toHaveCount(0);
     await page.reload();
-    await expect(page.getByText("Xác nhận không hoàn thành")).toHaveCount(0);
-    await click("Chưa đúng");
-    await click("Xác nhận không hoàn thành");
+    await page.getByText(/đã chọn chưa đúng/).waitFor();
+    await expect(page.getByText("Đáp án chuẩn tại hiện trường")).toHaveCount(0);
     await click("Chuyển sang máy An");
     await expect(page.locator("#sheetObsInput")).toHaveValue("");
     await expect(page.getByText("Giải mã câu chuyện")).toHaveCount(0);
     await expect(page.getByText("Đáp án chuẩn tại hiện trường")).toHaveCount(0);
-    await page.locator("[data-action=reveal-answer]").click();
-    await click("Đúng rồi");
+    await expect(
+      page.locator("[data-pick-option]:not([disabled])"),
+    ).toHaveCount(4);
+    await page.locator(`[data-pick-option="${right}"]`).click();
+    await page.locator("[data-action=submit-answer]").click();
     await page.getByText("Đã đóng ấn · An").waitFor();
     await page.reload();
     await page.getByText("Đã đóng ấn · An").waitFor();
@@ -59,8 +75,9 @@ test("production full board", async ({ page }) => {
   await expect(page.getByText("Chạm tên để đổi lượt")).toHaveCount(0);
   await page.locator(".route-stop").first().click();
   for (let i = 0; i < 9; i++) {
-    await page.locator("[data-action=reveal-answer]").click();
-    await page.getByText(/Đúng rồi/).click();
+    const id = "mm-" + String(i + 1).padStart(2, "0");
+    await page.locator(`[data-pick-option="${answerOf(id)}"]`).click();
+    await page.locator("[data-action=submit-answer]").click();
     await page.locator("[data-action=reset-tile]").waitFor();
     await page.locator(i === 8 ? "#btnCloseSheet" : "#btnNextStop").click();
   }
@@ -75,10 +92,10 @@ test("profile, two misses and persistent center lock", async ({ page }) => {
   await page.locator("[data-jump-site=minh-mang]").click();
   await page.locator("[data-history-mode=bingo]").click();
   await page.locator(".bingo-cell").nth(4).click();
+  const wrong = (answerOf("mm-05") + 1) % 4;
   for (const player of ["Bình", "An"]) {
-    await page.getByText("Mở đáp án để đối chiếu (" + player + ")").click();
-    await page.getByText("Chưa đúng").click();
-    await page.getByText("Xác nhận không hoàn thành").click();
+    await page.locator(`[data-pick-option="${wrong}"]`).click();
+    await page.locator("[data-action=submit-answer]").click();
     if (player === "Bình") await page.getByText("Chuyển sang máy An").click();
   }
   await page.getByText(/Ô này đã khóa/).waitFor();

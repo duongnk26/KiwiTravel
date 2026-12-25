@@ -1269,13 +1269,20 @@ export function renderPages(state) {
     const otherInf = pInfo(other);
     const stamped = isTileComplete(e);
     const bothFailed = isTileBothFailed(e);
+    const isResolved = stamped || bothFailed;
     const inf = stamped ? pInfo(e.stampedBy) : null;
     const curStatus = e.playerStatus[cur];
     const otherStatus = e.playerStatus[other];
-    const isReviewing = !stamped && !bothFailed && curStatus === "reviewing";
-    const isCurFailed = !stamped && curStatus === "failed";
-    const isPendingConfirmFail =
-      state.pendingFailConfirm === `${itemId}:${cur}`;
+    const isCurFailed = !isResolved && curStatus === "failed";
+    const isRescueTurn =
+      !isResolved && curStatus === "pending" && otherStatus === "failed";
+    const selectedOption =
+      state.selectedOption !== null && state.selectedOption !== undefined
+        ? state.selectedOption
+        : null;
+    const letters = ["A", "B", "C", "D"];
+    const challenge = item.challenge;
+    const choices = e.choices || {};
 
     const noteSlot = cur;
     const draftKey = `${itemId}:${noteSlot}`;
@@ -1284,7 +1291,6 @@ export function renderPages(state) {
       state.draftObs[draftKey] !== undefined
         ? state.draftObs[draftKey]
         : savedNote;
-    const chosenQuiz = state.quizAnswers[itemId];
 
     const microHeader = isSite
       ? `${groupName} · Trạm ${String(stepNumber(site,item.id)).padStart(2, "0")}`
@@ -1292,7 +1298,7 @@ export function renderPages(state) {
 
     const rot = inf && inf.slot === "p1" ? "-9deg" : "7deg";
 
-    let badgeText = "Chưa đối chiếu";
+    let badgeText = "Chưa trả lời";
     let badgeStyle =
       "color:var(--muc-phu);border:2px solid var(--vien);background:var(--nen);";
     if (stamped) {
@@ -1303,14 +1309,10 @@ export function renderPages(state) {
       badgeStyle =
         "color:var(--muc-phu);border:2px solid var(--vien);background:var(--khoa);";
     } else if (isCurFailed) {
-      badgeText = `${esc(curInf.name)} chưa đạt · Chờ ${esc(otherInf.name)}`;
+      badgeText = `${esc(curInf.name)} chọn chưa đúng · Chờ ${esc(otherInf.name)}`;
       badgeStyle =
         "color:var(--lam);border:2px dashed var(--lam);background:var(--lam-nhat);";
-    } else if (isReviewing) {
-      badgeText = `Đang đối chiếu · ${esc(curInf.name)}`;
-      badgeStyle =
-        "color:var(--the);border:2px solid var(--lam);background:var(--lam);";
-    } else if (otherStatus === "failed") {
+    } else if (isRescueTurn) {
       badgeText = `Lượt cứu ô · Chờ ${esc(curInf.name)}`;
       badgeStyle =
         "color:var(--lam);border:2px dashed var(--lam);background:var(--lam-nhat);";
@@ -1349,8 +1351,8 @@ export function renderPages(state) {
               <span style="color:var(--muc);">
                 ${
                   savedNote
-                    ? `<span class="font-bold" style="color:var(--muc-phu);">${stamped ? `${ownerLabel} đã ghi:` : `Bạn (${ownerLabel}) đã ghi:`}</span> “${esc(savedNote)}”`
-                    : `<span style="color:var(--muc-phu);">${stamped ? "Không có ghi chú — đã đối chiếu trực tiếp tại chỗ." : `Đối chiếu với đáp án bạn (${ownerLabel}) vừa nghĩ trong đầu:`}</span>`
+                    ? `<span class="font-bold" style="color:var(--muc-phu);">Ghi chú của ${ownerLabel}:</span> “${esc(savedNote)}”`
+                    : `<span style="color:var(--muc-phu);">Chưa có ghi chú riêng của ${ownerLabel}.</span>`
                 }
               </span>
               ${allowEdit ? `<button type="button" id="btnEditNote" class="text-xs font-bold underline shrink-0 cursor-pointer" style="color:var(--lam);">${savedNote ? "Sửa" : "Thêm ghi chú"}</button>` : ""}
@@ -1358,11 +1360,121 @@ export function renderPages(state) {
           `;
     };
 
-    let step02Html = "";
-    if (stamped && (curStatus === "pending" || curStatus === "reviewing")) {
-      step02Html = `<p class="text-xs font-bold">${esc(inf.name)} đã đóng ấn hoàn thành ô này</p>${renderNoteRow(true)}`;
-    } else if (stamped) {
-      step02Html = `
+    const renderOptions = () => {
+      if (!isResolved && curStatus === "pending") {
+        return `
+              <div class="space-y-2">
+                ${challenge.options
+                  .map((opt, idx) => {
+                    const active = selectedOption === idx;
+                    const boxStyle = active
+                      ? "background:var(--lam-nhat);border:2px solid var(--lam);color:var(--muc);font-weight:700;"
+                      : "background:var(--the);border:2px solid var(--vien);color:var(--muc);font-weight:500;";
+                    const tagStyle = active
+                      ? "background:var(--lam);color:var(--the);border:2px solid var(--lam);"
+                      : "background:var(--nen);color:var(--muc-phu);border:2px solid var(--vien);";
+                    return `
+                  <button type="button" data-pick-option="${idx}" aria-pressed="${active}" class="w-full text-left px-3 py-2.5 rounded-[6px] flex items-center gap-2.5 text-xs cursor-pointer" style="${boxStyle}line-height:1.4;">
+                    <span class="w-6 h-6 shrink-0 rounded-[4px] flex items-center justify-center text-xs font-bold tabular-nums" style="${tagStyle}">${letters[idx]}</span>
+                    <span class="flex-1">${esc(opt)}</span>
+                  </button>`;
+                  })
+                  .join("")}
+              </div>
+              <button type="button" data-action="submit-answer" ${selectedOption === null ? "disabled" : ""} class="${selectedOption === null ? "w-full py-3 px-4 rounded-[6px] flex items-center justify-center gap-2" : "stamp-cta w-full py-3 px-4 flex items-center justify-center gap-2 cursor-pointer"}" style="${selectedOption === null ? "background:var(--nen);border:2px solid var(--vien);color:var(--muc-phu);" : `background:${curInf.color};border-color:${curInf.color};`}">
+                ${selectedOption === null ? "" : renderButtonSealIcon(curInf.slot, "var(--the)")}
+                <span class="text-xs font-bold">${
+                  selectedOption === null
+                    ? "Chọn 1 đáp án A, B, C hoặc D"
+                    : isRescueTurn
+                      ? `Chốt đáp án ${letters[selectedOption]} · Cứu ô (${esc(curInf.name)})`
+                      : `Chốt đáp án ${letters[selectedOption]} · Đóng ấn (${esc(curInf.name)})`
+                }</span>
+              </button>
+            `;
+      }
+      if (!isResolved && isCurFailed) {
+        const myChoice = choices[cur];
+        return `
+              <div class="space-y-2">
+                ${challenge.options
+                  .map((opt, idx) => {
+                    const isMine = myChoice === idx;
+                    const boxStyle = isMine
+                      ? "background:var(--do-nhat);border:2px solid var(--do-son);color:var(--muc);font-weight:700;"
+                      : "background:var(--nen);border:2px solid var(--vien);color:var(--muc-phu);font-weight:400;";
+                    const tagStyle = isMine
+                      ? "background:var(--do-son);color:var(--the);border:2px solid var(--do-son);"
+                      : "background:var(--the);color:var(--muc-phu);border:2px solid var(--vien);";
+                    return `
+                  <button type="button" disabled class="w-full text-left px-3 py-2.5 rounded-[6px] flex items-center gap-2.5 text-xs" style="${boxStyle}line-height:1.4;">
+                    <span class="w-6 h-6 shrink-0 rounded-[4px] flex items-center justify-center text-xs font-bold tabular-nums" style="${tagStyle}">${letters[idx]}</span>
+                    <span class="flex-1 min-w-0">
+                      <span class="block">${esc(opt)}</span>
+                      ${isMine ? `<span class="block mt-0.5 text-xs font-bold" style="color:var(--do-son);">Bạn chọn · Sai</span>` : ""}
+                    </span>
+                  </button>`;
+                  })
+                  .join("")}
+              </div>
+            `;
+      }
+      if (!isResolved) {
+        return `
+              <div class="space-y-2">
+                ${challenge.options
+                  .map(
+                    (opt, idx) => `
+                  <button type="button" disabled class="w-full text-left px-3 py-2.5 rounded-[6px] flex items-center gap-2.5 text-xs" style="background:var(--nen);border:2px solid var(--vien);color:var(--muc-phu);font-weight:400;line-height:1.4;">
+                    <span class="w-6 h-6 shrink-0 rounded-[4px] flex items-center justify-center text-xs font-bold tabular-nums" style="background:var(--the);color:var(--muc-phu);border:2px solid var(--vien);">${letters[idx]}</span>
+                    <span class="flex-1 min-w-0">${esc(opt)}</span>
+                  </button>`,
+                  )
+                  .join("")}
+              </div>
+            `;
+      }
+      return `
+            <div class="space-y-2">
+              ${challenge.options
+                .map((opt, idx) => {
+                  const isRight = idx === challenge.answerIndex;
+                  const pickedBy = ["p1", "p2"].filter(
+                    (sl) => choices[sl] === idx,
+                  );
+                  const wrongPicked = !isRight && pickedBy.length > 0;
+                  const boxStyle = isRight
+                    ? "background:var(--lam-nhat);border:2px solid var(--lam);color:var(--muc);font-weight:700;"
+                    : wrongPicked
+                      ? "background:var(--do-nhat);border:2px solid var(--do-son);color:var(--muc);font-weight:600;"
+                      : "background:var(--nen);border:2px solid var(--vien);color:var(--muc-phu);font-weight:400;";
+                  const tagStyle = isRight
+                    ? "background:var(--lam);color:var(--the);border:2px solid var(--lam);"
+                    : wrongPicked
+                      ? "background:var(--do-son);color:var(--the);border:2px solid var(--do-son);"
+                      : "background:var(--the);color:var(--muc-phu);border:2px solid var(--vien);";
+                  const noteLabel = isRight
+                    ? `<span class="block mt-0.5 text-xs font-bold" style="color:var(--lam);">Đáp án đúng</span>`
+                    : wrongPicked
+                      ? `<span class="block mt-0.5 text-xs font-bold" style="color:var(--do-son);">${pickedBy.map((sl) => esc(pInfo(sl).name)).join(", ")} chọn</span>`
+                      : "";
+                  return `
+                <button type="button" disabled class="w-full text-left px-3 py-2.5 rounded-[6px] flex items-center gap-2.5 text-xs" style="${boxStyle}line-height:1.4;">
+                  <span class="w-6 h-6 shrink-0 rounded-[4px] flex items-center justify-center text-xs font-bold tabular-nums" style="${tagStyle}">${letters[idx]}</span>
+                  <span class="flex-1 min-w-0">
+                    <span class="block">${esc(opt)}</span>
+                    ${noteLabel}
+                  </span>
+                </button>`;
+                })
+                .join("")}
+            </div>
+          `;
+    };
+
+    let statusPanelHtml = "";
+    if (stamped) {
+      statusPanelHtml = `
             <div class="px-3 py-2.5 space-y-2 rounded-[6px]" style="background:var(--nen);border:2px solid var(--vien);border-left:4px solid var(--lam);">
               <div class="hue-kicker text-xs" style="color:var(--lam);">Đáp án chuẩn tại hiện trường</div>
               ${renderNoteRow(true)}
@@ -1385,77 +1497,14 @@ export function renderPages(state) {
               }
             </div>
           `;
-    } else if (isReviewing) {
-      step02Html = `
-            <div class="px-3 py-2.5 space-y-2 rounded-[6px]" style="background:var(--nen);border:2px solid var(--vien);border-left:4px solid var(--lam);">
-              <div class="hue-kicker text-xs" style="color:var(--lam);">Đáp án chuẩn tại hiện trường</div>
-              ${renderNoteRow(true)}
-              ${renderAnswerKeyList()}
+    } else if (bothFailed) {
+      statusPanelHtml = `
+            <div class="px-3 py-2.5 space-y-1 rounded-[6px]" style="background:var(--khoa);border:2px solid var(--vien);">
+              <div class="hue-serif text-sm font-semibold" style="color:var(--muc);">Ô này đã khóa (Cả hai chọn chưa đúng)</div>
+              <p class="text-xs" style="color:var(--muc-phu);line-height:1.4;">
+                Cả ${esc(pInfo("p1").name)} và ${esc(pInfo("p2").name)} đều chọn chưa đúng. Ô này đã bị khóa — các đường Bingo đi qua đây không thể hoàn thành.
+              </p>
             </div>
-
-            ${
-              !isPendingConfirmFail
-                ? `
-              <div class="space-y-2 pt-1">
-                <button type="button" data-action="confirm-pass" class="stamp-cta w-full py-3 px-4 flex items-center justify-center gap-2 cursor-pointer" style="background:${curInf.color};border-color:${curInf.color};">
-                  ${renderButtonSealIcon(curInf.slot, "var(--the)")}
-                  <span class="text-xs font-bold">Đúng rồi · Đóng ấn (${esc(curInf.name)})</span>
-                </button>
-                <button type="button" data-action="request-fail" class="w-full py-2.5 px-4 rounded-[6px] text-xs font-bold cursor-pointer" style="background:var(--the);border:2px solid var(--muc-phu);color:var(--muc-phu);">
-                  ✕ Chưa đúng · Không đóng ấn
-                </button>
-              </div>
-            `
-                : `
-              <div class="p-3 space-y-2.5 rounded-[6px]" style="background:var(--do-nhat);border:2px solid var(--do-son);">
-                <div class="hue-serif text-sm font-semibold" style="color:var(--do-son);">Xác nhận ${esc(curInf.name)} không hoàn thành ô này?</div>
-                <p class="text-xs" style="color:var(--muc);line-height:1.4;">
-                  ${
-                    otherStatus === "failed"
-                      ? `Cả ${esc(otherInf.name)} và ${esc(curInf.name)} đều không hoàn thành. Ô này sẽ bị khóa và các đường Bingo đi qua đây không thể hoàn thành.`
-                      : `${esc(curInf.name)} sẽ không đóng ấn ở ô này. ${esc(otherInf.name)} vẫn còn 1 lượt để cứu ô Bingo.`
-                  }
-                </p>
-                <div class="grid grid-cols-2 gap-2">
-                  <button type="button" data-action="confirm-fail" class="py-2 px-2.5 rounded-[6px] text-xs font-bold cursor-pointer" style="background:var(--muc);color:var(--the);">
-                    Xác nhận không hoàn thành
-                  </button>
-                  <button type="button" data-action="cancel-fail" class="py-2 px-2.5 rounded-[6px] text-xs font-bold cursor-pointer" style="background:var(--the);border:2px solid var(--vien);color:var(--muc);">
-                    Quay lại đối chiếu
-                  </button>
-                </div>
-              </div>
-            `
-            }
-          `;
-    } else if (isCurFailed || bothFailed) {
-      step02Html = `
-            ${
-              bothFailed
-                ? `
-              <div class="px-3 py-2.5 space-y-1 rounded-[6px]" style="background:var(--khoa);border:2px solid var(--vien);">
-                <div class="hue-serif text-sm font-semibold" style="color:var(--muc);">Ô này đã khóa (Cả hai chưa đạt)</div>
-                <p class="text-xs" style="color:var(--muc-phu);line-height:1.4;">
-                  Cả ${esc(pInfo("p1").name)} và ${esc(pInfo("p2").name)} đều chưa hoàn thành. Ô này đã bị khóa — các đường Bingo đi qua đây không thể hoàn thành.
-                </p>
-              </div>
-            `
-                : `
-              <div class="px-3 py-2.5 space-y-2 rounded-[6px]" style="background:var(--lam-nhat);border:2px dashed var(--lam);">
-                <div class="hue-serif text-sm font-semibold" style="color:var(--muc);">${esc(curInf.name)} chưa hoàn thành ô này</div>
-                <p class="text-xs" style="color:var(--muc-phu);line-height:1.4;">
-                  ${esc(otherInf.name)} vẫn còn 1 lượt quan sát &amp; đối chiếu để cứu ô Bingo này.
-                </p>
-                ${
-                  state.canSwitch
-                    ? `<button type="button" data-action="switch-to-other" class="w-full py-2 px-3 rounded-[6px] text-xs font-bold cursor-pointer" style="border:2px solid var(--lam);color:var(--lam);background:var(--the);">
-                  Chuyển sang máy ${esc(otherInf.name)} để cứu ô này →
-                </button>`
-                    : ""
-                }
-              </div>
-            `
-            }
             <div class="px-3 py-2.5 space-y-2 rounded-[6px]" style="background:var(--nen);border:2px solid var(--vien);border-left:4px solid var(--lam);">
               <div class="hue-kicker text-xs" style="color:var(--lam);">Đáp án chuẩn tại hiện trường</div>
               ${renderNoteRow(true)}
@@ -1465,17 +1514,37 @@ export function renderPages(state) {
               Đặt lại ô này
             </button>`}
           `;
-    } else {
-      // STRICT ANTI-SPOILER LOCK: pending player sees neither answerKey nor decode!
-      step02Html = `
+    } else if (isCurFailed) {
+      statusPanelHtml = `
+            <div class="px-3 py-2.5 space-y-2 rounded-[6px]" style="background:var(--lam-nhat);border:2px dashed var(--lam);">
+              <div class="hue-serif text-sm font-semibold" style="color:var(--muc);">${esc(curInf.name)} đã chọn chưa đúng</div>
+              <p class="text-xs" style="color:var(--muc-phu);line-height:1.4;">
+                Đáp án đúng và giải mã đang được giữ kín để ${esc(otherInf.name)} tự quan sát và cứu ô Bingo này. Hãy cùng bàn bạc trước khi chốt lượt cuối.
+              </p>
+              ${
+                state.canSwitch
+                  ? `<button type="button" data-action="switch-to-other" class="w-full py-2 px-3 rounded-[6px] text-xs font-bold cursor-pointer" style="border:2px solid var(--lam);color:var(--lam);background:var(--the);">
+                Chuyển sang máy ${esc(otherInf.name)} để cứu ô này →
+              </button>`
+                  : ""
+              }
+            </div>
+            ${renderNoteRow(true)}
             <div class="pl-3 py-1 flex items-start gap-2 text-xs" style="border-left:3px solid var(--vien);color:var(--muc-phu);line-height:1.4;">
               ${ICONS.lock}
-              <span>Quan sát tại hiện trường (ghi nhanh hoặc giữ đáp án trong đầu), sau đó bấm Mở đáp án để tự đối chiếu.</span>
+              <span>Đáp án chuẩn và giải mã sẽ mở sau khi ô được đóng ấn hoặc cả hai cùng chọn sai.</span>
+            </div>
+          `;
+    } else {
+      statusPanelHtml = `
+            <div class="pl-3 py-1 flex items-start gap-2 text-xs" style="border-left:3px solid var(--vien);color:var(--muc-phu);line-height:1.4;">
+              ${ICONS.lock}
+              <span>Chọn 1 đáp án A, B, C hoặc D rồi bấm Chốt đáp án để app tự chấm và đóng ấn.</span>
             </div>
           `;
     }
 
-    const showDecode = curStatus === "passed" || curStatus === "failed";
+    const showDecode = isResolved;
     const sheetHeader = `
           <!-- Clean Editorial Header -->
           <div class="relative pb-3 pr-10 space-y-1.5" style="border-bottom:2px solid var(--vien);">
@@ -1510,39 +1579,37 @@ export function renderPages(state) {
           </div>
     `;
     const sheet = `
-          <!-- Step 01: Observation Puzzle -->
+          <!-- Step 01: Observation & A/B/C/D Challenge -->
           <section class="space-y-2.5">
-            <div class="hue-kicker text-xs" style="color:var(--lam);">Quan sát tại chỗ</div>
+            <div class="hue-kicker text-xs" style="color:var(--lam);">Quan sát &amp; Thử thách</div>
             <p class="text-sm" style="color:var(--muc);line-height:1.45;">${esc(item.spot)}</p>
-
             ${
-              !stamped && !bothFailed && curStatus === "pending"
+              isRescueTurn
                 ? `
-              ${
-                otherStatus === "failed"
-                  ? `
-                <div class="px-3 py-2 text-xs rounded-[6px]" style="background:var(--lam-nhat);border:2px dashed var(--lam);color:var(--muc);line-height:1.4;">
-                  Lượt cứu ô: <strong>${esc(otherInf.name)}</strong> chưa hoàn thành — nếu <strong>${esc(curInf.name)}</strong> quan sát đúng và đóng ấn, ô Bingo này vẫn được tính.
-                </div>
-              `
-                  : ""
-              }
-              <input id="sheetObsInput" maxlength="1000" type="text" value="${esc(draftVal)}" placeholder="Ghi nhanh điều bạn thấy (hoặc giữ đáp án trong đầu)..." class="journal-input w-full py-1.5 text-sm" />
-              <button type="button" data-action="reveal-answer" class="w-full py-3 px-4 rounded-[6px] text-xs font-bold cursor-pointer" style="background:var(--lam);border:2px solid var(--lam);color:var(--the);">
-                Mở đáp án để đối chiếu (${esc(curInf.name)})
-              </button>
+              <div class="px-3 py-2 text-xs rounded-[6px]" style="background:var(--lam-nhat);border:2px dashed var(--lam);color:var(--muc);line-height:1.4;">
+                Lượt cứu ô: <strong>${esc(otherInf.name)}</strong> đã chọn chưa đúng — hãy bàn nhau và quan sát kỹ lại! Nếu chọn sai lần nữa, ô này sẽ bị khóa và chặn đường Bingo.
+              </div>
+            `
+                : ""
+            }
+            <p class="text-sm font-bold pt-1" style="color:var(--muc);line-height:1.45;">${esc(challenge.question)}</p>
+            ${renderOptions()}
+            ${
+              !isResolved && curStatus === "pending"
+                ? `
+              <input id="sheetObsInput" maxlength="1000" type="text" value="${esc(draftVal)}" placeholder="Ghi chú riêng (tùy chọn)..." class="journal-input w-full py-1.5 text-xs" />
             `
                 : ""
             }
           </section>
 
-          <!-- Step 02: Compare & Verdict (STRICTLY LOCKED while pending) -->
+          <!-- Step 02: Verdict & Answer Key (STRICTLY LOCKED until resolved) -->
           <section class="pt-3 space-y-2.5" style="border-top:2px solid var(--vien);">
-            <div class="hue-kicker text-xs" style="color:${stamped || isReviewing ? "var(--lam)" : "var(--muc-phu)"};">Đối chiếu đáp án</div>
-            ${step02Html}
+            <div class="hue-kicker text-xs" style="color:${isResolved ? "var(--lam)" : "var(--muc-phu)"};">Kết quả &amp; Đáp án</div>
+            ${statusPanelHtml}
           </section>
 
-          <!-- Step 03: Historical Decode (ONLY after stamped or failed — NEVER during pending/reviewing!) -->
+          <!-- Step 03: Historical Decode (ONLY after stamped or both-failed) -->
           ${
             showDecode
               ? `
@@ -1552,37 +1619,6 @@ export function renderPages(state) {
                 <div class="text-xs font-bold" style="color:var(--lam);">Vì sao lại như vậy?</div>
                 <p class="text-sm pl-3" style="color:var(--muc);border-left:3px solid var(--lam);line-height:1.45;">${esc(item.decode)}</p>
               </div>
-              ${
-                stamped && item.quiz
-                  ? `
-                <div class="pt-2.5 space-y-2" style="border-top:2px solid var(--vien);">
-                  <div class="flex items-center justify-between">
-                    <span class="hue-kicker text-xs" style="color:var(--lam);">Câu hỏi nhanh 2 người</span>
-                    ${chosenQuiz !== undefined ? `<button type="button" id="btnRetryQuiz" class="text-xs font-semibold underline cursor-pointer" style="color:var(--muc-phu);">Thử lại</button>` : ""}
-                  </div>
-                  <p class="text-xs font-semibold" style="color:var(--muc);line-height:1.4;">${item.quiz.q}</p>
-                  <div class="space-y-1.5">
-                    ${item.quiz.options
-                      .map((opt, idx) => {
-                        let st =
-                          "color:var(--muc);background:var(--the);border:2px solid var(--vien);";
-                        if (chosenQuiz !== undefined) {
-                          st =
-                            idx === item.quiz.answerIdx
-                              ? "color:var(--muc);background:var(--lam-nhat);border:2px solid var(--lam);font-weight:700;"
-                              : idx === chosenQuiz
-                                ? "color:var(--muc-phu);background:var(--do-nhat);border:2px solid var(--do-son);text-decoration:line-through;"
-                                : "color:var(--muc-phu);background:var(--nen);border:2px solid var(--vien);";
-                        }
-                        return `<button type="button" data-quiz-choice="${idx}" class="w-full text-left py-2 px-3 rounded-[6px] text-xs cursor-pointer" style="${st}">${opt}</button>`;
-                      })
-                      .join("")}
-                  </div>
-                  ${chosenQuiz !== undefined ? `<p class="text-xs" style="color:var(--muc-phu);line-height:1.4;"><strong>${chosenQuiz === item.quiz.answerIdx ? "Chính xác:" : "Đáp án đúng:"}</strong> ${item.quiz.explain}</p>` : ""}
-                </div>
-              `
-                  : ""
-              }
             </section>
           `
               : ""

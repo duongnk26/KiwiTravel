@@ -27,6 +27,26 @@ const entrySchema = progress.safeExtend({
     .partialRecord(player, z.number().int().min(1).max(5))
     .optional(),
 });
+const legacyStatus = z.enum(["pending", "reviewing", "passed", "failed"]);
+const legacyProgress = z
+  .object({
+    stationId: z.string(),
+    stampedBy: player.nullable(),
+    playerStatus: z.record(player, legacyStatus),
+    notes: z.partialRecord(player, z.string()),
+    choices: z.partialRecord(player, z.number().int().min(0).max(3)).optional(),
+  })
+  .refine((e) =>
+    players.every(
+      (p) => (e.playerStatus[p] === "passed") === (e.stampedBy === p),
+    ),
+  );
+const legacyEntrySchema = legacyProgress.safeExtend({
+  completedAt: z.iso.datetime().optional(),
+  ratings: z
+    .partialRecord(player, z.number().int().min(1).max(5))
+    .optional(),
+});
 export const schema = z
   .object({
     version: z.literal(2),
@@ -90,9 +110,29 @@ export async function save(t: Trip) {
   }
 }
 
+function normalizeEntries(
+  raw: Record<string, z.infer<typeof legacyEntrySchema>>,
+): Record<string, z.infer<typeof entrySchema>> {
+  return Object.fromEntries(
+    Object.entries(raw).map(([k, e]) => [
+      k,
+      {
+        ...e,
+        playerStatus: {
+          p1: e.playerStatus.p1 === "reviewing" ? "pending" : e.playerStatus.p1,
+          p2: e.playerStatus.p2 === "reviewing" ? "pending" : e.playerStatus.p2,
+        },
+      },
+    ]),
+  );
+}
+
 export function restore(value: unknown): Trip {
   const old = z
-    .object({ version: z.literal(1), entries: z.record(z.string(), progress) })
+    .object({
+      version: z.literal(1),
+      entries: z.record(z.string(), legacyProgress),
+    })
     .passthrough()
     .safeParse(value);
   if (old.success) {
@@ -105,14 +145,14 @@ export function restore(value: unknown): Trip {
       site: "minh-mang",
       section: "history",
       mode: "route",
-      entries: { ...empty(), ...old.data.entries },
+      entries: normalizeEntries({ ...empty(), ...old.data.entries }),
     });
   }
   const old2 = z
     .object({
       version: z.literal(2),
       contentVersion: z.literal("0.3.2"),
-      entries: z.record(z.string(), entrySchema),
+      entries: z.record(z.string(), legacyEntrySchema),
     })
     .passthrough()
     .safeParse(value);
@@ -131,7 +171,26 @@ export function restore(value: unknown): Trip {
     return schema.parse({
       ...old2.data,
       contentVersion: content.meta.version,
-      entries: { ...empty(), ...old2.data.entries },
+      entries: normalizeEntries({ ...empty(), ...old2.data.entries }),
+    });
+  }
+  const old3 = z
+    .object({
+      version: z.literal(2),
+      contentVersion: z.literal("0.4.0"),
+      entries: z.record(z.string(), legacyEntrySchema),
+    })
+    .passthrough()
+    .safeParse(value);
+  if (old3.success) {
+    if (
+      !items.every((i) => old3.data.entries[i.id]?.stationId === i.id)
+    )
+      throw Error("Thiếu tiến độ");
+    return schema.parse({
+      ...old3.data,
+      contentVersion: content.meta.version,
+      entries: normalizeEntries({ ...empty(), ...old3.data.entries }),
     });
   }
   return schema.parse(value);

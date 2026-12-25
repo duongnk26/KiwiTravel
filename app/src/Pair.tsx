@@ -183,7 +183,8 @@ export function Pair() {
           tell(
             e.playerStatus[s.active] === "failed"
               ? "Ô đã bị khóa."
-              : "Đến lượt bạn cứu ô.",
+              : s.profiles[other].name +
+                  " chọn chưa đúng · Đến lượt bạn cứu ô!",
           );
       }
     }

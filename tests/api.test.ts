@@ -6,6 +6,15 @@ import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { chromium, webkit, expect } from "@playwright/test";
 import { preview as viteServer } from "vite";
+import stationData from "../data/hue-stations.json" with { type: "json" };
+
+const stationAnswers = new Map(
+  [
+    ...stationData.historicalSites,
+    ...Object.values(stationData.extraCategories),
+  ].flatMap((b) => b.items.map((i) => [i.id, i.challenge.answerIndex] as const)),
+);
+const answerOf = (id: string) => stationAnswers.get(id)!;
 
 test("paired trips, private notes, races, recovery and browser sync", async (ctx) => {
   const files = process.env.PHOTO_ENDPOINT ? null : await localStore(ctx);
@@ -78,8 +87,9 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     stationId = "mm-01",
     value?: string | number,
   ) => ({ operationId: crypto.randomUUID(), action, stationId, value });
-  await a("actions", { ...op("pass"), playerId: "p2" }, 400);
-  await a("actions", op("pass"), 409);
+  await a("actions", { ...op("answer", "mm-01", 0), playerId: "p2" }, 400);
+  await a("actions", op("answer", "mm-01", 4), 400);
+  await a("actions", op("answer", "mm-01", -1), 400);
   const note = op("save_note", "mm-01", "riêng tư");
   assert.deepEqual(await a("actions", note), await a("actions", note));
   assert(!JSON.stringify(await b("session")).includes("riêng tư"));
@@ -104,24 +114,27 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
         vote.slot === "p2" ? 2 : vote.station === "cu-01" ? 4 : 5,
       );
   }
-  for (const id of ["mm-01", "mm-02"]) {
-    await Promise.all([
-      a("actions", op("reveal", id)),
-      b("actions", op("reveal", id)),
-    ]);
-    if (id === "mm-01") {
-      const r = await Promise.allSettled([
-        a("actions", op("pass")),
-        b("actions", op("pass")),
-      ]);
-      assert.equal(r.filter((v) => v.status === "fulfilled").length, 1);
-      assert(r.some((v) => v.status === "rejected" && v.reason.actual === 409));
-    } else
-      await Promise.all([
-        a("actions", op("fail", id)),
-        b("actions", op("fail", id)),
-      ]);
-  }
+  // Single wrong hides partner's choice on rescuing player's session
+  const mm04Right = answerOf("mm-04");
+  await a("actions", op("answer", "mm-04", (mm04Right + 1) % 4));
+  assert.equal((await b("session")).entries["mm-04"].choices?.p1, undefined);
+  assert.equal(
+    (await a("session")).entries["mm-04"].choices?.p1,
+    (mm04Right + 1) % 4,
+  );
+  // Concurrent right answers on mm-01 -> exactly 1 winner, 1 conflict
+  const r = await Promise.allSettled([
+    a("actions", op("answer", "mm-01", answerOf("mm-01"))),
+    b("actions", op("answer", "mm-01", answerOf("mm-01"))),
+  ]);
+  assert.equal(r.filter((v) => v.status === "fulfilled").length, 1);
+  assert(r.some((v) => v.status === "rejected" && v.reason.actual === 409));
+  // Both wrong on mm-02 -> locked
+  const mm02Wrong = (answerOf("mm-02") + 1) % 4;
+  await Promise.all([
+    a("actions", op("answer", "mm-02", mm02Wrong)),
+    b("actions", op("answer", "mm-02", mm02Wrong)),
+  ]);
   await c("photos", { op: "list" }, 401);
   if (process.env.PHOTO_ENDPOINT) {
     const sharp = (await import("sharp")).default;
@@ -296,17 +309,22 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     await page.locator("[data-history-mode=bingo]").click();
     await page.locator(".bingo-cell").first().click();
   }
+  const mm01Right = answerOf("mm-01");
   await left.locator("#sheetObsInput").fill("Ghi chú của Minh");
-  await left.locator("[data-action=reveal-answer]").click();
-  await left.getByText("Chưa đúng").click();
-  await left.getByText("Xác nhận không hoàn thành").click();
+  await left
+    .locator(`[data-pick-option="${(mm01Right + 1) % 4}"]`)
+    .click();
+  await left.locator("[data-action=submit-answer]").click();
   await expect(right.locator("#sheetContent")).toContainText("Lượt cứu ô", {
     timeout: 10000,
   });
   await expect(right.locator("#sheetObsInput")).toHaveValue("");
   await expect(right.getByText("Đáp án chuẩn tại hiện trường")).toHaveCount(0);
-  await right.locator("[data-action=reveal-answer]").click();
-  await right.locator("[data-action=confirm-pass]").click();
+  await expect(
+    right.locator("[data-pick-option]:not([disabled])"),
+  ).toHaveCount(4);
+  await right.locator(`[data-pick-option="${mm01Right}"]`).click();
+  await right.locator("[data-action=submit-answer]").click();
   await expect(left.locator("#sheetContent")).toContainText("An", {
     timeout: 10000,
   });
@@ -526,9 +544,10 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
       await page.locator("[data-history-mode=bingo]").click();
       await page.locator(".bingo-cell").nth(index).click();
       await page.locator("#sheetObsInput").fill("Riêng " + index);
-      await page.locator("[data-action=reveal-answer]").click();
-      await page.locator("[data-action=confirm-pass]").click();
-      await expect(page.locator(".sync-chip")).toContainText("đồng bộ · 3");
+      const cellId = "mm-" + String(index + 1).padStart(2, "0");
+      await page.locator(`[data-pick-option="${answerOf(cellId)}"]`).click();
+      await page.locator("[data-action=submit-answer]").click();
+      await expect(page.locator(".sync-chip")).toContainText("đồng bộ · 2");
       if (index === 1 && page === left) {
         await page.locator(".sync-chip").click();
         const download = page.waitForEvent("download");
@@ -536,7 +555,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
         const json = JSON.parse(
           await readFile(await (await download).path(), "utf8"),
         );
-        assert.equal(json.pending.length, 3);
+        assert.equal(json.pending.length, 2);
         assert.deepEqual(Object.keys(json).sort(), [
           "active",
           "contentVersion",
@@ -549,7 +568,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
       const reopened = await ctx.newPage();
       await page.close();
       await reopened.goto(url);
-      await expect(reopened.locator(".sync-chip")).toContainText("đồng bộ · 3");
+      await expect(reopened.locator(".sync-chip")).toContainText("đồng bộ · 2");
       await reopened
         .locator("[data-online=true] [data-jump-site=minh-mang]")
         .click();
