@@ -47,8 +47,8 @@ export async function savePostcard(trip: Trip, monument: SVGSVGElement) {
   const stats = boards.map((b) => getBoardStats(b, trip.entries));
   const total = stats.reduce((n, s) => n + s.done, 0);
   const lines = stats.reduce((n, s) => n + s.won.length, 0);
-  label("Sổ Ấn Kinh Kỳ", 540, 675, 64);
-  label("Huế · 4 ngày 3 đêm", 540, 745, 34, blue);
+  label("Sổ Ấn Kinh Kỳ", 540, 660, 64);
+  label("Huế · 4 ngày 3 đêm", 540, 720, 34, blue);
   for (const slot of ["p1", "p2"] as const) {
     const count = Object.values(trip.entries).filter(
       (e) => e.stampedBy === slot,
@@ -56,8 +56,8 @@ export async function savePostcard(trip: Trip, monument: SVGSVGElement) {
     label(
       trip.profiles[slot].name + " · " + count + " ấn",
       slot === "p1" ? 285 : 795,
-      855,
-      39,
+      805,
+      38,
       slot === "p1" ? "#B8332B" : blue,
       450,
     );
@@ -70,19 +70,24 @@ export async function savePostcard(trip: Trip, monument: SVGSVGElement) {
       lines +
       " Bingo",
     540,
-    960,
-    46,
+    890,
+    44,
   );
-  boards.forEach((b, i) =>
+  const rows = Math.ceil(boards.length / 2);
+  const startY = 975;
+  const rowStep = rows > 1 ? Math.min(72, Math.floor((1365 - startY) / (rows - 1))) : 0;
+  boards.forEach((b, i) => {
+    const isLastOdd = boards.length % 2 === 1 && i === boards.length - 1;
+    const x = isLastOdd ? 540 : i % 2 ? 795 : 285;
     label(
       b.shortName + " · " + stats[i].done + "/" + b.items.length,
-      i % 2 ? 795 : 285,
-      1070 + Math.floor(i / 2) * 85,
-      34,
+      x,
+      startY + Math.floor(i / 2) * rowStep,
+      32,
       blue,
-      450,
-    ),
-  );
+      isLastOdd ? 900 : 450,
+    );
+  });
   const link = document.createElement("a");
   link.download = "so-an-kinh-ky.png";
   link.href = canvas.toDataURL("image/png");

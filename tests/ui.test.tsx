@@ -141,3 +141,27 @@ it("updates option selection and submit button even when note input is focused",
   expect(submitAfter.disabled).toBe(false);
   expect(submitAfter.textContent).toContain("Chốt đáp án A");
 });
+it("renders accurate Seals and Recap states for 8 sites and unrated cuisine", async () => {
+  const t = storage.fresh();
+  t.screen = "seals";
+  for (const id of ["dn-01", "dn-02", "dn-03", "dn-04", "dn-05"]) {
+    t.entries[id].stampedBy = "p1";
+    t.entries[id].playerStatus.p1 = "passed";
+  }
+  await storage.save(t);
+  render(<App />);
+  await screen.findByText("8 khu di tích");
+  const unlocked = document.querySelector(
+    '[data-open-diploma="khai-mo"]',
+  ) as HTMLElement;
+  const locked = document.querySelector(
+    '[data-open-diploma="noi-cung"]',
+  ) as HTMLElement;
+  expect(unlocked.style.border).toContain("var(--lam)");
+  expect(locked.style.border).toContain("var(--vien)");
+
+  fireEvent.click(document.querySelector('[data-phone-nav="recap"]')!);
+  await screen.findByText("Chưa chấm sao món Huế nào");
+  expect(document.body.innerHTML).toContain("Bún bò Huế · Ẩm thực");
+  expect(document.body.innerHTML).not.toContain("Bún bò Huế · 5★");
+});

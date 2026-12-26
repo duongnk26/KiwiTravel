@@ -1066,7 +1066,7 @@ export function renderPages(state) {
 
     const breakdown = [
       {
-        label: "5 khu di tích",
+        label: `${HISTORICAL_SITES.length} khu di tích`,
         items: HISTORICAL_SITES.flatMap((s) => s.items),
       },
       { label: "Kiến trúc", items: EXTRA_CATEGORIES.architecture.items },
@@ -1128,7 +1128,7 @@ export function renderPages(state) {
                 ${diplomas
                   .map(
                     (d) => `
-                  <button type="button" data-open-diploma="${d.id}" class="w-full p-2.5 rounded-[6px] text-left flex items-center justify-between gap-2 cursor-pointer" style="background:${d.unlocked ? "var(--the)" : "var(--khoa)"};border:2px solid ${d.unlocked ? "var(--vien)" : "var(--vien)"};">
+                  <button type="button" data-open-diploma="${d.id}" class="w-full p-2.5 rounded-[6px] text-left flex items-center justify-between gap-2 cursor-pointer" style="background:${d.unlocked ? "var(--the)" : "var(--khoa)"};border:2px solid ${d.unlocked ? "var(--lam)" : "var(--vien)"};">
                     <div class="min-w-0">
                       <div class="hue-serif text-sm font-semibold" style="color:${d.unlocked ? "var(--muc)" : "var(--muc-phu)"};">${d.title}</div>
                       <div class="text-xs break-words" style="color:var(--muc-phu);">${d.unlocked ? d.rank : d.req}</div>
@@ -1213,7 +1213,7 @@ export function renderPages(state) {
                     <ellipse cx="90" cy="44" rx="46" ry="10" fill="var(--do-nhat)"/>
                     <circle cx="72" cy="43" r="6" fill="var(--do-son)"/>
                     <circle cx="106" cy="42" r="5.5" fill="var(--lam)"/>
-                    <text x="10" y="88" fill="var(--muc)" font-size="12" font-family="'Source Serif 4 Variable', Georgia, serif">Bún bò Huế · 5★</text>
+                    <text x="10" y="88" fill="var(--muc)" font-size="12" font-family="'Source Serif 4 Variable', Georgia, serif">Bún bò Huế · Ẩm thực</text>
                   </svg>
                 </button>
               </div>
@@ -1222,17 +1222,26 @@ export function renderPages(state) {
             <div class="space-y-2">
               <div class="hue-kicker text-xs" style="color:var(--muc);">Vị Huế được chấm cao</div>
               <div class="space-y-1.5">
-                ${topFood
-                  .slice(0, 3)
-                  .map(
-                    (x, idx) => `
+                ${
+                  topFood.length
+                    ? topFood
+                        .slice(0, 3)
+                        .map(
+                          (x, idx) => `
                   <button type="button" data-open-item="${x.item.id}" class="w-full px-3 py-2 rounded-[6px] flex items-center justify-between text-xs" style="background:var(--the);border:2px solid var(--vien);">
                     <span class="hue-serif font-semibold" style="color:var(--muc);"><span class="tabular-nums">0${idx + 1}.</span> ${x.item.title}</span>
                     <span class="tabular-nums font-bold" style="color:var(--lam);">${x.avg.toFixed(1)}★</span>
                   </button>
                 `,
-                  )
-                  .join("")}
+                        )
+                        .join("")
+                    : `
+                  <button type="button" data-open-section="cuisine" class="w-full px-3 py-2.5 rounded-[6px] flex items-center justify-between gap-2 text-xs cursor-pointer" style="background:var(--the);border:2px solid var(--vien);color:var(--muc-phu);">
+                    <span>Chưa chấm sao món Huế nào</span>
+                    <span class="font-bold shrink-0" style="color:var(--lam);">Mở Ẩm thực →</span>
+                  </button>
+                `
+                }
               </div>
             </div>
 
