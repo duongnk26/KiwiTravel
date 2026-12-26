@@ -24,7 +24,7 @@ export function recap(t: Trip, photos: Photo[] = []) {
       };
     });
   const totalBingos = stats.reduce((n, s) => n + s.won.length, 0);
-  const awards = diplomas(e, { done: stamped.length, totalBingos });
+  const awards = diplomas(e);
   const timeline = [...days, null]
     .map((day) => {
       const at = stamped.filter((i) => i.day === day);

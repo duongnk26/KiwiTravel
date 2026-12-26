@@ -174,6 +174,4 @@ test("P0 phone parity", async ({ page, context }, info) => {
     );
     await compare(id, "[data-" + attr + '="' + id + '"]');
   }
-  for (const id of ["seals"])
-    await compare(id, '[data-phone-nav="' + id + '"]');
 });

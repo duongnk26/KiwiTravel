@@ -193,3 +193,38 @@ it("covers all stops and follows walking numbers without moving Bingo cells", ()
     dn.items.slice(1),
   );
 });
+
+import { diplomas } from "../shared/seals";
+it("recalculates thresholds and counts distinct dishes, boards and rescues", () => {
+  const boards = [...data.historicalSites, ...Object.values(data.extraCategories)];
+  const e: Parameters<typeof diplomas>[0] = Object.assign({}, ...boards.map(createInitialProgress));
+  const has = (id: string) => diplomas(e).some(a => a.id === id && a.unlocked);
+  function stamp(board: number, n: number) {
+    for (const {id} of boards[board].items.slice(0,n))
+      if (!e[id].stampedBy) e[id] = act(e[id], "p1", 0, 0);
+  }
+  stamp(4,6);
+  expect(has("tam-hoi")).toBe(false);
+  stamp(5,3);
+  expect(has("di-san-moi")).toBe(true);
+  stamp(0,7);
+  expect(has("noi-cung")).toBe(false);
+  stamp(0,8);
+  expect(has("noi-cung")).toBe(true);
+  expect(has("tam-hoi")).toBe(true);
+  stamp(1,4);
+  stamp(2,3);
+  expect(has("tam-lang")).toBe(false);
+  stamp(2,4);
+  expect(has("tam-lang")).toBe(true);
+  stamp(9,5);
+  e["cu-01"].ratings = {p1:4,p2:5};
+  e["cu-02"].ratings = {p1:4};
+  expect(has("ngu-thien")).toBe(false);
+  e["cu-03"].ratings = {p2:5};
+  expect(has("ngu-thien")).toBe(true);
+  e["cu-01"].playerStatus.p2="failed";
+  expect(has("dong-tam")).toBe(false);
+  e["cu-02"].playerStatus.p2="failed";
+  expect(has("dong-tam")).toBe(true);
+});

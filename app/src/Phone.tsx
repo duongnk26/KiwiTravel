@@ -1,3 +1,6 @@
+import { diplomas } from "../../shared/seals";
+import { Certificate, SealsView, Celebration } from "./SealsView";
+import { useMemo } from "react";
 import { CodexView } from "./CodexView";
 import { StationPlayer } from "./StationPlayer";
 import { Narration } from "./Narration";
@@ -71,11 +74,15 @@ const Panel = memo(
 );
 
 export function Phone({
+  confirmedEntries,
+  blocked = false,
   online = false,
   readOnly = false,
   manage,
   send,
 }: {
+  confirmedEntries?: Trip["entries"];
+  blocked?: boolean;
   online?: boolean;
   readOnly?: boolean;
   manage: () => void;
@@ -95,6 +102,15 @@ export function Phone({
   const [editing, editNote] = useState(false);
   const [picked, pickOption] = useState<number | null>(null);
   const [message, toast] = useState("");
+  const awards = useMemo(() => diplomas(entries), [entries]);
+  const ids = useMemo(
+    () =>
+      (confirmedEntries ? diplomas(confirmedEntries) : awards)
+        .filter((a) => a.unlocked)
+        .map((a) => a.id),
+    [confirmedEntries, awards],
+  );
+  const selected = awards.find((a) => a.id === diploma);
   const panel = useRef<HTMLDivElement>(null);
   const entry = open ? entries[open] : null;
   const player = (p: PlayerId) => ({
@@ -112,7 +128,7 @@ export function Phone({
     activePlayer: active,
     editingSlot: slot,
     openItemId: open,
-    openDiplomaId: diploma,
+
     entries,
     dropdownOpen: dropdown,
     cuisineFilter: filter,
@@ -147,7 +163,7 @@ export function Phone({
     document.getElementById("phoneBody")!.scrollTop = 0;
   }, [t.screen, t.site, t.mode, t.section]);
   useEffect(() => {
-    if (open || diploma) {
+    if (open) {
       const sheet = document.getElementById("sheetContent")!;
       sheet.scrollTop = 0;
       panel.current?.focus({ preventScroll: true });
@@ -385,12 +401,28 @@ export function Phone({
           <AudioPack key={t.tripId} trip={t.tripId} />
         )}
         {!online && t.screen === "setup" && <AudioPack />}
-        {t.screen === "codex" || t.screen === "recap" ? (
+        {t.screen === "seals" ||
+        t.screen === "codex" ||
+        t.screen === "recap" ? (
           <div
             id="phoneBody"
             className="relative z-10 phone-scroll flex-1 overflow-y-auto px-3 pt-3 pb-5 min-h-0"
           >
-            {t.screen === "recap" ? (
+            {t.screen === "seals" ? (
+              <SealsView
+                t={t}
+                awards={awards}
+                confirmed={ids}
+                go={(site) =>
+                  navigate({
+                    site,
+                    section: "history",
+                    mode: "bingo",
+                    screen: "board",
+                  })
+                }
+              />
+            ) : t.screen === "recap" ? (
               <RecapView
                 key={identity}
                 trip={t}
@@ -503,11 +535,14 @@ export function Phone({
               className="absolute inset-0"
               style={{ background: "rgba(20,40,58,0.64)" }}
             />
-            <Panel
-              id="diplomaCard"
-              className="relative w-full max-w-[336px] seal-frame-subtle p-5 text-center space-y-3"
-              html={pages.diploma}
-            />
+            {selected && (
+              <Certificate
+                a={selected}
+                ready={ids.includes(selected.id)}
+                names={[profiles.p1.name, profiles.p2.name]}
+                readOnly={readOnly}
+              />
+            )}
           </div>
         )}
       </div>
@@ -523,6 +558,17 @@ export function Phone({
             )?.name ?? "Cố đô Huế"
           }
           onClose={() => setVisionOpen(false)}
+        />
+      )}
+      {!readOnly && (
+        <Celebration
+          key={t.tripId}
+          ids={ids}
+          awards={awards}
+          paused={
+            !!(blocked || message || open || diploma || photos || visionOpen)
+          }
+          show={show}
         />
       )}
       {message && (

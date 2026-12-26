@@ -623,6 +623,8 @@ export function Pair() {
             <Phone
               key={t.tripId + ":" + t.active}
               online
+              confirmedEntries={saved && project({ ...saved, pending: [] })}
+              blocked={blocked || !!notice}
               send={send}
               manage={() => show("menu")}
             />

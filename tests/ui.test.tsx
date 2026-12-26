@@ -248,5 +248,8 @@ it("recap separates Hue dates, rescues, locks, personal notes and manually assig
       playerStatus: { p1: "passed", p2: "pending" },
     });
   expect(recap(t).done).toBe(97);
-  expect(recap(t).earned).toHaveLength(6);
+  expect(recap(t).earned).toHaveLength(9);
+  t.entries["dn-01"].playerStatus.p2 = "failed";
+  t.entries["dn-02"].playerStatus.p2 = "failed";
+  expect(recap(t).earned).toHaveLength(10);
 });

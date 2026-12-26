@@ -10,7 +10,6 @@ export function renderPages(state: {
   activePlayer: PlayerId;
   editingSlot: PlayerId;
   openItemId: string | null;
-  openDiplomaId: string;
   entries: Trip["entries"];
   dropdownOpen: boolean;
   cuisineFilter: string;
@@ -26,5 +25,4 @@ export function renderPages(state: {
   nav: string;
   sheetHeader: string;
   sheet: string;
-  diploma: string;
 };

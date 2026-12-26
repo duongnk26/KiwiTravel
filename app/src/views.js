@@ -1,4 +1,3 @@
-import { diplomas as awards } from "../../shared/seals";
 import {stepNumber,walkingOrder} from "../../shared/routes";
 // Original mobile templates from P0. Only trusted SVG and escaped user text enter markup.
 import { routeMap } from "./routeMap";
@@ -371,7 +370,6 @@ export function renderPages(state) {
     };
   }
 
-  const getDiplomas = () => awards(state.entries, getTotals());
   function renderHome() {
     const totals = getTotals();
     const overallPct = Math.round((totals.done / totals.total) * 100);
@@ -904,98 +902,6 @@ export function renderPages(state) {
         `;
   }
 
-  // Screen: Seals & Sắc Phong
-  function renderSeals() {
-    const totals = getTotals();
-    const p1 = pInfo("p1");
-    const p2 = pInfo("p2");
-    const diplomas = getDiplomas();
-
-    const breakdown = [
-      {
-        label: `${HISTORICAL_SITES.length} khu di tích`,
-        items: HISTORICAL_SITES.flatMap((s) => s.items),
-      },
-      { label: "Kiến trúc", items: EXTRA_CATEGORIES.architecture.items },
-      { label: "Ẩm thực", items: EXTRA_CATEGORIES.cuisine.items },
-      { label: "Nhịp sống", items: EXTRA_CATEGORIES.lifestyle.items },
-    ];
-
-    return `
-          <div class="space-y-4 pb-2">
-            <div class="seal-frame-subtle p-3.5 space-y-3">
-              <div class="text-center">
-                <div class="hue-kicker text-xs" style="color:var(--lam);">Ấn triện song hành</div>
-                <h2 class="hue-serif text-lg font-semibold mt-0.5" style="color:var(--muc);">Sắc Phong 2 Người</h2>
-              </div>
-              <div class="grid grid-cols-2 divide-x pt-3" style="border-top:2px solid var(--vien);border-color:var(--vien);">
-                ${[p1, p2]
-                  .map((inf) => {
-                    const failCount =
-                      inf.slot === "p1" ? totals.p1Failed : totals.p2Failed;
-                    return `
-                  <div class="px-2 flex flex-col items-center text-center gap-1.5" style="border-color:var(--vien);">
-                    <div class="flex items-center gap-1.5">
-                      <span class="w-10 h-10 rounded-[6px] overflow-hidden" style="border:2px solid ${inf.color};">${inf.char.svg}</span>
-                      <span class="seal-ink" style="transform:rotate(${inf.slot === "p1" ? "-9deg" : "7deg"});">${renderSealStamp(inf.slot, inf.name, "w-9 h-9")}</span>
-                    </div>
-                    <div class="hue-serif text-sm font-semibold" style="color:var(--muc);">${esc(inf.name)}</div>
-                    <div class="text-xs tabular-nums font-bold" style="color:${inf.color};">${inf.slot === "p1" ? totals.p1 : totals.p2} ấn · ${failCount} chưa đạt</div>
-                  </div>
-                `;
-                  })
-                  .join("")}
-              </div>
-            </div>
-
-            <div class="space-y-2 pb-2" style="border-bottom:2px solid var(--vien);">
-              <div class="hue-kicker text-xs" style="color:var(--muc);">Tiến độ theo mảng</div>
-              ${breakdown
-                .map((b) => {
-                  const c = b.items.filter(
-                    (i) => state.entries[i.id].stampedBy,
-                  ).length;
-                  const w = Math.round((c / b.items.length) * 100);
-                  return `
-                  <div class="space-y-1">
-                    <div class="flex justify-between text-xs"><span class="font-medium" style="color:var(--muc);">${b.label}</span><span class="tabular-nums font-semibold" style="color:var(--muc-phu);">${c}/${b.items.length}</span></div>
-                    <div class="h-[6px] rounded-[6px] overflow-hidden" style="background:var(--vien);"><div class="h-full" style="width:${w}%;background:var(--lam);"></div></div>
-                  </div>
-                `;
-                })
-                .join("")}
-            </div>
-
-            <div class="space-y-2">
-              <div class="flex items-baseline justify-between">
-                <span class="hue-kicker text-xs" style="color:var(--muc);">Danh hiệu hành trình</span>
-                <span class="text-xs tabular-nums font-bold" style="color:var(--lam);">${diplomas.filter((d) => d.unlocked).length}/6</span>
-              </div>
-              <div class="space-y-2">
-                ${diplomas
-                  .map(
-                    (d) => `
-                  <button type="button" data-open-diploma="${d.id}" class="w-full p-2.5 rounded-[6px] text-left flex items-center justify-between gap-2 cursor-pointer" style="background:${d.unlocked ? "var(--the)" : "var(--khoa)"};border:2px solid ${d.unlocked ? "var(--lam)" : "var(--vien)"};">
-                    <div class="min-w-0">
-                      <div class="hue-serif text-sm font-semibold" style="color:${d.unlocked ? "var(--muc)" : "var(--muc-phu)"};">${d.title}</div>
-                      <div class="text-xs break-words" style="color:var(--muc-phu);">${d.unlocked ? d.rank : d.req}</div>
-                    </div>
-                    ${
-                      d.unlocked
-                        ? `<span class="seal-ink -rotate-6 shrink-0">${renderSealStamp("cert", "ĐẠT", "w-8 h-8")}</span>`
-                        : `<span class="text-xs font-bold shrink-0 px-2 py-0.5 rounded-[4px]" style="color:var(--muc-phu);border:2px solid var(--vien);background:var(--the);">Khóa</span>`
-                    }
-                  </button>
-                `,
-                  )
-                  .join("")}
-              </div>
-            </div>
-          </div>
-        `;
-  }
-
-  // Screen: Recap (Hồi Ký 4N3Đ)
   function renderSheetContent(itemId) {
     const meta = findMeta(itemId);
     const e = state.entries[itemId];
@@ -1425,26 +1331,6 @@ export function renderPages(state) {
         `;
     return { sheetHeader, sheet };
   }
-  function openDiploma(id) {
-    const d = getDiplomas().find((x) => x.id === id);
-    if (!d) return;
-    const p1 = pInfo("p1");
-    const p2 = pInfo("p2");
-    return `
-          <div class="hue-kicker text-xs" style="color:var(--lam);">${d.rank}</div>
-          <h3 class="hue-serif text-xl font-semibold" style="color:var(--muc);">${d.title}</h3>
-          <div class="h-[2px] w-16 mx-auto" style="background:var(--vien);"></div>
-          <p class="text-xs" style="color:var(--muc-phu);line-height:1.4;">
-            ${d.unlocked ? `Chuẩn ban cho <strong>${esc(p1.name)}</strong> &amp; <strong>${esc(p2.name)}</strong> — ${d.desc}` : `Điều kiện mở khóa: <strong>${d.req}</strong>.`}
-          </p>
-          <div class="flex justify-center pt-1">
-            ${d.unlocked ? `<span class="seal-ink -rotate-6">${renderSealStamp("cert", "ĐẠT", "w-14 h-14")}</span>` : `<span class="hue-kicker text-xs" style="color:var(--muc-phu);">Chưa đạt ấn</span>`}
-          </div>
-          <button type="button" id="btnCloseDiploma" class="w-full py-2 rounded-[6px] text-xs font-bold cursor-pointer" style="border:2px solid var(--muc);color:var(--muc);background:var(--the);">
-            Đóng sắc phong
-          </button>
-        `;
-  }
   function navigation() {
     const navItems = [
       {
@@ -1488,7 +1374,7 @@ export function renderPages(state) {
     home: renderHome,
     board: renderBoard,
     codex: () => "",
-    seals: renderSeals,
+    seals: () => "",
     recap: () => "",
   };
   const { sheetHeader = "", sheet = "" } =
@@ -1498,6 +1384,5 @@ export function renderPages(state) {
     nav: state.screen === "setup" ? "" : navigation(),
     sheetHeader,
     sheet,
-    diploma: state.openDiplomaId ? openDiploma(state.openDiplomaId) : "",
   };
 }
