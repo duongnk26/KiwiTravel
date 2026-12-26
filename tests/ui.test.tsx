@@ -172,7 +172,7 @@ it("checks codex references and both resolution paths", () => {
   expect(book.sites.map((s) => s.siteId)).toEqual(
     content.historicalSites.map((s) => s.id),
   );
-  expect(new Set(book.terms.map((t) => t.term)).size).toBe(12);
+  expect(new Set(book.terms.map((t) => t.term)).size).toBe(26);
   const ids = new Set(stations.map((i) => i.id));
   expect(ids.size).toBe(97);
   for (const term of book.terms) {
@@ -252,4 +252,34 @@ it("recap separates Hue dates, rescues, locks, personal notes and manually assig
   t.entries["dn-01"].playerStatus.p2 = "failed";
   t.entries["dn-02"].playerStatus.p2 = "failed";
   expect(recap(t).earned).toHaveLength(10);
+});
+
+it("checks all dictionary groups, sources and answer gates", () => {
+  const t = storage.fresh();
+  expect(
+    book.groups.map((g) => book.terms.filter((x) => x.group === g.id).length),
+  ).toEqual([8, 4, 3, 3, 4, 4]);
+  const view = () => (
+    <CodexView
+      trip={t}
+      onOpenSite={vi.fn()}
+      onOpenStation={vi.fn()}
+      onExplore={vi.fn()}
+    />
+  );
+  const v = render(view());
+  fireEvent.click(v.getByText("Từ điển"));
+  for (const x of book.terms) {
+    expect(x.sources.length).toBeGreaterThan(0);
+    for (const id of x.unlockAfter) t.entries[id].playerStatus.p1 = "failed";
+  }
+  v.rerender(view());
+  for (const x of book.terms.filter((x) => x.unlockAfter.length))
+    expect(v.container.innerHTML).not.toContain(x.description);
+  for (const e of Object.values(t.entries))
+    if (e.playerStatus.p1 === "failed") e.playerStatus.p2 = "failed";
+  v.rerender(view());
+  for (const x of book.terms)
+    expect(v.container.textContent).toContain(x.description);
+  v.unmount();
 });

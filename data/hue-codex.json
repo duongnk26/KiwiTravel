@@ -95,7 +95,8 @@
       ],
       "sources": [
         "hue-stations.json#dictionaryTabs.kientruc"
-      ]
+      ],
+      "description": "Lối nối hai mái nhà trước – sau liền nhau tạo không gian sâu, mát (Điện Thái Hòa)."
     },
     {
       "group": "kientruc",
@@ -112,7 +113,8 @@
       ],
       "sources": [
         "hue-stations.json#dictionaryTabs.kientruc"
-      ]
+      ],
+      "description": "Tráng men thủy tinh lên cốt đồng rồi nung nhiều lửa, bền màu nắng mưa."
     },
     {
       "group": "kientruc",
@@ -128,7 +130,8 @@
       ],
       "sources": [
         "hue-stations.json#dictionaryTabs.kientruc"
-      ]
+      ],
+      "description": "Dải ván gỗ giữa hai tầng mái nơi nghệ nhân bố trí 'nhất thi nhất họa'."
     },
     {
       "group": "kientruc",
@@ -143,7 +146,8 @@
       ],
       "sources": [
         "hue-stations.json#dictionaryTabs.kientruc"
-      ]
+      ],
+      "description": "Bức tường chắn trước điện/nhà để giữ sinh khí phong thủy và tạo độ kín đáo."
     },
     {
       "group": "banhhue",
@@ -157,7 +161,8 @@
       ],
       "sources": [
         "hue-stations.json#dictionaryTabs.banhhue"
-      ]
+      ],
+      "description": "Bột gạo đổ chén sứ mỏng mềm, phủ tôm chấy cam, da heo giòn và mỡ hành."
     },
     {
       "group": "banhhue",
@@ -171,7 +176,8 @@
       ],
       "sources": [
         "hue-stations.json#dictionaryTabs.banhhue"
-      ]
+      ],
+      "description": "Bột gạo tán phẳng trên lá chuối, nhân tôm thịt băm mịn, dễ ăn thanh nhẹ."
     },
     {
       "group": "banhhue",
@@ -185,7 +191,8 @@
       ],
       "sources": [
         "hue-stations.json#dictionaryTabs.banhhue"
-      ]
+      ],
+      "description": "Tinh bột sắn trong veo dai sần sật, ôm trọn con tôm rim đỏ hoặc thịt ba chỉ."
     },
     {
       "group": "banhhue",
@@ -199,7 +206,8 @@
       ],
       "sources": [
         "hue-stations.json#dictionaryTabs.banhhue"
-      ]
+      ],
+      "description": "Bánh chiên dày giòn nhỏ vừa đĩa, ăn kèm trái vả và nước lèo gan – đậu phộng."
     },
     {
       "group": "tienghue",
@@ -213,7 +221,8 @@
       ],
       "sources": [
         "hue-stations.json#dictionaryTabs.tienghue"
-      ]
+      ],
+      "description": "Lần lượt là Đâu · Kia/Đó · Sao/Thế nào · Thế/Vậy."
     },
     {
       "group": "tienghue",
@@ -223,7 +232,8 @@
       "unlockAfter": [],
       "sources": [
         "hue-stations.json#dictionaryTabs.tienghue"
-      ]
+      ],
+      "description": "Cách nhấn nhẹ câu nói và biểu thị sự thân thiện, khiêm tốn."
     },
     {
       "group": "tienghue",
@@ -233,7 +243,8 @@
       "unlockAfter": [],
       "sources": [
         "hue-stations.json#dictionaryTabs.tienghue"
-      ]
+      ],
+      "description": "Hôm nay / Hôm trước — rất hay nghe ở chợ Đông Ba."
     },
     {
       "group": "tienghue",
@@ -243,7 +254,268 @@
       "unlockAfter": [],
       "sources": [
         "hue-stations.json#dictionaryTabs.tienghue"
+      ],
+      "description": "Câu cửa miệng ôn hòa, chậm rãi làm nên ấn tượng rất riêng khi gọi món."
+    },
+    {
+      "term": "Nhà rường",
+      "group": "kientruc",
+      "safeDescription": "Một kiểu nhà truyền thống trong vườn Huế.",
+      "description": "Hệ cột và kèo gỗ tạo thành bộ khung của nhà rường. Từ hiên nhìn vào, hãy lần theo các cột để nhận ra cách chia gian.",
+      "stations": [
+        "ar-07",
+        "ls-04"
+      ],
+      "unlockAfter": [
+        "ar-07",
+        "ls-04"
+      ],
+      "sources": [
+        "https://huetourism.gov.vn/Binh-yen-nha-vuon-Hue.html/?pid=MTc3NzR8Y3NkbGRs0",
+        "Phan Thuận An (tài liệu nghiên cứu kiến trúc nhà vườn – phủ đệ Huế, tiêu biểu Phủ thờ Công chúa Ngọc Sơn xây năm 1921)"
       ]
+    },
+    {
+      "term": "Ngói lưu ly",
+      "group": "kientruc",
+      "safeDescription": "Loại ngói thường gặp trên mái công trình cung đình.",
+      "description": "Lớp men tạo màu và độ bóng cho viên ngói. Khi nhìn từ sân, thử so màu mái chính điện với mái những dãy nhà bên.",
+      "stations": [
+        "ar-02",
+        "bt-01"
+      ],
+      "unlockAfter": [
+        "ar-02",
+        "bt-01"
+      ],
+      "sources": [
+        "https://www.vietnamplus.vn/ngoi-luu-ly-linh-hon-trong-kien-truc-cung-dinh-hue-post1134192.vnp",
+        "https://vietnam.vnanet.vn/vietnamese/printlr/nghe-lam-gach-ngoi-hoang-cung-hue-331134.html"
+      ]
+    },
+    {
+      "term": "Tam quan",
+      "group": "kientruc",
+      "safeDescription": "Một kiểu cổng trong kiến trúc truyền thống.",
+      "description": "Cổng gồm ba lối đi. Ở chùa Huế, hãy nhìn xa hơn cổng để thấy bậc cấp và khoảng sân dẫn vào chính điện.",
+      "stations": [
+        "ar-11",
+        "dn-16"
+      ],
+      "unlockAfter": [
+        "ar-11"
+      ],
+      "sources": [
+        "https://chuahue.vn/vi/kham-pha/kien-truc",
+        "https://giacngo.vn/tam-quan-chua-hue-post875.html"
+      ]
+    },
+    {
+      "term": "Thủy tạ",
+      "group": "kientruc",
+      "safeDescription": "Một kiểu công trình để nghỉ chân và thưởng cảnh.",
+      "description": "Thủy tạ là nhà dựng bên hoặc trên mặt nước. Từ Xung Khiêm Tạ, người ngắm cảnh có thể nhìn ra hồ Lưu Khiêm.",
+      "stations": [
+        "td-03"
+      ],
+      "unlockAfter": [
+        "td-03"
+      ],
+      "sources": [
+        "https://www.vietnamairlines.com/se/vi/plan-book/travel/travel-guide/lang-tu-duc",
+        "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Tự Đức"
+      ]
+    },
+    {
+      "term": "Khảm sành sứ",
+      "group": "mythuat",
+      "safeDescription": "Kỹ thuật trang trí bề mặt công trình.",
+      "description": "Nghệ nhân ghép những mảnh gốm, sứ và đôi khi cả thủy tinh màu thành hoa văn. Ở Cung Thiên Định, thử nhìn gần đường ghép rồi lùi lại để thấy cả mảng trang trí.",
+      "stations": [
+        "ar-05",
+        "kd-07",
+        "dn-14"
+      ],
+      "unlockAfter": [
+        "ar-05"
+      ],
+      "sources": [
+        "https://scov.gov.vn/ban-sac-van-hoa/lang-khai-dinh-kiet-tac-nghe-thuat-kham-sanh-xu-hue.html",
+        "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn — xác nhận nghệ nhân Phan Văn Tánh, Nguyễn Văn Khả và kỹ thuật khảm sành sứ, thủy tinh màu tại Lăng Khải Định) và Cổng TTĐT Thừa Thiên Huế (hue.gov.vn)."
+      ]
+    },
+    {
+      "term": "Tứ linh",
+      "group": "mythuat",
+      "safeDescription": "Một nhóm hình tượng trong mỹ thuật truyền thống.",
+      "description": "Long, lân, quy và phụng là bốn linh vật. Ngoài hoa văn kiến trúc, các hình tượng này còn xuất hiện trong múa cung đình.",
+      "stations": [
+        "ar-09",
+        "dn-07"
+      ],
+      "unlockAfter": [
+        "ar-09"
+      ],
+      "sources": [
+        "https://vannghehue.vn/tin-tuc/p0/c164/n708/doan-ba-vu-va-nghe-thuat-mua-cung-dinh-hue.html",
+        "https://dsvh.gov.vn/Upload/files/Tap%20chi%20DSVH/So%2048/4810_Doi%20net%20ve%20binh%20phong%20ngoai%20an%20thoi%20Nguyen.pdf"
+      ]
+    },
+    {
+      "term": "Nhất thi nhất họa",
+      "group": "mythuat",
+      "safeDescription": "Lối trang trí trong các cung điện Huế.",
+      "description": "Một ô thơ chữ Hán xen với một ô tranh. Hãy đọc nhịp xen kẽ trên cả dải trang trí ở Điện Thái Hòa.",
+      "stations": [
+        "dn-06",
+        "ar-06"
+      ],
+      "unlockAfter": [
+        "dn-06",
+        "ar-06"
+      ],
+      "sources": [
+        "https://artsandculture.google.com/asset/the-one-poem-and-one-picture-decoration-in-thai-hoa-palace-1/UgGs36vGh74UDQ?hl=vi",
+        "Hồ sơ UNESCO Memory of the World Committee for Asia and the Pacific (MOWCAP, 5/2016) — Royal Literature on Hue Royal Architecture (1802–1945)"
+      ]
+    },
+    {
+      "term": "Sứ ký kiểu",
+      "group": "mythuat",
+      "safeDescription": "Một dòng đồ sứ trong sưu tập cung đình.",
+      "description": "Đồ sứ được đặt làm theo mẫu của bên đặt hàng. Trên một số món có thể gặp thơ hoặc phong cảnh Việt Nam.",
+      "stations": [
+        "bt-04"
+      ],
+      "unlockAfter": [],
+      "sources": [
+        "https://visithue.vn/huetourism_TRan-quy-co-vat.html/?pid=MTk3OTJ8Y3NkbGRs0",
+        "TS. Trần Đức Anh Sơn (2018), 'Đồ sứ ký kiểu thời Nguyễn', NXB Tổng hợp TP.HCM"
+      ]
+    },
+    {
+      "term": "Bái đình",
+      "group": "langtam",
+      "safeDescription": "Một không gian trong quần thể lăng vua.",
+      "description": "Bái đình là sân chầu. Ở lăng Minh Mạng, từ Đại Hồng Môn đi vào, hãy quan sát khoảng sân và tượng đá hai bên.",
+      "stations": [
+        "mm-02",
+        "td-06",
+        "kd-03"
+      ],
+      "unlockAfter": [
+        "mm-02",
+        "td-06",
+        "kd-03"
+      ],
+      "sources": [
+        "https://vinwonders.com/vi/wonderpedia/news/tham-quan-lang-minh-mang-hue/",
+        "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng (Hiếu Lăng)"
+      ]
+    },
+    {
+      "term": "Bi đình",
+      "group": "langtam",
+      "safeDescription": "Một hạng mục kiến trúc trong lăng.",
+      "description": "Bi đình là nhà che bia. Ở lăng Minh Mạng, bia Thánh Đức Thần Công ghi lại cuộc đời và công đức của vua.",
+      "stations": [
+        "mm-03",
+        "kd-04"
+      ],
+      "unlockAfter": [],
+      "sources": [
+        "https://www.vietnamairlines.com/go/vi/plan-book/travel/travel-guide/lang-minh-mang",
+        "https://vnexpress.net/lang-mo-vi-hoang-de-nhieu-con-nhat-su-viet-4444531.html"
+      ]
+    },
+    {
+      "term": "Bửu thành",
+      "group": "langtam",
+      "safeDescription": "Một công trình thuộc khu lăng mộ.",
+      "description": "Bửu thành là vòng tường bao quanh khu mộ. Ở lăng Minh Mạng, hãy nhìn đường cong của thành trong tương quan với hồ Tân Nguyệt.",
+      "stations": [
+        "mm-09",
+        "td-09"
+      ],
+      "unlockAfter": [
+        "mm-09",
+        "td-09"
+      ],
+      "sources": [
+        "https://huetourism.gov.vn/Net-kien-truc-lam-me-hoac-long-nguoi-cua-lang-Minh-Mang.html/?pid=MTkyMzN8Y3NkbGRs0",
+        "https://vdt.hueworldheritage.org.vn/diem-den/lang-minh-mang"
+      ]
+    },
+    {
+      "term": "Đại triều",
+      "group": "cungdinh",
+      "safeDescription": "Một nghi lễ của triều đình.",
+      "description": "Buổi chầu trọng thể của vua và bá quan. Dưới triều Nguyễn, điện Thái Hòa và khoảng sân phía trước là nơi cử hành nghi lễ này.",
+      "stations": [
+        "dn-04"
+      ],
+      "unlockAfter": [],
+      "sources": [
+        "https://vhtthuongtra.gov.vn/vi/news/van-ban-phat-hanh/huong-dan-tuyen-truyen-ky-niem-30-nam-quan-the-di-tich-co-do-hue-1993-2023-va-20-nam-nha-nhac-am-nhac-cung-dinh-viet-nam-2003-2023-duoc-unesco-vinh-danh-la-di-san-the-gioi-432.html?download=1&id=1#page=14",
+        "https://visithue.vn/quy-dinh-ta-van-huu-vo-co-tu-khi-nao/?pid=MjI2MDJ8Y3NkbGRs0"
+      ]
+    },
+    {
+      "term": "Ngự dụng",
+      "group": "cungdinh",
+      "safeDescription": "Một cách gọi trong trưng bày cổ vật cung đình.",
+      "description": "Đồ ngự dụng là vật dụng dành cho vua. Khi xem hiện vật, hãy đọc nhãn để phân biệt đồ vua dùng với đồ dùng chung trong cung.",
+      "stations": [
+        "bt-03",
+        "bt-04",
+        "bt-05"
+      ],
+      "unlockAfter": [],
+      "sources": [
+        "https://visithue.vn/huetourism_TRan-quy-co-vat.html/?pid=MTk3OTJ8Y3NkbGRs0",
+        "Cục Di sản văn hóa (dsvh.gov.vn) – hồ sơ Bảo vật quốc gia Bộ sưu tập vạc đồng thời chúa Nguyễn (QĐ 2382/QĐ-TTg ngày 25/12/2015)"
+      ]
+    },
+    {
+      "term": "Nhã nhạc",
+      "group": "cungdinh",
+      "safeDescription": "Một di sản âm nhạc gắn với Huế.",
+      "description": "Nhã nhạc bao gồm nhiều hình thức âm nhạc và múa trong nghi lễ cung đình Việt Nam. Hãy chú ý cách nhạc công phối hợp với động tác của người múa.",
+      "stations": [
+        "dn-15",
+        "ls-03"
+      ],
+      "unlockAfter": [],
+      "sources": [
+        "https://ich.unesco.org/en/RL/nha-nhac-vietnamese-court-music-00074?RL=00074",
+        "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Duyet-Thi-Duong-532516"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "kientruc",
+      "label": "Kiến trúc"
+    },
+    {
+      "id": "mythuat",
+      "label": "Mỹ thuật"
+    },
+    {
+      "id": "langtam",
+      "label": "Lăng tẩm"
+    },
+    {
+      "id": "cungdinh",
+      "label": "Cung đình"
+    },
+    {
+      "id": "banhhue",
+      "label": "Bánh Huế"
+    },
+    {
+      "id": "tienghue",
+      "label": "Tiếng Huế"
     }
   ]
 }

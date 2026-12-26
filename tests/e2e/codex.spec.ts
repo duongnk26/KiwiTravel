@@ -17,6 +17,12 @@ for (const width of [320, 390, 430])
       ).toBeTruthy();
     await fits();
     await page.getByText("Từ điển", { exact: true }).click();
+    const term = page.getByLabel("Tìm thuật ngữ");
+    await expect(page.locator("details.word")).toHaveCount(26);
+    await term.fill("men thuy tinh");
+    await expect(page.locator("details.word")).toHaveCount(0);
+    await term.fill("phap lam");
+    await page.locator("details.word summary").first().click();
     await fits();
     await page.getByText("Pháp lam ›", { exact: true }).click();
     const i = data.extraCategories.architecture.items[3];
@@ -25,6 +31,8 @@ for (const width of [320, 390, 430])
       .click();
     await page.locator("[data-action=submit-answer]").click();
     await page.locator("#btnCloseSheet").click();
+    await expect(term).toHaveValue("phap lam");
+    await expect(page.locator("details.word[open]")).toHaveCount(1);
     await page.getByText("Giải mã", { exact: true }).click();
     await page.getByLabel("Tìm giải mã").fill("phap lam");
     await fits();

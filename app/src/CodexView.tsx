@@ -46,13 +46,13 @@ function Meter({ count, total }: { count: number; total: number }) {
   return (
     <span className="block h-1.5 bg-(--vien) rounded-[6px]">
       <span
-        className="block h-full bg-(--lam) rounded-[6px]"
+        className="progress-fill block h-full bg-(--lam) rounded-[6px]"
         style={{ width: (100 * count) / total + "%" }}
       />
     </span>
   );
 }
-const groups = Object.values(data.dictionaryTabs);
+const groups = book.groups;
 export function CodexView({
   trip,
   onOpenStation,
@@ -67,7 +67,23 @@ export function CodexView({
   const { entries, profiles } = trip;
   const all = opened(entries);
   const [tab, setTab] = useState(all.length ? "Giải mã" : "Di tích");
-  const [group, setGroup] = useState(groups[0].label);
+  const [group, setGroup] = useState("Tất cả");
+  const [word, search] = useState("");
+  const terms = groups
+    .flatMap((g) =>
+      book.terms
+        .filter(
+          (t) => t.group === g.id && (group === "Tất cả" || group === g.label),
+        )
+        .map((t) => {
+          const ready = t.unlockAfter.every((id) => resolved(entries[id]));
+          const description = ready ? t.description : t.safeDescription;
+          return { ...t, ready, label: g.label, visible: description };
+        }),
+    )
+    .filter((t) =>
+      normalize(t.term + " " + t.visible).includes(normalize(word)),
+    );
   const [query, setQuery] = useState("");
   const [area, setArea] = useState("");
   const [status, setStatus] = useState("Tất cả");
@@ -236,27 +252,51 @@ export function CodexView({
         })}
       {tab === "Từ điển" && (
         <>
+          <input
+            type="search"
+            className={box + " text-base"}
+            placeholder="Tìm thuật ngữ…"
+            aria-label="Tìm thuật ngữ"
+            value={word}
+            onChange={(e) => search(e.target.value)}
+          />
           <Choices
-            items={groups.map((g) => g.label)}
+            items={["Tất cả", ...groups.map((g) => g.label)]}
             value={group}
             change={setGroup}
           />
-          {book.terms.map((t) => {
-            const g =
-              data.dictionaryTabs[t.group as keyof typeof data.dictionaryTabs];
-            if (g.label !== group) return null;
-            const ready = t.unlockAfter.every((id) => resolved(entries[id]));
+          <p role="status">
+            {terms.length
+              ? terms.length + " mục từ"
+              : "Không tìm thấy mục từ. Thử từ khác hoặc chọn Tất cả."}
+          </p>
+          {terms.map((t) => {
+            const ready = t.ready;
             return (
               <article className={box} key={t.term}>
-                <h3 className={title}>{t.term}</h3>
-                <p>
-                  {ready
-                    ? g.entries.find((v) => v.term === t.term)!.desc
-                    : t.safeDescription}
-                </p>
-                {!ready && (
-                  <p className={muted}>Kết thúc các trạm sau để đọc đầy đủ.</p>
-                )}
+                <p className={muted}>{t.label}</p>
+                <details className="word">
+                  <summary
+                    className={
+                      title + " cursor-pointer min-h-11 content-center"
+                    }
+                  >
+                    {t.term}{" "}
+                    <span aria-hidden="true" className="text-(--lam)">
+                      ⌄
+                    </span>
+                  </summary>
+                  <p>{t.visible}</p>
+                  {!ready && (
+                    <p className={muted}>
+                      Đọc đầy đủ sau khi kết thúc các trạm còn lại ·{" "}
+                      {t.unlockAfter
+                        .filter((id) => !resolved(entries[id]))
+                        .map((id) => stations.find((i) => i.id === id)!.title)
+                        .join(", ")}
+                    </p>
+                  )}
+                </details>
                 <div className="flex flex-wrap gap-1">
                   {t.stations.map((id) => (
                     <button
