@@ -1,0 +1,185 @@
+{
+  "siteId": "tu-duc",
+  "name": "Lăng Tự Đức",
+  "builtAt": "2026-12-26T06:33:28.379Z",
+  "docs": [
+    {
+      "id": "kb-td-01",
+      "tier": 1,
+      "siteId": "tu-duc",
+      "stationId": "td-01",
+      "title": "Vụ Khiêm",
+      "visualClues": [
+        "Cổng uốn cong giữa rừng thông",
+        "Cổng vào"
+      ],
+      "facts": "Vụ Khiêm Môn là một trong ba cửa mở trên vòng La thành bao quanh Khiêm Lăng. Khác hẳn trục Thần đạo thẳng tắp và nghiêm cẩn ở lăng Minh Mạng, lối đi từ Vụ Khiêm Môn uốn mềm men theo hồ Lưu Khiêm và miếu Sơn Thần. Cách bố trí này phản chiếu tâm hồn thi sĩ ưa gần gũi thiên nhiên của vua Tự Đức, biến khu lăng thành một hoa viên rộng lớn.",
+      "safeSummary": "Vụ Khiêm (Cổng uốn cong giữa rừng thông) thuộc Lăng Tự Đức. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Tự Đức (Khiêm Lăng)"
+        }
+      ]
+    },
+    {
+      "id": "kb-td-02",
+      "tier": 1,
+      "siteId": "tu-duc",
+      "stationId": "td-02",
+      "title": "Lưu Khiêm",
+      "visualClues": [
+        "Hồ sen & đảo Tịnh Khiêm",
+        "Hồ Lưu Khiêm"
+      ],
+      "facts": "Hồ Lưu Khiêm vốn được đào rộng từ một con suối nhỏ để đóng vai trò \"minh đường\" tụ thủy theo phong thủy toàn khu lăng. Giữa hồ là đảo Tịnh Khiêm — nơi xưa vua Tự Đức cho trồng hoa quý và dựng hang nhỏ nuôi thú hiếm, nối với bờ bằng ba cây cầu Tuần Khiêm, Tiễn Khiêm và Do Khiêm. Không gian hồ nước, sen nở và đồi thông tạo nên vẻ trầm lắng, nên thơ đặc trưng của Khiêm Lăng.",
+      "safeSummary": "Lưu Khiêm (Hồ sen & đảo Tịnh Khiêm) thuộc Lăng Tự Đức. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Tự Đức (Khiêm Lăng)"
+        }
+      ]
+    },
+    {
+      "id": "kb-td-03",
+      "tier": 1,
+      "siteId": "tu-duc",
+      "stationId": "td-03",
+      "title": "Xung Khiêm Tạ",
+      "visualClues": [
+        "Nhà thủy tạ làm thơ",
+        "Thủy tạ"
+      ],
+      "facts": "Xây dựng năm 1864 (khi công trình còn mang tên Vạn Niên Cơ), Xung Khiêm Tạ gồm phần chính doanh trên bờ và phần tiền doanh đặt trên hàng cột vươn ra mặt hồ Lưu Khiêm. Không gian thoáng mở đón gió hồ là nơi vua Tự Đức thường đọc sách, làm thơ, ngắm hoa và hóng mát khi còn tại vị. Cách đó không xa là Dũ Khiêm Tạ — bến thuyền riêng để nhà vua ngự thuyền dạo chơi trên mặt hồ.",
+      "safeSummary": "Xung Khiêm Tạ (Nhà thủy tạ làm thơ) thuộc Lăng Tự Đức. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Tự Đức"
+        },
+        {
+          "label": "Cổng thông tin điện tử Thừa Thiên Huế (hue.gov.vn)"
+        }
+      ]
+    },
+    {
+      "id": "kb-td-04",
+      "tier": 1,
+      "siteId": "tu-duc",
+      "stationId": "td-04",
+      "title": "Khiêm Cung Môn",
+      "visualClues": [
+        "Lầu cổng 2 tầng lên tẩm điện",
+        "Lối tẩm điện"
+      ],
+      "facts": "Khiêm Cung Môn thiết kế kiểu vọng lâu 2 tầng mái uy nghi soi bóng xuống hồ Lưu Khiêm, phía trước có 3 dãy tam cấp bằng đá thanh dẫn vào khu tẩm điện. Gần 50 công trình lớn nhỏ khắp lăng đều mang chữ \"Khiêm\" (sau vụ binh biến Chày Vôi năm 1866, Vạn Niên Cơ đổi thành Khiêm Cung rồi Khiêm Lăng). Chữ này thể hiện tư tưởng tự xét mình và tinh thần khiêm nhường theo Kinh Dịch mà vua Tự Đức gửi gắm.",
+      "safeSummary": "Khiêm Cung Môn (Lầu cổng 2 tầng lên tẩm điện) thuộc Lăng Tự Đức. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Tự Đức (Khiêm Lăng)"
+        }
+      ]
+    },
+    {
+      "id": "kb-td-05",
+      "tier": 1,
+      "siteId": "tu-duc",
+      "stationId": "td-05",
+      "title": "Hòa Khiêm",
+      "visualClues": [
+        "Điện làm việc & nhà hát cổ",
+        "Hòa Khiêm"
+      ],
+      "facts": "Điện Hòa Khiêm là chính điện trung tâm của khu tẩm điện: khi còn sống vua Tự Đức dùng làm nơi làm việc, còn sau khi vua băng hà được chuyển thành nơi thờ bài vị vua và hoàng hậu. Nằm kế cận là nhà hát Minh Khiêm Đường (xây khoảng năm 1865), nơi vua thưởng thức tuồng cổ và nhã nhạc cung đình. Minh Khiêm Đường được ghi nhận là một trong những nhà hát cổ nhất Việt Nam còn được bảo tồn đến nay.",
+      "safeSummary": "Hòa Khiêm (Điện làm việc & nhà hát cổ) thuộc Lăng Tự Đức. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Tự Đức (Khiêm Lăng)"
+        }
+      ]
+    },
+    {
+      "id": "kb-td-06",
+      "tier": 1,
+      "siteId": "tu-duc",
+      "stationId": "td-06",
+      "title": "Bái Đình",
+      "visualClues": [
+        "Tượng quan đá thấp hơn vua",
+        "Sân chầu"
+      ],
+      "facts": "[Giai thoại] Các tượng quan văn võ tại sân Bái Đình Lăng Tự Đức có kích thước nhỏ thấp hơn rõ rệt so với tượng đá ở các lăng Gia Long hay Minh Mạng. Tương truyền vì vua Tự Đức vốn có thể chất gầy yếu, dáng người nhỏ nên thợ phải tạc tượng quan thấp nhỏ hơn để giữ lễ chế và tương xứng với vị chủ lăng.",
+      "safeSummary": "Bái Đình (Tượng quan đá thấp hơn vua) thuộc Lăng Tự Đức. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "eticket.hueworldheritage.org.vn",
+          "url": "https://eticket.hueworldheritage.org.vn/diem-den/lang-tu-duc"
+        }
+      ]
+    },
+    {
+      "id": "kb-td-07",
+      "tier": 1,
+      "siteId": "tu-duc",
+      "stationId": "td-07",
+      "title": "Khiêm Cung Ký",
+      "visualClues": [
+        "Tấm bia lớn nhất Huế",
+        "Bi Đình"
+      ],
+      "facts": "Khác với thông lệ vua kế vị viết bia \"Thánh đức thần công\" cho vua cha, vua Tự Đức không có con nối dõi nên tự soạn bài \"Khiêm Cung Ký\" năm 1871 (khắc xong năm 1875) để giãi bày cuộc đời và cả khuyết điểm của mình. Tấm bia nặng khoảng 20–22 tấn, cao hơn 4m, đặt trên bệ đá thanh nguyên khối chạm hoa văn và khắc gần 4.935 chữ Hán kín hai mặt — dài nhất trong hệ thống văn bia vua Nguyễn. Bia đã được Thủ tướng Chính phủ công nhận là Bảo vật quốc gia năm 2015 (Quyết định số 2382/QĐ-TTg).",
+      "safeSummary": "Khiêm Cung Ký (Tấm bia lớn nhất Huế) thuộc Lăng Tự Đức. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn)"
+        },
+        {
+          "label": "Quyết định số 2382/QĐ-TTg ngày 25/12/2015 công nhận Bảo vật quốc gia"
+        },
+        {
+          "label": "hồ sơ Bia Khiêm Cung Ký"
+        }
+      ]
+    },
+    {
+      "id": "kb-td-08",
+      "tier": 1,
+      "siteId": "tu-duc",
+      "stationId": "td-08",
+      "title": "Tiểu Khiêm Trì",
+      "visualClues": [
+        "Hồ bán nguyệt trữ nước mưa",
+        "Trước mộ"
+      ],
+      "facts": "Theo sử liệu chính thống (Đại Nam thực lục) và Trung tâm Bảo tồn Di tích Cố đô Huế, Tiểu Khiêm Trì có dáng bán nguyệt dùng trữ nước mưa và tạo minh đường phong thủy trước Bửu Thành — vòng tường bao quanh nơi an táng chính thức của vua Tự Đức. [Giai thoại] Dân gian truyền miệng rằng để chống đào trộm, thi hài vua được chôn bí mật ở nơi khác và 200 phu lính tham gia hạ huyệt bị sát hại để giữ kín tung tích. Đến nay, các tài liệu chính sử không có bất kỳ ghi chép nào xác thực truyền thuyết trên.",
+      "safeSummary": "Tiểu Khiêm Trì (Hồ bán nguyệt trữ nước mưa) thuộc Lăng Tự Đức. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Đại Nam thực lục"
+        },
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – xác nhận Bửu Thành là nơi an táng chính thức, không ghi chép việc giết 200 phu lính hay mộ giả"
+        }
+      ]
+    },
+    {
+      "id": "kb-td-09",
+      "tier": 1,
+      "siteId": "tu-duc",
+      "stationId": "td-09",
+      "title": "Bửu Thành",
+      "visualClues": [
+        "Bí ẩn nơi yên nghỉ thật",
+        "Bửu Thành"
+      ],
+      "facts": "Theo sử liệu chính thống (Đại Nam thực lục) và Trung tâm Bảo tồn Di tích Cố đô Huế, Tiểu Khiêm Trì có dáng bán nguyệt dùng trữ nước mưa và tạo minh đường phong thủy trước Bửu Thành — vòng tường bao quanh nơi an táng chính thức của vua Tự Đức. [Giai thoại] Dân gian truyền miệng rằng để chống đào trộm, thi hài vua được chôn bí mật ở nơi khác và 200 phu lính tham gia hạ huyệt bị sát hại để giữ kín tung tích. Đến nay, các tài liệu chính sử không có bất kỳ ghi chép nào xác thực truyền thuyết trên.",
+      "safeSummary": "Bửu Thành (Bí ẩn nơi yên nghỉ thật) thuộc Lăng Tự Đức. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Đại Nam thực lục"
+        },
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – xác nhận Bửu Thành là nơi an táng chính thức, không ghi chép việc giết 200 phu lính hay mộ giả"
+        }
+      ]
+    }
+  ]
+}

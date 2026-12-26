@@ -1,0 +1,303 @@
+{
+  "siteId": "cuisine",
+  "name": "Bản đồ Ẩm thực",
+  "builtAt": "2026-12-26T06:33:28.379Z",
+  "docs": [
+    {
+      "id": "kb-cu-01",
+      "tier": 1,
+      "siteId": "cuisine",
+      "stationId": "cu-01",
+      "title": "Bún bò gốc",
+      "visualClues": [
+        "Bún bò Huế đúng điệu",
+        "Món chính"
+      ],
+      "facts": "Theo khảo cứu của Trần Đức Anh Sơn, người Huế chính gốc tại quê nhà thường chỉ gọi giản dị là \"bún bò\" hoặc \"bún bò – giò heo\" chứ ít khi thêm chữ \"Huế\", đồng thời lấy hương mắm ruốc và sả làm nền vị đặc trưng cho nước dùng. Tô bún truyền thống vốn tinh giản với thịt bắp, giò heo và phần rau gồm bắp chuối bào, rau răm, hành tây xắt mỏng chứ không nhiều loại rau sống, giá đỗ hay đồ ăn kèm cải biên như ở các địa phương khác. Chiếc nồi nhôm truyền thống dáng đáy tròn, cổ thắt, sâu lòng, miệng nhỏ mà ông ghi nhận cũng góp phần giữ nhiệt cho nước dùng đậm đà suốt buổi bán.\n\nỞ Huế, một tô bún có cả khoanh giò heo vẫn thường được gọi gọn là bún bò. Trong ký ức của nhà nghiên cứu Trần Đức Anh Sơn, những lát bắp bò mỏng nằm trên cùng. Giữa thớ thịt nâu, đường gân vàng uốn lượn tựa nét hoa văn. Ăn kèm có ít bắp chuối thái mỏng, chút rau răm và hành tây. Từ nồi nước dùng bốc khói, mùi sả theo hơi nóng lan ra trước. Dưới hương sả là vị ngọt của xương hầm và vị đậm đà của mắm ruốc. Cái cay cũng đến từ nhiều nơi, từ ớt trong nồi đến chút tiêu vừa rắc lúc bưng ra. Qua năm tháng, có hàng thêm chả cua, có hàng lại thêm gân bò. Tô bún cứ đầy đặn dần mà tiếng gọi bún bò vẫn ngắn gọn như xưa.",
+      "safeSummary": "Bún bò gốc (Bún bò Huế đúng điệu) thuộc Bản đồ Ẩm thực. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Trần Đức Anh Sơn, sách 'Kiểu Huế' (2016) và bài nghiên cứu 'Ăn ngon thì đến Huế' (2019, lưu trữ học thuật ResearchGate)"
+        },
+        {
+          "label": "bài khảo cứu 'Bún bò xứ Huế' của Trần Đức Anh Sơn."
+        }
+      ]
+    },
+    {
+      "id": "kb-cu-02",
+      "tier": 1,
+      "siteId": "cuisine",
+      "stationId": "cu-02",
+      "title": "Cà phê muối",
+      "visualClues": [
+        "Cà phê muối Cố đô",
+        "Thức uống"
+      ],
+      "facts": "Ở quán của anh Phong và chị Hương trên đường Nguyễn Lương Bằng, muối được hòa vào kem sữa. Khoảng năm 2010, khi hai vợ chồng đang tính chuyện mở quán, một câu chuyện tình về cà phê pha muối đã gợi cho chị Hương ý tưởng thử pha món này.\n\nDưới đáy phin, một giọt cà phê chậm rãi rơi xuống lớp kem trắng. Ở một quán nhỏ trên đường Nguyễn Lương Bằng, câu chuyện cà phê muối bắt đầu từ một lần đọc truyện. Khoảng năm hai nghìn không trăm mười, anh Phong và chị Hương đang tính chuyện mở quán. Chị tình cờ đọc được một chuyện tình có nhắc đến ly cà phê pha muối. Từ trang truyện đến ly cà phê trên bàn là nhiều lần pha đi pha lại. Có khách còn ngần ngại khi nghe tên món. Chị Hương lắng nghe những lời góp ý, rồi lại sửa cách pha. Trong ly cà phê của quán, muối hòa trong lớp kem sữa. Khi chiếc thìa khuấy nhẹ, màu nâu sẫm loang dần trong lớp kem. Vị mặn chỉ thoáng qua, còn đọng lại là chút đắng dịu và hương cà phê.",
+      "safeSummary": "Cà phê muối (Cà phê muối Cố đô) thuộc Bản đồ Ẩm thực. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "vnexpress.net",
+          "url": "https://vnexpress.net/ca-phe-muoi-xu-hue-4149177.html"
+        },
+        {
+          "label": "huetourism.gov.vn",
+          "url": "https://huetourism.gov.vn/lo-say-nang-chuyen-ca-phe-muoi-doi-vo-chong-sang-tao-ra-thuc-uong-vang-danh-dat-co-do/?pid=MjEzODN8Y3NkbGRs0"
+        },
+        {
+          "label": "thanhnien.vn",
+          "url": "https://thanhnien.vn/che-nau-voi-thit-heo-quay-bun-bo-an-cung-com-nhung-cach-an-la-o-hue-185260922150534126.htm"
+        }
+      ]
+    },
+    {
+      "id": "kb-cu-03",
+      "tier": 1,
+      "siteId": "cuisine",
+      "stationId": "cu-03",
+      "title": "Bánh bèo",
+      "visualClues": [
+        "Chồng chén bánh bèo",
+        "Bánh Huế"
+      ],
+      "facts": "Bánh bèo chén xứ Huế được đổ thật mỏng trong những chén sứ nhỏ vừa lòng bàn tay, phủ lớp tôm chấy đỏ cam, mỡ hành xanh và da heo chiên giòn rụm tạo tương phản mềm – giòn. Theo nếp ăn truyền thống, thực khách chan nước mắm ngọt nhẹ nấu từ nước luộc tôm và dùng thanh dao tre hoặc thìa tre nhỏ lóc bánh ăn chậm rãi từng chén.\n\nChiếc bánh bèo Huế nằm vừa vặn trong lòng chén. Chiếc chén sành nhỏ theo bánh suốt từ lúc còn là bột nước đến khi dọn ra bàn. Trong nồi hấp, người làm bánh xếp từng hàng chén nông lòng. Bột gạo pha loãng được múc vào từng chén, chỉ vừa đủ tráng một lớp mỏng dưới đáy. Hơi nước làm bột chín dần, mặt bánh trắng mềm, hơi trũng ở giữa. Chỗ lõm nhỏ ấy đón lấy tôm chấy giã bông, chút mỡ hành và vài vụn tóp mỡ giòn. Thêm một ít nước mắm, vị mặn ngọt thấm vào lớp tôm tơi xốp. Theo lối ăn cũ, một thanh dao tre mỏng lách theo vành chén để tách bánh ra. Chỉ một vòng tay nhẹ, cả chiếc bánh vẫn còn nguyên với đủ màu tôm, hành trên mặt.",
+      "safeSummary": "Bánh bèo (Chồng chén bánh bèo) thuộc Bản đồ Ẩm thực. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "vnexpress.net",
+          "url": "https://vnexpress.net/cac-mon-an-duong-pho-viet-trong-top-ngon-nhat-dong-nam-a-4853187.html"
+        }
+      ]
+    },
+    {
+      "id": "kb-cu-04",
+      "tier": 1,
+      "siteId": "cuisine",
+      "stationId": "cu-04",
+      "title": "Nậm & Lọc",
+      "visualClues": [
+        "Phân biệt Nậm & Bột lọc",
+        "Bánh Huế"
+      ],
+      "facts": "Bánh nậm được làm chủ yếu từ bột gạo mịn với nhân tôm thịt băm nên có màu trắng đục, mềm nhẹ và dễ tan, còn bánh bột lọc làm từ tinh bột sắn (bột năng) cho lớp vỏ trong suốt, dai dẻo để lộ con tôm rim bên trong. Nghề làm bánh bèo, nậm, lọc truyền thống tại Huế gắn liền với làng Đức Bưu (có lịch sử hơn 150 năm và đã được công nhận làng nghề truyền thống năm 2021).\n\nTrong những gói lá chuối ở làng Đức Bưu có hai thứ bánh rất khác nhau. Một thứ mềm đến mức có thể cuộn lại thành một miếng nhỏ. Đó là bánh nậm. Gạo được xay thật mịn rồi khuấy thành bột sền sệt. Người gói dàn bột đều trên lá, thêm tôm giã nhỏ rồi gấp lá lại đem hấp. Bóc lớp lá ra, bánh trải thành một lớp trắng mềm, mỏng gần như tờ giấy. Cũng có tôm trong nhân, nhưng bánh lọc lại mang cái dai của tinh bột sắn. Lớp vỏ chín trong, màu tôm ửng lên dưới làn bột. Ngay trong làng, mỗi nhà lại có chút khéo riêng. Ở nhà bà Hà Thị Thảo, bí quyết nằm ở khâu nhồi bột. Chiếc bánh lọc bóc khỏi lá vẫn dẻo dai mà chẳng dính tay.",
+      "safeSummary": "Nậm & Lọc (Phân biệt Nậm & Bột lọc) thuộc Bản đồ Ẩm thực. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "hue.gov.vn",
+          "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Lang-nghe-banh-beo-nam-loc-Duc-Buu-phuong-Huong-An-830679"
+        }
+      ]
+    },
+    {
+      "id": "kb-cu-05",
+      "tier": 1,
+      "siteId": "cuisine",
+      "stationId": "cu-05",
+      "title": "Cơm hến",
+      "visualClues": [
+        "15 vị trong tô Cơm hến",
+        "Cồn Hến"
+      ],
+      "facts": "Cơm hến gắn liền với Cồn Hến trên sông Hương — nơi nổi tiếng có nguồn hến ngọt thịt và được xem như thế đất Tả Thanh Long đối ứng Cồn Dã Viên. Nét độc đáo nhất của món ăn bình dân này là phối cơm nguội tơi xốp với chén nước luộc hến nóng bốc khói, kết hợp hến xào, tóp mỡ, đậu phộng, khế chua, bắp chuối bào và mắm ruốc cay tạo đủ vị chua, cay, mặn, ngọt, bùi.\n\nTrên bàn ăn ở cồn Hến, hơi nóng bay lên từ chén nước luộc hến. Ngay bên cạnh là tô cơm hến với phần cơm đã để nguội. Trong tô ấy, mỗi thứ chỉ góp vào một ít. Vài muỗng hến nhỏ xào với hành mỡ nằm trên nền cơm trắng. Xen giữa những sợi bắp chuối thái mảnh là rau thơm, giá đỗ và những hạt đậu phộng rang. Đến lượt mắm ruốc và ớt, mùi thơm bỗng đậm hẳn lên. Một miếng cơm có khi giòn tan vì gặp miếng da heo chiên phồng. Miếng khác lại bùi vị đậu, cay nồng đầu lưỡi. Bên tô cơm đậm đà, chén nước luộc hến lúc đầu còn bốc hơi, giờ chỉ vừa ấm. Trong làn nước hơi đục ấy, vị ngọt thanh của hến lại rõ hơn cả.",
+      "safeSummary": "Cơm hến (15 vị trong tô Cơm hến) thuộc Bản đồ Ẩm thực. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "vnexpress.net",
+          "url": "https://vnexpress.net/hon-hue-tu-phan-com-nguoi-4054735.html"
+        }
+      ]
+    },
+    {
+      "id": "kb-cu-06",
+      "tier": 1,
+      "siteId": "cuisine",
+      "stationId": "cu-06",
+      "title": "Bánh khoái",
+      "visualClues": [
+        "Bánh khoái & Nước lèo",
+        "Bánh Huế"
+      ],
+      "facts": "Bánh khoái Huế có lớp vỏ đổ dày, nhỏ gọn và vàng giòn với nhân tôm, thịt, trứng cút, giá đỗ, thường được phục vụ cùng nem lụi nướng thơm lừng trên bếp than. Điểm làm nên bản sắc của cặp đặc sản này là chén nước lèo nâu sánh nấu công phu từ gan heo, thịt băm, đậu phộng, mè rang và tương đậu nành tạo vị béo bùi đậm đà.\n\nKhi khách vừa ngồi xuống, chiếc khuôn gang tròn mới được đặt lên bếp. Tiếng dầu reo báo hiệu mẻ bánh khoái đầu tiên sắp ra lò. Người đổ bánh múc bột gạo vào khuôn, canh lửa cho mặt bánh vàng dần. Có hàng thêm tôm, thịt và trứng, có nơi lại xào thịt băm với nấm hương. Một nhúm giá đỗ được đặt vào giữa, rồi chiếc bánh gập đôi thành hình nửa vầng trăng. Bên đĩa bánh nóng có chén nước chấm mà người Huế gọi là nước lèo. Trong một cách nấu, gan heo băm nhỏ được nấu cùng tương đậu nành, đậu phộng và mè rang. Nước lèo sánh lại, có màu nâu vàng. Một chút nước lèo bám trên rìa bánh giòn mang theo cả vị bùi của hạt rang.",
+      "safeSummary": "Bánh khoái (Bánh khoái & Nước lèo) thuộc Bản đồ Ẩm thực. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "vnexpress.net",
+          "url": "https://vnexpress.net/quan-banh-khoai-26-nam-o-hue-5132915.html"
+        },
+        {
+          "label": "hue.gov.vn",
+          "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Banh-khoai-700711"
+        }
+      ]
+    },
+    {
+      "id": "kb-cu-07",
+      "tier": 1,
+      "siteId": "cuisine",
+      "stationId": "cu-07",
+      "title": "Chè heo quay",
+      "visualClues": [
+        "Chè bột lọc heo quay",
+        "Chè Huế"
+      ],
+      "facts": "Chè bột lọc heo quay gây ấn tượng với sự đối lập mặn – ngọt giữa viên nhân thịt ba chỉ quay rim ngũ vị và lớp vỏ bột năng dẻo trong, nấu trong nước đường phèn ngọt thanh cùng gừng tươi cắt lát giúp làm ấm và khử ngấy. [Giai thoại] Truyền thông và dân gian hay kể món chè này từng là thức quà 'tiến vua' trong cung đình triều Nguyễn nhưng chưa có sử liệu chính thống ghi chép rõ.\n\nGiữa những hàng chè ở chợ Đông Ba, có một món chè mang cả vị mặn của thịt quay. Trong làn nước đường phèn, từng viên bột lọc trong veo để lộ miếng nhân nhỏ bên trong. Với o Hồng, người bán chè ở chợ, phần nhân cần có cả thịt lẫn bì. Thịt heo quay được thái hạt lựu, ướp với muối, đường và nước gừng. Sau vài giờ thấm vị, thịt mới được rim trên lửa nhỏ cho đến khi ráo. Bấy giờ, mỗi miếng thịt lại được bọc trong một lớp bột vừa đủ dày. Bột chín mềm mà vẫn dai, giữ phần nhân mặn béo nằm gọn ở giữa. Cái thú của chè bột lọc heo quay còn ở thìa nước đường sau cùng. Khi vị thịt quay đã nhạt dần, hương gừng vẫn thoang thoảng trong vị ngọt thanh.",
+      "safeSummary": "Chè heo quay (Chè bột lọc heo quay) thuộc Bản đồ Ẩm thực. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "tuoitre.vn",
+          "url": "https://tuoitre.vn/dulichtphcm/che-bot-loc-heo-quay-dac-san-co-mot-khong-hai-o-xu-hue-10753664.htm"
+        }
+      ]
+    },
+    {
+      "id": "kb-cu-08",
+      "tier": 1,
+      "siteId": "cuisine",
+      "stationId": "cu-08",
+      "title": "Bánh ép",
+      "visualClues": [
+        "Bánh ép giòn vỉa hè",
+        "Ăn vặt"
+      ],
+      "facts": "Bánh ép bắt nguồn từ vùng biển Thuận An (Huế), do các gia đình ngư dân sáng tạo từ bột lọc dự trữ ép cùng thịt heo, trứng, hành lá trên khuôn gang nóng trong những ngày mưa bão. Bánh ép dẻo được ăn nóng kèm rau răm, dưa leo, đồ chua và mắm nêm cay ngọt; biến tấu bánh ép khô giòn tan thường được mua về làm quà.\n\nỞ Thuận An, trong tiếng khuôn bánh trở qua trở lại có cả tiếng mỡ reo xèo xèo. Từ một viên bột lọc nhỏ, chiếc bánh ép cứ mỏng dần giữa hai mặt khuôn nóng. Ở quán Mụ Kiều, khi bột và thịt vừa chín tới, người làm bánh mở khuôn thêm trứng và hành lá. Khuôn khép lại một lần nữa, mùi trứng chín thơm lan đến tận bàn ăn. Chiếc bánh còn nóng dẻo, dễ dàng cuộn quanh ít rau răm, dưa leo và đu đủ bào. Cũng ở vùng biển này, có một thứ bánh ép khác, khô và giòn tan. Trong gia đình ông Nguyễn Tùy, ngày làm bánh khô bắt đầu từ nửa đêm để kịp giao hàng buổi sáng. Đến chiều, lò lại đỏ lửa cho mẻ bánh mềm, vừa đúng lúc học trò ghé ăn quà.",
+      "safeSummary": "Bánh ép (Bánh ép giòn vỉa hè) thuộc Bản đồ Ẩm thực. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "vnexpress.net",
+          "url": "https://vnexpress.net/banh-ep-gia-di-tu-mon-vat-den-dac-san-hue-suot-40-nam-4956746.html"
+        }
+      ]
+    },
+    {
+      "id": "kb-cu-09",
+      "tier": 1,
+      "siteId": "cuisine",
+      "stationId": "cu-09",
+      "title": "Bánh canh",
+      "visualClues": [
+        "Bánh canh Nam Phổ",
+        "Nam Phổ"
+      ],
+      "facts": "Bánh canh Nam Phổ có nguồn gốc từ làng cổ Nam Phổ (phường Phú Thượng, Huế), nổi bật với nước dùng đặc sánh sắc đỏ cam tự nhiên từ tôm, cua và gạch cua vùng đầm phá. Sợi bánh (con bột) ngắn và mềm mượt được làm từ bột gạo pha bột lọc, thường thưởng thức nóng kèm nước mắm ruốc pha ớt xanh cay nồng.\n\nMột thìa bánh canh Nam Phổ nhấc lên mang theo cả làn nước sánh màu hồng cam. Nằm trong làn nước ấy là những sợi bánh trắng mềm. Để làm sợi bánh, có nhà pha bột gạo với nước rồi đem hấp cách thủy. Khi bột bắt đầu sánh, người nấu mới cho thêm bột lọc. Qua một lỗ nhỏ ở đầu túi, từng dòng bột chảy xuống nồi nước sôi, thành những sợi bánh. Một phần tinh bột theo sợi bánh hòa vào nước dùng, làm nước dần sánh lại. Vị ngọt đến từ nước ninh xương và phần nước cốt chắt từ đầu, vỏ tôm. Cùng với gạch cua, chút màu điều cũng góp vào sắc cam của nồi bánh. Nhờ làn nước sánh ấy, chút vị ngọt của tôm cứ theo từng sợi bánh mềm đến tận cuối tô.",
+      "safeSummary": "Bánh canh (Bánh canh Nam Phổ) thuộc Bản đồ Ẩm thực. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "tuoitre.vn",
+          "url": "https://tuoitre.vn/nld/cuoc-thi-tu-hao-hang-viet-ve-xu-mong-mo-ghe-hang-banh-canh-nam-pho-196240821102510909.htm"
+        }
+      ]
+    },
+    {
+      "id": "kb-cu-10",
+      "tier": 1,
+      "siteId": "cuisine",
+      "stationId": "cu-10",
+      "title": "Nem lụi",
+      "visualClues": [
+        "Nem lụi & Gỏi vả trộn",
+        "Món chính"
+      ],
+      "facts": "Đó là trái vả non — đặc sản xứ Huế có vị chát nhẹ, giòn bùi rất hợp để cân vị thịt nướng sả.\n\nMột đầu que tre để trần, đầu kia bọc thịt. Trên bếp than hồng, người nướng nem lụi cầm lấy đoạn tre ngắn ấy để trở từng xiên nem. Thịt heo giã nhuyễn trộn với bì thái nhỏ, thêm chút tiêu cho thơm. Khi thịt đã quyện, người làm mới nắm thịt quanh que. Có hàng dùng cả thân sả thay tre, để hương sả theo hơi nóng thấm vào thịt. Đến lúc dọn ra, bên đĩa nem còn có bánh tráng và rau thơm. Tùy hàng, đĩa rau có thêm khế chua, chuối xanh hay vài lát trái vả. Vị chát dịu của vả làm miếng thịt nướng bớt ngậy. Khi lớp bánh tráng đã cuốn vừa tay, người ăn nhẹ nhàng rút que tre ra. Xiên nem thơm mùi than hồng giờ nằm gọn trong cuốn bánh, vừa khéo để chấm nước lèo.",
+      "safeSummary": "Nem lụi (Nem lụi & Gỏi vả trộn) thuộc Bản đồ Ẩm thực. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "vnexpress.net",
+          "url": "https://vnexpress.net/quan-banh-khoai-26-nam-o-hue-5132915.html"
+        },
+        {
+          "label": "hue.gov.vn",
+          "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Banh-khoai-700711"
+        }
+      ]
+    },
+    {
+      "id": "kb-cu-11",
+      "tier": 1,
+      "siteId": "cuisine",
+      "stationId": "cu-11",
+      "title": "Đồ chay",
+      "visualClues": [
+        "Một bữa chay thanh tịnh",
+        "Ẩm thực chay"
+      ],
+      "facts": "Nhờ ảnh hưởng sâu đậm của Phật giáo và truyền thống ăn chay tịnh tâm của triều Nguyễn trước các đại lễ, Huế là một trong những nơi có nền ẩm thực chay tinh tế bậc nhất Việt Nam. Vào ngày rằm và mùng một, người dân duy trì nếp ăn chay thanh đạm với nguyên liệu thuần thực vật cân bằng âm dương, bày trí trang nhã trong không gian nhẹ nhàng.\n\nCó những quán ăn ở Huế cứ đến ngày rằm lại đổi thực đơn. Những món mặn thường ngày nhường chỗ cho một bữa cơm chay. Trong đời sống của nhiều gia đình ở Huế, nếp ăn chay gắn với Phật giáo. Ngày rằm và mồng một là những dịp quen thuộc. Còn ở các quán chuyên món chay, ngay cả ngày thường cũng có khách tới dùng bữa. Ở nhà hàng Liên Hoa, những món khách hay gọi có cả vả trộn, bánh lọc và ram cuốn. Bên những đĩa nhỏ bày biện khéo léo, còn có cả nồi lẩu chay cho nhiều người cùng ăn. Có người ghé quán trên đường hành hương, có người đi du lịch muốn biết thêm một hương vị của Huế. Mỗi người một duyên cớ, rồi cùng ngồi lại bên mâm cơm chay.",
+      "safeSummary": "Đồ chay (Một bữa chay thanh tịnh) thuộc Bản đồ Ẩm thực. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "vietnamplus.vn",
+          "url": "https://www.vietnamplus.vn/am-thuc-chay-net-van-hoa-dac-sac-cua-vung-dat-co-do-hue-post958880.vnp"
+        },
+        {
+          "label": "vnexpress.net",
+          "url": "https://vnexpress.net/mot-vong-kham-pha-cac-pho-an-chay-o-hue-2952540.html"
+        }
+      ]
+    },
+    {
+      "id": "kb-cu-12",
+      "tier": 1,
+      "siteId": "cuisine",
+      "stationId": "cu-12",
+      "title": "Mè xửng",
+      "visualClues": [
+        "Trà cung đình & Mè xửng",
+        "Trà & Quà"
+      ],
+      "facts": "Mè xửng là đặc sản lâu đời của Huế làm từ mạch nha, đường, bột gạo, đậu phộng rang và lớp mè vàng phủ ngoài, được gìn giữ qua nhiều thế hệ với các cơ sở truyền thống nổi tiếng như Thiên Hương (khởi nguồn từ những năm 1940 ở phố cổ Gia Hội). Khi thưởng thức cùng một ngụm trà nóng, vị chát dịu giúp trung hòa độ ngọt dẻo của mạch nha và làm nổi bật hậu vị thơm bùi của đậu phộng, mè rang.\n\nMiếng mè xửng vừa bóc khỏi lớp giấy gói đã thơm mùi mè rang. Chỉ một miếng nhỏ thôi cũng đủ để người ăn nhẩn nha khá lâu. Cái dẻo dai của kẹo đến từ mạch nha. Giữa lớp kẹo ấy, những hạt đậu phộng rang vỡ ra, giòn và bùi. Hạt mè nhỏ hơn nhiều, phủ bên ngoài, để lại mùi thơm trên cả những đầu ngón tay. Ở Huế, có những gia đình đã làm mè xửng qua nhiều thế hệ. Riêng nhà làm kẹo Thiên Hương kể rằng nghề gia truyền của mình có từ năm một nghìn chín trăm bốn mươi. Một cách thưởng thức mè xửng của người Huế là nhâm nhi cùng trà sen Tịnh Tâm. Giữa hai lần cắn kẹo, một ngụm trà ấm đưa hương sen thoảng qua, quyện vào mùi mè rang còn đọng lại.",
+      "safeSummary": "Mè xửng (Trà cung đình & Mè xửng) thuộc Bản đồ Ẩm thực. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "khamphahue.com.vn",
+          "url": "https://khamphahue.com.vn/Du-lich/Ban-can-biet/Chi-tiet/tid/Me-xung-Hue.html/pid/16206/cid/313"
+        },
+        {
+          "label": "sohuutritue.net.vn",
+          "url": "https://sohuutritue.net.vn/dac-san-me-xung-gan-nua-the-ky-goi-tron-vi-ngot-thien-huong-d390014.html"
+        }
+      ]
+    },
+    {
+      "id": "kb-ext-huegov-banh-beo-nam-loc",
+      "tier": 2,
+      "siteId": "cuisine",
+      "title": "Làng nghề bánh bèo, nậm, lọc Đức Bửu",
+      "visualClues": [],
+      "facts": "let dsid = \"763cadd8-44f7-44a4-895c-44988c3c9a93,8f06928b-db99-4f3b-b378-1ccdd9a85651,17ca19ef-5fe0-4556-bb17-8235dfd093e8,2307076e-60c2-43ee-93a1-b7c8c3a475a9,806fad33-57c7-4576-b571-aebe008b43b2,b9ff3533-f4f4-44c4-bf7e-9af1a1196188,fdba39c8-23f5-4f0c-af4c-aebe008b86ac,88ed1b01-646e-487a-926a-aebe008bdbe5,14e7b59a-bce8-426b-b0f0-aebe008c35bf,cbab5ccf-0d55-46c8-959a-aebe008d3d8a,aa0d7766-d27e-412b-bb29-aec200f80e4e,cd294241-7e7c-4b2e-a691-aec200f8a390,31da0abc-96d0-406b-8416-aed300e9b84a,657559cd-565d-4967-bbfa-aee700f9588e\";\nlet gtsx = \"ThoiGianCongBo\";\nlet chiTiet = \"Lang-nghe-banh-beo-nam-loc-Duc-Buu-phuong-Huong-An-830679\";\nlet curr = \"https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue\";\nlet dsDoiTuongModule = \"1239f3fd-0a95-4137-a263-1409f22087f3,17ca19ef-5fe0-4556-bb17-8235dfd093e8,2307076e-60c2-43ee-93a1-b7c8c3a475a9,a5b74a47-029f-4318-9253-afdb0100bf18,806fad33-57c7-4576-b571-aebe008b43b2,b9ff3533-f4f4-44c4-bf7e-9af1a1196188,fdba39c8-23f5-4f0c-af4c-aebe008b86ac,14e7b59a-bce8-426b-b0f0-aebe008c35bf,cbab5ccf-0d55-46c8-959a-aebe008d3d8a,cd294241-7e7c-4b2e-a691-aec200f8a390,657559cd-565d-4967-bbfa-aee700f9588e,31da0abc-96d0-406b-8416-aed300e9b84a,763cadd8-44f7-44a4-895c-44988c3c9a93,8f06928b-db99-4f3b-b378-1ccdd9a85651,aa0d7766-d27e-412b-bb29-aec200f80e4e\";\n//console.log('dsDoiTuongModule', dsDoiTuongModule);\nlet ChuyenTrangLanhDao = \"\";\n//console.log('ChuyenTrangLanhDao chi tiet', ChuyenTrangLanhDao);\nlet currentIDChuyenMuc = '';\nlet currentIDBaiViet = '';\n$(document).ready(async function () {\nconst PID = getPortalId();\nlet istd = td.toLowerCase() === \"true\";\nlet istdtd = tdtd.toLowerCase() === \"true\";\nlet istdmn = tdmn.toLowerCase() === \"true\";\nlet istdmedia = tdmedia.toLowerCase() === \"true\";\nlet istdnt = tdnt.toLowerCase() === \"true\";\nlet istdrss = tdrss.toLowerCase() === \"true\";\nlet iscsmxh = csmxh.toLowerCase() === \"true\";\nlet isttfb = ttfb.toLowerCase() === \"true\";\nlet islt = ilt.toLowerCase() === \"true\";\nif (!checkEmptyBlank(chiTiet)) {\nawait detailTinBai(chiTiet);\nasync function detailTinBai(meta) {\nif (!checkEmptyBlank(meta)) {\nconst data = await getDataWithApi(\"POST\", `/api/TinBaiNew/BaiVIetApi/Detail`, req)\nconsole.log('Chi tiết tin bài', data);\n$('title').text(data.BaiViet.TieuDe);\nvar IDChuyenMucTinBaiKhac\nconst moduleIds = dsDoiTuongModule.split(',');\n//console.log(moduleIds, \"moduleIds\")\n//console.log(data.ChuyenMucLienQuan, \"ChuyenMucLienQuan\")\nconst matchedChuyenMuc = data.ChuyenMucLienQuan.find(chuyenMuc =>\nmoduleIds.includes(chuyenMuc.DoiTuongSoHuuID)\nIDChuyenMucTinBaiKhac = matchedChuyenMuc.DoiTuongSoHuuID\nTenChuyenMucLienQuan = matchedChuyenMuc.TenChuyenMuc\nMetaChuyenMucLienQuan = matchedChuyenMuc.MetaChuyenMuc\nIDChuyenMucTinBaiKhac = data.BaiViet.ChuyenMucID\nTenChuyenMucLienQuan = data.BaiViet.TenChuyenMuc\nconsole.log(IDChuyenMucTinBaiKhac,TenChuyenMucLienQuan)\ncurrentIDChuyenMuc = data.BaiViet.ChuyenMucID;\ncurrentIDBaiViet = data.BaiViet.ID;\nconst requestBreadcrum = {\n\"DsDoiTuong\": IDChuyenMucTinBaiKhac,\ngetDataWithApi(\"POST\", `/api/TinBaiNew/ChuyenMucApi/GetsTrinhDien`, requestBreadcrum)\nlet url = window.location.href;\nif (gotab != null && gotab.trim() != \"\") {\nlinkBreadcrum = gotab + \"/\" + data[0].MetaDuongDan\nlet pathname = new URL(url).pathname;\nlet match = pathname.match(/^(.*?)\\/tb/);\nlinkBreadcrum = match[1] + \"/\" + data[0].MetaDuongDan\nconsole.log(linkBreadcrum)\n$(\".breadcrumb span > span > span:last-child > a\").attr(\"href\", linkBreadcrum)\ndata.TepKemTheo.map((item) => {\nconsole.log(item, \"Data Tệp kèm theo\")\nlet loaiFile = item.LoaiFile\n//console.log({mangAudio, mangImage, mangVideo, mangFile})\nif (data.BaiViet.BaiViet != null && data.BaiViet.BaiViet.trim() != \"\") {\nChiTietBaiViet = ConvertHTML(data.BaiViet.BaiViet)\nconst canonical = document.querySelector('link[rel=\"canonical\"]');\nconst shareUrl = canonical ? canonical.href : window.location.href;\n//console.log(\"ChiTietBaiViet\", ChiTietBaiViet);\n${istdnt ? ` Cập nhật: ${formatDateWithoutTime2nd(data.BaiViet.ThoiGianCongBo)} ${formatHours(data.BaiViet.NgayHieuChinh)}\n${data.BaiViet.AnhDaiDien != null && data.BaiViet.AnhDaiDien != \"\" ?\n${data.BaiViet.MoTaAnhDaiDien != null && data.BaiViet.MoTaAnhDaiDien != \"\" ? ` ${data.BaiViet.MoTaAnhDaiDien}\n{ key: 'DiaChi', label: 'Địa chỉ', type: 'text' },\n{ key: 'DienThoai', label: 'Điện thoại', type: 'tel', link: true },\n{ key: 'Fax', label: 'Fax', type: 'text' },\n{ key: 'Email', label: 'Email', type: 'email', link: true },\n{ key: 'Website', label: 'Website', type: 'url', link: true },\n{ key: 'GioMoCua', label: 'Giờ mở cửa', type: 'text' },\n{ key: 'GioiThieu', label: 'Giá sản phẩm', type: 'text' },\n{ key: 'HanhTrinh', label: 'Mô tả', type: 'text' },\n{ key: 'LinkBanDo', label: 'Bản đồ', type: 'url', link: true },\n{ key: 'LinkFacebook', label: 'Facebook', type: 'url', link: true },\n{ key: 'LinkYoutube', label: 'Youtube', type: 'url', link: true },\n{ key: 'LuuY', label: 'Lưu ý', type: 'text' },\n{ key: 'MST', label: 'Mã số thuế', type: 'text' },\n{ key: 'Mobile', label: 'Mobile', type: 'tel', link: true },\n{ key: 'TinhTrang', label: 'Tình trạng', type: 'text' }\n// Trường hợp có khuyến mãi CoKhuyenMai (boolean)\nif (data.ThongTinMoRong && data.ThongTinMoRong.CoKhuyenMai === true) {\n// Lặp qua các trường và render HTML\nfields.forEach(field => {\nif (data.ThongTinMoRong && data.ThongTinMoRong[field.key]) {\nlet value = data.ThongTinMoRong[field.key];\nlet href = field.type === 'tel' ? `tel:${value}` :\nfield.type === 'email' ? `mailto:${value}` :\nvalueHtml = ` ${value} `;\nhtml += ` ${field.label}: ${valueHtml}\n${ChiTietBaiViet != 'undefined' ? ChiTietBaiViet : data.BaiViet.BaiViet}\n${data.ThongTinMoRong != null && data.ThongTinMoRong.ToaDoX != null && data.ThongTinMoRong.ToaDoY != null ? (() => {\nlet x = parseFloat(data.ThongTinMoRong.ToaDoX);\nlet y = parseFloat(data.ThongTinMoRong.ToaDoY);\n${data.BaiViet.NguonTin != null && data.BaiViet.NguonTin != \"\" ? ` ${data.BaiViet.NguonTin}\n${data.BaiViet.TacGia != null && data.BaiViet.TacGia != \"\" ? ` ${data.BaiViet.TacGia}\n$",
+      "sources": [
+        {
+          "label": "hue.gov.vn",
+          "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Lang-nghe-banh-beo-nam-loc-Duc-Buu-phuong-Huong-An-830679"
+        }
+      ]
+    },
+    {
+      "id": "kb-ext-huegov-banh-khoai",
+      "tier": 2,
+      "siteId": "cuisine",
+      "title": "Bánh khoái Huế · Ẩm thực Cố đô",
+      "visualClues": [],
+      "facts": "let dsid = \"763cadd8-44f7-44a4-895c-44988c3c9a93,8f06928b-db99-4f3b-b378-1ccdd9a85651,17ca19ef-5fe0-4556-bb17-8235dfd093e8,2307076e-60c2-43ee-93a1-b7c8c3a475a9,806fad33-57c7-4576-b571-aebe008b43b2,b9ff3533-f4f4-44c4-bf7e-9af1a1196188,fdba39c8-23f5-4f0c-af4c-aebe008b86ac,88ed1b01-646e-487a-926a-aebe008bdbe5,14e7b59a-bce8-426b-b0f0-aebe008c35bf,cbab5ccf-0d55-46c8-959a-aebe008d3d8a,aa0d7766-d27e-412b-bb29-aec200f80e4e,cd294241-7e7c-4b2e-a691-aec200f8a390,31da0abc-96d0-406b-8416-aed300e9b84a,657559cd-565d-4967-bbfa-aee700f9588e\";\nlet gtsx = \"ThoiGianCongBo\";\nlet chiTiet = \"Banh-khoai-700711\";\nlet curr = \"https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue\";\nlet dsDoiTuongModule = \"1239f3fd-0a95-4137-a263-1409f22087f3,17ca19ef-5fe0-4556-bb17-8235dfd093e8,2307076e-60c2-43ee-93a1-b7c8c3a475a9,a5b74a47-029f-4318-9253-afdb0100bf18,806fad33-57c7-4576-b571-aebe008b43b2,b9ff3533-f4f4-44c4-bf7e-9af1a1196188,fdba39c8-23f5-4f0c-af4c-aebe008b86ac,14e7b59a-bce8-426b-b0f0-aebe008c35bf,cbab5ccf-0d55-46c8-959a-aebe008d3d8a,cd294241-7e7c-4b2e-a691-aec200f8a390,657559cd-565d-4967-bbfa-aee700f9588e,31da0abc-96d0-406b-8416-aed300e9b84a,763cadd8-44f7-44a4-895c-44988c3c9a93,8f06928b-db99-4f3b-b378-1ccdd9a85651,aa0d7766-d27e-412b-bb29-aec200f80e4e\";\n//console.log('dsDoiTuongModule', dsDoiTuongModule);\nlet ChuyenTrangLanhDao = \"\";\n//console.log('ChuyenTrangLanhDao chi tiet', ChuyenTrangLanhDao);\nlet currentIDChuyenMuc = '';\nlet currentIDBaiViet = '';\n$(document).ready(async function () {\nconst PID = getPortalId();\nlet istd = td.toLowerCase() === \"true\";\nlet istdtd = tdtd.toLowerCase() === \"true\";\nlet istdmn = tdmn.toLowerCase() === \"true\";\nlet istdmedia = tdmedia.toLowerCase() === \"true\";\nlet istdnt = tdnt.toLowerCase() === \"true\";\nlet istdrss = tdrss.toLowerCase() === \"true\";\nlet iscsmxh = csmxh.toLowerCase() === \"true\";\nlet isttfb = ttfb.toLowerCase() === \"true\";\nlet islt = ilt.toLowerCase() === \"true\";\nif (!checkEmptyBlank(chiTiet)) {\nawait detailTinBai(chiTiet);\nasync function detailTinBai(meta) {\nif (!checkEmptyBlank(meta)) {\nconst data = await getDataWithApi(\"POST\", `/api/TinBaiNew/BaiVIetApi/Detail`, req)\nconsole.log('Chi tiết tin bài', data);\n$('title').text(data.BaiViet.TieuDe);\nvar IDChuyenMucTinBaiKhac\nconst moduleIds = dsDoiTuongModule.split(',');\n//console.log(moduleIds, \"moduleIds\")\n//console.log(data.ChuyenMucLienQuan, \"ChuyenMucLienQuan\")\nconst matchedChuyenMuc = data.ChuyenMucLienQuan.find(chuyenMuc =>\nmoduleIds.includes(chuyenMuc.DoiTuongSoHuuID)\nIDChuyenMucTinBaiKhac = matchedChuyenMuc.DoiTuongSoHuuID\nTenChuyenMucLienQuan = matchedChuyenMuc.TenChuyenMuc\nMetaChuyenMucLienQuan = matchedChuyenMuc.MetaChuyenMuc\nIDChuyenMucTinBaiKhac = data.BaiViet.ChuyenMucID\nTenChuyenMucLienQuan = data.BaiViet.TenChuyenMuc\nconsole.log(IDChuyenMucTinBaiKhac,TenChuyenMucLienQuan)\ncurrentIDChuyenMuc = data.BaiViet.ChuyenMucID;\ncurrentIDBaiViet = data.BaiViet.ID;\nconst requestBreadcrum = {\n\"DsDoiTuong\": IDChuyenMucTinBaiKhac,\ngetDataWithApi(\"POST\", `/api/TinBaiNew/ChuyenMucApi/GetsTrinhDien`, requestBreadcrum)\nlet url = window.location.href;\nif (gotab != null && gotab.trim() != \"\") {\nlinkBreadcrum = gotab + \"/\" + data[0].MetaDuongDan\nlet pathname = new URL(url).pathname;\nlet match = pathname.match(/^(.*?)\\/tb/);\nlinkBreadcrum = match[1] + \"/\" + data[0].MetaDuongDan\nconsole.log(linkBreadcrum)\n$(\".breadcrumb span > span > span:last-child > a\").attr(\"href\", linkBreadcrum)\ndata.TepKemTheo.map((item) => {\nconsole.log(item, \"Data Tệp kèm theo\")\nlet loaiFile = item.LoaiFile\n//console.log({mangAudio, mangImage, mangVideo, mangFile})\nif (data.BaiViet.BaiViet != null && data.BaiViet.BaiViet.trim() != \"\") {\nChiTietBaiViet = ConvertHTML(data.BaiViet.BaiViet)\nconst canonical = document.querySelector('link[rel=\"canonical\"]');\nconst shareUrl = canonical ? canonical.href : window.location.href;\n//console.log(\"ChiTietBaiViet\", ChiTietBaiViet);\n${istdnt ? ` Cập nhật: ${formatDateWithoutTime2nd(data.BaiViet.ThoiGianCongBo)} ${formatHours(data.BaiViet.NgayHieuChinh)}\n${data.BaiViet.AnhDaiDien != null && data.BaiViet.AnhDaiDien != \"\" ?\n${data.BaiViet.MoTaAnhDaiDien != null && data.BaiViet.MoTaAnhDaiDien != \"\" ? ` ${data.BaiViet.MoTaAnhDaiDien}\n{ key: 'DiaChi', label: 'Địa chỉ', type: 'text' },\n{ key: 'DienThoai', label: 'Điện thoại', type: 'tel', link: true },\n{ key: 'Fax', label: 'Fax', type: 'text' },\n{ key: 'Email', label: 'Email', type: 'email', link: true },\n{ key: 'Website', label: 'Website', type: 'url', link: true },\n{ key: 'GioMoCua', label: 'Giờ mở cửa', type: 'text' },\n{ key: 'GioiThieu', label: 'Giá sản phẩm', type: 'text' },\n{ key: 'HanhTrinh', label: 'Mô tả', type: 'text' },\n{ key: 'LinkBanDo', label: 'Bản đồ', type: 'url', link: true },\n{ key: 'LinkFacebook', label: 'Facebook', type: 'url', link: true },\n{ key: 'LinkYoutube', label: 'Youtube', type: 'url', link: true },\n{ key: 'LuuY', label: 'Lưu ý', type: 'text' },\n{ key: 'MST', label: 'Mã số thuế', type: 'text' },\n{ key: 'Mobile', label: 'Mobile', type: 'tel', link: true },\n{ key: 'TinhTrang', label: 'Tình trạng', type: 'text' }\n// Trường hợp có khuyến mãi CoKhuyenMai (boolean)\nif (data.ThongTinMoRong && data.ThongTinMoRong.CoKhuyenMai === true) {\n// Lặp qua các trường và render HTML\nfields.forEach(field => {\nif (data.ThongTinMoRong && data.ThongTinMoRong[field.key]) {\nlet value = data.ThongTinMoRong[field.key];\nlet href = field.type === 'tel' ? `tel:${value}` :\nfield.type === 'email' ? `mailto:${value}` :\nvalueHtml = ` ${value} `;\nhtml += ` ${field.label}: ${valueHtml}\n${ChiTietBaiViet != 'undefined' ? ChiTietBaiViet : data.BaiViet.BaiViet}\n${data.ThongTinMoRong != null && data.ThongTinMoRong.ToaDoX != null && data.ThongTinMoRong.ToaDoY != null ? (() => {\nlet x = parseFloat(data.ThongTinMoRong.ToaDoX);\nlet y = parseFloat(data.ThongTinMoRong.ToaDoY);\n${data.BaiViet.NguonTin != null && data.BaiViet.NguonTin != \"\" ? ` ${data.BaiViet.NguonTin}\n${data.BaiViet.TacGia != null && data.BaiViet.TacGia != \"\" ? ` ${data.BaiViet.TacGia}\n${data.BaiViet.TenBaiVietGoc != null && d",
+      "sources": [
+        {
+          "label": "hue.gov.vn",
+          "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Banh-khoai-700711"
+        }
+      ]
+    },
+    {
+      "id": "kb-ext-huetourism-ca-phe-muoi",
+      "tier": 2,
+      "siteId": "cuisine",
+      "title": "Cà phê muối Huế · Nguồn gốc và đặc trưng",
+      "visualClues": [],
+      "facts": "Lỡ say nắng chuyện cà phê muối, đôi vợ chồng sáng tạo ra thức uống vang danh đất cố đô\nVô tình đọc được câu chuyện về tình yêu cà phê muối, vợ chồng anh Phong và chị Hương quyết định mở quán cà phê với hương vị độc đáo.\n“Ban đầu khi những ly cafe muối đầu tiên ra đời, mọi người cứ nghĩ rằng đây là cà phê đen được cho thêm một ít muối biển vào và có phần e ngại không dám uống…”\nCafe muối đến nay cũng đã 12 năm tuổi, hương vị béo mặn và toả hương thơm khiến khách hàng không thể kìm được mà phải nhấp ngay một ngụm cho thỏa vị giác.\nHành trình tạo ra ly cà phê muối độc đáo\nHơn chục năm về trước, khi hai vợ chồng chị Hương, anh Phong bắt đầu pha chế ra loại thức uống đặc biệt mang tên cà phê muối, bạn bè và người quen của họ đều cho rằng đó là một ý tưởng khá “điên rồ” nhưng cũng rất táo bạo.\nĐược biết, cả hai quen nhau từ thời sinh viên. Hai người học chung trường ĐHKH Huế, chị Hương học khoa Kiến trúc, còn anh Phong ở khoa Ngoại ngữ.\nAnh Phong - chủ quán cà phê muối\nNgày ấy, vì có chung sở thích uống cà phê, nên anh Phong đã đưa chị Hương đi khắp thành phố để thưởng thức thứ đồ uống thơm ngon này và nuôi ý tưởng mở một quán cho riêng mình.\nThời điểm năm 2010, hai vợ chồng chị Hương bắt đầu lên kế hoạch để mở quán cà phê. Tình cờ, chị đọc được một câu chuyện tình yêu rất thú vị liên quan thức uống này.\nCâu chuyện như sau: \"Chàng trai thích thầm cô gái, một buổi nọ khi có cơ hội được hẹn cô gái đi chơi, hai người đã hẹn nhau tại quán cà phê, chàng trai vốn nhút nhát và lo lắng nên lúng túng không biết cách trò chuyện với cô gái.\nLúc này, cô gái cũng cảm thấy bất tiện thì chàng trai mới bối rối và gọi phục vụ cho thêm một ít muối vào ly cà phê. Cô gái tò mò mò thì được chàng trai trả lời rằng bản thân anh sống gần biển, nên khi chơi ở biển có thể cảm thấy vị mặn của nước, giống như cà phê cho muối vào vậy! Nên bây giờ, mỗi khi uống cà phê với muối, chàng lại nhớ tới tuổi thơ và quê hương của mình.\nSau này họ kết hôn, mỗi buổi sáng người vợ đều pha cho chồng ly cà phê có thêm chút muối.\nKhi người chồng mất, ông để lại lá thư cho vợ có đoạn viết, “Xin em tha thứ cho lời nói dối suốt cả cuộc đời của anh. Đó là lời nói dối duy nhất – về cốc cà phê muối, anh cũng chưa bao giờ thích uống cà phê muối, nhưng vẫn uống mỗi khi vợ pha vì muốn cả cuộc đời được ở bên vợ.\nAnh chưa bao giờ cảm thấy hối tiếc vì mình đã phải uống cả. Nếu anh có thể làm lại từ đầu, anh vẫn sẽ làm như thế để có được em, và anh sẽ uống cà phê muối cả cuộc đời”.\nĐọc được câu chuyện cảm động đó, chị Hương bàn bạc với chồng và đặt tên quán là \"cà phê muối\". Tên là như vậy, thế nhưng thời điểm đầu, quán của hai vợ chồng lại không có thức uống nào liên quan.\nThế rồi với nền kiến thức sẵn có về cà phê, chị Hương tự mày mò rồi sáng tạo nên tách cà phê muối độc đáo, thơm ngon khiến nhiều người yêu thích.\nTừ ly cà phê “không tên tuổi” trở thành “thức uống đặc sản Cố đô”\nBan đầu thức uống lạ lẫm này nhận nhiều phản hồi trái chiều từ khách hàng, chị Hương đều lắng nghe và tiếp thu các đánh giá rồi dần cải tiến công thức. Thất bại này đến thất bại khác, chị chuyên tâm say mê pha chế để rồi cuối cùng cũng hoàn thiện và chính thức cho ra đời ly cà phê muối do chị sáng tạo nên.\nTách cà phê có một lớp kem sữa màu trắng như tuyết được tạo nên từ sữa đặc, sữa tươi lên men với muối tinh. Muốn thưởng thức trọn vẹn hương vị của đồ uống, khách phải kiên nhẫn chờ đợi cà phê nhỏ giọt từ phin xuống lớp kem sữa bên dưới rồi khuấy đều. Thoạt nhìn về hình thức, ly cà phê hoàn chỉnh sẽ ná ná như một cốc cappuccino.\nNhấp một ngụm cà phê, ngay đầu lưỡi đã cảm nhận ngay được độ béo, chút vị mặn của muối, nhấn nhá thêm vị đắng cùng mùi hương thoang thoảng của cà phê.\nChia sẻ về hành trình xây dựng quán, chị Hương kể rằng, thời điểm cách đây 10 năm, kinh doanh cà phê đối với một đôi vợ chồng trẻ khởi nghiệp vô cùng khó khăn: “Lúc mới mở quán, bạn bè tôi còn chẳng biết đến sự tồn tại của con đường Nguyễn Lương Bằng (Huế), quán vắng khách vì cung đường đó không phải là nơi tấp nập nhiều người qua lại. Một năm gồng gánh quán là quãng thời gian khó khăn.\nThế nhưng thức uống ngon và độc lạ được người này uống rồi truyền miệng kể lại người kia, họ tò mò ly cà phê muối là như thế nào? Có phải mặn chát vị muối biển không? Cứ thế khách hàng kéo đến để thưởng thức, dần dần quán nổi tiếng lúc nào chẳng hay. Sau này, tôi mở thêm chi nhánh ở đường Đặng Thái Thân để khách hàng khi tham quan Đại Nội Huế có thể dễ dàng ghé vào mà không bị ngược đường”.\nChị Hương còn kể thêm: “Ngày ấy, cách đây chục năm mà chúng tôi dám để giá 1 ly cà phê muối 20.000 nghìn. Vì lúc ấy pha chế vất vả, tôi cố tình để giá cao như thế để khách gọi ít thôi”. Nói rồi chị cười tít mắt.\nSau này, quán ngày càng đông khách, nhiều người tìm đến muốn trải nghiệm và thưởng thức ly cà phê muối thơm ngon, chị liền để giá 15.000 nghìn để khách hàng có thể thỏa sức dùng.\n“Quán cà phê muối là địa điểm mà tụi mình đọc được trong các nhóm review về Huế ở trên Facebook. Hương vị của cà phê muối thực sự rất ngon, vị đắng và thơm của cà phê hài hoà với nhau, ngoài ra trong cà phê còn có chút béo béo nhưng không hề ngậy, mùi cà phê cũng rất vừa phải chứ không bị quá khét cháy nên mình rất thích”. Chị Gia Bảo (đến từ Đà Nẵng) chia sẻ cảm nhận về lần đầu uống cà phê muối.\nBan đầu mọi người đến với quán chỉ vì tò mò, lúc gọi cà phê, mọi người cứ nghĩ rằng đây là cà phê đen được cho thêm một ít muối vào và có phần e ngại không dám uống. Thế nhưng khi được anh Phong thuyết phục, mọi người liền uống thử và sau đó thì “nghiện” luôn cái hương vị mặn mặn béo béo mà chỉ ly cà phê muối mới có.\n“Cà phê muối” là đứa con tinh thần mà chị Hương đã bỏ hết tâm tư vào để pha chế và sáng tạo nên. Mỗi khi nhắc đến một loại thức uống đặc trưng của Huế, người dân cố đô cũng luôn tự hào giới thiệu về ly cà phê muối độc đáo có một không hai này.\nĐam mê với sản phẩm thủ công\nTừ niềm đam mê với đồ trang trí thủ công, Nguyễn Phước Sơn đã sáng tạo nên nhiều sản ...\nKỳ này Huế ngày nay Cuối tuần chọn giới thiệu chùm ảnh khơi gợi vị giác của quý độc ",
+      "sources": [
+        {
+          "label": "huetourism.gov.vn",
+          "url": "https://huetourism.gov.vn/lo-say-nang-chuyen-ca-phe-muoi-doi-vo-chong-sang-tao-ra-thuc-uong-vang-danh-dat-co-do/?pid=MjEzODN8Y3NkbGRs0"
+        }
+      ]
+    }
+  ]
+}

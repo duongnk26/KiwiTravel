@@ -1,0 +1,410 @@
+{
+  "siteId": "dai-noi",
+  "name": "Đại Nội Huế",
+  "builtAt": "2026-12-26T06:33:28.378Z",
+  "docs": [
+    {
+      "id": "kb-dn-01",
+      "tier": 1,
+      "siteId": "dai-noi",
+      "stationId": "dn-01",
+      "title": "Kỳ Đài",
+      "visualClues": [
+        "Cột cờ & Cửu Vị Thần Công",
+        "Cửa vào"
+      ],
+      "facts": "Kỳ Đài có 3 tầng bệ chóp cụt chồng lên nhau (khởi dựng năm 1807 thời Gia Long), còn chín khẩu súng đồng là Bảo vật quốc gia Cửu Vị Thần Công, chia thành 4 khẩu mang tên bốn mùa (Xuân, Hạ, Thu, Đông) và 5 khẩu mang tên Ngũ hành (Kim, Mộc, Thủy, Hỏa, Thổ). Bộ súng được đúc từ năm 1803 đến cuối năm 1804 bằng đồng thu từ binh khí Tây Sơn, được sắc phong 'Thần Oai vô địch thượng tướng quân' và chủ yếu dùng làm biểu trưng vương triều, bắn lệnh trong đại lễ. Năm 1917 dưới thời vua Khải Định, 9 khẩu súng được dời từ trước cửa Ngọ Môn ra khu vực Kỳ Đài (hai cửa Thể Nhơn – Quảng Đức) như hiện nay.",
+      "safeSummary": "Kỳ Đài (Cột cờ & Cửu Vị Thần Công) thuộc Đại Nội Huế. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "vietnamplus.vn",
+          "url": "https://www.vietnamplus.vn/cuu-vi-than-cong-tuyet-tac-nghe-thuat-duc-dong-cua-trieu-nguyen-post1080836.vnp"
+        }
+      ]
+    },
+    {
+      "id": "kb-dn-02",
+      "tier": 1,
+      "siteId": "dai-noi",
+      "stationId": "dn-02",
+      "title": "Ngọ Môn",
+      "visualClues": [
+        "5 lối vòm & Lầu Ngũ Phụng",
+        "Cổng chính"
+      ],
+      "facts": "Xây dựng năm 1833 dưới thời vua Minh Mạng trên nền đài chữ U, Ngọ Môn có 5 lối đi theo thức 'minh tam ám ngũ' (ba cửa thẳng, hai cửa quanh): cửa chính giữa chỉ dành cho nhà vua, hai cửa Tả/Hữu Giáp Môn hai bên dành cho quan văn võ, còn hai cửa Tả/Hữu Dịch Môn ở hai cánh chữ U dành cho binh lính, voi ngựa theo hầu. Cách phân lối này thể hiện thứ bậc lễ chế nghiêm ngặt của triều đình ngay tại cổng chính phía Nam của Hoàng thành.",
+      "safeSummary": "Ngọ Môn (5 lối vòm & Lầu Ngũ Phụng) thuộc Đại Nội Huế. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "hue.gov.vn",
+          "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Ngo-Mon-546198"
+        }
+      ]
+    },
+    {
+      "id": "kb-dn-03",
+      "tier": 1,
+      "siteId": "dai-noi",
+      "stationId": "dn-03",
+      "title": "Trung Đạo",
+      "visualClues": [
+        "Cầu đá giữa hồ Thái Dịch",
+        "Hồ Thái Dịch"
+      ],
+      "facts": "Cầu Trung Đạo (còn gọi là cầu Kim Thủy) bắc qua hồ Thái Dịch dẫn thẳng từ Ngọ Môn vào sân Đại Triều Nghi, vốn là lối ngự đạo dành riêng cho nhà vua. Ở hai đầu cầu dựng hai cổng nghi môn gồm 4 trụ đồng đúc nguyên khối kiểu 'long vân đồng trụ' (hai trụ giữa chạm rồng 5 móng lên – xuống, đỉnh có búp hoa sen), phía trên gắn các ô pháp lam tráng men màu rực rỡ ghi chữ giáo huấn như 'Trung hòa vị dục', 'Chính trực đẳng bình'.",
+      "safeSummary": "Trung Đạo (Cầu đá giữa hồ Thái Dịch) thuộc Đại Nội Huế. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "redsvn.net",
+          "url": "https://redsvn.net/chum-anh-cap-cong-dong-nguyen-khoi-tuyet-my-cua-hoang-thanh-hue2/"
+        },
+        {
+          "label": "reatimes.vn",
+          "url": "https://reatimes.vn/photo-travel-nghi-mon-uy-nghi-cap-long-van-dong-tru-tren-cau-trung-dao-202250328170939152.htm"
+        }
+      ]
+    },
+    {
+      "id": "kb-dn-04",
+      "tier": 1,
+      "siteId": "dai-noi",
+      "stationId": "dn-04",
+      "title": "Sân Đại Triều",
+      "visualClues": [
+        "Bia đá Cửu Phẩm quan",
+        "Sân chầu"
+      ],
+      "facts": "Hai hàng bia phẩm trật (Phẩm Sơn) đặt dọc hai bên sân Đại Triều Nghi theo nguyên tắc 'tả văn, hữu võ' (tính từ ngai vàng nhìn ra): bên trái là ban văn, bên phải là ban võ. Mỗi bia khắc bậc phẩm hàm để các quan tự đứng đúng thứ bậc khi dự lễ đại triều vào mùng 1 và ngày 15 âm lịch hằng tháng. Điều ít biết là đầu triều Gia Long từng xếp ngược lại, đến đời vua Minh Mạng mới chuẩn hóa đúng lệ 'tả văn, hữu võ' như hiện nay.",
+      "safeSummary": "Sân Đại Triều (Bia đá Cửu Phẩm quan) thuộc Đại Nội Huế. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "visithue.vn",
+          "url": "https://visithue.vn/quy-dinh-ta-van-huu-vo-co-tu-khi-nao/?pid=MjI2MDJ8Y3NkbGRs0"
+        }
+      ]
+    },
+    {
+      "id": "kb-dn-05",
+      "tier": 1,
+      "siteId": "dai-noi",
+      "stationId": "dn-05",
+      "title": "Điện Thái Hòa",
+      "visualClues": [
+        "Ngai vàng & 80 cột lim",
+        "Trung tâm"
+      ],
+      "facts": "Điện Thái Hòa được xây theo lối 'trùng thiềm điệp ốc' (hai nếp nhà nối liền mái chồng lên nhau), toàn bộ khung sườn bằng gỗ lim với 80 cột sơn vẽ rồng vờn mây thếp vàng tôn nghiêm ngai vua. Công trình vừa hoàn thành dự án bảo tồn, tu bổ tổng thể gần 3 năm và chính thức mở cửa đón khách trở lại vào ngày 23/11/2024 đúng dịp Ngày Di sản Văn hóa Việt Nam.",
+      "safeSummary": "Điện Thái Hòa (Ngai vàng & 80 cột lim) thuộc Đại Nội Huế. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "baovanhoa.vn",
+          "url": "https://baovanhoa.vn/mo-cua-don-khach-tham-quan-dien-thai-hoa-sau-3-nam-trung-tu-112720.html"
+        }
+      ]
+    },
+    {
+      "id": "kb-dn-06",
+      "tier": 1,
+      "siteId": "dai-noi",
+      "stationId": "dn-06",
+      "title": "Nhất Thi Họa",
+      "visualClues": [
+        "Thơ tranh trên cổ diềm",
+        "Cổ diềm"
+      ],
+      "facts": "Cổ diềm được chia thành hàng trăm ô hộc xen kẽ đều đặn: cứ 1 ô thơ chữ Hán ('nhất thi') lại cạnh 1 ô tranh phong cảnh hoặc bát bửu ('nhất họa'). Phát triển rực rỡ thời Minh Mạng – Thiệu Trị, lối trang trí này biến cả cung điện thành một tập thơ gỗ khổng lồ ca ngợi non sông Đại Nam.",
+      "safeSummary": "Nhất Thi Họa (Thơ tranh trên cổ diềm) thuộc Đại Nội Huế. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Hồ sơ UNESCO Memory of the World Committee for Asia and the Pacific (MOWCAP, 5/2016) — Royal Literature on Hue Royal Architecture (1802–1945)"
+        }
+      ]
+    },
+    {
+      "id": "kb-dn-07",
+      "tier": 1,
+      "siteId": "dai-noi",
+      "stationId": "dn-07",
+      "title": "Tả Hữu Vu",
+      "visualClues": [
+        "Nhà chuẩn bị lễ triều của quan văn võ",
+        "Sân sau"
+      ],
+      "facts": "Tả Vu (bên trái, dành cho quan văn) và Hữu Vu (bên phải, dành cho quan võ) khởi dựng năm 1819 ở hai bên sân Điện Cần Chánh làm nơi các quan chỉnh y phục, chuẩn bị nghi lễ trước khi vào thiết triều. Trong đợt đại trùng tu năm 1923 thời vua Khải Định, hai tòa nhà được thay trần bê tông, lát gạch hoa và vẽ trang trí giao thoa Âu – Á nhưng vẫn giữ các đề tài cung đình truyền thống như lưỡng long chầu nhật, tứ linh và tứ quý.",
+      "safeSummary": "Tả Hữu Vu (Nhà chuẩn bị lễ triều của quan văn võ) thuộc Đại Nội Huế. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "thanhnien.vn",
+          "url": "https://thanhnien.vn/phuc-hoi-trang-tri-noi-that-ta-vu-dai-noi-hue-185282447.htm"
+        }
+      ]
+    },
+    {
+      "id": "kb-dn-08",
+      "tier": 1,
+      "siteId": "dai-noi",
+      "stationId": "dn-08",
+      "title": "Thế Miếu",
+      "visualClues": [
+        "Nơi thờ các vua triều Nguyễn",
+        "Khu miếu"
+      ],
+      "facts": "Thế Miếu gồm hai nếp nhà nối liền nhau. Nhà trước có 11 gian và hai chái đơn, nhà chính phía sau có 9 gian và hai chái kép. Vua Minh Mạng cho xây miếu vào năm 1821 để thờ vua Gia Long. Án thờ vua Gia Long đặt ở gian giữa.",
+      "safeSummary": "Thế Miếu (Nơi thờ các vua triều Nguyễn) thuộc Đại Nội Huế. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "hue.gov.vn",
+          "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/The-Mieu-The-To-Mieu-746295"
+        },
+        {
+          "label": "vietnamtourism.vn",
+          "url": "https://vietnamtourism.vn/index.php/tourism/items/449/3"
+        }
+      ]
+    },
+    {
+      "id": "kb-dn-09",
+      "tier": 1,
+      "siteId": "dai-noi",
+      "stationId": "dn-09",
+      "title": "Hiển Lâm Các",
+      "visualClues": [
+        "Lầu 3 tầng cao nhất Hoàng thành",
+        "Sân Thế Miếu"
+      ],
+      "facts": "Hiển Lâm Các (xây 1821–1822 thời Minh Mạng cùng với Thế Miếu) cao khoảng 17m, gồm 3 tầng thu nhỏ dần theo thứ tự tầng một 5 gian, tầng hai 3 gian và tầng ba 1 gian. Theo quy chế triều Nguyễn, không công trình nào trong Hoàng thành được xây cao vượt lầu này vì đây là đài tưởng niệm công tích các vua Nguyễn và các công thần khai quốc.",
+      "safeSummary": "Hiển Lâm Các (Lầu 3 tầng cao nhất Hoàng thành) thuộc Đại Nội Huế. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "visithue.vn",
+          "url": "https://visithue.vn/Hue%5D-Hien-Lam-Cac-%E2%80%93-dinh-cao-cua-nghe-thuat-kien-truc-Viet.html/?pid=MjAyOTN8Y3NkbGRs0"
+        }
+      ]
+    },
+    {
+      "id": "kb-dn-10",
+      "tier": 1,
+      "siteId": "dai-noi",
+      "stationId": "dn-10",
+      "title": "Cửu Đỉnh",
+      "visualClues": [
+        "9 đỉnh đồng khắc 153 hình tượng",
+        "Trước Thế Miếu"
+      ],
+      "facts": "Chiếc đỉnh lớn đặt chính giữa là Cao Đỉnh, ứng với miếu hiệu Thế Tổ (vua Gia Long); bộ Cửu Đỉnh do vua Minh Mạng cho đúc từ năm 1835 đến 1837. Toàn bộ 9 đỉnh mang tổng cộng 162 bản đúc nổi hình ảnh và chữ Hán về núi sông, tinh tú, sản vật, động thực vật Việt Nam thế kỷ XIX. Ngày 8/5/2024, hồ sơ 'Những bản đúc nổi trên chín đỉnh đồng ở Hoàng cung Huế' được ghi danh vào Danh mục Di sản Tư liệu khu vực châu Á – Thái Bình Dương của UNESCO (MOWCAP) và đón bằng công nhận tại Huế ngày 23/11/2024.",
+      "safeSummary": "Cửu Đỉnh (9 đỉnh đồng khắc 153 hình tượng) thuộc Đại Nội Huế. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "vietnamtourism.gov.vn",
+          "url": "https://vietnamtourism.gov.vn/post/56218"
+        },
+        {
+          "label": "tuoitre.vn",
+          "url": "https://tuoitre.vn/hue-don-bang-cong-nhan-nhung-ban-duc-noi-tren-chin-dinh-dong-la-di-san-tu-lieu-khu-vuc-20241123140508518.htm"
+        }
+      ]
+    },
+    {
+      "id": "kb-dn-11",
+      "tier": 1,
+      "siteId": "dai-noi",
+      "stationId": "dn-11",
+      "title": "Diên Thọ",
+      "visualClues": [
+        "Cung ở của Hoàng Thái Hậu",
+        "Phía Tây"
+      ],
+      "facts": "Cung Diên Thọ (khởi dựng năm 1804 thời Gia Long với tên ban đầu là Trường Thọ) là nơi ở của các Hoàng thái hậu, có hệ trường lang có mái che nối các tòa nhà giúp đi lại thuận tiện dưới mưa nắng xứ Huế. Ngay phía sau là Cung Trường Sanh (khởi công năm 1821 thời Minh Mạng với tên Trường Ninh làm hoa viên cho vua đưa mẹ dạo chơi, được vua Khải Định đại trùng tu và đổi tên năm 1923), nổi bật với hồ nước và hòn non bộ tĩnh lặng.",
+      "safeSummary": "Diên Thọ (Cung ở của Hoàng Thái Hậu) thuộc Đại Nội Huế. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "hue.gov.vn",
+          "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Cung-Truong-Sanh-Cung-Truong-Sinh-177274"
+        }
+      ]
+    },
+    {
+      "id": "kb-dn-12",
+      "tier": 1,
+      "siteId": "dai-noi",
+      "stationId": "dn-12",
+      "title": "Trường Sanh",
+      "visualClues": [
+        "Hoa viên Thái Hoàng Thái Hậu",
+        "Tây Bắc"
+      ],
+      "facts": "Xây năm 1822, Cung Trường Sanh được bao trọn bởi một hào nước uốn quanh và non bộ mô phỏng thiên nhiên xứ Huế, giúp giảm nhiệt mùa hè tới 2–3°C. Đây là nơi nghỉ dưỡng tĩnh lặng dành riêng cho bậc mẫu hậu cao tuổi nhất triều đình.",
+      "safeSummary": "Trường Sanh (Hoa viên Thái Hoàng Thái Hậu) thuộc Đại Nội Huế. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "hue.gov.vn",
+          "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Cung-Truong-Sanh-Cung-Truong-Sinh-177274"
+        }
+      ]
+    },
+    {
+      "id": "kb-dn-13",
+      "tier": 1,
+      "siteId": "dai-noi",
+      "stationId": "dn-13",
+      "title": "Tử Cấm Thành",
+      "visualClues": [
+        "Dấu tích hành lang sơn đỏ",
+        "Nội cung"
+      ],
+      "facts": "Tử Cấm Thành khởi dựng từ năm 1804 thời vua Gia Long (tên cũ là Cung thành, đổi tên năm 1822 thời Minh Mạng) làm nơi ăn ở, làm việc của vua và hoàng gia. Các công trình được kết nối bằng hệ thống hành lang có mái che (trường lang, dực lang, hồi lang) tổng chiều dài khoảng 903m sơn son đỏ rực. Chiến tranh năm 1947 đã tàn phá nặng nề nhiều cung điện hạt nhân, biến một số khu vực thành nền móng cũ đang từng bước được phục dựng.",
+      "safeSummary": "Tử Cấm Thành (Dấu tích hành lang sơn đỏ) thuộc Đại Nội Huế. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "archives.org.vn",
+          "url": "https://www.archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/tu-cam-thanh-qua-chau-ban-trieu-nguyen.htm"
+        },
+        {
+          "label": "redsvn.net",
+          "url": "https://redsvn.net/chum-anh-truong-lang-he-thong-hanh-lang-tuyet-my-cua-dai-noi-hue/"
+        }
+      ]
+    },
+    {
+      "id": "kb-dn-14",
+      "tier": 1,
+      "siteId": "dai-noi",
+      "stationId": "dn-14",
+      "title": "Kiến Trung",
+      "visualClues": [
+        "Điện phục dựng giao thoa Á – Âu",
+        "Cuối trục"
+      ],
+      "facts": "Điện Kiến Trung được vua Khải Định xây dựng giai đoạn 1921–1923 theo phong cách giao thoa độc đáo giữa kiến trúc Pháp, Phục hưng Ý và nghệ thuật khảm gốm sứ truyền thống Việt Nam. Công trình bị phá hủy hoàn toàn năm 1947 chỉ còn nền móng, sau đó được Trung tâm Bảo tồn Di tích Cố đô Huế khởi công phục hồi từ tháng 2/2019 (tổng mức đầu tư hơn 123 tỷ đồng) và hoàn thành, mở cửa đón khách trở lại đầu năm 2024.",
+      "safeSummary": "Kiến Trung (Điện phục dựng giao thoa Á – Âu) thuộc Đại Nội Huế. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "baochinhphu.vn",
+          "url": "https://baochinhphu.vn/dau-tu-hon-123-ty-dong-phuc-hoi-di-tich-dien-kien-trung-102252080.htm"
+        }
+      ]
+    },
+    {
+      "id": "kb-dn-15",
+      "tier": 1,
+      "siteId": "dai-noi",
+      "stationId": "dn-15",
+      "title": "Duyệt Thị Đường",
+      "visualClues": [
+        "Nhà hát cổ nhất Việt Nam",
+        "Cánh Đông"
+      ],
+      "facts": "Duyệt Thị Đường được dựng năm 1826 dưới thời vua Minh Mạng (dời từ nhà hát cũ Thanh Phong Đường xây năm 1805) và được xem là nhà hát cung đình cổ nhất Việt Nam còn tồn tại. Trước đây nơi này dành cho vua, hoàng thân, quan đại thần và sứ thần thưởng thức tuồng và múa cung đình; hiện nay là sân khấu chính bảo tồn và biểu diễn Nhã nhạc cung đình Huế.",
+      "safeSummary": "Duyệt Thị Đường (Nhà hát cổ nhất Việt Nam) thuộc Đại Nội Huế. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "hue.gov.vn",
+          "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Duyet-Thi-Duong-532516"
+        }
+      ]
+    },
+    {
+      "id": "kb-dn-16",
+      "tier": 1,
+      "siteId": "dai-noi",
+      "stationId": "dn-16",
+      "title": "Cửa Hiển Nhơn",
+      "visualClues": [
+        "Cổng khảm sành sứ phía Đông",
+        "Lối ra Đông"
+      ],
+      "facts": "Cửa Hiển Nhơn nằm ở mặt Đông Hoàng thành, đối xứng với cửa Chương Đức ở mặt Tây theo lệ 'tả nam, hữu nữ' (tính từ trong cung nhìn ra): Hiển Nhơn dành cho quan lại và nam giới, còn Chương Đức dành cho phái nữ trong hoàng thất. Cả hai cổng đều có kiến trúc tam quan 2 tầng và được đại trùng tu, khảm sành sứ tinh xảo dưới thời vua Khải Định (1921–1923).",
+      "safeSummary": "Cửa Hiển Nhơn (Cổng khảm sành sứ phía Đông) thuộc Đại Nội Huế. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "vov.vn",
+          "url": "https://vov.vn/van-hoa/di-san/chiem-nguong-4-cong-vao-hoang-thanh-hue-post1114709.vov"
+        }
+      ]
+    },
+    {
+      "id": "kb-ext-huegov-duyet-thi-duong",
+      "tier": 2,
+      "siteId": "dai-noi",
+      "title": "Duyệt Thị Đường · Nhà hát cổ cung đình Huế",
+      "visualClues": [],
+      "facts": "let dsid = \"763cadd8-44f7-44a4-895c-44988c3c9a93,8f06928b-db99-4f3b-b378-1ccdd9a85651,17ca19ef-5fe0-4556-bb17-8235dfd093e8,2307076e-60c2-43ee-93a1-b7c8c3a475a9,806fad33-57c7-4576-b571-aebe008b43b2,b9ff3533-f4f4-44c4-bf7e-9af1a1196188,fdba39c8-23f5-4f0c-af4c-aebe008b86ac,88ed1b01-646e-487a-926a-aebe008bdbe5,14e7b59a-bce8-426b-b0f0-aebe008c35bf,cbab5ccf-0d55-46c8-959a-aebe008d3d8a,aa0d7766-d27e-412b-bb29-aec200f80e4e,cd294241-7e7c-4b2e-a691-aec200f8a390,31da0abc-96d0-406b-8416-aed300e9b84a,657559cd-565d-4967-bbfa-aee700f9588e\";\nlet gtsx = \"ThoiGianCongBo\";\nlet chiTiet = \"Duyet-Thi-Duong-532516\";\nlet curr = \"https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue\";\nlet dsDoiTuongModule = \"1239f3fd-0a95-4137-a263-1409f22087f3,17ca19ef-5fe0-4556-bb17-8235dfd093e8,2307076e-60c2-43ee-93a1-b7c8c3a475a9,a5b74a47-029f-4318-9253-afdb0100bf18,806fad33-57c7-4576-b571-aebe008b43b2,b9ff3533-f4f4-44c4-bf7e-9af1a1196188,fdba39c8-23f5-4f0c-af4c-aebe008b86ac,14e7b59a-bce8-426b-b0f0-aebe008c35bf,cbab5ccf-0d55-46c8-959a-aebe008d3d8a,cd294241-7e7c-4b2e-a691-aec200f8a390,657559cd-565d-4967-bbfa-aee700f9588e,31da0abc-96d0-406b-8416-aed300e9b84a,763cadd8-44f7-44a4-895c-44988c3c9a93,8f06928b-db99-4f3b-b378-1ccdd9a85651,aa0d7766-d27e-412b-bb29-aec200f80e4e\";\n//console.log('dsDoiTuongModule', dsDoiTuongModule);\nlet ChuyenTrangLanhDao = \"\";\n//console.log('ChuyenTrangLanhDao chi tiet', ChuyenTrangLanhDao);\nlet currentIDChuyenMuc = '';\nlet currentIDBaiViet = '';\n$(document).ready(async function () {\nconst PID = getPortalId();\nlet istd = td.toLowerCase() === \"true\";\nlet istdtd = tdtd.toLowerCase() === \"true\";\nlet istdmn = tdmn.toLowerCase() === \"true\";\nlet istdmedia = tdmedia.toLowerCase() === \"true\";\nlet istdnt = tdnt.toLowerCase() === \"true\";\nlet istdrss = tdrss.toLowerCase() === \"true\";\nlet iscsmxh = csmxh.toLowerCase() === \"true\";\nlet isttfb = ttfb.toLowerCase() === \"true\";\nlet islt = ilt.toLowerCase() === \"true\";\nif (!checkEmptyBlank(chiTiet)) {\nawait detailTinBai(chiTiet);\nasync function detailTinBai(meta) {\nif (!checkEmptyBlank(meta)) {\nconst data = await getDataWithApi(\"POST\", `/api/TinBaiNew/BaiVIetApi/Detail`, req)\nconsole.log('Chi tiết tin bài', data);\n$('title').text(data.BaiViet.TieuDe);\nvar IDChuyenMucTinBaiKhac\nconst moduleIds = dsDoiTuongModule.split(',');\n//console.log(moduleIds, \"moduleIds\")\n//console.log(data.ChuyenMucLienQuan, \"ChuyenMucLienQuan\")\nconst matchedChuyenMuc = data.ChuyenMucLienQuan.find(chuyenMuc =>\nmoduleIds.includes(chuyenMuc.DoiTuongSoHuuID)\nIDChuyenMucTinBaiKhac = matchedChuyenMuc.DoiTuongSoHuuID\nTenChuyenMucLienQuan = matchedChuyenMuc.TenChuyenMuc\nMetaChuyenMucLienQuan = matchedChuyenMuc.MetaChuyenMuc\nIDChuyenMucTinBaiKhac = data.BaiViet.ChuyenMucID\nTenChuyenMucLienQuan = data.BaiViet.TenChuyenMuc\nconsole.log(IDChuyenMucTinBaiKhac,TenChuyenMucLienQuan)\ncurrentIDChuyenMuc = data.BaiViet.ChuyenMucID;\ncurrentIDBaiViet = data.BaiViet.ID;\nconst requestBreadcrum = {\n\"DsDoiTuong\": IDChuyenMucTinBaiKhac,\ngetDataWithApi(\"POST\", `/api/TinBaiNew/ChuyenMucApi/GetsTrinhDien`, requestBreadcrum)\nlet url = window.location.href;\nif (gotab != null && gotab.trim() != \"\") {\nlinkBreadcrum = gotab + \"/\" + data[0].MetaDuongDan\nlet pathname = new URL(url).pathname;\nlet match = pathname.match(/^(.*?)\\/tb/);\nlinkBreadcrum = match[1] + \"/\" + data[0].MetaDuongDan\nconsole.log(linkBreadcrum)\n$(\".breadcrumb span > span > span:last-child > a\").attr(\"href\", linkBreadcrum)\ndata.TepKemTheo.map((item) => {\nconsole.log(item, \"Data Tệp kèm theo\")\nlet loaiFile = item.LoaiFile\n//console.log({mangAudio, mangImage, mangVideo, mangFile})\nif (data.BaiViet.BaiViet != null && data.BaiViet.BaiViet.trim() != \"\") {\nChiTietBaiViet = ConvertHTML(data.BaiViet.BaiViet)\nconst canonical = document.querySelector('link[rel=\"canonical\"]');\nconst shareUrl = canonical ? canonical.href : window.location.href;\n//console.log(\"ChiTietBaiViet\", ChiTietBaiViet);\n${istdnt ? ` Cập nhật: ${formatDateWithoutTime2nd(data.BaiViet.ThoiGianCongBo)} ${formatHours(data.BaiViet.NgayHieuChinh)}\n${data.BaiViet.AnhDaiDien != null && data.BaiViet.AnhDaiDien != \"\" ?\n${data.BaiViet.MoTaAnhDaiDien != null && data.BaiViet.MoTaAnhDaiDien != \"\" ? ` ${data.BaiViet.MoTaAnhDaiDien}\n{ key: 'DiaChi', label: 'Địa chỉ', type: 'text' },\n{ key: 'DienThoai', label: 'Điện thoại', type: 'tel', link: true },\n{ key: 'Fax', label: 'Fax', type: 'text' },\n{ key: 'Email', label: 'Email', type: 'email', link: true },\n{ key: 'Website', label: 'Website', type: 'url', link: true },\n{ key: 'GioMoCua', label: 'Giờ mở cửa', type: 'text' },\n{ key: 'GioiThieu', label: 'Giá sản phẩm', type: 'text' },\n{ key: 'HanhTrinh', label: 'Mô tả', type: 'text' },\n{ key: 'LinkBanDo', label: 'Bản đồ', type: 'url', link: true },\n{ key: 'LinkFacebook', label: 'Facebook', type: 'url', link: true },\n{ key: 'LinkYoutube', label: 'Youtube', type: 'url', link: true },\n{ key: 'LuuY', label: 'Lưu ý', type: 'text' },\n{ key: 'MST', label: 'Mã số thuế', type: 'text' },\n{ key: 'Mobile', label: 'Mobile', type: 'tel', link: true },\n{ key: 'TinhTrang', label: 'Tình trạng', type: 'text' }\n// Trường hợp có khuyến mãi CoKhuyenMai (boolean)\nif (data.ThongTinMoRong && data.ThongTinMoRong.CoKhuyenMai === true) {\n// Lặp qua các trường và render HTML\nfields.forEach(field => {\nif (data.ThongTinMoRong && data.ThongTinMoRong[field.key]) {\nlet value = data.ThongTinMoRong[field.key];\nlet href = field.type === 'tel' ? `tel:${value}` :\nfield.type === 'email' ? `mailto:${value}` :\nvalueHtml = ` ${value} `;\nhtml += ` ${field.label}: ${valueHtml}\n${ChiTietBaiViet != 'undefined' ? ChiTietBaiViet : data.BaiViet.BaiViet}\n${data.ThongTinMoRong != null && data.ThongTinMoRong.ToaDoX != null && data.ThongTinMoRong.ToaDoY != null ? (() => {\nlet x = parseFloat(data.ThongTinMoRong.ToaDoX);\nlet y = parseFloat(data.ThongTinMoRong.ToaDoY);\n${data.BaiViet.NguonTin != null && data.BaiViet.NguonTin != \"\" ? ` ${data.BaiViet.NguonTin}\n${data.BaiViet.TacGia != null && data.BaiViet.TacGia != \"\" ? ` ${data.BaiViet.TacGia}\n${data.BaiViet.TenBaiVietGoc != null",
+      "sources": [
+        {
+          "label": "hue.gov.vn",
+          "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Duyet-Thi-Duong-532516"
+        }
+      ]
+    },
+    {
+      "id": "kb-ext-huegov-ngo-mon",
+      "tier": 2,
+      "siteId": "dai-noi",
+      "title": "Ngọ Môn · Cổng thông tin điện tử TP. Huế",
+      "visualClues": [],
+      "facts": "let dsid = \"763cadd8-44f7-44a4-895c-44988c3c9a93,8f06928b-db99-4f3b-b378-1ccdd9a85651,17ca19ef-5fe0-4556-bb17-8235dfd093e8,2307076e-60c2-43ee-93a1-b7c8c3a475a9,806fad33-57c7-4576-b571-aebe008b43b2,b9ff3533-f4f4-44c4-bf7e-9af1a1196188,fdba39c8-23f5-4f0c-af4c-aebe008b86ac,88ed1b01-646e-487a-926a-aebe008bdbe5,14e7b59a-bce8-426b-b0f0-aebe008c35bf,cbab5ccf-0d55-46c8-959a-aebe008d3d8a,aa0d7766-d27e-412b-bb29-aec200f80e4e,cd294241-7e7c-4b2e-a691-aec200f8a390,31da0abc-96d0-406b-8416-aed300e9b84a,657559cd-565d-4967-bbfa-aee700f9588e\";\nlet gtsx = \"ThoiGianCongBo\";\nlet chiTiet = \"Ngo-Mon-546198\";\nlet curr = \"https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue\";\nlet dsDoiTuongModule = \"1239f3fd-0a95-4137-a263-1409f22087f3,17ca19ef-5fe0-4556-bb17-8235dfd093e8,2307076e-60c2-43ee-93a1-b7c8c3a475a9,a5b74a47-029f-4318-9253-afdb0100bf18,806fad33-57c7-4576-b571-aebe008b43b2,b9ff3533-f4f4-44c4-bf7e-9af1a1196188,fdba39c8-23f5-4f0c-af4c-aebe008b86ac,14e7b59a-bce8-426b-b0f0-aebe008c35bf,cbab5ccf-0d55-46c8-959a-aebe008d3d8a,cd294241-7e7c-4b2e-a691-aec200f8a390,657559cd-565d-4967-bbfa-aee700f9588e,31da0abc-96d0-406b-8416-aed300e9b84a,763cadd8-44f7-44a4-895c-44988c3c9a93,8f06928b-db99-4f3b-b378-1ccdd9a85651,aa0d7766-d27e-412b-bb29-aec200f80e4e\";\n//console.log('dsDoiTuongModule', dsDoiTuongModule);\nlet ChuyenTrangLanhDao = \"\";\n//console.log('ChuyenTrangLanhDao chi tiet', ChuyenTrangLanhDao);\nlet currentIDChuyenMuc = '';\nlet currentIDBaiViet = '';\n$(document).ready(async function () {\nconst PID = getPortalId();\nlet istd = td.toLowerCase() === \"true\";\nlet istdtd = tdtd.toLowerCase() === \"true\";\nlet istdmn = tdmn.toLowerCase() === \"true\";\nlet istdmedia = tdmedia.toLowerCase() === \"true\";\nlet istdnt = tdnt.toLowerCase() === \"true\";\nlet istdrss = tdrss.toLowerCase() === \"true\";\nlet iscsmxh = csmxh.toLowerCase() === \"true\";\nlet isttfb = ttfb.toLowerCase() === \"true\";\nlet islt = ilt.toLowerCase() === \"true\";\nif (!checkEmptyBlank(chiTiet)) {\nawait detailTinBai(chiTiet);\nasync function detailTinBai(meta) {\nif (!checkEmptyBlank(meta)) {\nconst data = await getDataWithApi(\"POST\", `/api/TinBaiNew/BaiVIetApi/Detail`, req)\nconsole.log('Chi tiết tin bài', data);\n$('title').text(data.BaiViet.TieuDe);\nvar IDChuyenMucTinBaiKhac\nconst moduleIds = dsDoiTuongModule.split(',');\n//console.log(moduleIds, \"moduleIds\")\n//console.log(data.ChuyenMucLienQuan, \"ChuyenMucLienQuan\")\nconst matchedChuyenMuc = data.ChuyenMucLienQuan.find(chuyenMuc =>\nmoduleIds.includes(chuyenMuc.DoiTuongSoHuuID)\nIDChuyenMucTinBaiKhac = matchedChuyenMuc.DoiTuongSoHuuID\nTenChuyenMucLienQuan = matchedChuyenMuc.TenChuyenMuc\nMetaChuyenMucLienQuan = matchedChuyenMuc.MetaChuyenMuc\nIDChuyenMucTinBaiKhac = data.BaiViet.ChuyenMucID\nTenChuyenMucLienQuan = data.BaiViet.TenChuyenMuc\nconsole.log(IDChuyenMucTinBaiKhac,TenChuyenMucLienQuan)\ncurrentIDChuyenMuc = data.BaiViet.ChuyenMucID;\ncurrentIDBaiViet = data.BaiViet.ID;\nconst requestBreadcrum = {\n\"DsDoiTuong\": IDChuyenMucTinBaiKhac,\ngetDataWithApi(\"POST\", `/api/TinBaiNew/ChuyenMucApi/GetsTrinhDien`, requestBreadcrum)\nlet url = window.location.href;\nif (gotab != null && gotab.trim() != \"\") {\nlinkBreadcrum = gotab + \"/\" + data[0].MetaDuongDan\nlet pathname = new URL(url).pathname;\nlet match = pathname.match(/^(.*?)\\/tb/);\nlinkBreadcrum = match[1] + \"/\" + data[0].MetaDuongDan\nconsole.log(linkBreadcrum)\n$(\".breadcrumb span > span > span:last-child > a\").attr(\"href\", linkBreadcrum)\ndata.TepKemTheo.map((item) => {\nconsole.log(item, \"Data Tệp kèm theo\")\nlet loaiFile = item.LoaiFile\n//console.log({mangAudio, mangImage, mangVideo, mangFile})\nif (data.BaiViet.BaiViet != null && data.BaiViet.BaiViet.trim() != \"\") {\nChiTietBaiViet = ConvertHTML(data.BaiViet.BaiViet)\nconst canonical = document.querySelector('link[rel=\"canonical\"]');\nconst shareUrl = canonical ? canonical.href : window.location.href;\n//console.log(\"ChiTietBaiViet\", ChiTietBaiViet);\n${istdnt ? ` Cập nhật: ${formatDateWithoutTime2nd(data.BaiViet.ThoiGianCongBo)} ${formatHours(data.BaiViet.NgayHieuChinh)}\n${data.BaiViet.AnhDaiDien != null && data.BaiViet.AnhDaiDien != \"\" ?\n${data.BaiViet.MoTaAnhDaiDien != null && data.BaiViet.MoTaAnhDaiDien != \"\" ? ` ${data.BaiViet.MoTaAnhDaiDien}\n{ key: 'DiaChi', label: 'Địa chỉ', type: 'text' },\n{ key: 'DienThoai', label: 'Điện thoại', type: 'tel', link: true },\n{ key: 'Fax', label: 'Fax', type: 'text' },\n{ key: 'Email', label: 'Email', type: 'email', link: true },\n{ key: 'Website', label: 'Website', type: 'url', link: true },\n{ key: 'GioMoCua', label: 'Giờ mở cửa', type: 'text' },\n{ key: 'GioiThieu', label: 'Giá sản phẩm', type: 'text' },\n{ key: 'HanhTrinh', label: 'Mô tả', type: 'text' },\n{ key: 'LinkBanDo', label: 'Bản đồ', type: 'url', link: true },\n{ key: 'LinkFacebook', label: 'Facebook', type: 'url', link: true },\n{ key: 'LinkYoutube', label: 'Youtube', type: 'url', link: true },\n{ key: 'LuuY', label: 'Lưu ý', type: 'text' },\n{ key: 'MST', label: 'Mã số thuế', type: 'text' },\n{ key: 'Mobile', label: 'Mobile', type: 'tel', link: true },\n{ key: 'TinhTrang', label: 'Tình trạng', type: 'text' }\n// Trường hợp có khuyến mãi CoKhuyenMai (boolean)\nif (data.ThongTinMoRong && data.ThongTinMoRong.CoKhuyenMai === true) {\n// Lặp qua các trường và render HTML\nfields.forEach(field => {\nif (data.ThongTinMoRong && data.ThongTinMoRong[field.key]) {\nlet value = data.ThongTinMoRong[field.key];\nlet href = field.type === 'tel' ? `tel:${value}` :\nfield.type === 'email' ? `mailto:${value}` :\nvalueHtml = ` ${value} `;\nhtml += ` ${field.label}: ${valueHtml}\n${ChiTietBaiViet != 'undefined' ? ChiTietBaiViet : data.BaiViet.BaiViet}\n${data.ThongTinMoRong != null && data.ThongTinMoRong.ToaDoX != null && data.ThongTinMoRong.ToaDoY != null ? (() => {\nlet x = parseFloat(data.ThongTinMoRong.ToaDoX);\nlet y = parseFloat(data.ThongTinMoRong.ToaDoY);\n${data.BaiViet.NguonTin != null && data.BaiViet.NguonTin != \"\" ? ` ${data.BaiViet.NguonTin}\n${data.BaiViet.TacGia != null && data.BaiViet.TacGia != \"\" ? ` ${data.BaiViet.TacGia}\n${data.BaiViet.TenBaiVietGoc != null && data",
+      "sources": [
+        {
+          "label": "hue.gov.vn",
+          "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Ngo-Mon-546198"
+        }
+      ]
+    },
+    {
+      "id": "kb-ext-huegov-the-mieu",
+      "tier": 2,
+      "siteId": "dai-noi",
+      "title": "Thế Miếu (Thế Tổ Miếu) · Đại Nội Huế",
+      "visualClues": [],
+      "facts": "let dsid = \"763cadd8-44f7-44a4-895c-44988c3c9a93,8f06928b-db99-4f3b-b378-1ccdd9a85651,17ca19ef-5fe0-4556-bb17-8235dfd093e8,2307076e-60c2-43ee-93a1-b7c8c3a475a9,806fad33-57c7-4576-b571-aebe008b43b2,b9ff3533-f4f4-44c4-bf7e-9af1a1196188,fdba39c8-23f5-4f0c-af4c-aebe008b86ac,88ed1b01-646e-487a-926a-aebe008bdbe5,14e7b59a-bce8-426b-b0f0-aebe008c35bf,cbab5ccf-0d55-46c8-959a-aebe008d3d8a,aa0d7766-d27e-412b-bb29-aec200f80e4e,cd294241-7e7c-4b2e-a691-aec200f8a390,31da0abc-96d0-406b-8416-aed300e9b84a,657559cd-565d-4967-bbfa-aee700f9588e\";\nlet gtsx = \"ThoiGianCongBo\";\nlet chiTiet = \"The-Mieu-The-To-Mieu-746295\";\nlet curr = \"https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue\";\nlet dsDoiTuongModule = \"1239f3fd-0a95-4137-a263-1409f22087f3,17ca19ef-5fe0-4556-bb17-8235dfd093e8,2307076e-60c2-43ee-93a1-b7c8c3a475a9,a5b74a47-029f-4318-9253-afdb0100bf18,806fad33-57c7-4576-b571-aebe008b43b2,b9ff3533-f4f4-44c4-bf7e-9af1a1196188,fdba39c8-23f5-4f0c-af4c-aebe008b86ac,14e7b59a-bce8-426b-b0f0-aebe008c35bf,cbab5ccf-0d55-46c8-959a-aebe008d3d8a,cd294241-7e7c-4b2e-a691-aec200f8a390,657559cd-565d-4967-bbfa-aee700f9588e,31da0abc-96d0-406b-8416-aed300e9b84a,763cadd8-44f7-44a4-895c-44988c3c9a93,8f06928b-db99-4f3b-b378-1ccdd9a85651,aa0d7766-d27e-412b-bb29-aec200f80e4e\";\n//console.log('dsDoiTuongModule', dsDoiTuongModule);\nlet ChuyenTrangLanhDao = \"\";\n//console.log('ChuyenTrangLanhDao chi tiet', ChuyenTrangLanhDao);\nlet currentIDChuyenMuc = '';\nlet currentIDBaiViet = '';\n$(document).ready(async function () {\nconst PID = getPortalId();\nlet istd = td.toLowerCase() === \"true\";\nlet istdtd = tdtd.toLowerCase() === \"true\";\nlet istdmn = tdmn.toLowerCase() === \"true\";\nlet istdmedia = tdmedia.toLowerCase() === \"true\";\nlet istdnt = tdnt.toLowerCase() === \"true\";\nlet istdrss = tdrss.toLowerCase() === \"true\";\nlet iscsmxh = csmxh.toLowerCase() === \"true\";\nlet isttfb = ttfb.toLowerCase() === \"true\";\nlet islt = ilt.toLowerCase() === \"true\";\nif (!checkEmptyBlank(chiTiet)) {\nawait detailTinBai(chiTiet);\nasync function detailTinBai(meta) {\nif (!checkEmptyBlank(meta)) {\nconst data = await getDataWithApi(\"POST\", `/api/TinBaiNew/BaiVIetApi/Detail`, req)\nconsole.log('Chi tiết tin bài', data);\n$('title').text(data.BaiViet.TieuDe);\nvar IDChuyenMucTinBaiKhac\nconst moduleIds = dsDoiTuongModule.split(',');\n//console.log(moduleIds, \"moduleIds\")\n//console.log(data.ChuyenMucLienQuan, \"ChuyenMucLienQuan\")\nconst matchedChuyenMuc = data.ChuyenMucLienQuan.find(chuyenMuc =>\nmoduleIds.includes(chuyenMuc.DoiTuongSoHuuID)\nIDChuyenMucTinBaiKhac = matchedChuyenMuc.DoiTuongSoHuuID\nTenChuyenMucLienQuan = matchedChuyenMuc.TenChuyenMuc\nMetaChuyenMucLienQuan = matchedChuyenMuc.MetaChuyenMuc\nIDChuyenMucTinBaiKhac = data.BaiViet.ChuyenMucID\nTenChuyenMucLienQuan = data.BaiViet.TenChuyenMuc\nconsole.log(IDChuyenMucTinBaiKhac,TenChuyenMucLienQuan)\ncurrentIDChuyenMuc = data.BaiViet.ChuyenMucID;\ncurrentIDBaiViet = data.BaiViet.ID;\nconst requestBreadcrum = {\n\"DsDoiTuong\": IDChuyenMucTinBaiKhac,\ngetDataWithApi(\"POST\", `/api/TinBaiNew/ChuyenMucApi/GetsTrinhDien`, requestBreadcrum)\nlet url = window.location.href;\nif (gotab != null && gotab.trim() != \"\") {\nlinkBreadcrum = gotab + \"/\" + data[0].MetaDuongDan\nlet pathname = new URL(url).pathname;\nlet match = pathname.match(/^(.*?)\\/tb/);\nlinkBreadcrum = match[1] + \"/\" + data[0].MetaDuongDan\nconsole.log(linkBreadcrum)\n$(\".breadcrumb span > span > span:last-child > a\").attr(\"href\", linkBreadcrum)\ndata.TepKemTheo.map((item) => {\nconsole.log(item, \"Data Tệp kèm theo\")\nlet loaiFile = item.LoaiFile\n//console.log({mangAudio, mangImage, mangVideo, mangFile})\nif (data.BaiViet.BaiViet != null && data.BaiViet.BaiViet.trim() != \"\") {\nChiTietBaiViet = ConvertHTML(data.BaiViet.BaiViet)\nconst canonical = document.querySelector('link[rel=\"canonical\"]');\nconst shareUrl = canonical ? canonical.href : window.location.href;\n//console.log(\"ChiTietBaiViet\", ChiTietBaiViet);\n${istdnt ? ` Cập nhật: ${formatDateWithoutTime2nd(data.BaiViet.ThoiGianCongBo)} ${formatHours(data.BaiViet.NgayHieuChinh)}\n${data.BaiViet.AnhDaiDien != null && data.BaiViet.AnhDaiDien != \"\" ?\n${data.BaiViet.MoTaAnhDaiDien != null && data.BaiViet.MoTaAnhDaiDien != \"\" ? ` ${data.BaiViet.MoTaAnhDaiDien}\n{ key: 'DiaChi', label: 'Địa chỉ', type: 'text' },\n{ key: 'DienThoai', label: 'Điện thoại', type: 'tel', link: true },\n{ key: 'Fax', label: 'Fax', type: 'text' },\n{ key: 'Email', label: 'Email', type: 'email', link: true },\n{ key: 'Website', label: 'Website', type: 'url', link: true },\n{ key: 'GioMoCua', label: 'Giờ mở cửa', type: 'text' },\n{ key: 'GioiThieu', label: 'Giá sản phẩm', type: 'text' },\n{ key: 'HanhTrinh', label: 'Mô tả', type: 'text' },\n{ key: 'LinkBanDo', label: 'Bản đồ', type: 'url', link: true },\n{ key: 'LinkFacebook', label: 'Facebook', type: 'url', link: true },\n{ key: 'LinkYoutube', label: 'Youtube', type: 'url', link: true },\n{ key: 'LuuY', label: 'Lưu ý', type: 'text' },\n{ key: 'MST', label: 'Mã số thuế', type: 'text' },\n{ key: 'Mobile', label: 'Mobile', type: 'tel', link: true },\n{ key: 'TinhTrang', label: 'Tình trạng', type: 'text' }\n// Trường hợp có khuyến mãi CoKhuyenMai (boolean)\nif (data.ThongTinMoRong && data.ThongTinMoRong.CoKhuyenMai === true) {\n// Lặp qua các trường và render HTML\nfields.forEach(field => {\nif (data.ThongTinMoRong && data.ThongTinMoRong[field.key]) {\nlet value = data.ThongTinMoRong[field.key];\nlet href = field.type === 'tel' ? `tel:${value}` :\nfield.type === 'email' ? `mailto:${value}` :\nvalueHtml = ` ${value} `;\nhtml += ` ${field.label}: ${valueHtml}\n${ChiTietBaiViet != 'undefined' ? ChiTietBaiViet : data.BaiViet.BaiViet}\n${data.ThongTinMoRong != null && data.ThongTinMoRong.ToaDoX != null && data.ThongTinMoRong.ToaDoY != null ? (() => {\nlet x = parseFloat(data.ThongTinMoRong.ToaDoX);\nlet y = parseFloat(data.ThongTinMoRong.ToaDoY);\n${data.BaiViet.NguonTin != null && data.BaiViet.NguonTin != \"\" ? ` ${data.BaiViet.NguonTin}\n${data.BaiViet.TacGia != null && data.BaiViet.TacGia != \"\" ? ` ${data.BaiViet.TacGia}\n${data.BaiViet.TenBaiVietGoc !=",
+      "sources": [
+        {
+          "label": "hue.gov.vn",
+          "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/The-Mieu-The-To-Mieu-746295"
+        }
+      ]
+    },
+    {
+      "id": "kb-ext-huegov-truong-sanh",
+      "tier": 2,
+      "siteId": "dai-noi",
+      "title": "Cung Trường Sanh (Trường Sinh) · Đại Nội Huế",
+      "visualClues": [],
+      "facts": "let dsid = \"763cadd8-44f7-44a4-895c-44988c3c9a93,8f06928b-db99-4f3b-b378-1ccdd9a85651,17ca19ef-5fe0-4556-bb17-8235dfd093e8,2307076e-60c2-43ee-93a1-b7c8c3a475a9,806fad33-57c7-4576-b571-aebe008b43b2,b9ff3533-f4f4-44c4-bf7e-9af1a1196188,fdba39c8-23f5-4f0c-af4c-aebe008b86ac,88ed1b01-646e-487a-926a-aebe008bdbe5,14e7b59a-bce8-426b-b0f0-aebe008c35bf,cbab5ccf-0d55-46c8-959a-aebe008d3d8a,aa0d7766-d27e-412b-bb29-aec200f80e4e,cd294241-7e7c-4b2e-a691-aec200f8a390,31da0abc-96d0-406b-8416-aed300e9b84a,657559cd-565d-4967-bbfa-aee700f9588e\";\nlet gtsx = \"ThoiGianCongBo\";\nlet chiTiet = \"Cung-Truong-Sanh-Cung-Truong-Sinh-177274\";\nlet curr = \"https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue\";\nlet dsDoiTuongModule = \"1239f3fd-0a95-4137-a263-1409f22087f3,17ca19ef-5fe0-4556-bb17-8235dfd093e8,2307076e-60c2-43ee-93a1-b7c8c3a475a9,a5b74a47-029f-4318-9253-afdb0100bf18,806fad33-57c7-4576-b571-aebe008b43b2,b9ff3533-f4f4-44c4-bf7e-9af1a1196188,fdba39c8-23f5-4f0c-af4c-aebe008b86ac,14e7b59a-bce8-426b-b0f0-aebe008c35bf,cbab5ccf-0d55-46c8-959a-aebe008d3d8a,cd294241-7e7c-4b2e-a691-aec200f8a390,657559cd-565d-4967-bbfa-aee700f9588e,31da0abc-96d0-406b-8416-aed300e9b84a,763cadd8-44f7-44a4-895c-44988c3c9a93,8f06928b-db99-4f3b-b378-1ccdd9a85651,aa0d7766-d27e-412b-bb29-aec200f80e4e\";\n//console.log('dsDoiTuongModule', dsDoiTuongModule);\nlet ChuyenTrangLanhDao = \"\";\n//console.log('ChuyenTrangLanhDao chi tiet', ChuyenTrangLanhDao);\nlet currentIDChuyenMuc = '';\nlet currentIDBaiViet = '';\n$(document).ready(async function () {\nconst PID = getPortalId();\nlet istd = td.toLowerCase() === \"true\";\nlet istdtd = tdtd.toLowerCase() === \"true\";\nlet istdmn = tdmn.toLowerCase() === \"true\";\nlet istdmedia = tdmedia.toLowerCase() === \"true\";\nlet istdnt = tdnt.toLowerCase() === \"true\";\nlet istdrss = tdrss.toLowerCase() === \"true\";\nlet iscsmxh = csmxh.toLowerCase() === \"true\";\nlet isttfb = ttfb.toLowerCase() === \"true\";\nlet islt = ilt.toLowerCase() === \"true\";\nif (!checkEmptyBlank(chiTiet)) {\nawait detailTinBai(chiTiet);\nasync function detailTinBai(meta) {\nif (!checkEmptyBlank(meta)) {\nconst data = await getDataWithApi(\"POST\", `/api/TinBaiNew/BaiVIetApi/Detail`, req)\nconsole.log('Chi tiết tin bài', data);\n$('title').text(data.BaiViet.TieuDe);\nvar IDChuyenMucTinBaiKhac\nconst moduleIds = dsDoiTuongModule.split(',');\n//console.log(moduleIds, \"moduleIds\")\n//console.log(data.ChuyenMucLienQuan, \"ChuyenMucLienQuan\")\nconst matchedChuyenMuc = data.ChuyenMucLienQuan.find(chuyenMuc =>\nmoduleIds.includes(chuyenMuc.DoiTuongSoHuuID)\nIDChuyenMucTinBaiKhac = matchedChuyenMuc.DoiTuongSoHuuID\nTenChuyenMucLienQuan = matchedChuyenMuc.TenChuyenMuc\nMetaChuyenMucLienQuan = matchedChuyenMuc.MetaChuyenMuc\nIDChuyenMucTinBaiKhac = data.BaiViet.ChuyenMucID\nTenChuyenMucLienQuan = data.BaiViet.TenChuyenMuc\nconsole.log(IDChuyenMucTinBaiKhac,TenChuyenMucLienQuan)\ncurrentIDChuyenMuc = data.BaiViet.ChuyenMucID;\ncurrentIDBaiViet = data.BaiViet.ID;\nconst requestBreadcrum = {\n\"DsDoiTuong\": IDChuyenMucTinBaiKhac,\ngetDataWithApi(\"POST\", `/api/TinBaiNew/ChuyenMucApi/GetsTrinhDien`, requestBreadcrum)\nlet url = window.location.href;\nif (gotab != null && gotab.trim() != \"\") {\nlinkBreadcrum = gotab + \"/\" + data[0].MetaDuongDan\nlet pathname = new URL(url).pathname;\nlet match = pathname.match(/^(.*?)\\/tb/);\nlinkBreadcrum = match[1] + \"/\" + data[0].MetaDuongDan\nconsole.log(linkBreadcrum)\n$(\".breadcrumb span > span > span:last-child > a\").attr(\"href\", linkBreadcrum)\ndata.TepKemTheo.map((item) => {\nconsole.log(item, \"Data Tệp kèm theo\")\nlet loaiFile = item.LoaiFile\n//console.log({mangAudio, mangImage, mangVideo, mangFile})\nif (data.BaiViet.BaiViet != null && data.BaiViet.BaiViet.trim() != \"\") {\nChiTietBaiViet = ConvertHTML(data.BaiViet.BaiViet)\nconst canonical = document.querySelector('link[rel=\"canonical\"]');\nconst shareUrl = canonical ? canonical.href : window.location.href;\n//console.log(\"ChiTietBaiViet\", ChiTietBaiViet);\n${istdnt ? ` Cập nhật: ${formatDateWithoutTime2nd(data.BaiViet.ThoiGianCongBo)} ${formatHours(data.BaiViet.NgayHieuChinh)}\n${data.BaiViet.AnhDaiDien != null && data.BaiViet.AnhDaiDien != \"\" ?\n${data.BaiViet.MoTaAnhDaiDien != null && data.BaiViet.MoTaAnhDaiDien != \"\" ? ` ${data.BaiViet.MoTaAnhDaiDien}\n{ key: 'DiaChi', label: 'Địa chỉ', type: 'text' },\n{ key: 'DienThoai', label: 'Điện thoại', type: 'tel', link: true },\n{ key: 'Fax', label: 'Fax', type: 'text' },\n{ key: 'Email', label: 'Email', type: 'email', link: true },\n{ key: 'Website', label: 'Website', type: 'url', link: true },\n{ key: 'GioMoCua', label: 'Giờ mở cửa', type: 'text' },\n{ key: 'GioiThieu', label: 'Giá sản phẩm', type: 'text' },\n{ key: 'HanhTrinh', label: 'Mô tả', type: 'text' },\n{ key: 'LinkBanDo', label: 'Bản đồ', type: 'url', link: true },\n{ key: 'LinkFacebook', label: 'Facebook', type: 'url', link: true },\n{ key: 'LinkYoutube', label: 'Youtube', type: 'url', link: true },\n{ key: 'LuuY', label: 'Lưu ý', type: 'text' },\n{ key: 'MST', label: 'Mã số thuế', type: 'text' },\n{ key: 'Mobile', label: 'Mobile', type: 'tel', link: true },\n{ key: 'TinhTrang', label: 'Tình trạng', type: 'text' }\n// Trường hợp có khuyến mãi CoKhuyenMai (boolean)\nif (data.ThongTinMoRong && data.ThongTinMoRong.CoKhuyenMai === true) {\n// Lặp qua các trường và render HTML\nfields.forEach(field => {\nif (data.ThongTinMoRong && data.ThongTinMoRong[field.key]) {\nlet value = data.ThongTinMoRong[field.key];\nlet href = field.type === 'tel' ? `tel:${value}` :\nfield.type === 'email' ? `mailto:${value}` :\nvalueHtml = ` ${value} `;\nhtml += ` ${field.label}: ${valueHtml}\n${ChiTietBaiViet != 'undefined' ? ChiTietBaiViet : data.BaiViet.BaiViet}\n${data.ThongTinMoRong != null && data.ThongTinMoRong.ToaDoX != null && data.ThongTinMoRong.ToaDoY != null ? (() => {\nlet x = parseFloat(data.ThongTinMoRong.ToaDoX);\nlet y = parseFloat(data.ThongTinMoRong.ToaDoY);\n${data.BaiViet.NguonTin != null && data.BaiViet.NguonTin != \"\" ? ` ${data.BaiViet.NguonTin}\n${data.BaiViet.TacGia != null && data.BaiViet.TacGia != \"\" ? ` ${data.BaiViet.TacGia}\n${data.BaiViet.Ten",
+      "sources": [
+        {
+          "label": "hue.gov.vn",
+          "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Cung-Truong-Sanh-Cung-Truong-Sinh-177274"
+        }
+      ]
+    },
+    {
+      "id": "kb-ext-visithue-hien-lam-cac",
+      "tier": 2,
+      "siteId": "dai-noi",
+      "title": "Hiển Lâm Các · Kiến trúc cung đình Huế",
+      "visualClues": [],
+      "facts": "Hiển Lâm Các – đỉnh cao của nghệ thuật kiến trúc Việt\nLà một công trình kiến trúc nằm trong quần thể Hoàng Thành Huế và cũng là công trình cao nhất tại Kinh đô Phú Xuân, Hiển Lâm Các được xem như là một đài lưu niệm, nơi ghi công những khai quốc công thần đã sáng lập ra triều Nguyễn.\nLà một công trình kiến trúc nằm trong quần thể Hoàng Thành Huế và cũng là công trình cao nhất tại Kinh đô Phú Xuân. Hiển Lâm Các được xem như là một đài lưu niệm, nơi ghi công những khai quốc công thần đã sáng lập ra triều Nguyễn. Hiển Lâm Các được xây dựng từ năm 1821 – 1822 dưới thời vua Minh Mạng tọa lạc phía tây nam của Hoàng Thành nằm phía trước của Thế Miếu.\nMỗi khi có dịp đến tham quan Di sản văn hóa thế giới – quần thể di tích Cố đô Huế bạn sẽ không khỏi ngỡ ngàng và choáng ngợp trước một vẻ đẹp hết sức lộng lẫy và nguy nga của Hiển Lâm Các.\nHiển Lâm Các là một trong những công trình kiến trúc cổ và đẹp nhất trong quần thể di tích cố đô Huế. Hiển Lâm Các được khởi công xây dựng từ năm 1821 – 1822 dưới thời vua Minh Mạng. Tọa lạc tại khu vực Thế Miếu, nằm phía Tây Nam khu hoàng thành với chiều cao 17m, đây là công trình kiến trúc cao nhất trong khu vực Hoàng thành Huế.\nLà công trình được thiết kế theo kiến trúc bằng gỗ cao tầng và được xây dựng trên nền đất cao hình chữ nhật, được lát gạch Bát Tràng, xây bằng gạch vồ với vôi vữa và được trang trí bằng những mảnh sành sứ. Từ phía dưới bước lên mặt nền có hai hệ thống bậc cấp được làm từ loại đá xanh Thanh Hóa, trước và sau của mỗi hệ thống này có 9 cấp bậc. Hai bên thành được đắp hình rồng ở giữa là giới hạn lối đi chỉ dành riêng cho các vị vua.\nHiển Lâm Các được chia làm ba tầng:\nTầng 1: có tất cả năm gian, kiến trúc tầng 1 được xem là sắc sảo nhất với nhiều bản điêu khắc đã đạt đến trình độ tinh xảo. Các cột, kèo tại tầng 1, được điêu khắc hình rồng, mây, hoa, lá có giá trị rất cao về mặt kiến trúc. Ở hàng cột thứ ba tính từ mặt trước, dựng một dãy đố bản, ở giữa mỗi gian được rổ một cửa vòm. Các hệ thống kèo, liên ba và đố bản đều được chạm nổi với các mô típ hình rồng được cách điệu hóa thành dây leo lá cuốn. Trên cửa giữa được treo một tấm hoành phi lớn đề ba chữ “Hiển Lâm Các” với nền sơn màu lục, khung được chạm 9 con rồng vờn trong mây và được sơn son thếp vàng rất điêu luyện. Chiếc cầu thang nhỏ làm bằng gỗ được bắc lên tầng 2 được xem là một tác phẩm giá trị nhất của Hiển Lâm Các.\nTầng 2: được chia làm ba gian và tầng 3 chỉ có một gian. T\nrên cùng của tầng 3 có đựng một chiếc bình rượu màu vàng. Tất cả có 12 mái và có 4 cột chính chạy suốt chiều cao của Hiển Lâm Các là 13m và tổng diện tích mặt bằng Hiển Lâm Các là 300m2. Mặc dù trải qua hơn một thế kỷ, cho dù phải chịu thời tiết khắc nghiệt của miền Trung, nhưng nhờ công tác bảo quản, trùng tu và tôn tạo qua nhiều lần (gần đây nhất là năm 2001), Hiển Lâm Các luôn được xem là một trong những công trình được trùng tu hoàn chỉnh và mẫu mực nhất trong Hoàng thành Huế.\nBên cạnh Thế Miếu và Cửu Đỉnh, Hiển Lâm Các đã trở thành một điểm nhấn trong toàn bộ quần thể khu di tích Cố đô Huếvà đây là điểm đến không thể bỏ qau của khách tham quan khi đến với Đại Nội Huế. Với những giá trị nổi bật và tiêu biểu về nghệ thuật kiến trúc, Hiển Lâm Các đã cùng với sông Hương của đã từng được lựa chọn làm biểu tượng (logo) cho Năm du lịch quốc gia Duyên hải Bắc Trung Bộ – Huế vào năm 2012.\nThái Bình lâu - Đại Nội Huế: Biểu tượng nghệ ...\nThái Bình lâu trong Đại Nội Huế, được xem là biểu tượng của nghệ thuật trang trí tạo ...\nKhánh thành điện Thái Hòa sau 3 năm trùng tu\nChiều tối 23/11, tại Đại Nội Huế, UBND tỉnh Thừa Thiên Huế tổ chức Lễ đón Bằng công n...\nChiêm ngưỡng bốn cửa vào Hoàng Thành Huế\nNgọ Môn, Hiển Nhơn, Chương Đức, Hòa Bình là tên 4 cửa ra vào Hoàng Thành Huế (Đại Nội...\nĐộc đáo kiến trúc lăng tẩm\nTriều đình nhà Nguyễn trải qua 13 đời vua trị vì đã để lại cho di sản Huế một khối lư...",
+      "sources": [
+        {
+          "label": "visithue.vn",
+          "url": "https://visithue.vn/Hue%5D-Hien-Lam-Cac-%E2%80%93-dinh-cao-cua-nghe-thuat-kien-truc-Viet.html/?pid=MjAyOTN8Y3NkbGRs0"
+        }
+      ]
+    },
+    {
+      "id": "kb-ext-visithue-ta-van-huu-vo",
+      "tier": 2,
+      "siteId": "dai-noi",
+      "title": "Quy định Tả văn Hữu võ tại sân Đại Triều",
+      "visualClues": [],
+      "facts": "Quy định 'tả văn, hữu võ' có từ khi nào?\nÍt người biết rằng, vua Gia Long quy định ngược lại, đến đời con của ông là vua Minh Mạng mới đổi lại theo thông lệ cũ 'tả văn, hữu võ'.\nTrên sân Đại Triều Nghi trước điện Thái Hòa ở kinh đô Huế, có biển quy định các cấp bậc quan văn xếp hàng bên trái, quan võ xếp hàng bên phải theo thứ bậc. Ảnh minh họa\nChúng ta đều nghe các sách sử xưa hay nói đến nguyên tắc “tả văn, hữu võ” trong triều đình. Vậy nhưng ít người biết rằng, đầu thời Nguyễn, vua Gia Long đã quy định ngược lại, để đến đời con của ông là vua Minh Mạng mới đổi lại theo thông lệ cũ.\nViệc chia trăm quan thành ban văn, ban võ đã xuất hiện ở nước ta trong những ghi chép về thời Hùng Vương, với tướng võ gọi là Lạc tướng, tướng văn là Lạc hầu. Đến thời Lý Nam Đế bắt đầu dựng nền độc lập, triều đình cũng đã chia Phạm Tu đứng đầu ban văn, Tinh Thiều đứng đầu ban võ.\nSau khi vua Lý Thái Tổ lên ngôi và dời đô về Thăng Long, “Đại Việt sử ký toàn thư” chép lại rằng, nhà vua cho xây điện Càn Nguyên là nơi thiết triều đặt trên núi Nùng, tức núi Long Đỗ, hai bên tả hữu là điện Tập Hiền và điện Giảng Võ, tên hai điện này thể hiện rõ là văn và võ. Năm 1017, điện Càn Nguyên bị sét đánh hư hại, hoàng đế phải coi chầu ở điện phía Đông, tức điện Tập Hiền. Năm 1020, điện Tập Hiền lại bị sét đánh, hoàng đế phải coi chầu ở điện phía Tây, tức điện Giảng Võ.\nĐiện Càn Nguyên sau bị phá đi, các vua Lý xây điện chính để thiết triều gọi là điện Thiên An, hai bên vẫn là hai điện tượng trưng cho văn và võ. Theo “Toàn thư” thì đến tháng 6 năm 1029, nhân sự kiện rồng thần xuất hiện trên nền điện cũ (điện Càn Nguyên), Thái Tông cho xây dựng lại và mở mang thêm.\nVua nói với tả hữu rằng: “Trẫm phá điện ấy, sang phẳng nền rồi mà rồng thần còn hiện. Có lẽ đó là đất tốt, đức lớn hưng thịnh, ở chỗ chính giữa trời đất chăng?”. Sau đó, nhà vua sai Hữu ty mở rộng quy mô, nhắm lại phương hướng mà làm lại, đổi tên là điện Thiên An. Bên tả dựng điện Tuyên Đức, bên hữu dựng điện Diên Phúc, thềm trước gọi là long trì (thềm rồng). Phía Đông thềm rồng đặt điện Văn Minh, phía Tây đặt điện Quảng Võ, hai bên tả hữu thềm rồng đặt lầu chuông đối nhau để dân chúng ai có việc kiện tụng oan uổng thì đánh chuông lên. Bốn xung quanh thềm rồng đều có hành lang để tụ họp các quan và sáu quân túc vệ.\nSang thời Lê, điện Giảng Võ được ghi chép nằm ở bên ngoài hoàng thành, tại khu vực hồ Ngọc Khánh ngày nay, bên cạnh Giảng Võ đường, là nơi binh sĩ luyện tập (dọc phố Giảng Võ hiện tại). Điện chính trên núi Long Đỗ được xây lại, tức điện Kính Thiên, làm nơi hoàng đế thiết triều.\nCác dấu vết để lại hiện nay cho thấy phía trước điện Kính Thiên là sân Đại Triều, rồi sân Đan Trì, chính giữa là Ngự Đạo, phân bên trái dành cho ban văn, bên phải dành cho ban võ. Đến thời Lê trung hưng, quyền lực về hết tay chúa Trịnh, vua Lê chỉ còn giữ ngôi làm vì, có khi hàng chục năm không có thiết triều, sân Đan Trì cỏ mọc rác ngập, các điện phụ xung quanh điện Kính Thiên bị đổ nát cả.\nThời Nguyễn, theo bộ sử “Đại Nam thực lục” thì đầu niên hiệu Gia Long “chuẩn định triều ban, văn ở bên hữu, võ ở bên tả”. Đến ngày mồng 1 tháng 7 năm Minh Mạng thứ 13 (1832), nhà vua mới định lại chỗ đứng chầu cho ban văn võ.\nSử ghi lời nhà vua dụ bộ Lễ rằng: “Văn võ dẫu có 2 đường, nhưng triều đình cũng coi như một, không phải là có hơn kém, cũng không ngụ ý rằng khinh hay trọng. Từ trước đến nay về nghi lễ ở triều, văn đứng ở hàng bên hữu, võ đứng ở hàng bên tả vẫn chưa hợp lễ. Vậy ra lệnh từ nay phàm quan văn đều xếp hàng ở bên tả, quan võ đều xếp hàng ở bên hữu, cho hợp điển lễ đời cổ, bộ Lễ ngươi phải thông dụ cho mọi người biết cả”.\nSau đó, nhà vua cho đổi tên điện Võ Hiển ở bên tả điện Cần Chính là điện Văn Minh, điện Văn Minh ở bên hữu điện Cần Chính là điện Võ Hiển.\nNhư vậy, trước năm này, hai ngôi điện Văn Minh và Giảng Võ trước đó có tên ngược nhau. Truy ngược về thời gian khi vua Gia Long mới qua đời, vua Minh Mạng lên nối ngôi, đã lấy Tả Phương đường làm nơi tiện điện để nghe chính sự, và cũng hạ lệnh cho các hoàng tử và hoàng đệ vào học ở Hữu Phương đường. Đến tháng 11 năm Minh Mạng thứ 5 (1824), nhà vua cho đổi tên nhà Tả Phương đường làm điện Võ Hiển, nhà Hữu Phương đường làm điện Văn Minh.\nCác điện Văn Minh, Võ Hiển, cùng điện Cần Chánh và Đông Các là những điện quan trọng bậc nhất của nhà vua, được dùng tên điện để đặt chức danh cho 4 vị quan đứng đầu triều đình. Quy định này được sửa đổi để ban hành từ tháng 7 năm Minh Mạng thứ 8 (1827), theo đó, về văn giai thì bậc chánh nhất phẩm có 4 chức vị là Cần Chính điện Đại học sĩ, Văn Minh điện Đại học sĩ, Võ Hiển điện Đại học sĩ, Đông Các Đại học sĩ.\nTheo sơ đồ Tử Cấm thành trong Đại Nội ở Huế, thì trung tâm là điện Thái Hòa, phía sau là điện Cần Chính, nơi vua thiết thường triều. Bên trái hai điện này có Tả Đãi Lậu Viện, Tả Vu và điện Văn Minh, nơi sinh hoạt của các quan văn. Bên phải là Hữu Đãi Lậu Viện, Hữu Vu và điện Võ Hiển dành cho các quan võ. Khi thiết đại triều ở sân điện Thái Hòa hoặc thường triều ở sân điện Cần Chính, các quan văn xếp hàng bên trái, các quan võ sắp hàng bên phải sân chầu, tính từ hướng của nhà vua trên ngai vàng.\nĐiện Văn Minh và điện Võ Hiển cũng là nơi vua Minh Mạng và các vua về sau làm việc với các quan. Phía trước Tử Cấm thành, trên lầu Ngũ Phụng ở Ngọ Môn cũng vậy, khi có cuộc lễ do vua chủ tọa, các quan văn sẽ đứng ở Tả Dực Lâu phía cánh trái, còn quan võ đứng ở Hữu Dực Lâu phía cánh phải.\nHuế năm 1904 chìm trong đổ nát sau trận cuồng...\nTrận bão năm 1904 khiến Huế tan hoang, phá hủy cầu, nhà cửa và gây thiệt hại lớn về n...\nDi tích lịch sử Chín Hầm - \"Địa chỉ đỏ\" ghi d...\nKhu di tích Chín Hầm là một trong những \"địa chỉ đỏ\" quan trọng bậc nhất của cố đô Hu...\nVụ binh biến tại kinh thành Huế - 140 năm nhì...\nSau khi vua Tự Đức băng hà, triều Nguyễn rơi vào khủng hoảng nghiêm trọng về vấn đề k...\nLoạt ảnh hiếm trăm tuổi về sông An Cựu ở Cố đ...\nLoạt ảnh tư liệu quý về sông An Cựu thập niên 1920 hay còn gọi là sông Phủ Cam, Lợi N...",
+      "sources": [
+        {
+          "label": "visithue.vn",
+          "url": "https://visithue.vn/quy-dinh-ta-van-huu-vo-co-tu-khi-nao/?pid=MjI2MDJ8Y3NkbGRs0"
+        }
+      ]
+    }
+  ]
+}

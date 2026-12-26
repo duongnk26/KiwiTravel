@@ -44,7 +44,10 @@
     "voice:manifest": "node scripts/voice-manifest.mjs",
     "voice:manifest:check": "node scripts/voice-manifest.mjs --check",
     "voice:quality": "node scripts/voice-quality.mjs",
-    "voice:quality:final": "node scripts/voice-quality.mjs --final"
+    "voice:quality:final": "node scripts/voice-quality.mjs --final",
+    "kb:crawl": "node scripts/kb-crawl.mjs",
+    "kb:build": "node scripts/kb-build.mjs",
+    "kb:verify": "node scripts/kb-verify.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1196.0",

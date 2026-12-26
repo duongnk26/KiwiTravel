@@ -35,6 +35,7 @@ for (const path of [
   "app/src/portraits.ts",
   "server",
   "shared",
+  "knowledge/built",
   "data/hue-stations.json",
   "data/hue-routes.json",
   "tsconfig.json",

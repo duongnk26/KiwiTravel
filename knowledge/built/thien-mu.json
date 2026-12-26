@@ -1,0 +1,140 @@
+{
+  "siteId": "thien-mu",
+  "name": "Chùa Thiên Mụ",
+  "builtAt": "2026-12-26T06:33:28.379Z",
+  "docs": [
+    {
+      "id": "kb-tm-01",
+      "tier": 1,
+      "siteId": "thien-mu",
+      "stationId": "tm-01",
+      "title": "Bến sông",
+      "visualClues": [
+        "4 trụ biểu nhìn sông Hương",
+        "Hà Khê"
+      ],
+      "facts": "Vị trí chùa nằm trên đồi Hà Khê bên tả ngạn sông Hương, được chúa Tiên Nguyễn Hoàng khởi lập năm Tân Sửu (1601) còn cụm 4 trụ hoa biểu phía trước được dựng trong đợt trùng tu năm 1844 thời vua Thiệu Trị. [Giai thoại] Theo Đại Nam thực lục tiền biên và Đại Nam nhất thống chí, dân địa phương từng thấy một bà lão áo đỏ tiên tri sẽ có bậc chân chúa đến lập chùa tại ngọn đồi này để tụ linh khí, bền long mạch.",
+      "safeSummary": "Bến sông (4 trụ biểu nhìn sông Hương) thuộc Chùa Thiên Mụ. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Đại Nam thực lục (Tiền biên, quyển 1 — mốc năm 1601), Đại Nam nhất thống chí (chép truyền thuyết bà lão áo đỏ trên đồi Hà Khê) và hồ sơ UNESCO Quần thể Di tích Cố đô Huế (whc.unesco.org, hợp phần 678-002)."
+        }
+      ]
+    },
+    {
+      "id": "kb-tm-02",
+      "tier": 1,
+      "siteId": "thien-mu",
+      "stationId": "tm-02",
+      "title": "Phước Duyên",
+      "visualClues": [
+        "Tháp bát giác 7 tầng",
+        "Tháp cổ"
+      ],
+      "facts": "Tuy chùa Thiên Mụ ra đời từ năm 1601, tháp Phước Duyên mãi đến năm 1844 mới được vua Thiệu Trị cho xây dựng với tên gọi ban đầu là tháp Từ Nhân. Tháp có mặt bằng hình bát giác (8 cạnh), gồm 7 tầng cao khoảng 21m, mỗi tầng đều thờ một vị Phật và sớm trở thành biểu tượng kiến trúc gắn liền với xứ Huế.",
+      "safeSummary": "Phước Duyên (Tháp bát giác 7 tầng) thuộc Chùa Thiên Mụ. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Đại Nam thực lục (mốc năm 1844 thời vua Thiệu Trị), Cổng TTĐT Thừa Thiên Huế (hue.gov.vn) và hồ sơ UNESCO Quần thể Di tích Cố đô Huế (whc.unesco.org, hợp phần 678-002)."
+        }
+      ]
+    },
+    {
+      "id": "kb-tm-03",
+      "tier": 1,
+      "siteId": "thien-mu",
+      "stationId": "tm-03",
+      "title": "Hồng Chung",
+      "visualClues": [
+        "Chuông đồng năm 1710",
+        "Nhà chuông"
+      ],
+      "facts": "Con vật uốn mình thành quai chuông có tên là bồ lao. Trên lưng nó còn có một bông sen. Chúa Nguyễn Phúc Chu cho đúc chuông năm 1710. Minh văn ghi 3.285 cân, tương đương 1.985,8 kg, gần hai tấn.",
+      "safeSummary": "Hồng Chung (Chuông đồng năm 1710) thuộc Chùa Thiên Mụ. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Cục Di sản văn hóa (dsvh.gov.vn — hồ sơ Bảo vật quốc gia Đại hồng chung chùa Thiên Mụ, QĐ 2599/QĐ-TTg ngày 30/12/2013) và Đại Nam thực lục (mốc đúc năm 1710 thời chúa Nguyễn Phúc Chu)."
+        },
+        {
+          "label": "dsvh.gov.vn",
+          "url": "https://dsvh.gov.vn/dai-hong-chung-chua-thien-mu-3056"
+        }
+      ]
+    },
+    {
+      "id": "kb-tm-04",
+      "tier": 1,
+      "siteId": "thien-mu",
+      "stationId": "tm-04",
+      "title": "Điện Đại Hùng",
+      "visualClues": [
+        "Kiến trúc gỗ & Hộ Pháp",
+        "Chính điện"
+      ],
+      "facts": "Điện Đại Hùng được dựng theo lối kiến trúc truyền thống 'trùng thiềm điệp ốc' gồm hai lớp mái nối tiếp nhau để tạo không gian thờ tự sâu và trang nghiêm. Trong đợt đại trùng tu năm 1714 dưới thời chúa Nguyễn Phúc Chu, chúa đã ngự đề bức hoành phi sơn son thếp vàng bốn chữ 'Linh Thửu Cao Phong' còn treo lưu giữ bên trong điện.",
+      "safeSummary": "Điện Đại Hùng (Kiến trúc gỗ & Hộ Pháp) thuộc Chùa Thiên Mụ. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "hue.gov.vn",
+          "url": "https://hue.gov.vn/Du-dia-chi/tb/Chua-Thien-Mu-485886"
+        }
+      ]
+    },
+    {
+      "id": "kb-tm-05",
+      "tier": 1,
+      "siteId": "thien-mu",
+      "stationId": "tm-05",
+      "title": "Xe Austin",
+      "visualClues": [
+        "Di vật lịch sử năm 1963",
+        "Di vật"
+      ],
+      "facts": "Ngày 11/6/1963, chiếc Austin này chở Hòa thượng Thích Quảng Đức đến nơi tự thiêu tại Sài Gòn để phản đối chính sách đàn áp Phật giáo. Một năm sau, vào năm 1964, cư sĩ Trần Quang Thuận cúng dường chiếc xe cho chùa Thiên Mụ.",
+      "safeSummary": "Xe Austin (Di vật lịch sử năm 1963) thuộc Chùa Thiên Mụ. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "vnexpress.net",
+          "url": "https://vnexpress.net/di-vat-cua-bo-tat-thich-quang-duc-trong-chua-thien-mu-4882979.html"
+        },
+        {
+          "label": "vietnamnet.vn",
+          "url": "https://vietnamnet.vn/can-canh-chiec-xe-dua-bo-tat-thich-quang-duc-den-noi-vi-phap-thieu-than-2540370.html"
+        }
+      ]
+    },
+    {
+      "id": "kb-tm-06",
+      "tier": 1,
+      "siteId": "thien-mu",
+      "stationId": "tm-06",
+      "title": "Vườn thông",
+      "visualClues": [
+        "Tháp mộ phía sau chùa",
+        "Hậu viện"
+      ],
+      "facts": "Khu vườn thông cuối khuôn viên là nơi đặt tháp mộ tôn trí xá lợi cố Đại lão Hòa thượng Thích Đôn Hậu (1905–1992), vị trụ trì gắn bó lâu năm và có công lớn đại trùng tu, gìn giữ chùa Thiên Mụ qua nhiều thập kỷ biến động. Không gian hậu viện trầm mặc tách biệt khỏi dòng khách tập trung quanh tháp Phước Duyên phía trước.",
+      "safeSummary": "Vườn thông (Tháp mộ phía sau chùa) thuộc Chùa Thiên Mụ. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "vnexpress.net",
+          "url": "https://vnexpress.net/chua-hon-400-nam-tuoi-o-hue-luu-giu-hai-bao-vat-quoc-gia-5151342.html"
+        }
+      ]
+    },
+    {
+      "id": "kb-ext-huegov-thien-mu",
+      "tier": 2,
+      "siteId": "thien-mu",
+      "title": "Chùa Thiên Mụ · Địa chí Huế",
+      "visualClues": [],
+      "facts": "let dsid = \"2847a590-dedc-486c-a0ec-f5b6fa5354b8\";\nlet gtsx = \"ThoiGianCongBo\";\nlet gotab = \"https://hue.gov.vn/Du-dia-chi\";\nlet chiTiet = \"Chua-Thien-Mu-485886\";\nlet curr = \"https://hue.gov.vn/Du-dia-chi\";\nlet dsDoiTuongModule = \"b387397d-42a7-445d-8b10-e94d74b365d8,2847a590-dedc-486c-a0ec-f5b6fa5354b8,72fed449-024d-433d-a058-15149744f3e5,1f0be422-b2da-4815-ab28-0fa605855418,ec16b04b-cd45-4a0a-aed6-b11c79cf1384,b819d616-54d0-4d60-af1f-c3a77fd0fceb,976caa65-b71c-43e7-a5cb-aea100b20124,1af8a277-0239-4acf-94b7-983945e6fdc7,1fbccb52-9afa-4f76-b631-a4fa6debe78f,f47754a1-c2af-4f8c-8785-ac2801110bdb\";\n//console.log('dsDoiTuongModule', dsDoiTuongModule);\nlet ChuyenTrangLanhDao = \"\";\n//console.log('ChuyenTrangLanhDao chi tiet', ChuyenTrangLanhDao);\nlet currentIDChuyenMuc = '';\nlet currentIDBaiViet = '';\n$(document).ready(async function () {\nconst PID = getPortalId();\nlet istd = td.toLowerCase() === \"true\";\nlet istdtd = tdtd.toLowerCase() === \"true\";\nlet istdmn = tdmn.toLowerCase() === \"true\";\nlet istdmedia = tdmedia.toLowerCase() === \"true\";\nlet istdnt = tdnt.toLowerCase() === \"true\";\nlet istdrss = tdrss.toLowerCase() === \"true\";\nlet iscsmxh = csmxh.toLowerCase() === \"true\";\nlet isttfb = ttfb.toLowerCase() === \"true\";\nlet islt = ilt.toLowerCase() === \"true\";\nif (!checkEmptyBlank(chiTiet)) {\nawait detailTinBai(chiTiet);\nasync function detailTinBai(meta) {\nif (!checkEmptyBlank(meta)) {\nconst data = await getDataWithApi(\"POST\", `/api/TinBaiNew/BaiVIetApi/Detail`, req)\nconsole.log('Chi tiết tin bài', data);\n$('title').text(data.BaiViet.TieuDe);\nvar IDChuyenMucTinBaiKhac\nconst moduleIds = dsDoiTuongModule.split(',');\n//console.log(moduleIds, \"moduleIds\")\n//console.log(data.ChuyenMucLienQuan, \"ChuyenMucLienQuan\")\nconst matchedChuyenMuc = data.ChuyenMucLienQuan.find(chuyenMuc =>\nmoduleIds.includes(chuyenMuc.DoiTuongSoHuuID)\nIDChuyenMucTinBaiKhac = matchedChuyenMuc.DoiTuongSoHuuID\nTenChuyenMucLienQuan = matchedChuyenMuc.TenChuyenMuc\nMetaChuyenMucLienQuan = matchedChuyenMuc.MetaChuyenMuc\nIDChuyenMucTinBaiKhac = data.BaiViet.ChuyenMucID\nTenChuyenMucLienQuan = data.BaiViet.TenChuyenMuc\nconsole.log(IDChuyenMucTinBaiKhac,TenChuyenMucLienQuan)\ncurrentIDChuyenMuc = data.BaiViet.ChuyenMucID;\ncurrentIDBaiViet = data.BaiViet.ID;\nconst requestBreadcrum = {\n\"DsDoiTuong\": IDChuyenMucTinBaiKhac,\ngetDataWithApi(\"POST\", `/api/TinBaiNew/ChuyenMucApi/GetsTrinhDien`, requestBreadcrum)\nlet url = window.location.href;\nif (gotab != null && gotab.trim() != \"\") {\nlinkBreadcrum = gotab + \"/\" + data[0].MetaDuongDan\nlet pathname = new URL(url).pathname;\nlet match = pathname.match(/^(.*?)\\/tb/);\nlinkBreadcrum = match[1] + \"/\" + data[0].MetaDuongDan\nconsole.log(linkBreadcrum)\n$(\".breadcrumb span > span > span:last-child > a\").attr(\"href\", linkBreadcrum)\ndata.TepKemTheo.map((item) => {\nconsole.log(item, \"Data Tệp kèm theo\")\nlet loaiFile = item.LoaiFile\n//console.log({mangAudio, mangImage, mangVideo, mangFile})\nif (data.BaiViet.BaiViet != null && data.BaiViet.BaiViet.trim() != \"\") {\nChiTietBaiViet = ConvertHTML(data.BaiViet.BaiViet)\nconst canonical = document.querySelector('link[rel=\"canonical\"]');\nconst shareUrl = canonical ? canonical.href : window.location.href;\n//console.log(\"ChiTietBaiViet\", ChiTietBaiViet);\n${istdnt ? ` Cập nhật: ${formatDateWithoutTime2nd(data.BaiViet.ThoiGianCongBo)} ${formatHours(data.BaiViet.NgayHieuChinh)}\n${data.BaiViet.AnhDaiDien != null && data.BaiViet.AnhDaiDien != \"\" ?\n${data.BaiViet.MoTaAnhDaiDien != null && data.BaiViet.MoTaAnhDaiDien != \"\" ? ` ${data.BaiViet.MoTaAnhDaiDien}\n{ key: 'DiaChi', label: 'Địa chỉ', type: 'text' },\n{ key: 'DienThoai', label: 'Điện thoại', type: 'tel', link: true },\n{ key: 'Fax', label: 'Fax', type: 'text' },\n{ key: 'Email', label: 'Email', type: 'email', link: true },\n{ key: 'Website', label: 'Website', type: 'url', link: true },\n{ key: 'GioMoCua', label: 'Giờ mở cửa', type: 'text' },\n{ key: 'GioiThieu', label: 'Giá sản phẩm', type: 'text' },\n{ key: 'HanhTrinh', label: 'Mô tả', type: 'text' },\n{ key: 'LinkBanDo', label: 'Bản đồ', type: 'url', link: true },\n{ key: 'LinkFacebook', label: 'Facebook', type: 'url', link: true },\n{ key: 'LinkYoutube', label: 'Youtube', type: 'url', link: true },\n{ key: 'LuuY', label: 'Lưu ý', type: 'text' },\n{ key: 'MST', label: 'Mã số thuế', type: 'text' },\n{ key: 'Mobile', label: 'Mobile', type: 'tel', link: true },\n{ key: 'TinhTrang', label: 'Tình trạng', type: 'text' }\n// Trường hợp có khuyến mãi CoKhuyenMai (boolean)\nif (data.ThongTinMoRong && data.ThongTinMoRong.CoKhuyenMai === true) {\n// Lặp qua các trường và render HTML\nfields.forEach(field => {\nif (data.ThongTinMoRong && data.ThongTinMoRong[field.key]) {\nlet value = data.ThongTinMoRong[field.key];\nlet href = field.type === 'tel' ? `tel:${value}` :\nfield.type === 'email' ? `mailto:${value}` :\nvalueHtml = ` ${value} `;\nhtml += ` ${field.label}: ${valueHtml}\n${ChiTietBaiViet != 'undefined' ? ChiTietBaiViet : data.BaiViet.BaiViet}\n${data.ThongTinMoRong != null && data.ThongTinMoRong.ToaDoX != null && data.ThongTinMoRong.ToaDoY != null ? (() => {\nlet x = parseFloat(data.ThongTinMoRong.ToaDoX);\nlet y = parseFloat(data.ThongTinMoRong.ToaDoY);\n${data.BaiViet.NguonTin != null && data.BaiViet.NguonTin != \"\" ? ` ${data.BaiViet.NguonTin}\n${data.BaiViet.TacGia != null && data.BaiViet.TacGia != \"\" ? ` ${data.BaiViet.TacGia}\n${data.BaiViet.TenBaiVietGoc != null && data.BaiViet.TenBaiVietGoc != \"\" ? ` ${data.BaiViet.TenBaiVietGoc}\n$(\"#mvcContainer-2253 #ChiTiet\").html(html);\n// check if .news_info children not empty then show it\nif ($(\".news_info\").children().length > 0) {\n// prepend the title to the news_info Thông tin mở rộng\n//$(\".news_info\").prepend(' Thông tin mở rộng\n$(\".DnnModule-2253 .main > h4\").hide()\n$(\"#mvcContainer-2253 .TitleCM h4 .Head\").text(TenChuyenMucLienQuan)\n$(\".breadcrumb span > span > span:last-child > a > span\").text(TenChuyenMucLienQuan)\n// dành cho menu chuyên mục của du khách\nif ($('.sidebar-dukhach').length > 0) {\n$('.sidebar-dukhach .list_chuyenmuc li').removeClass(\"active\"",
+      "sources": [
+        {
+          "label": "hue.gov.vn",
+          "url": "https://hue.gov.vn/Du-dia-chi/tb/Chua-Thien-Mu-485886"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "siteId": "architecture",
+  "name": "Kiến trúc & Mỹ thuật",
+  "builtAt": "2026-12-26T06:33:28.379Z",
+  "docs": [
+    {
+      "id": "kb-ar-01",
+      "tier": 1,
+      "siteId": "architecture",
+      "stationId": "ar-01",
+      "title": "Rồng 5 móng",
+      "visualClues": [
+        "Rồng hoàng đế vs rồng phủ",
+        "Quy chế"
+      ],
+      "facts": "Rồng dành cho Hoàng đế trong cung điện triều Nguyễn thường có đủ 5 móng (ngũ trảo long), trong khi hoàng thân, đại thần và các công trình ngoài cung chỉ được phép dùng rồng 4 móng (mãng hoặc giao long). Theo quy chế phục sức, nghi lễ và chế tác ghi trong Khâm định Đại Nam hội điển sự lệ, số lượng móng là ranh giới pháp lý phân định uy quyền tối thượng của Thiên tử. Việc tự ý chạm hoặc thêu rồng 5 móng trái ngạch trật thời phong kiến bị xem là phạm thượng.\n\nCó những con rồng ở Huế được tạc bằng đá. Cũng có những con rồng mà người nghệ nhân chỉ gợi dáng bằng những khối đá. Trong cung đình triều Nguyễn, có một hình rồng mang tên ngũ trảo long. Năm chiếc móng trên mỗi bàn chân là dấu hiệu gắn hình rồng ấy với nhà vua. Rồng trong mỹ thuật dân gian lại có khi mang ba móng, có khi bốn. Đôi lúc, cả một cành trúc uốn cong cũng hóa thành thân rồng, với những chiếc lá xòe ra như râu. Ở cung Trường Sanh, có một hòn non bộ mang chủ đề quần long đại hội. Chín con rồng cùng tụ về một chỗ. Người làm non bộ đã khéo chọn dáng đá để gợi lên cả đàn rồng. Những đường cong của thân mình khi ẩn khi hiện giữa các khe đá.",
+      "safeSummary": "Rồng 5 móng (Rồng hoàng đế vs rồng phủ) thuộc Kiến trúc & Mỹ thuật. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Khâm định Đại Nam hội điển sự lệ (quy chế ngũ trảo long và mãng bào/giao long thời Nguyễn)"
+        },
+        {
+          "label": "tài liệu nghiên cứu mỹ thuật triều Nguyễn (Trần Đức Anh Sơn, Phan Thuận An)"
+        }
+      ]
+    },
+    {
+      "id": "kb-ar-02",
+      "tier": 1,
+      "siteId": "architecture",
+      "stationId": "ar-02",
+      "title": "Ngói lưu ly",
+      "visualClues": [
+        "Hoàng & Thanh lưu ly",
+        "Ngói men"
+      ],
+      "facts": "Theo quy chế kiến trúc triều Nguyễn, ngói tráng men lưu ly được phân cấp nghiêm ngặt theo hai màu chủ đạo. Ngói Hoàng lưu ly (màu vàng) chỉ dành cho các công trình chính thể hiện quyền uy Thiên tử, còn ngói Thanh lưu ly (màu xanh lục) dùng cho các công trình phụ, cung điện hậu cung, hoàng thân hoặc miếu mạo phụ cận.\n\nTrên lầu Ngũ Phụng, màu vàng chỉ trải trên một mái. Tám bộ mái còn lại cùng mang sắc xanh lục, tỏa ra hai bên mái giữa. Hai màu ngói ấy có tên riêng trong nghề gốm Huế. Ngói tráng men vàng gọi là hoàng lưu ly, còn ngói tráng men xanh lục gọi là thanh lưu ly. Dưới triều Nguyễn, những nơi vua thường ngự được lợp ngói vàng. Men xanh lại thường dành cho các mái phụ. Ở Ngọ Môn, cả hai màu men cùng góp mặt trên một tòa lầu. Bên dưới lớp men là những viên ngói lợp theo lối âm dương. Một hàng ngói nằm ngửa thành lòng máng, hàng úp xuống che mối tiếp giáp. Cứ thế, từng đường ngói nổi lên, chạy dài từ trên cao xuống tận mép mái.",
+      "safeSummary": "Ngói lưu ly (Hoàng & Thanh lưu ly) thuộc Kiến trúc & Mỹ thuật. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "vietnam.vnanet.vn",
+          "url": "https://vietnam.vnanet.vn/vietnamese/printlr/nghe-lam-gach-ngoi-hoang-cung-hue-331134.html"
+        }
+      ]
+    },
+    {
+      "id": "kb-ar-03",
+      "tier": 1,
+      "siteId": "architecture",
+      "stationId": "ar-03",
+      "title": "Bình phong",
+      "visualClues": [
+        "Bình phong trấn yểm",
+        "Phong thủy"
+      ],
+      "facts": "Đặt chắn sau cổng vào, bình phong đóng vai trò 'tiền án' thu nhỏ theo phong thủy 'triều – án' (tương ứng ở quy mô kinh đô với núi Ngự Bình chắn trước Kinh thành), giúp giảm gió thốc trực diện và giữ sự kín đáo cho không gian bên trong. Các mô-típ Tứ linh, chữ Thọ hay Long mã đắp nổi, khảm sành sứ trên thân bình phong (thường kết hợp bể cạn, non bộ) vừa biểu trưng cát tường trấn trạch vừa tạo điểm nhấn mỹ thuật xứ Huế.\n\nSau hàng chè tàu xén gọn, lối vào nhà chợt rẽ sang bên. Giữa ngõ và sân có một bức tường thấp, người Huế gọi là bình phong. Trong những khu nhà vườn ở Kim Long, bình phong thường được xây bằng gạch. Từ ngoài ngõ, bức tường che bớt khoảng sân riêng của gia đình. Có nhà còn đặt một bể cạn ngay sau bình phong. Vài hòn đá dựng thành non bộ giữa lòng bể, thu cả cảnh núi vào một khoảng nước nhỏ. Theo quan niệm phong thủy, bức bình phong còn mang theo ước mong che chở cho người trong nhà. Ở giữa bức tường gạch ấy, gia chủ có khi gửi gắm một lời chúc. Một chữ Thọ nằm giữa hai vế câu đối, ngay nơi đón khách vào nhà.",
+      "safeSummary": "Bình phong (Bình phong trấn yểm) thuộc Kiến trúc & Mỹ thuật. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Phan Thuận An (Kinh thành Huế"
+        },
+        {
+          "label": "Huế xưa và nay) về quy hoạch phong thủy triều – án và bình phong trong kiến trúc Huế"
+        }
+      ]
+    },
+    {
+      "id": "kb-ar-04",
+      "tier": 1,
+      "siteId": "architecture",
+      "stationId": "ar-04",
+      "title": "Pháp lam",
+      "visualClues": [
+        "Nghệ thuật tráng men đồng",
+        "Mỹ thuật"
+      ],
+      "facts": "Đó là pháp lam Huế thuộc dòng họa pháp lam, được chế tác bằng cách phủ lớp men nền lên cốt đồng rồi dùng cọ vẽ hoa văn, chữ viết bằng men màu và nung ở nhiệt độ cao để lớp men bám bền vào kim loại. Theo Đại Nam thực lục, vào tháng 11 năm Đinh Hợi (1827, năm Minh Mạng thứ 8), triều đình cho lập Pháp Lam tượng cục chuyên sản xuất đồ pháp lam phục vụ kiến trúc và nghi lễ cung đình. Tên gọi 'pháp lam' thay vì 'pháp lang' bắt nguồn từ lệ kiêng húy chữ 'Lan' (Thượng Vương Nguyễn Phúc Lan) dưới triều Nguyễn.\n\nCó những chiếc hộp trầu được làm bằng đồng đỏ. Bên ngoài hộp, một lớp men rực rỡ phủ kín màu đồng. Ở Huế, nghề tráng men trên kim loại có tên là pháp lam. Người thợ tạo dáng cho phần đồng bên trong, rồi phủ lên mặt đồng những lớp men màu. Công việc ấy đem lại cho chốn cung đình những vật dụng nhỏ xinh, từ hộp phấn đến chiếc khay. Cả những chậu hoa cũng được làm bằng pháp lam. Khi trang trí điện Sùng Ân ở lăng Minh Mạng hay điện Hòa Khiêm ở lăng Tự Đức, người xưa cũng dùng pháp lam. Có khi người thợ làm riêng từng chữ Hán bằng đồng tráng men. Những chữ rời ấy được ghép lại trên một phiến đá, thành câu đối ở cổng lăng vua.",
+      "safeSummary": "Pháp lam (Nghệ thuật tráng men đồng) thuộc Kiến trúc & Mỹ thuật. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Đại Nam thực lục (tháng 11 năm Đinh Hợi, 1827 — năm Minh Mạng thứ 8, việc lập Pháp Lam tượng cục)"
+        },
+        {
+          "label": "Trần Đức Anh Sơn (Những nhận thức mới về pháp lam Huế thời Nguyễn)"
+        }
+      ]
+    },
+    {
+      "id": "kb-ar-05",
+      "tier": 1,
+      "siteId": "architecture",
+      "stationId": "ar-05",
+      "title": "Khảm sành",
+      "visualClues": [
+        "Kỹ nghệ khảm mảnh sứ",
+        "Mỹ thuật"
+      ],
+      "facts": "Nghệ nhân Huế biến mảnh vỡ sành sứ thành tranh nổi 3D bền màu hơn 100 năm.\n\nMột chiếc chén vỡ vẫn còn giữ được màu men. Trong tay người thợ khảm ở Huế, từng mảnh nhỏ lại có chỗ trên một bức tranh lớn. Người thợ lựa những mảnh gốm đã có sẵn màu, rồi ghép chúng lên bề mặt cần trang trí. Đôi khi, xen giữa những mảnh sành sứ còn có cả thủy tinh trong và thủy tinh màu. Sau cổng chính lăng Khiêm Thọ, những mảnh sứ nhiều màu hợp thành hình đôi chim loan phụng. Hai chiếc đuôi xòe rộng, vươn cao như trong một điệu múa. Cả đôi chim cùng hướng về vầng mặt trời ở giữa. Bên ngoài vòng tròn ôm lấy đôi chim, bốn dây hoa cúc trải ra bốn góc. Từ những mảnh men rời, người thợ đã ghép nên cả một khoảng trời cho đôi chim dang cánh.",
+      "safeSummary": "Khảm sành (Kỹ nghệ khảm mảnh sứ) thuộc Kiến trúc & Mỹ thuật. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn — xác nhận nghệ nhân Phan Văn Tánh, Nguyễn Văn Khả và kỹ thuật khảm sành sứ, thủy tinh màu tại Lăng Khải Định) và Cổng TTĐT Thừa Thiên Huế (hue.gov.vn)."
+        }
+      ]
+    },
+    {
+      "id": "kb-ar-06",
+      "tier": 1,
+      "siteId": "architecture",
+      "stationId": "ar-06",
+      "title": "Nhất thi họa",
+      "visualClues": [
+        "Thơ tranh xen kẽ",
+        "Cổ diềm"
+      ],
+      "facts": "Lối sắp xếp 'nhất thi nhất họa' (một bài thơ hoặc đại tự đi kèm một bức họa) là đặc trưng độc đáo của thơ văn trên kiến trúc cung đình Huế giai đoạn 1802–1945, được thể hiện trên gỗ sơn son thếp vàng, pháp lam hoặc sành sứ. Theo hồ sơ UNESCO MOWCAP công nhận năm 2016, toàn hệ thống lưu giữ 2.679 ô thơ văn và tranh trên 13 công trình lớn (như Thế Miếu, Điện Thái Hòa, Ngọ Môn), trong đó các bức họa thường mang chủ đề tứ thời, bát bửu hay cổ đồ như mảng trang trí độc lập chứ không minh họa trực tiếp nội dung bài thơ cạnh bên. Lối kiến trúc này biến cung điện thành một bảo tàng thi ca ngự chế về chủ quyền, đạo lý trị quốc và cảnh sắc đất nước.\n\nGiữa những hàng chữ Hán trong cung điện Huế, đôi khi lại hiện ra một bức tranh phong cảnh. Người xưa gọi cách đặt một bài thơ bên một bức tranh là nhất thi nhất họa. Khi cả ô chữ chỉ dành cho một chữ lớn, lối trang trí ấy có tên là nhất tự nhất họa. Ở điện Thái Hòa, từng ô thơ nối nhau thành dải giữa các hàng cột. Xen cùng thơ trong cung điện Huế có cả những bức tranh gợi cảnh bốn mùa. Đến điện Long An, bản thân nét chữ cũng làm nên hình. Có hai bài thơ mà chữ được sắp theo hình bát quái, tỏa ra tám hướng. Có lẽ đó là nét duyên riêng của thơ ở điện Long An. Ngay từ khi chưa đọc thành lời, bài thơ đã hiện ra như một bức họa.",
+      "safeSummary": "Nhất thi họa (Thơ tranh xen kẽ) thuộc Kiến trúc & Mỹ thuật. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Hồ sơ UNESCO Memory of the World Committee for Asia and the Pacific (MOWCAP, 5/2016) — Royal Literature on Hue Royal Architecture (1802–1945)"
+        }
+      ]
+    },
+    {
+      "id": "kb-ar-07",
+      "tier": 1,
+      "siteId": "architecture",
+      "stationId": "ar-07",
+      "title": "Nhà rường",
+      "visualClues": [
+        "Khung gỗ không đinh sắt",
+        "Nhà vườn"
+      ],
+      "facts": "Khung gỗ nhà rường (cột, kèo, trính, xuyên) liên kết hoàn toàn bằng mộng và chốt gỗ khít nhau chứ không dùng đinh sắt, còn chân cột được kê trên các tảng đá (chân tán) thay vì chôn xuống đất. Kết cấu này giúp chống ẩm mốc thấm từ nền, tạo độ đàn hồi chịu lực gió bão miền Trung và cho phép tháo rời, di dời hoặc tu bổ từng cấu kiện dễ dàng. Đặt trong tổng thể nhà vườn theo trục phong thủy (cổng, ngõ, bình phong, bể cạn, sân và nhà chính số gian lẻ), kiến trúc này kết hợp hài hòa giữa kỹ thuật mộc truyền thống với nếp sống kín đáo xứ Huế.\n\nMột ngôi nhà rường có thể được tháo ra từng phần. Khi dựng lại, những thanh gỗ cũ lại gặp nhau ở chính những mối nối ban đầu. Bí quyết nằm ở cách người thợ mộc làm mộng gỗ. Phần nhô ra ở đầu thanh gỗ này được đẽo vừa khít với chỗ khoét trên thanh gỗ kia. Thêm chiếc chốt vào, hai phần gỗ đã gắn chắc với nhau. Từ những mối nối nhỏ như thế, người thợ dựng nên cả bộ khung cột kèo. Có nếp nhà chỉ một gian hai chái, cũng có nhà rộng đến năm gian hai chái. Trong nhà, những hàng cột gỗ chia khoảng rộng dưới mái thành từng gian. Giữa màu gỗ trầm của cột kèo, những nét chữ trên bức hoành phi lại càng nổi bật.",
+      "safeSummary": "Nhà rường (Khung gỗ không đinh sắt) thuộc Kiến trúc & Mỹ thuật. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Phan Thuận An (tài liệu nghiên cứu kiến trúc nhà vườn – phủ đệ Huế, tiêu biểu Phủ thờ Công chúa Ngọc Sơn xây năm 1921)"
+        }
+      ]
+    },
+    {
+      "id": "kb-ar-08",
+      "tier": 1,
+      "siteId": "architecture",
+      "stationId": "ar-08",
+      "title": "Chữ Thọ",
+      "visualClues": [
+        "Chữ Thọ & Bát Bửu",
+        "Hoa văn"
+      ],
+      "facts": "Chữ Thọ thuộc bộ Ngũ phúc (Phúc – Lộc – Thọ – Khang – Ninh), thường được tạo hình tròn hoặc vuông ở trung tâm bình phong và ô thông gió nhằm cầu chúc trường tồn, bình an. Khi kết hợp cùng mô-típ Tứ linh (Long, Lân, Quy, Phụng) ghép khảm sành sứ tinh xảo trên bình phong cung đình và lăng tẩm Huế, công trình vừa mang tính trấn trạch phong thủy vừa khẳng định sự uy nghiêm.\n\nCó một lời chúc sống lâu được viết ngay trên tấm mành. Ở Huế ngày trước, người ta thường gửi lời chúc ấy qua một chữ Thọ. Nét chữ khi uốn tròn, khi thu lại trong khuôn vuông. Trên những tấm mành dùng trong dịp cưới hỏi hay lễ hội, quanh chữ Thọ còn có hình năm con dơi. Dọc theo khung viền, người thợ chia ra nhiều ô nhỏ. Có ô mang hình hoa lá, có ô dành cho những món đồ quý trong bộ bát bửu. Lời chúc trên tấm mành cũng có mặt giữa một công trình lớn ở Huế. Bức bình phong trước Viện Cơ mật mang dáng một cuốn thư, bên trên có đôi rồng chầu mặt trời. Giữa những hình trang trí công phu trên cuốn thư ấy, người xưa cũng dành chỗ cho chữ Thọ.",
+      "safeSummary": "Chữ Thọ (Chữ Thọ & Bát Bửu) thuộc Kiến trúc & Mỹ thuật. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "dsvh.gov.vn",
+          "url": "https://dsvh.gov.vn/Upload/files/Tap%20chi%20DSVH/So%2048/4810_Doi%20net%20ve%20binh%20phong%20ngoai%20an%20thoi%20Nguyen.pdf"
+        }
+      ]
+    },
+    {
+      "id": "kb-ar-09",
+      "tier": 1,
+      "siteId": "architecture",
+      "stationId": "ar-09",
+      "title": "Tứ Linh",
+      "visualClues": [
+        "Long · Lân · Quy · Phụng",
+        "Hoa văn"
+      ],
+      "facts": "Bốn linh vật đại diện cho quyền uy, thái bình, trường thọ và phẩm hạnh cao quý.\n\nỞ lăng Tự Đức có một bức bình phong gắn với hòn non bộ. Trên cùng bức bình phong, hình rồng hiện ra trong hai cảnh khác nhau. Bức bình phong ấy nằm sau Ích Khiêm Các, gắn liền với bức tường bao phía sau Khiêm Cung. Trên đỉnh là đôi rồng đắp nổi, cùng chầu về phía mặt trời. Ở phần thân bình phong, rồng lại góp mặt trong bộ Tứ linh. Bốn linh vật có tên là Long, Lân, Quy và Phụng. Long là rồng, với cặp sừng vươn về phía sau. Cùng với rồng là kỳ lân, rồi đến rùa mang chiếc mai trên lưng và chim phượng với đuôi dài. Người thợ đã ghép những mảnh sành sứ để tạo hình cả bốn linh vật. Trên đỉnh bình phong, rồng có đôi. Ở phần thân, rồng lại quây quần bên ba linh vật khác.",
+      "safeSummary": "Tứ Linh (Long · Lân · Quy · Phụng) thuộc Kiến trúc & Mỹ thuật. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "dsvh.gov.vn",
+          "url": "https://dsvh.gov.vn/Upload/files/Tap%20chi%20DSVH/So%2048/4810_Doi%20net%20ve%20binh%20phong%20ngoai%20an%20thoi%20Nguyen.pdf"
+        }
+      ]
+    },
+    {
+      "id": "kb-ar-10",
+      "tier": 1,
+      "siteId": "architecture",
+      "stationId": "ar-10",
+      "title": "Ngự Bình",
+      "visualClues": [
+        "Phong thủy Sông Hương",
+        "Phong thủy"
+      ],
+      "facts": "Núi Ngự Bình (tên cũ là Bằng Sơn / Hòn Mô, cao khoảng 103m) có đỉnh bằng phẳng hình thang, đóng vai trò là 'tiền án' che chắn phong thủy phía trước Kinh thành Huế. Cùng với sông Hương làm 'minh đường' tụ thủy và hai cồn nổi Cồn Hến (Tả Thanh Long) – Cồn Dã Viên (Hữu Bạch Hổ), cảnh quan này tạo nên thế đất 'tay ngai' chuẩn mực của đô thành triều Nguyễn.\n\nBên kia sông Hương, núi Ngự Bình trải dài như một bức bình phong. Ngọn núi ấy đã có một vị trí riêng trong cách người xưa chọn đất dựng kinh đô. Kinh thành của các vua Nguyễn được mở rộng trên nền đô thành Phú Xuân xưa, ở bờ bắc sông Hương. Trục chính của thành chạy từ tây bắc xuống đông nam. Trong cách nhìn phong thủy của người xưa, ngọn núi phía trước giữ vai trò tiền án. Còn trên sông, cồn Hến và cồn Dã Viên ở hai phía được ví như hai tay ngai. Kinh thành còn có một đường nối khác, đi về hướng chính nam. Từ Kỳ Đài về phía ấy là đàn Nam Giao, nơi triều đình làm lễ tế trời đất. Một hướng gắn với nơi cử hành đại lễ. Hướng kia mở ra sông Hương và dáng núi Ngự Bình.",
+      "safeSummary": "Ngự Bình (Phong thủy Sông Hương) thuộc Kiến trúc & Mỹ thuật. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "hue.gov.vn",
+          "url": "https://hue.gov.vn/Du-dia-chi/tb/Nui-Ngu-Binh-335434"
+        },
+        {
+          "label": "vnexpress.net",
+          "url": "https://vnexpress.net/cuoc-di-dan-xay-dung-kinh-thanh-hue-cua-vua-gia-long-4220857.html"
+        }
+      ]
+    },
+    {
+      "id": "kb-ar-11",
+      "tier": 1,
+      "siteId": "architecture",
+      "stationId": "ar-11",
+      "title": "Tam Quan",
+      "visualClues": [
+        "Nhịp 3 lối đi linh thiêng",
+        "Kiến trúc"
+      ],
+      "facts": "Trong kiến trúc chùa Huế, cổng Tam Quan không chỉ tạo dáng cân đối uy nghi mà còn mang nghĩa 'Tam giải thoát môn' gồm Không (buông chấp ngã), Vô tướng (vượt hình tướng bên ngoài) và Vô tác (không còn mong cầu vụ lợi). Bước qua ba lối cửa này tượng trưng cho việc gác lại phiền não đời thường để vào chốn thiền môn thanh tịnh.\n\nỞ chùa Từ Hiếu, trên ba vòm cửa có một gian lầu nhỏ. Trong lầu là nơi thờ Hộ Pháp, hai bên có tranh vẽ cảnh núi sông. Cách dựng lầu trên cổng ấy cũng gặp ở chùa Thiên Mụ. Ba lối đi dưới chân lầu làm nên dáng cổng tam quan quen thuộc của nhiều ngôi chùa ở Huế. Trong nhà Phật, cổng chùa còn được gọi là cửa từ bi. Khoảng ngắn dưới vòm cổng cũng là lúc người đến chùa có dịp lắng lòng. Ở chùa Diệu Viên lại có một chiếc tam quan mang tên Thanh Trúc. Cổng xây bằng gạch và vôi vữa, bên ngoài ốp đá tựa như cửa một hang núi. Dưới động Quán Âm, một vòm cửa duy nhất mở ra con đường dẫn sâu vào chùa.",
+      "safeSummary": "Tam Quan (Nhịp 3 lối đi linh thiêng) thuộc Kiến trúc & Mỹ thuật. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "giacngo.vn",
+          "url": "https://giacngo.vn/tam-quan-chua-hue-post875.html"
+        }
+      ]
+    },
+    {
+      "id": "kb-ar-12",
+      "tier": 1,
+      "siteId": "architecture",
+      "stationId": "ar-12",
+      "title": "Đông – Tây",
+      "visualClues": [
+        "Giao thoa Á – Âu cuối Nguyễn",
+        "Kiến trúc"
+      ],
+      "facts": "Cuộc đối thoại thú vị giữa gỗ – gốm Việt và kết cấu bê tông Pháp – Ý đầu thế kỷ 20.\n\nBên dòng An Cựu, một tòa lầu ba tầng mang dáng dấp lâu đài châu Âu. Đó là lầu Khải Tường, tòa nhà chính trong cung An Định của vua Khải Định. Tầng dưới cùng dành để tiếp khách. Tầng giữa dành để ở, còn tầng cao nhất là nơi thờ tự. Trên tường lầu có sáu bức tranh sơn dầu, mỗi bức nằm trong một khung đắp nổi thếp vàng. Cảnh trong tranh là những khu lăng vua Nguyễn ngay trên đất Huế. Trong Tử Cấm Thành, điện Kiến Trung cũng mang dấu ấn kiến trúc Pháp và nghệ thuật Phục hưng Ý. Trên mái điện được phục hồi, những viên ngói phẳng phủ men vàng nằm bên những con rồng khảm sành sứ. Ở lầu Khải Tường, cảnh Huế đi vào từng bức tranh tường. Còn trên mái điện Kiến Trung, đôi tay người thợ Huế đã ghép từng mảnh men thành hình rồng.",
+      "safeSummary": "Đông – Tây (Giao thoa Á – Âu cuối Nguyễn) thuộc Kiến trúc & Mỹ thuật. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "baochinhphu.vn",
+          "url": "https://baochinhphu.vn/dau-tu-hon-123-ty-dong-phuc-hoi-di-tich-dien-kien-trung-102252080.htm"
+        }
+      ]
+    },
+    {
+      "id": "kb-ext-huegov-ngu-binh",
+      "tier": 2,
+      "siteId": "architecture",
+      "title": "Núi Ngự Bình · Phong thủy Kinh thành Huế",
+      "visualClues": [],
+      "facts": "let dsid = \"2847a590-dedc-486c-a0ec-f5b6fa5354b8\";\nlet gtsx = \"ThoiGianCongBo\";\nlet gotab = \"https://hue.gov.vn/Du-dia-chi\";\nlet chiTiet = \"Nui-Ngu-Binh-335434\";\nlet curr = \"https://hue.gov.vn/Du-dia-chi\";\nlet dsDoiTuongModule = \"b387397d-42a7-445d-8b10-e94d74b365d8,2847a590-dedc-486c-a0ec-f5b6fa5354b8,72fed449-024d-433d-a058-15149744f3e5,1f0be422-b2da-4815-ab28-0fa605855418,ec16b04b-cd45-4a0a-aed6-b11c79cf1384,b819d616-54d0-4d60-af1f-c3a77fd0fceb,976caa65-b71c-43e7-a5cb-aea100b20124,1af8a277-0239-4acf-94b7-983945e6fdc7,1fbccb52-9afa-4f76-b631-a4fa6debe78f,f47754a1-c2af-4f8c-8785-ac2801110bdb\";\n//console.log('dsDoiTuongModule', dsDoiTuongModule);\nlet ChuyenTrangLanhDao = \"\";\n//console.log('ChuyenTrangLanhDao chi tiet', ChuyenTrangLanhDao);\nlet currentIDChuyenMuc = '';\nlet currentIDBaiViet = '';\n$(document).ready(async function () {\nconst PID = getPortalId();\nlet istd = td.toLowerCase() === \"true\";\nlet istdtd = tdtd.toLowerCase() === \"true\";\nlet istdmn = tdmn.toLowerCase() === \"true\";\nlet istdmedia = tdmedia.toLowerCase() === \"true\";\nlet istdnt = tdnt.toLowerCase() === \"true\";\nlet istdrss = tdrss.toLowerCase() === \"true\";\nlet iscsmxh = csmxh.toLowerCase() === \"true\";\nlet isttfb = ttfb.toLowerCase() === \"true\";\nlet islt = ilt.toLowerCase() === \"true\";\nif (!checkEmptyBlank(chiTiet)) {\nawait detailTinBai(chiTiet);\nasync function detailTinBai(meta) {\nif (!checkEmptyBlank(meta)) {\nconst data = await getDataWithApi(\"POST\", `/api/TinBaiNew/BaiVIetApi/Detail`, req)\nconsole.log('Chi tiết tin bài', data);\n$('title').text(data.BaiViet.TieuDe);\nvar IDChuyenMucTinBaiKhac\nconst moduleIds = dsDoiTuongModule.split(',');\n//console.log(moduleIds, \"moduleIds\")\n//console.log(data.ChuyenMucLienQuan, \"ChuyenMucLienQuan\")\nconst matchedChuyenMuc = data.ChuyenMucLienQuan.find(chuyenMuc =>\nmoduleIds.includes(chuyenMuc.DoiTuongSoHuuID)\nIDChuyenMucTinBaiKhac = matchedChuyenMuc.DoiTuongSoHuuID\nTenChuyenMucLienQuan = matchedChuyenMuc.TenChuyenMuc\nMetaChuyenMucLienQuan = matchedChuyenMuc.MetaChuyenMuc\nIDChuyenMucTinBaiKhac = data.BaiViet.ChuyenMucID\nTenChuyenMucLienQuan = data.BaiViet.TenChuyenMuc\nconsole.log(IDChuyenMucTinBaiKhac,TenChuyenMucLienQuan)\ncurrentIDChuyenMuc = data.BaiViet.ChuyenMucID;\ncurrentIDBaiViet = data.BaiViet.ID;\nconst requestBreadcrum = {\n\"DsDoiTuong\": IDChuyenMucTinBaiKhac,\ngetDataWithApi(\"POST\", `/api/TinBaiNew/ChuyenMucApi/GetsTrinhDien`, requestBreadcrum)\nlet url = window.location.href;\nif (gotab != null && gotab.trim() != \"\") {\nlinkBreadcrum = gotab + \"/\" + data[0].MetaDuongDan\nlet pathname = new URL(url).pathname;\nlet match = pathname.match(/^(.*?)\\/tb/);\nlinkBreadcrum = match[1] + \"/\" + data[0].MetaDuongDan\nconsole.log(linkBreadcrum)\n$(\".breadcrumb span > span > span:last-child > a\").attr(\"href\", linkBreadcrum)\ndata.TepKemTheo.map((item) => {\nconsole.log(item, \"Data Tệp kèm theo\")\nlet loaiFile = item.LoaiFile\n//console.log({mangAudio, mangImage, mangVideo, mangFile})\nif (data.BaiViet.BaiViet != null && data.BaiViet.BaiViet.trim() != \"\") {\nChiTietBaiViet = ConvertHTML(data.BaiViet.BaiViet)\nconst canonical = document.querySelector('link[rel=\"canonical\"]');\nconst shareUrl = canonical ? canonical.href : window.location.href;\n//console.log(\"ChiTietBaiViet\", ChiTietBaiViet);\n${istdnt ? ` Cập nhật: ${formatDateWithoutTime2nd(data.BaiViet.ThoiGianCongBo)} ${formatHours(data.BaiViet.NgayHieuChinh)}\n${data.BaiViet.AnhDaiDien != null && data.BaiViet.AnhDaiDien != \"\" ?\n${data.BaiViet.MoTaAnhDaiDien != null && data.BaiViet.MoTaAnhDaiDien != \"\" ? ` ${data.BaiViet.MoTaAnhDaiDien}\n{ key: 'DiaChi', label: 'Địa chỉ', type: 'text' },\n{ key: 'DienThoai', label: 'Điện thoại', type: 'tel', link: true },\n{ key: 'Fax', label: 'Fax', type: 'text' },\n{ key: 'Email', label: 'Email', type: 'email', link: true },\n{ key: 'Website', label: 'Website', type: 'url', link: true },\n{ key: 'GioMoCua', label: 'Giờ mở cửa', type: 'text' },\n{ key: 'GioiThieu', label: 'Giá sản phẩm', type: 'text' },\n{ key: 'HanhTrinh', label: 'Mô tả', type: 'text' },\n{ key: 'LinkBanDo', label: 'Bản đồ', type: 'url', link: true },\n{ key: 'LinkFacebook', label: 'Facebook', type: 'url', link: true },\n{ key: 'LinkYoutube', label: 'Youtube', type: 'url', link: true },\n{ key: 'LuuY', label: 'Lưu ý', type: 'text' },\n{ key: 'MST', label: 'Mã số thuế', type: 'text' },\n{ key: 'Mobile', label: 'Mobile', type: 'tel', link: true },\n{ key: 'TinhTrang', label: 'Tình trạng', type: 'text' }\n// Trường hợp có khuyến mãi CoKhuyenMai (boolean)\nif (data.ThongTinMoRong && data.ThongTinMoRong.CoKhuyenMai === true) {\n// Lặp qua các trường và render HTML\nfields.forEach(field => {\nif (data.ThongTinMoRong && data.ThongTinMoRong[field.key]) {\nlet value = data.ThongTinMoRong[field.key];\nlet href = field.type === 'tel' ? `tel:${value}` :\nfield.type === 'email' ? `mailto:${value}` :\nvalueHtml = ` ${value} `;\nhtml += ` ${field.label}: ${valueHtml}\n${ChiTietBaiViet != 'undefined' ? ChiTietBaiViet : data.BaiViet.BaiViet}\n${data.ThongTinMoRong != null && data.ThongTinMoRong.ToaDoX != null && data.ThongTinMoRong.ToaDoY != null ? (() => {\nlet x = parseFloat(data.ThongTinMoRong.ToaDoX);\nlet y = parseFloat(data.ThongTinMoRong.ToaDoY);\n${data.BaiViet.NguonTin != null && data.BaiViet.NguonTin != \"\" ? ` ${data.BaiViet.NguonTin}\n${data.BaiViet.TacGia != null && data.BaiViet.TacGia != \"\" ? ` ${data.BaiViet.TacGia}\n${data.BaiViet.TenBaiVietGoc != null && data.BaiViet.TenBaiVietGoc != \"\" ? ` ${data.BaiViet.TenBaiVietGoc}\n$(\"#mvcContainer-2253 #ChiTiet\").html(html);\n// check if .news_info children not empty then show it\nif ($(\".news_info\").children().length > 0) {\n// prepend the title to the news_info Thông tin mở rộng\n//$(\".news_info\").prepend(' Thông tin mở rộng\n$(\".DnnModule-2253 .main > h4\").hide()\n$(\"#mvcContainer-2253 .TitleCM h4 .Head\").text(TenChuyenMucLienQuan)\n$(\".breadcrumb span > span > span:last-child > a > span\").text(TenChuyenMucLienQuan)\n// dành cho menu chuyên mục của du khách\nif ($('.sidebar-dukhach').length > 0) {\n$('.sidebar-dukhach .list_chuyenmuc li').removeClass(\"active\")",
+      "sources": [
+        {
+          "label": "hue.gov.vn",
+          "url": "https://hue.gov.vn/Du-dia-chi/tb/Nui-Ngu-Binh-335434"
+        }
+      ]
+    }
+  ]
+}

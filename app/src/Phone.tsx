@@ -3,6 +3,8 @@ import { Narration } from "./Narration";
 import { AudioPack } from "./AudioPack";
 import { articles } from "./narrations";
 import { Photos, usePhotos } from "./Photos";
+import { VisionLens } from "./VisionLens";
+import type { VisionSiteId } from "../../shared/vision";
 import { savePostcard } from "./postcard";
 import {
   memo,
@@ -81,6 +83,7 @@ export function Phone({
   const identity = t.tripId + ":" + active;
   const album = usePhotos(online && !readOnly);
   const [photos, setPhotos] = useState(false);
+  const [visionOpen, setVisionOpen] = useState(false);
   const [slot, edit] = useState(active);
   const [dropdown, drop] = useState(false);
   const [dictTab, tab] = useState("kientruc");
@@ -340,23 +343,40 @@ export function Phone({
         <span className="hue-kicker text-xs">
           {readOnly ? "Bản sao · Chỉ xem" : "Sổ Ấn Huế"}
         </span>
-        <button
-          id="btnPhonePersona"
-          className="flex items-center gap-1.5 text-xs font-bold cursor-pointer hover:underline"
-          style={{ color: "var(--lam)" }}
-        >
-          {t.screen === "setup" ? (
-            "Chơi hai máy"
-          ) : (
-            <>
-              <span id="phoneTopLabel">{profiles[active].name}</span>
-              <span aria-hidden="true" style={{ color: "var(--muc-phu)" }}>
-                ·
-              </span>
-              {readOnly ? "Đóng" : "Đổi"}
-            </>
+        <div className="flex items-center gap-2">
+          {online && !readOnly && t.screen !== "setup" && !open && (
+            <button
+              id="btnVisionLens"
+              type="button"
+              onClick={() => setVisionOpen(true)}
+              className="text-xs font-bold px-2.5 py-1 rounded-[6px] cursor-pointer"
+              style={{
+                background: "var(--lam-nhat)",
+                color: "var(--lam)",
+                border: "2px solid var(--lam)",
+              }}
+            >
+              Soi ảnh
+            </button>
           )}
-        </button>
+          <button
+            id="btnPhonePersona"
+            className="flex items-center gap-1.5 text-xs font-bold cursor-pointer hover:underline"
+            style={{ color: "var(--lam)" }}
+          >
+            {t.screen === "setup" ? (
+              "Chơi hai máy"
+            ) : (
+              <>
+                <span id="phoneTopLabel">{profiles[active].name}</span>
+                <span aria-hidden="true" style={{ color: "var(--muc-phu)" }}>
+                  ·
+                </span>
+                {readOnly ? "Đóng" : "Đổi"}
+              </>
+            )}
+          </button>
+        </div>
       </div>
       <div className="contents" inert={!!open || !!diploma}>
         {t.screen === "home" && !readOnly && (
@@ -455,6 +475,20 @@ export function Phone({
           </div>
         )}
       </div>
+      {visionOpen && (
+        <VisionLens
+          open={visionOpen}
+          siteId={
+            (t.section === "history" ? t.site : t.section) as VisionSiteId
+          }
+          siteName={
+            boards.find(
+              (b) => b.id === (t.section === "history" ? t.site : t.section),
+            )?.name ?? "Cố đô Huế"
+          }
+          onClose={() => setVisionOpen(false)}
+        />
+      )}
       {message && (
         <div
           role="status"

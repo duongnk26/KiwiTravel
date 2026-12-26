@@ -1,0 +1,120 @@
+{
+  "builtAt": "2026-12-26T06:33:28.385Z",
+  "totals": {
+    "sites": 12,
+    "tier1Stations": 97,
+    "tier2Crawled": 17,
+    "totalDocs": 117,
+    "totalBytes": 311760
+  },
+  "sites": [
+    {
+      "siteId": "common",
+      "name": "Kiến thức nền Cố đô Huế",
+      "totalDocs": 3,
+      "tier1": 3,
+      "tier2": 0,
+      "bytes": 4117,
+      "estTokens": 1073
+    },
+    {
+      "siteId": "dai-noi",
+      "name": "Đại Nội Huế",
+      "totalDocs": 22,
+      "tier1": 16,
+      "tier2": 6,
+      "bytes": 59771,
+      "estTokens": 16681
+    },
+    {
+      "siteId": "minh-mang",
+      "name": "Lăng Minh Mạng",
+      "totalDocs": 10,
+      "tier1": 9,
+      "tier2": 1,
+      "bytes": 18792,
+      "estTokens": 4807
+    },
+    {
+      "siteId": "tu-duc",
+      "name": "Lăng Tự Đức",
+      "totalDocs": 9,
+      "tier1": 9,
+      "tier2": 0,
+      "bytes": 11203,
+      "estTokens": 2918
+    },
+    {
+      "siteId": "khai-dinh",
+      "name": "Lăng Khải Định",
+      "totalDocs": 11,
+      "tier1": 9,
+      "tier2": 2,
+      "bytes": 23959,
+      "estTokens": 6458
+    },
+    {
+      "siteId": "thien-mu",
+      "name": "Chùa Thiên Mụ",
+      "totalDocs": 7,
+      "tier1": 6,
+      "tier2": 1,
+      "bytes": 13492,
+      "estTokens": 3881
+    },
+    {
+      "siteId": "an-dinh",
+      "name": "Cung An Định",
+      "totalDocs": 6,
+      "tier1": 6,
+      "tier2": 0,
+      "bytes": 24539,
+      "estTokens": 6078
+    },
+    {
+      "siteId": "quoc-hoc",
+      "name": "Trường Quốc Học Huế",
+      "totalDocs": 6,
+      "tier1": 6,
+      "tier2": 0,
+      "bytes": 23711,
+      "estTokens": 5810
+    },
+    {
+      "siteId": "bao-tang-co-vat",
+      "name": "Bảo tàng Cổ vật Cung đình Huế",
+      "totalDocs": 6,
+      "tier1": 6,
+      "tier2": 0,
+      "bytes": 24275,
+      "estTokens": 6010
+    },
+    {
+      "siteId": "architecture",
+      "name": "Kiến trúc & Mỹ thuật",
+      "totalDocs": 13,
+      "tier1": 12,
+      "tier2": 1,
+      "bytes": 30887,
+      "estTokens": 8210
+    },
+    {
+      "siteId": "cuisine",
+      "name": "Bản đồ Ẩm thực",
+      "totalDocs": 15,
+      "tier1": 12,
+      "tier2": 3,
+      "bytes": 46271,
+      "estTokens": 12328
+    },
+    {
+      "siteId": "lifestyle",
+      "name": "Nhịp sống & Văn hóa",
+      "totalDocs": 9,
+      "tier1": 6,
+      "tier2": 3,
+      "bytes": 30743,
+      "estTokens": 8252
+    }
+  ]
+}

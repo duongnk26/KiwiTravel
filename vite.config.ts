@@ -83,10 +83,16 @@ export default defineConfig({
           res.end(data.subarray(start, end + 1));
         });
         if (process.env.DATABASE_URL) {
-          const { default: handler } = await import("./server/handler.js");
-          server.middlewares.use((req, res, next) =>
-            req.url?.startsWith("/api/") ? void handler(req, res) : next(),
-          );
+          const [{ default: handler }, { default: visionHandler }] =
+            await Promise.all([
+              import("./server/handler.js"),
+              import("./server/vision.js"),
+            ]);
+          server.middlewares.use((req, res, next) => {
+            if (req.url === "/api/vision") return void visionHandler(req, res);
+            if (req.url?.startsWith("/api/")) return void handler(req, res);
+            return next();
+          });
         }
         server.middlewares.use((req, res, next) => {
           const path = req.url?.slice(1);

@@ -1,0 +1,211 @@
+{
+  "siteId": "minh-mang",
+  "name": "Lăng Minh Mạng",
+  "builtAt": "2026-12-26T06:33:28.379Z",
+  "docs": [
+    {
+      "id": "kb-mm-01",
+      "tier": 1,
+      "siteId": "minh-mang",
+      "stationId": "mm-01",
+      "title": "Đại Hồng Môn",
+      "visualClues": [
+        "Cổng mở đúng một lần duy nhất",
+        "Cổng chính"
+      ],
+      "facts": "Cửa chính giữa của Đại Hồng Môn (cao hơn 9m, rộng 12m) chỉ mở đúng một lần trong lịch sử để đưa linh cữu vua Minh Mạng vào an táng năm 1841, sau đó đóng kín vĩnh viễn theo nghi lễ cung đình. Mọi hoạt động tế lễ lẫn khách tham quan từ xưa đến nay đều phải ra vào qua hai cổng phụ hai bên là Tả Hồng Môn và Hữu Hồng Môn.",
+      "safeSummary": "Đại Hồng Môn (Cổng mở đúng một lần duy nhất) thuộc Lăng Minh Mạng. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng (Hiếu Lăng)"
+        },
+        {
+          "label": "Đại Nam thực lục"
+        }
+      ]
+    },
+    {
+      "id": "kb-mm-02",
+      "tier": 1,
+      "siteId": "minh-mang",
+      "stationId": "mm-02",
+      "title": "Bái Đình",
+      "visualClues": [
+        "Tượng quan văn võ & voi ngựa",
+        "Sân chầu"
+      ],
+      "facts": "Hai hàng quan văn, quan võ cùng voi và ngựa gợi cảnh quần thần đứng chầu vua. Tượng được tạc bằng đá, còn mặt sân rộng khoảng 45 mét mỗi chiều được lát gạch Bát Tràng.",
+      "safeSummary": "Bái Đình (Tượng quan văn võ & voi ngựa) thuộc Lăng Minh Mạng. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng (Hiếu Lăng)"
+        },
+        {
+          "label": "huetourism.gov.vn",
+          "url": "https://huetourism.gov.vn/Net-kien-truc-lam-me-hoac-long-nguoi-cua-lang-Minh-Mang.html/?pid=MTkyMzN8Y3NkbGRs0"
+        }
+      ]
+    },
+    {
+      "id": "kb-mm-03",
+      "tier": 1,
+      "siteId": "minh-mang",
+      "stationId": "mm-03",
+      "title": "Bi Đình",
+      "visualClues": [
+        "Bia Thánh Đức Thần Công",
+        "Nhà bia"
+      ],
+      "facts": "Bi Đình tọa lạc trên đỉnh đồi Phụng Thần Sơn ở cuối sân Bái Đình, thiết kế kiên cố với các ô cửa vòm thông thoáng để bảo vệ tấm bia đá thanh khắc bài 'Ngự chế Thánh Đức Thần Công bi ký' do vua Thiệu Trị soạn thảo ghi công đức vua cha Minh Mạng. Tấm bia lớn đặt trang trọng trên bệ đá chạm khắc tinh xảo, khép lại không gian sân chầu trước khi bước lên khu vực tẩm điện.",
+      "safeSummary": "Bi Đình (Bia Thánh Đức Thần Công) thuộc Lăng Minh Mạng. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "vnexpress.net",
+          "url": "https://vnexpress.net/lang-mo-vi-hoang-de-nhieu-con-nhat-su-viet-4444531.html"
+        }
+      ]
+    },
+    {
+      "id": "kb-mm-04",
+      "tier": 1,
+      "siteId": "minh-mang",
+      "stationId": "mm-04",
+      "title": "Hiển Đức Môn",
+      "visualClues": [
+        "Cổng bước vào khu tẩm điện",
+        "Cổng tẩm điện"
+      ],
+      "facts": "Mỗi lớp cổng ở Hiếu Lăng lại nâng nền cao thêm vài bậc nhằm tạo nhịp chuyển không gian từ trần thế uy nghiêm sang chốn tĩnh lặng linh thiêng.",
+      "safeSummary": "Hiển Đức Môn (Cổng bước vào khu tẩm điện) thuộc Lăng Minh Mạng. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng"
+        },
+        {
+          "label": "Đại Nam thực lục"
+        }
+      ]
+    },
+    {
+      "id": "kb-mm-05",
+      "tier": 1,
+      "siteId": "minh-mang",
+      "stationId": "mm-05",
+      "title": "Điện Sùng Ân",
+      "visualClues": [
+        "Chính điện thờ vua & hoàng hậu",
+        "Tẩm điện"
+      ],
+      "facts": "Hiển Đức Môn dựng theo lối gỗ \"thượng lâu hạ môn\" 3 gian 3 lối đi, lợp ngói hoàng lưu ly vàng, mở lối dẫn vào trung tâm thờ cúng của Hiếu Lăng. Ngay sau cổng là Điện Sùng Ân xây kiểu \"trùng thiềm điệp ốc\" (tiền điện và chính điện nối liền trên một nền móng), nơi đặt bài vị thờ vua Minh Mạng và Tá Thiên Nhân Hoàng hậu (Hồ Thị Hoa). Không gian nội điện trang trí sơn son thếp vàng kết hợp ô hộc \"nhất thi nhất họa\", thể hiện chuẩn mực nghi lễ Nho giáo thời Nguyễn.",
+      "safeSummary": "Điện Sùng Ân (Chính điện thờ vua & hoàng hậu) thuộc Lăng Minh Mạng. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng"
+        },
+        {
+          "label": "Đại Nam thực lục"
+        }
+      ]
+    },
+    {
+      "id": "kb-mm-06",
+      "tier": 1,
+      "siteId": "minh-mang",
+      "stationId": "mm-06",
+      "title": "Hoằng Trạch",
+      "visualClues": [
+        "3 cầu đá qua hồ Trừng Minh",
+        "Hồ Trừng Minh"
+      ],
+      "facts": "Có đúng 3 cây cầu đá song song bắc qua hồ Trừng Minh gồm Trung Đạo ở chính giữa, Tả Phù bên trái và Hữu Bật bên phải. Theo lễ chế triều Nguyễn, cầu Trung Đạo chỉ dành riêng cho nhà vua (và linh hồn nhà vua), còn hai cầu hai bên dành cho quan lại và đoàn tùy tùng. Cổng Hoằng Trạch Môn cùng mặt hồ phẳng lặng đánh dấu bước chuyển từ khu tẩm điện sang không gian tưởng niệm tĩnh tại.",
+      "safeSummary": "Hoằng Trạch (3 cầu đá qua hồ Trừng Minh) thuộc Lăng Minh Mạng. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng (Hiếu Lăng)"
+        },
+        {
+          "label": "Cổng thông tin Du lịch Huế (huetourism.gov.vn / hue.gov.vn)"
+        }
+      ]
+    },
+    {
+      "id": "kb-mm-07",
+      "tier": 1,
+      "siteId": "minh-mang",
+      "stationId": "mm-07",
+      "title": "Minh Lâu",
+      "visualClues": [
+        "Lầu sáng 8 mái đồi Tam Tài",
+        "Đồi Tam Tài"
+      ],
+      "facts": "Minh Lâu (\"lầu sáng\") là tòa phương đình 2 tầng 8 mái dựng trên đỉnh đồi Tam Tài Sơn (còn gọi Tam Đài Sơn), biểu trưng cho thuyết Thiên – Địa – Nhân giao hòa. Từ vị trí này có thể cảm nhận rõ toàn bộ trục Thần đạo dài khoảng 700m chạy thẳng từ Đại Hồng Môn tới tận Bửu Thành. Theo quan niệm cung đình, lầu là nơi biểu trưng cho chốn vua suy ngẫm và dừng chân của linh hồn trước khi về cõi vĩnh hằng.",
+      "safeSummary": "Minh Lâu (Lầu sáng 8 mái đồi Tam Tài) thuộc Lăng Minh Mạng. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng"
+        },
+        {
+          "label": "Đại Nam nhất thống chí"
+        }
+      ]
+    },
+    {
+      "id": "kb-mm-08",
+      "tier": 1,
+      "siteId": "minh-mang",
+      "stationId": "mm-08",
+      "title": "Cầu Thông Minh",
+      "visualClues": [
+        "Hồ Tân Nguyệt hình trăng khuyết",
+        "Hồ cuối"
+      ],
+      "facts": "Hồ Tân Nguyệt có dáng vầng trăng non (hình lưỡi liềm) ôm lấy vòng tường thành tròn Bửu Thành ở phía sau. Trong triết lý phong thủy và âm dương phương Đông, hồ mang hành Âm bao bọc lấy khu mộ tròn mang hành Dương, gửi gắm mong ước che chở và yên nghỉ vĩnh hằng. Cây cầu đá Thông Minh Chính Trực bắc thẳng qua mặt hồ là lối dẫn cuối cùng tiến lên ngọn đồi lăng mộ.",
+      "safeSummary": "Cầu Thông Minh (Hồ Tân Nguyệt hình trăng khuyết) thuộc Lăng Minh Mạng. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Lăng Minh Mạng"
+        },
+        {
+          "label": "Đại Nam thực lục"
+        }
+      ]
+    },
+    {
+      "id": "kb-mm-09",
+      "tier": 1,
+      "siteId": "minh-mang",
+      "stationId": "mm-09",
+      "title": "Bửu Thành",
+      "visualClues": [
+        "Lối lên Bửu Thành",
+        "Huyền cung"
+      ],
+      "facts": "Vòng tường tròn Bửu Thành bao quanh nơi an nghỉ của vua Minh Mạng trên đồi Khải Trạch Sơn. Trong bố cục lăng, Bửu Thành tượng trưng cho mặt trời, còn hồ Tân Nguyệt cong như vầng trăng non. Vua băng hà vào tháng 1 năm 1841 và được an táng tại đây ngày 20/8/1841.",
+      "safeSummary": "Bửu Thành (Lối lên Bửu Thành) thuộc Lăng Minh Mạng. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "sources": [
+        {
+          "label": "vdt.hueworldheritage.org.vn",
+          "url": "https://vdt.hueworldheritage.org.vn/diem-den/lang-minh-mang"
+        },
+        {
+          "label": "huetourism.gov.vn",
+          "url": "https://huetourism.gov.vn/Net-kien-truc-lam-me-hoac-long-nguoi-cua-lang-Minh-Mang.html/?pid=MTkyMzN8Y3NkbGRs0"
+        }
+      ]
+    },
+    {
+      "id": "kb-ext-huetourism-minh-mang",
+      "tier": 2,
+      "siteId": "minh-mang",
+      "title": "Nét kiến trúc Lăng Minh Mạng",
+      "visualClues": [],
+      "facts": "Nét kiến trúc làm mê hoặc lòng người của lăng Minh Mạng\nNằm trên núi Cẩm Khê ở cố đô Huế, lăng Minh Mạng gây ấn tượng mạnh với những công trình kiến trúc tráng lệ hòa hợp tuyệt vời với khung cảnh thiên nhiên.\nLăng Minh Mạng còn được gọi là Hiếu Lăng, có bố cục kiến trúc đối xứng với các công trình nằm dọc theo trục đường thần đạo. Cổng chính của lăng là Đại Hồng Môn, chỉ mở một lần để đưa quan tài của vua vào trong lăng. Sau đó, việc ra vào phải qua hai cổng phụ là Tả Hồng Môn và Hữu Hồng Môn.\nSau Đại Hồng Môn là Bái Đình, một khoảng sân rộng 45m x 45m lát gạch Bát Tràng, hai bên có hai hàng tượng quan văn võ, voi ngựa bằng đá đứng chầu\nCuối sân là Bi Đình tọa lạc trên Phụng Thần Sơn.\nBên trong Bi Đình có bia \"Thánh đức thần công\" bằng đá ghi bài văn bia của vua Thiệu Trị viết về tiểu sử và công đức của vua cha Minh Mạng.\nSau Bi Đình là khoảng sân triều lễ được chia làm bốn bậc lớn nhằm giảm bớt cảm giác choáng ngợp của con người trước sự mênh mông của kiến trúc.\nCuối sân triều lễ là Hiển Đức Môn, cánh cổng mở đầu cho khu vực tẩm điện, được giới hạn trong một lớp thành hình vuông biểu trưng cho mặt đất.\nĐiện Sùng Ân nằm ở trung tâm khu vực tẩm điện.\nTrong điện thờ bài vị của vua Minh Mạng và bà Tá Thiên Nhân Hoàng hậu, chính thất của vua.\nỞ phía trước, đối xứng hai bên bên trái và bên phải điện Sùng Ân có Tả, Hữu Phối Điện, phía sau có Tả, Hữu Tùng Phòng.\nKhu tẩm điện kết thúc với Hoằng Trạch Môn.\nBước qua Hoằng Trạch Môn là bắt đầu một không gian đầy thi vị với hồ Trừng Minh và và những hàng cây xanh tốt xung quanh.\nBa chiếc cầu Tả Phù (trái), Trung Đạo (giữa), Hữu Bật (phải) bắc qua hồ Trừng Minh đưa du khách đến Minh Lâu, một tòa lầu nằm trên quả đồi có tên là Tam Tài Sơn.\nMinh Lâu nghĩa là lầu sáng, nơi nhà vua suy tư vào những đêm hè trăng thanh gió mát. Đây là công trình mang giá trị kiến trúc nổi bật của khu lăng.\nTòa nhà này hình vuông, hai tầng, tám mái, là một biểu trưng của triết học phương Đông, thể hiện cách lý giải về vũ trụ và nhân sinh quan của người xưa..\nHai bên Minh Lâu, về phía sau là hai trụ biểu uy nghi dựng trên Bình Sơn và Thành Sơn mang ý nghĩa nhà vua đã \"bình thành công đức\" trước khi về cõi vĩnh hằng.\nTừ Minh Lâu đi xuống sẽ gặp cầu Thông Minh Chính Trực bắc ngang hồ Tân Nguyệt để dẫn vào Bửu Thành, tòa thành bảo vệ nơi yên nghỉ của nhà vua.\nHồ Tân Nguyệt là hồ nước được tạo hình như trăng non, là yếu tố \"Âm\" bao bọc, che chở cho yếu tố \"Dương\" là Bửu Thành - biểu tượng của mặt trời. Kết cấu kiến trúc này thể hiện quan niệm của cổ nhân về sự biến hóa ra muôn vật.\nMộ vua nằm giữa tâm một quả đồi mang tên Khải Trạch Sơn, được giới hạn bởi Bửu Thành hình tròn.\nHình tròn của Bửu Thành nằm giữa những vòng tròn đồng tâm biểu trưng, được tạo nên từ hồ Tân Nguyệt, La Thành, núi non và đường chân trời như muốn thể hiện khát vọng ôm choàng Trái Đất và ước muốn làm bá chủ vũ trụ của vị vua quá cố\nTừ chân Khải Trạch Sơn có 33 bậc cấp dẫn lên cổng của Bửu Thành, cánh cổng dẫn vào thế giới vĩnh hằng của người đã khuất.\nNgười các công trình chính nằm dọc đường thần đạo, lăng Minh Mạng còn có nhiều công trình phụ đối xứng nhau từng cặp một như Tả Tùng Phòng trên Tịnh Sơn, Hữu Tùng Phòng trên Ý Sơn, Tuần Lộc Hiên trên Đức Hóa Sơn, Linh Phượng Các trên Đạo Thống Sơn, Truy Tư Trai trên Phúc Ấm Sơn, Hư Hoài Tạ trên đảo Trấn...\nTiếc rằng do sự tàn phá của thời gian, các công trình này chỉ còn là phế tích.\nTheo đánh giá của giới nghiên cứu, các công trình cao thấp theo một nhịp điệu vần luật nhất quán, âm dương xen kẽ, đã tạo nên nét đẹp riêng cho lăng Minh Mạng.\nBố cục kiến trúc đăng đối hoàn hảo của các hạng mục chính đã đem lại vẻ uy nghiêm cần có của công trình lăng mộ vua chúa.\nBên cạnh đó, sự hài hòa giữa các công trình nhân tạo và cảnh quan thiên nhiên cũng đem lại giá trị kiến trúc đặc sắc cho lăng Minh Mạng.\nĐiều này thể hiện qua những con đường đi dạo quanh co vòng quanh các hồ nước lớn và viền xung quanh lăng, xen lẫn với cây cối có các công trình kiến trúc nhỏ dùng để nghỉ chân ngắm cảnh\nĐiều này làm cho toàn bộ quần thể lăng dù uy nghiêm tột bậc nhưng vẫn gợi lên cảm giác thư thái do sự mềm mại của thiên nhiên.\nNgoài ra, lăng Minh Mạng còn sở hữu một giá trị văn hóa nổi bật là gần 600 ô chữ chạm khắc các bài thơ trên Bi Đình, Hiển Đức Môn, điện Sùng Ân và Minh Lâu. Đây là những tuyệt tác vô giá, một \"bảo tàng thơ\" chọn lọc của nền thi ca Việt Nam đầu thế kỷ 19.\nNgược dòng lịch sử. Tháng 2/1820, vua Gia Long băng hà. Hoàng tử thứ tư là Nguyễn Phúc Đảm lên ngôi, lấy niên hiệu là Minh. Làm vua được 7 năm, Minh Mạng cho người đi tìm đất để xây dựng Sơn lăng cho mình.\nQuan Địa lý Lê Văn Đức đã chọn được một cuộc đất tốt ở địa phận núi Cẩm Kê, gần ngã ba Bằng Lãng, nơi hợp lưu của hai nguồn Tả Trạch và Hữu Trạch để tạo thành sông Hương. Phát mất 14 năm cân nhắc, đến năm 1840, nhà vua mới quyết định cho xây dựng lăng tẩm của mình ở nơi này.\nVua Minh Mạng đã cho đổi tên núi Cẩm Kê thành Hiếu Sơn và gọi tên lăng là Hiếu Lăng. Đích thân nhà vua xem xét, phê chuẩn họa đồ thiết kế do các quan Bùi Công Huyên, Trương Đăng Quế và Giám thành vệ dâng lên. Tháng 4/1840, công cuộc kiến thiết Hiếu Lăng bắt đầu.\nKhông lâu sau đó, vua Minh Mạng lâm bệnh qua đời vào tháng 1/1841. Vua Thiệu Trị lên nối ngôi, chỉ một tháng sau đã sai các quan đại thần Tạ Quang Cự, Hà Duy Phiên, Nguyễn Tri Phương chỉ huy gần 10.000 lính và thợ thi công tiếp công trình theo đúng họa đồ của vua cha để lại.\nTháng 8/1841, thi hài vua Minh Mạng được đưa vào chôn ở Bửu Thành, nhưng công việc xây lăng mãi đến đầu năm 1843 mới hoàn tất.\nVậy là, từ một vùng núi đồi hoang vu, qua bàn tay lao động và óc sáng tạo của con người, một tuyệt tác kiến trúc đã hình thành, trở thành di sản vô giá để lại cho hậu thế...\nLăng vua Đồng Khánh (Tư Lăng) mang vẻ đẹp cổ ...\nHoàng đế Đồng Khánh tên là Nguyễn Phúc Ưng Thị, còn có tên là Đường và Biện. Ông là c...\nLăng Dục Đức: Hành trình hồi sinh di sản và t...\nLăng Dục Đức (An Lăng) là nơi an nghỉ cuối cùng của ba vị vua triều Nguyễn: Dục Đức (...\nLăng mộ Nghi Thiên Chương Hoàng hậu Từ Dũ",
+      "sources": [
+        {
+          "label": "huetourism.gov.vn",
+          "url": "https://huetourism.gov.vn/Net-kien-truc-lam-me-hoac-long-nguoi-cua-lang-Minh-Mang.html/?pid=MTkyMzN8Y3NkbGRs0"
+        }
+      ]
+    }
+  ]
+}

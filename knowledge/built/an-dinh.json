@@ -1,0 +1,188 @@
+{
+  "siteId": "an-dinh",
+  "name": "Cung An Định",
+  "builtAt": "2026-12-26T06:33:28.379Z",
+  "docs": [
+    {
+      "id": "kb-ad-01",
+      "tier": 1,
+      "siteId": "an-dinh",
+      "stationId": "ad-01",
+      "title": "Cổng chính",
+      "visualClues": [
+        "Tam quan 2 tầng khảm sành sứ",
+        "Cổng vào"
+      ],
+      "facts": "Cổng chính được xây theo lối tam quan hai tầng bằng gạch vữa, bề mặt phủ dày kỹ nghệ đắp nổi và khảm sành sứ – thủy tinh màu mô tả rồng, phượng, hoa lá cùng các câu đối chữ Hán, trên đỉnh mái gắn một viên trân châu lớn. Cung An Định khởi nguồn từ phủ riêng Phụng Hóa (1901–1902) của hoàng tử Nguyễn Phúc Bửu Đảo; giai đoạn 1917–1919 khi đã lên ngôi vua Khải Định, nhà vua dùng tiền riêng cải tạo thành biệt cung hiện đại rồi năm 1922 ban làm tiềm để cho Đông cung Thái tử Vĩnh Thụy (vua Bảo Đại). Quần thể ban đầu có khoảng 10 công trình dọc bờ sông An Cựu (số 97/179 Phan Đình Phùng), nhưng qua chiến tranh nay chỉ còn 3 công trình chính nguyên vẹn là cổng chính, đình Trung Lập và lầu Khải Tường.\n\nBên bờ sông An Cựu, cổng chính của cung An Định quay mặt về phía nam. Ngôi cổng xây theo lối tam quan hai tầng với ba lối đi. Khắp mặt cổng phủ kín hoa văn đắp nổi bằng sành sứ và thủy tinh màu. Trên vòm cửa giữa là hàng chữ Hán An Định Cung, hai bên có đôi câu đối. Rồng, phượng và hoa lá nối nhau trên tường gạch vữa. Đỉnh mái cao nhất gắn một viên trân châu lớn. Khu đất rộng hơn 23.000 m² này vốn chưa phải cung điện. Năm 1902, hoàng tử Nguyễn Phúc Bửu Đảo lập phủ riêng tại đây. Khi ấy, ngài mang tước Phụng Hóa Công. Sau khi lên ngôi lấy niên hiệu Khải Định, nhà vua dùng tiền riêng cải tạo phủ cũ. Công việc kéo dài từ năm 1917 đến năm 1919. Năm 1922, cung trở thành tiềm để của Đông cung Thái tử Vĩnh Thụy. Tiềm để là nơi ở dành cho thái tử khi chưa lên ngôi. Đó chính là vị vua Bảo Đại sau này. Xưa kia, khuôn viên này từng có khoảng 10 công trình nối tiếp nhau. Qua biến cố chiến tranh, nay chỉ còn ba công trình chính tương đối nguyên vẹn. Cánh cổng rực rỡ bên sông vẫn mở ra câu chuyện của khu biệt cung cuối triều Nguyễn.",
+      "safeSummary": "Cổng chính (Tam quan 2 tầng khảm sành sứ) thuộc Cung An Định. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "avoidErrors": [
+        "Chi tiết một số trang mạng ghi \"vua Đồng Khánh cho dựng phủ năm 1902\" (vua Đồng Khánh mất năm 1889, không khớp niên đại; giữ đúng mốc 1902 do Phụng Hóa Công Nguyễn Phúc Bửu Đảo lập phủ theo nguồn Trung tâm Bảo tồn Di tích Cố đô Huế).",
+        "Số nhà hiện đại trên đường Phan Đình Phùng (97 hay 179, có thay đổi hành chính qua các thời kỳ) để giữ mạch kể độc lập, không mang tính chỉ đường.",
+        "Quy trình cắt ghép mảnh men sành sứ (đã tách riêng ở `ar-05`, `kd-07` và `dn-14`)."
+      ],
+      "sources": [
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Cung An Định"
+        },
+        {
+          "label": "Cổng thông tin điện tử tỉnh Thừa Thiên Huế / TP. Huế (hue.gov.vn) – mục Cung An Định"
+        },
+        {
+          "label": "Hồ sơ UNESCO Quần thể Di tích Cố đô Huế (whc.unesco.org, mã di sản 678)"
+        }
+      ]
+    },
+    {
+      "id": "kb-ad-02",
+      "tier": 1,
+      "siteId": "an-dinh",
+      "stationId": "ad-02",
+      "title": "Đình Trung Lập",
+      "visualClues": [
+        "Đình bát giác & dấu tích tượng đồng",
+        "Sân trước"
+      ],
+      "facts": "Đình Trung Lập dựng trên nền cao theo thế bát giác hai tầng mái (mái dưới 8 cạnh, mái trên 4 cạnh) với 12 con rồng đắp nổi vươn ra bốn phương tám hướng, đóng vai trò như bức bình phong án ngữ trước Lầu Khải Tường. Nguyên thủy giữa đình đặt pho tượng đồng tỉ lệ 1:1 (cao khoảng 1,6m) tạc vua Khải Định ở tư thế đứng mặc võ phục pha Âu – Á, do thợ Việt đúc ngay tại Huế khoảng năm 1918–1920 — khác hẳn pho tượng đồng ngồi ngai đúc tại Paris đặt ở Lăng Khải Định. Từ năm 1960, pho tượng đứng này được chuyển về khu vực Lăng Khải Định (sau năm 1975 bảo quản trong kho của lăng), nên lòng đình hiện để trống để du khách hình dung vị trí tôn trí xưa.\n\nQua cổng chính vào sân trước, đình Trung Lập đứng ngay trên trục giữa hướng vào lầu Khải Tường. Ngôi đình dựng trên nền cao theo dáng bát giác tám cạnh. Công trình đóng vai trò như bức bình phong án ngữ phía trước tòa lầu chính. Đình có hai tầng mái chồng diêm. Phần mái dưới tám cạnh nâng đỡ phần mái trên bốn cạnh. Trên các bờ mái, 12 con rồng đắp nổi uốn lượn về bốn phương tám hướng. Ngày nay, bên trong lòng đình Trung Lập hoàn toàn để trống. Xưa kia, chính giữa khoảng trống ấy từng đặt một pho tượng đồng vua Khải Định. Pho tượng cao khoảng 1,6 mét, đúc theo tỷ lệ bằng người thật. Khác với pho tượng ngồi ngai tại lăng Khải Định, pho tượng này tạc nhà vua đứng thẳng. Trang phục hòa trộn nét phương Đông và phương Tây rất rõ. Đầu vua đội khăn xếp, mình mặc áo kiểu Tây thêu rồng mây, ngực đeo huân chương và tay chống gươm. Tượng được tôn trí khoảng năm 1920. Đến năm 1960, pho tượng chuyển vào khu vực lăng Khải Định. Từ sau năm 1975, tượng được bảo quản trong kho của lăng. Giữa lòng đình bát giác yên ắng, khoảng trống dưới mái rồng vẫn gợi dáng đứng chủ nhân xưa.",
+      "safeSummary": "Đình Trung Lập (Đình bát giác & dấu tích tượng đồng) thuộc Cung An Định. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "avoidErrors": [
+        "Cách gọi \"đình lục giác\" xuất hiện ở một vài bài giới thiệu du lịch thứ cấp do sai khác với kết cấu bát giác tám cạnh được ghi nhận bởi Trung tâm Bảo tồn Di tích Cố đô Huế và Cổng thông tin điện tử TP. Huế.",
+        "Danh tính nghệ nhân tạo mẫu hay tên xưởng đúc cụ thể và sự chênh lệch niên đại giữa 1918, 1920 và lễ khánh thành 1924 do các nguồn chưa thống nhất hoàn toàn; chỉ giữ mốc ước khoảng năm 1920 theo nguồn di tích.",
+        "Diễn giải biểu tượng 12 con rồng ứng với 12 tháng hay chi tiết \"bát tiên quá hải\" chưa được xác nhận đồng nhất từ hồ sơ chính thống."
+      ],
+      "sources": [
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – mục Cung An Định"
+        },
+        {
+          "label": "Cổng thông tin điện tử tỉnh Thừa Thiên Huế / TP. Huế (hue.gov.vn) – Đình Trung Lập và hai pho tượng đồng vua Khải Định"
+        },
+        {
+          "label": "Cục Du lịch Quốc gia Việt Nam (vietnamtourism.gov.vn) – Cung An Định"
+        },
+        {
+          "label": "Tạp chí Sông Hương (tapchisonghuong.com.vn) – tư liệu di dời tượng đồng vua Khải Định"
+        }
+      ]
+    },
+    {
+      "id": "kb-ad-03",
+      "tier": 1,
+      "siteId": "an-dinh",
+      "stationId": "ad-03",
+      "title": "Lầu Khải Tường",
+      "visualClues": [
+        "Mặt tiền lâu đài Á – Âu 3 tầng",
+        "Mặt tiền"
+      ],
+      "facts": "Tên gọi 'Khải Tường' do chính vua Khải Định đặt với nghĩa 'nơi khởi phát điềm lành' khi ban biệt cung cho Thái tử Vĩnh Thụy, đánh dấu bước ngoặt kiến trúc khi một cung điện hoàng gia Huế rời bỏ khung gỗ nhà rường để dựng bằng xi măng, bê tông và sắt thép. Nếu Điện Kiến Trung vẫn giữ mái ngói lưu ly khảm sứ rực rỡ, thì Lầu Khải Tường mang hình khối lâu đài tân cổ điển Pháp – Roman thu nhỏ, nhưng vẫn khéo léo lồng ghép phù điêu thiên thần và huân chương Bắc Đẩu bội tinh bên cạnh rồng, phượng, tứ linh và bát bửu cung đình. Toàn tòa nhà gồm 22 phòng (tầng 1 có 7 phòng, tầng 2 có 8 phòng, tầng 3 có 7 phòng); hiện tầng 1 và tầng 2 mở cửa đón khách, còn tầng 3 đóng cửa để bảo tồn.\n\nQua khoảng sân trước, lầu Khải Tường hiện ra như một lâu đài châu Âu giữa đất Huế. Tên gọi Khải Tường do chính vua Khải Định đặt, mang nghĩa nơi khởi phát điềm lành. Tòa lầu được xây trong hai năm 1917 và 1918. Công trình đánh dấu một bước ngoặt lớn của kiến trúc cung đình Huế. Thay cho khung gỗ nhà rường, người thợ dùng gạch, xi măng, bê tông và sắt thép. Mặt nền tòa nhà rộng khoảng 745 m². Lầu cao ba tầng với tổng cộng 22 phòng lớn nhỏ. Tầng một có bảy phòng, tầng hai có tám phòng và tầng ba có bảy phòng. Hiện nay, khách tham quan chỉ vào hai tầng dưới. Trên mặt tiền, hai dòng họa tiết được đặt ngay cạnh nhau. Quanh vòm cửa và trụ cột có phù điêu thiên thần và hình huân chương Bắc Đẩu bội tinh. Xen kẽ bên cạnh là rồng, phượng, tứ linh và bát bửu quen thuộc của cung đình Việt. Hình khối lâu đài tân cổ điển phương Tây không làm mờ đi ngôn ngữ tạo hình bản địa. Lầu Khải Tường vì thế ghi dấu buổi mỹ thuật Huế mở cửa đầu thế kỷ hai mươi.",
+      "safeSummary": "Lầu Khải Tường (Mặt tiền lâu đài Á – Âu 3 tầng) thuộc Cung An Định. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "avoidErrors": [
+        "Việc quy gán riêng lẻ từng khung cửa hay trụ cột cho phong cách Gothic hay Roman vì hồ sơ chính thống mô tả tổng thể là phong cách lâu đài tân cổ điển châu Âu giao thoa truyền thống Huế.",
+        "Danh tính kiến trúc sư hay nhà thầu cụ thể vì chưa có văn bản lưu trữ xác nhận đồng nhất.",
+        "Chi tiết nội thất tầng ba (như vị trí đặt bia đá *Ngự chế An Định cung dẫn*) vì tầng ba hiện đóng cửa bảo tồn, khách không tiếp cận được."
+      ],
+      "sources": [
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – Lầu Khải Tường, Cung An Định"
+        },
+        {
+          "label": "Cổng thông tin điện tử tỉnh Thừa Thiên Huế / TP. Huế (hue.gov.vn) – Cung An Định"
+        },
+        {
+          "label": "Thông tấn xã Việt Nam (vnanet.vn) – Kiến trúc giao thoa Á – Âu tại Cung An Định"
+        }
+      ]
+    },
+    {
+      "id": "kb-ad-04",
+      "tier": 1,
+      "siteId": "an-dinh",
+      "stationId": "ad-04",
+      "title": "6 Bức Bích Họa",
+      "visualClues": [
+        "Tranh sơn dầu lăng vua Nguyễn",
+        "Sảnh tầng 1"
+      ],
+      "facts": "Sáu bức bích họa ở đại sảnh tầng 1 được vẽ khoảng năm 1917–1918 bằng sơn dầu trực tiếp trên tường trát xi măng, kết hợp luật phối cảnh viễn cận phương Tây với không gian lăng tẩm Huế gồm lăng Gia Long, Minh Mạng, Thiệu Trị, Tự Đức và hai góc nhìn lăng Đồng Khánh (thân phụ vua Khải Định; từng có thảo luận học thuật về bức thứ 6 gắn với phác thảo lăng mới). Xung quanh mỗi bức có khung vữa đắp nổi thếp vàng tạo hiệu ứng như tranh giá vẽ treo tường, thuộc nhóm tác phẩm sơn dầu sớm hiếm hoi còn lưu giữ trong không gian cung đình Việt Nam. Từng bị nhiều lớp vôi quét phủ che lấp qua biến cố lịch sử, bộ tranh đã được chuyên gia bảo tồn CHLB Đức phối hợp cùng Trung tâm Bảo tồn Di tích Cố đô Huế bóc tách và phục hồi nguyên trạng từ năm 2003.\n\nTrong đại sảnh tầng một của lầu Khải Tường, sáu bức bích họa khổ lớn phủ sáng các mảng tường. Đây là tranh sơn dầu vẽ trực tiếp lên tường xi măng. Bộ tranh ra đời khoảng năm 1917 đến năm 1918. Quanh mỗi bức họa có đường khung đắp nổi thếp vàng chạm hoa văn cung đình. Nhờ lớp khung ấy, người xem thoạt đầu dễ ngỡ đây là tranh treo rời. Người vẽ dùng luật phối cảnh viễn cận phương Tây, tạo chiều sâu cho bầu trời, đồi cây và mặt nước. Đề tài của cả bộ tranh lại hoàn toàn thuộc về đất cố đô. Trên các mảng tường đối xứng, phong cảnh lăng vua triều Nguyễn lần lượt hiện ra. Có lăng Gia Long, lăng Minh Mạng, lăng Thiệu Trị và lăng Tự Đức. Hai bức phía trước gắn với lăng Đồng Khánh, thân phụ của vua Khải Định. Riêng bức tranh thứ sáu từng gợi ra nhiều trao đổi trong giới nghiên cứu. Đây là số ít tác phẩm sơn dầu sớm còn giữ được trong cung đình Việt Nam. Qua nhiều biến cố và khí hậu ẩm miền Trung, sáu bức họa từng bị lớp vôi quét phủ che khuất. Từ năm 2003, chuyên gia bảo tồn của Cộng hòa Liên bang Đức phối hợp cùng Huế. Họ bóc tách từng lớp vôi để phục hồi nguyên trạng bộ tranh. Nhờ thế, những mảng màu đầu thế kỷ hai mươi lại hiện rõ giữa đại sảnh tòa lầu.",
+      "safeSummary": "6 Bức Bích Họa (Tranh sơn dầu lăng vua Nguyễn) thuộc Cung An Định. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "avoidErrors": [
+        "Danh tính họa sĩ vẽ sáu bức tranh gốc do tư liệu lịch sử và hồ sơ di tích không xác nhận chắc chắn tác giả.",
+        "Khẳng định tuyệt đối chất liệu phần khung viền (gỗ ốp hay vữa xi măng đắp nổi) do một số nguồn mô tả khác nhau; giữ cụm mô tả trung tính \"đường khung đắp nổi thếp vàng\" thống nhất với hồ sơ Kho dữ liệu Văn hóa số Quốc gia.",
+        "Kết luận dứt khoát cho bức tranh thứ sáu (góc nhìn thứ hai của lăng Đồng Khánh hay phác thảo lăng mới) vì giới nghiên cứu từng có nhiều ý kiến khác nhau.",
+        "Số lượng và niên đại dự án phục hồi các mảng trang trí tường ở các phòng khác (từ năm 2005 trở đi) để giữ trọng tâm vào bộ sáu bích họa đại sảnh bắt đầu phục hồi năm 2003."
+      ],
+      "sources": [
+        {
+          "label": "Bảo tàng Lịch sử Quốc gia (baotanglichsu.vn) – Phục chế 6 bức bích họa tại Lầu Khải Tường, Cung An Định"
+        },
+        {
+          "label": "Cổng thông tin điện tử tỉnh Thừa Thiên Huế / TP. Huế (hue.gov.vn) – Bộ 6 bức tranh tường Cung An Định"
+        },
+        {
+          "label": "VnExpress (vnexpress.net) – Phục hồi các bức tranh tường thời vua Khải Định cùng chuyên gia Đức (2003)"
+        }
+      ]
+    },
+    {
+      "id": "kb-ad-05",
+      "tier": 1,
+      "siteId": "an-dinh",
+      "stationId": "ad-05",
+      "title": "Tầng 2 Hoàng Gia",
+      "visualClues": [
+        "Nơi ở Bảo Đại, Nam Phương & Từ Cung",
+        "Tầng 2"
+      ],
+      "facts": "Sau lễ thoái vị tháng 8/1945, gia đình cựu hoàng Bảo Đại gồm Hoàng hậu Nam Phương, các hoàng tử, công chúa và Đức Từ Cung (Đoan Huy Hoàng thái hậu — thân mẫu vua Bảo Đại) rời Đại Nội chuyển về sinh sống tại Cung An Định. Tầng 2 gồm 8 phòng vốn là khu sinh hoạt, nghỉ ngơi riêng tư của gia đình hoàng tộc, còn tầng 3 gồm 7 phòng là không gian thờ tự và từng gắn với sinh hoạt của Đức Từ Cung (hiện tầng 3 không mở cửa để bảo đảm an toàn và bảo tồn di tích). Điều ít người biết là sau năm 1975, chính Đức Từ Cung đã hiến tặng Cung An Định cho chính quyền cách mạng quản lý, trước khi di tích được giao Trung tâm Bảo tồn Di tích Cố đô Huế trùng tu và mở cửa đón khách.\n\nLên tầng hai lầu Khải Tường, không gian tiếp khách nhường chỗ cho khu sinh hoạt riêng tư của hoàng gia. Tám căn phòng nơi đây gắn với những năm tháng cuối cùng của triều Nguyễn. Tháng 8 năm 1945, vua Bảo Đại thoái vị. Gia đình cựu hoàng rời Đại Nội chuyển về sống tại cung An Định. Trong tòa lầu bên sông An Cựu khi ấy có hoàng hậu Nam Phương cùng các hoàng tử, công chúa. Cùng sống nơi đây còn có Đức Từ Cung, tức Đoan Huy Hoàng thái hậu, thân mẫu của vua Bảo Đại. Ngày nay, tầng hai mở cửa trưng bày ảnh tư liệu và di ảnh hoàng tộc. Trong các gian phòng vẫn còn dấu ấn không gian sống mang hơi hướng châu Âu. Phía trên là tầng ba gồm bảy phòng, xưa dùng để thờ tự và gắn với Đức Từ Cung. Hiện nay, tầng ba đóng cửa để bảo đảm an toàn và bảo tồn di tích. Từ giữa thế kỷ hai mươi, cung An Định trải qua nhiều biến động và đổi chủ quản lý. Sau năm 1975, Đức Từ Cung hiến tặng khu cung điện cho chính quyền cách mạng. Bà là vị hoàng thái hậu cuối cùng của triều Nguyễn. Nghĩa cử ấy giúp cung An Định được gìn giữ, trùng tu và mở cửa đón khách. Giữa tầng hai lặng lẽ, người ghé thăm như chạm vào trang khép lại sâu lắng của lịch sử cố đô.",
+      "safeSummary": "Tầng 2 Hoàng Gia (Nơi ở Bảo Đại, Nam Phương & Từ Cung) thuộc Cung An Định. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "avoidErrors": [
+        "Việc liệt kê cụ thể từng món đồ nội thất hay giường tủ trong từng phòng ở tầng hai vì bài trí trưng bày có thể thay đổi và tư liệu trực tuyến không tách bạch rõ hiện vật nguyên gốc với đồ phục chế.",
+        "Mô tả chi tiết không gian bên trong tầng ba hay tấm bia đá *Ngự chế An Định cung dẫn* như vật đang ở trước mắt khách vì tầng ba đóng cửa bảo tồn.",
+        "Các mốc cư trú riêng lẻ hay chi tiết đời tư của từng thành viên hoàng gia sau năm 1945 không cần thiết cho mạch chuyện chính của không gian di tích."
+      ],
+      "sources": [
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – Cung An Định và giai đoạn lịch sử sau 1945"
+        },
+        {
+          "label": "Báo Điện tử Chính phủ (baochinhphu.vn) – Tư liệu lịch sử Cung An Định và gia đình cựu hoàng Bảo Đại"
+        },
+        {
+          "label": "Thông tấn xã Việt Nam (vnanet.vn) – Không gian Lầu Khải Tường, Hoàng hậu Nam Phương và Đức Từ Cung"
+        },
+        {
+          "label": "Cổng thông tin điện tử tỉnh Thừa Thiên Huế / TP. Huế (hue.gov.vn) – Đức Từ Cung hiến tặng Cung An Định sau năm 1975"
+        }
+      ]
+    },
+    {
+      "id": "kb-ad-06",
+      "tier": 1,
+      "siteId": "an-dinh",
+      "stationId": "ad-06",
+      "title": "Cửu Tư Đài",
+      "visualClues": [
+        "Nền móng nhà hát hoàng gia xưa",
+        "Sân sau"
+      ],
+      "facts": "Nằm ngay phía sau Lầu Khải Tường, Nhà hát Cửu Tư Đài được vua Khải Định cho xây bằng bê tông cốt thép khoảng năm 1922–1923 với diện tích chừng 1.150–1.200m², gồm 2 tầng và sức chứa hơn 500 chỗ ngồi. Khác hẳn nhà hát gỗ Duyệt Thị Đường trong Đại Nội, Cửu Tư Đài mang dáng dấp nhà hát châu Âu (thường được so sánh với Nhà hát Lớn Hà Nội) kết hợp nội thất đắp nổi khảm sành sứ rực rỡ, phục vụ hoàng gia và quan khách thưởng thức tuồng, cải lương và đại yến. Trong chiến sự tiêu thổ kháng chiến tháng 2/1947 tại Huế, nhà hát bị phá hủy hoàn toàn chỉ còn lại nền móng; nay khoảng mặt bằng rộng phía sau Lầu Khải Tường được Trung tâm Bảo tồn Di tích Cố đô Huế dọn dẹp, chỉnh trang thành vườn cây thoáng đãng để du khách dễ hình dung quy mô nhà hát một thời.\n\nVòng ra phía sau lầu Khải Tường, khung cảnh mở ra thành một khoảng sân vườn rộng phủ cỏ cây. Trên mặt bằng yên tĩnh ấy, xưa kia từng có nhà hát Cửu Tư Đài của cung An Định. Vua Khải Định cho xây nhà hát bằng bê tông cốt thép. Công trình dựng vào khoảng năm 1922 đến năm 1923. Nhà hát cao hai tầng, nền rộng hơn 1.100 m². Sức chứa bên trong lên tới hơn 500 khán giả. Khác với nhà hát gỗ Duyệt Thị Đường trong Đại Nội, Cửu Tư Đài mang dáng dấp nhà hát châu Âu. Dẫu vậy, công trình vẫn rực rỡ phù điêu đắp nổi và khảm sành sứ. Nơi đây từng tổ chức yến tiệc, diễn nghệ thuật cung đình, tuồng và cải lương cho hoàng gia cùng quan khách. Tháng 2 năm 1947, chiến sự nổ ra tại Huế. Theo chủ trương tiêu thổ kháng chiến, tòa nhà hát bị phá hủy hoàn toàn. Cả công trình bề thế chỉ còn lại dấu tích phần nền móng. Ngày nay, cơ quan bảo tồn di tích Huế đã dọn dẹp khoảng đất này thành khu vườn thoáng đãng. Không còn tường mái hay ánh đèn, khoảng nền rộng vẫn gợi tầm vóc một nhà hát hoàng gia xưa.",
+      "safeSummary": "Cửu Tư Đài (Nền móng nhà hát hoàng gia xưa) thuộc Cung An Định. Trạm này đang mở trong trò chơi Bingo nên tạm ẩn chi tiết đáp án quan sát.",
+      "avoidErrors": [
+        "Con số diện tích chính xác 1.150 m² hay 1.200 m² vì các nguồn ghi nhận hơi chênh lệch; dùng mức thận trọng \"rộng hơn 1.100 m²\".",
+        "Phép so sánh cụ thể với Nhà hát Lớn Hà Nội và các chi tiết bài trí ghế ngồi, sân khấu bên trong do thiếu hồ sơ bản vẽ kiến trúc gốc đầy đủ.",
+        "Tên gọi \"Bạch Trà Viên\" xuất hiện ở một số bài du lịch gần đây vì chưa có hồ sơ di tích xác nhận gắn cố định cho toàn bộ nền móng Cửu Tư Đài."
+      ],
+      "sources": [
+        {
+          "label": "Trung tâm Bảo tồn Di tích Cố đô Huế (hueworldheritage.org.vn) – Quần thể công trình Cung An Định"
+        },
+        {
+          "label": "Báo Thừa Thiên Huế / Huế Ngày Nay (huengaynay.vn) – Dấu tích nền móng Nhà hát Cửu Tư Đài sau Lầu Khải Tường"
+        },
+        {
+          "label": "VnExpress (vnexpress.net) – Lịch sử và nền móng cũ Nhà hát Cửu Tư Đài tại Cung An Định"
+        }
+      ]
+    }
+  ]
+}

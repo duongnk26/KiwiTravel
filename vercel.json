@@ -6,6 +6,12 @@
   "regions": [
     "sin1"
   ],
+  "functions": {
+    "api/vision.ts": {
+      "maxDuration": 30,
+      "includeFiles": "knowledge/built/**"
+    }
+  },
   "git": {
     "deploymentEnabled": {
       "main": false

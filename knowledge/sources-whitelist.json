@@ -1,0 +1,167 @@
+{
+  "version": "1.0.0",
+  "description": "Danh sách nguồn chính thống (Tier 2) để cào 1 lần lập kho tri thức Huế tĩnh.",
+  "sources": [
+    {
+      "id": "ext-unesco-hue-678",
+      "siteId": "common",
+      "title": "UNESCO World Heritage · Complex of Hué Monuments (678)",
+      "sourceLabel": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/678/"
+    },
+    {
+      "id": "ext-unesco-nha-nhac",
+      "siteId": "lifestyle",
+      "title": "UNESCO ICH · Nhã nhạc, Vietnamese court music",
+      "sourceLabel": "UNESCO Intangible Cultural Heritage",
+      "url": "https://ich.unesco.org/en/RL/nha-nhac-vietnamese-court-music-00074"
+    },
+    {
+      "id": "ext-huegov-ngo-mon",
+      "siteId": "dai-noi",
+      "title": "Ngọ Môn · Cổng thông tin điện tử TP. Huế",
+      "sourceLabel": "hue.gov.vn",
+      "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Ngo-Mon-546198"
+    },
+    {
+      "id": "ext-visithue-ta-van-huu-vo",
+      "siteId": "dai-noi",
+      "title": "Quy định Tả văn Hữu võ tại sân Đại Triều",
+      "sourceLabel": "visithue.vn",
+      "url": "https://visithue.vn/quy-dinh-ta-van-huu-vo-co-tu-khi-nao/?pid=MjI2MDJ8Y3NkbGRs0"
+    },
+    {
+      "id": "ext-huegov-the-mieu",
+      "siteId": "dai-noi",
+      "title": "Thế Miếu (Thế Tổ Miếu) · Đại Nội Huế",
+      "sourceLabel": "hue.gov.vn",
+      "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/The-Mieu-The-To-Mieu-746295"
+    },
+    {
+      "id": "ext-visithue-hien-lam-cac",
+      "siteId": "dai-noi",
+      "title": "Hiển Lâm Các · Kiến trúc cung đình Huế",
+      "sourceLabel": "visithue.vn",
+      "url": "https://visithue.vn/Hue%5D-Hien-Lam-Cac-%E2%80%93-dinh-cao-cua-nghe-thuat-kien-truc-Viet.html/?pid=MjAyOTN8Y3NkbGRs0"
+    },
+    {
+      "id": "ext-vnat-cuu-dinh",
+      "siteId": "dai-noi",
+      "title": "Cửu Đỉnh Hoàng cung Huế · Di sản Tư liệu Thế giới",
+      "sourceLabel": "vietnamtourism.gov.vn",
+      "url": "https://vietnamtourism.gov.vn/post/56218"
+    },
+    {
+      "id": "ext-huegov-truong-sanh",
+      "siteId": "dai-noi",
+      "title": "Cung Trường Sanh (Trường Sinh) · Đại Nội Huế",
+      "sourceLabel": "hue.gov.vn",
+      "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Cung-Truong-Sanh-Cung-Truong-Sinh-177274"
+    },
+    {
+      "id": "ext-archives-tu-cam-thanh",
+      "siteId": "dai-noi",
+      "title": "Tử Cấm Thành qua Châu bản triều Nguyễn",
+      "sourceLabel": "archives.org.vn",
+      "url": "https://www.archives.org.vn/gioi-thieu-tai-lieu-nghiep-vu/tu-cam-thanh-qua-chau-ban-trieu-nguyen.htm"
+    },
+    {
+      "id": "ext-huegov-duyet-thi-duong",
+      "siteId": "dai-noi",
+      "title": "Duyệt Thị Đường · Nhà hát cổ cung đình Huế",
+      "sourceLabel": "hue.gov.vn",
+      "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Duyet-Thi-Duong-532516"
+    },
+    {
+      "id": "ext-vdt-minh-mang",
+      "siteId": "minh-mang",
+      "title": "Lăng Minh Mạng · Trung tâm Bảo tồn Di tích Cố đô Huế",
+      "sourceLabel": "vdt.hueworldheritage.org.vn",
+      "url": "https://vdt.hueworldheritage.org.vn/diem-den/lang-minh-mang"
+    },
+    {
+      "id": "ext-huetourism-minh-mang",
+      "siteId": "minh-mang",
+      "title": "Nét kiến trúc Lăng Minh Mạng",
+      "sourceLabel": "huetourism.gov.vn",
+      "url": "https://huetourism.gov.vn/Net-kien-truc-lam-me-hoac-long-nguoi-cua-lang-Minh-Mang.html/?pid=MTkyMzN8Y3NkbGRs0"
+    },
+    {
+      "id": "ext-eticket-tu-duc",
+      "siteId": "tu-duc",
+      "title": "Lăng Tự Đức · Trung tâm Bảo tồn Di tích Cố đô Huế",
+      "sourceLabel": "eticket.hueworldheritage.org.vn",
+      "url": "https://eticket.hueworldheritage.org.vn/diem-den/lang-tu-duc"
+    },
+    {
+      "id": "ext-visithue-khai-dinh",
+      "siteId": "khai-dinh",
+      "title": "Lăng vua Khải Định (Ứng Lăng)",
+      "sourceLabel": "visithue.vn",
+      "url": "https://visithue.vn/Lang-vua-Khai-Dinh.html/?pid=MTkyMjh8Y3NkbGRs0"
+    },
+    {
+      "id": "ext-huegov-khai-dinh",
+      "siteId": "khai-dinh",
+      "title": "Lăng Khải Định (Ứng Lăng) · Cổng thông tin TP. Huế",
+      "sourceLabel": "hue.gov.vn",
+      "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Lang-Khai-Dinh-Ung-Lang-206773"
+    },
+    {
+      "id": "ext-dsvh-dai-hong-chung",
+      "siteId": "thien-mu",
+      "title": "Đại Hồng Chung chùa Thiên Mụ · Bảo vật quốc gia",
+      "sourceLabel": "dsvh.gov.vn",
+      "url": "https://dsvh.gov.vn/dai-hong-chung-chua-thien-mu-3056"
+    },
+    {
+      "id": "ext-huegov-thien-mu",
+      "siteId": "thien-mu",
+      "title": "Chùa Thiên Mụ · Địa chí Huế",
+      "sourceLabel": "hue.gov.vn",
+      "url": "https://hue.gov.vn/Du-dia-chi/tb/Chua-Thien-Mu-485886"
+    },
+    {
+      "id": "ext-huegov-ngu-binh",
+      "siteId": "architecture",
+      "title": "Núi Ngự Bình · Phong thủy Kinh thành Huế",
+      "sourceLabel": "hue.gov.vn",
+      "url": "https://hue.gov.vn/Du-dia-chi/tb/Nui-Ngu-Binh-335434"
+    },
+    {
+      "id": "ext-huetourism-ca-phe-muoi",
+      "siteId": "cuisine",
+      "title": "Cà phê muối Huế · Nguồn gốc và đặc trưng",
+      "sourceLabel": "huetourism.gov.vn",
+      "url": "https://huetourism.gov.vn/lo-say-nang-chuyen-ca-phe-muoi-doi-vo-chong-sang-tao-ra-thuc-uong-vang-danh-dat-co-do/?pid=MjEzODN8Y3NkbGRs0"
+    },
+    {
+      "id": "ext-huegov-banh-beo-nam-loc",
+      "siteId": "cuisine",
+      "title": "Làng nghề bánh bèo, nậm, lọc Đức Bửu",
+      "sourceLabel": "hue.gov.vn",
+      "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Lang-nghe-banh-beo-nam-loc-Duc-Buu-phuong-Huong-An-830679"
+    },
+    {
+      "id": "ext-huegov-banh-khoai",
+      "siteId": "cuisine",
+      "title": "Bánh khoái Huế · Ẩm thực Cố đô",
+      "sourceLabel": "hue.gov.vn",
+      "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Banh-khoai-700711"
+    },
+    {
+      "id": "ext-huetourism-cau-truong-tien",
+      "siteId": "lifestyle",
+      "title": "Cầu Trường Tiền & không gian sông Hương",
+      "sourceLabel": "huetourism.gov.vn",
+      "url": "https://huetourism.gov.vn/cau-truong-tien-diem-den-khong-the-bo-qua-khi-den-hue/?pid=MjMyNTJ8Y3NkbGRs0"
+    },
+    {
+      "id": "ext-huegov-cho-dong-ba",
+      "siteId": "lifestyle",
+      "title": "Chợ Đông Ba · Cổng thông tin TP. Huế",
+      "sourceLabel": "hue.gov.vn",
+      "url": "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Thong-tin-can-biet/tb/Cho-ong-Ba-824899"
+    }
+  ]
+}

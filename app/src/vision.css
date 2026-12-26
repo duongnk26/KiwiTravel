@@ -1,0 +1,79 @@
+.vision-sheet {
+  background: var(--the);
+  border-top: 3px solid var(--lam);
+  border-radius: 6px 6px 0 0;
+  color: var(--muc);
+}
+
+.vision-card {
+  background: var(--the);
+  border: 2px solid var(--vien);
+  border-radius: 6px;
+}
+
+.vision-card-kb {
+  background: var(--the);
+  border: 2px solid var(--lam);
+  border-radius: 6px;
+}
+
+.vision-card-open {
+  background: var(--nen);
+  border: 2px dashed var(--muc-phu);
+  border-radius: 6px;
+}
+
+.vision-badge-kb {
+  background: var(--lam);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.vision-badge-open {
+  background: var(--muc);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.vision-chip {
+  background: var(--nen);
+  color: var(--muc);
+  border: 2px solid var(--vien);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  min-height: 36px;
+  cursor: pointer;
+}
+
+.vision-chip-active {
+  background: var(--lam-nhat);
+  color: var(--lam);
+  border-color: var(--lam);
+}
+
+.vision-pulse {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lam);
+  animation: vision-blink 1s infinite ease-in-out;
+}
+
+@keyframes vision-blink {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
