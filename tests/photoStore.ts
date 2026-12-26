@@ -249,9 +249,7 @@ export async function fullAlbum(
     await page.mouse.up();
   }
   await expect(viewer).toContainText(`${totalPhotos - 2} / ${totalPhotos}`);
-  const expected = await frames
-    .nth(totalPhotos - 3)
-    .getAttribute("aria-label");
+  const expected = await frames.nth(totalPhotos - 3).getAttribute("aria-label");
   await expect(viewer.locator("img")).toHaveAttribute(
     "alt",
     expected!.slice("Xem · ".length),
@@ -285,4 +283,24 @@ export async function fullAlbum(
   await expect(viewer.locator("img")).toBeVisible();
   assert.notEqual(lastId, removed);
   console.log("Photo viewer swipe + stale response + focus + refresh OK");
+  await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  const day = page
+    .locator("#phoneBody article")
+    .filter({ hasText: "Ngày 1" })
+    .first();
+  await day.locator("figure button").first().click();
+  await expect(viewer.locator("img")).toBeVisible();
+  await viewer.getByText("Mở trạm →").click();
+  await expect(page.locator("#btnCloseSheet")).toBeVisible();
+  await page.locator("#btnCloseSheet").click();
+  await day.getByText(/Xem sổ ảnh/).click();
+  await expect(filter.getByText("Ngày 1")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await page.locator(".day-journal").getByText("Mở trạm →").first().click();
+  await expect(page.locator("#btnCloseSheet")).toBeVisible();
+  await page.unrouteAll({ behavior: "wait" });
 }

@@ -2,7 +2,11 @@ import { getBoardStats } from "../../shared/game";
 import { boards, type Trip } from "./storage";
 
 // Draw only shared trip information. Never capture the DOM containing private notes.
-export async function savePostcard(trip: Trip, monument: SVGSVGElement) {
+export async function savePostcard(
+  trip: Trip,
+  monument: SVGSVGElement,
+  award?: string,
+) {
   const art = monument.cloneNode(true) as SVGSVGElement;
   art.setAttribute("width", "1080");
   art.setAttribute("height", "576");
@@ -74,8 +78,10 @@ export async function savePostcard(trip: Trip, monument: SVGSVGElement) {
     44,
   );
   const rows = Math.ceil(boards.length / 2);
-  const startY = 975;
-  const rowStep = rows > 1 ? Math.min(72, Math.floor((1365 - startY) / (rows - 1))) : 0;
+  if (award) label(award, 540, 955, 34, blue);
+  const startY = 1020;
+  const rowStep =
+    rows > 1 ? Math.min(72, Math.floor((1365 - startY) / (rows - 1))) : 0;
   boards.forEach((b, i) => {
     const isLastOdd = boards.length % 2 === 1 && i === boards.length - 1;
     const x = isLastOdd ? 540 : i % 2 ? 795 : 285;

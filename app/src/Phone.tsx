@@ -6,7 +6,8 @@ import { articles } from "./narrations";
 import { Photos, usePhotos } from "./Photos";
 import { VisionLens } from "./VisionLens";
 import type { VisionSiteId } from "../../shared/vision";
-import { savePostcard } from "./postcard";
+import { RecapView } from "./RecapView";
+import type { AlbumLaunch } from "./Photos";
 import {
   memo,
   useState,
@@ -60,7 +61,9 @@ const Panel = memo(
       el.parentElement?.closest("#" + a.id) != null
     ) {
       if (el.id === "sheetObsInput")
-        return stripInputValue(a.html, el.id) === stripInputValue(b.html, el.id);
+        return (
+          stripInputValue(a.html, el.id) === stripInputValue(b.html, el.id)
+        );
       return b.html.includes('id="' + el.id + '"');
     }
     return false;
@@ -83,7 +86,7 @@ export function Phone({
   const [audioSlot, setAudioSlot] = useState<HTMLDivElement | null>(null);
   const identity = t.tripId + ":" + active;
   const album = usePhotos(online && !readOnly);
-  const [photos, setPhotos] = useState(false);
+  const [photos, setPhotos] = useState<AlbumLaunch | null>(null);
   const [visionOpen, setVisionOpen] = useState(false);
   const [slot, edit] = useState(active);
   const [dropdown, drop] = useState(false);
@@ -268,15 +271,7 @@ export function Phone({
           entry?.playerStatus[active] !== "failed"
         )
           return toast("Hoàn thành lượt trước khi mở ảnh.");
-        return setPhotos(true);
-      case "btnSavePostcard":
-        void savePostcard(
-          t,
-          document.querySelector<SVGSVGElement>(
-            "#phoneBody [data-open-item=dn-02] svg",
-          )!,
-        ).catch(() => toast("Không lưu được bưu thiếp. Hãy thử lại."));
-        return;
+        return setPhotos({ day: "all", journal: false });
     }
     if (!open || !entry) return;
     if (d.pickOption !== undefined) {
@@ -331,7 +326,16 @@ export function Phone({
       onInput={input}
     >
       {photos && (
-        <Photos album={album} station={open} close={() => setPhotos(false)} />
+        <Photos
+          album={album}
+          station={open}
+          launch={photos}
+          close={() => setPhotos(null)}
+          openStation={(id) => {
+            setPhotos(null);
+            navigate({ open: id });
+          }}
+        />
       )}
       <div
         className="header-men-lam relative z-10 shrink-0 flex items-center justify-between px-3.5 pt-2.5 pb-2"
@@ -381,18 +385,45 @@ export function Phone({
           <AudioPack key={t.tripId} trip={t.tripId} />
         )}
         {!online && t.screen === "setup" && <AudioPack />}
-        {t.screen === "codex" ? (
-          <div id="phoneBody" className="relative z-10 phone-scroll flex-1 overflow-y-auto px-3 pt-3 pb-5 min-h-0">
-            <CodexView key={identity} trip={t}
-              onOpenStation={open => navigate({ open })}
-              onOpenSite={site => navigate({ site, section:"history", mode:"route", screen:"board" })}
-              onExplore={() => navigate({screen:"home"})} />
+        {t.screen === "codex" || t.screen === "recap" ? (
+          <div
+            id="phoneBody"
+            className="relative z-10 phone-scroll flex-1 overflow-y-auto px-3 pt-3 pb-5 min-h-0"
+          >
+            {t.screen === "recap" ? (
+              <RecapView
+                key={identity}
+                trip={t}
+                album={online && !readOnly ? album : undefined}
+                launch={setPhotos}
+                navigate={navigate}
+                toast={toast}
+                photosOpen={!!photos}
+              />
+            ) : (
+              <CodexView
+                key={identity}
+                trip={t}
+                onOpenStation={(open) => navigate({ open })}
+                onOpenSite={(site) =>
+                  navigate({
+                    site,
+                    section: "history",
+                    mode: "route",
+                    screen: "board",
+                  })
+                }
+                onExplore={() => navigate({ screen: "home" })}
+              />
+            )}
           </div>
-        ) : <Panel
-          id="phoneBody"
-          className="relative z-10 phone-scroll flex-1 overflow-y-auto px-3 pt-3 pb-5 min-h-0"
-          html={pages.body}
-        />}
+        ) : (
+          <Panel
+            id="phoneBody"
+            className="relative z-10 phone-scroll flex-1 overflow-y-auto px-3 pt-3 pb-5 min-h-0"
+            html={pages.body}
+          />
+        )}
         {!articles.some((a) => a.recording) && (
           <StationPlayer station={open} slot={audioSlot} />
         )}

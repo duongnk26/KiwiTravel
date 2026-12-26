@@ -1,3 +1,4 @@
+import { diplomas as awards } from "../../shared/seals";
 import {stepNumber,walkingOrder} from "../../shared/routes";
 // Original mobile templates from P0. Only trusted SVG and escaped user text enter markup.
 import { routeMap } from "./routeMap";
@@ -370,78 +371,7 @@ export function renderPages(state) {
     };
   }
 
-  function getDiplomas() {
-    const dnDone = HISTORICAL_SITES[0].items.filter(
-      (i) => state.entries[i.id].stampedBy,
-    ).length;
-    const tombsDone = ["minh-mang", "tu-duc", "khai-dinh"].filter(
-      (sid) =>
-        HISTORICAL_SITES.find((x) => x.id === sid).items.filter(
-          (i) => state.entries[i.id].stampedBy,
-        ).length >= 3,
-    ).length;
-    const arDone = EXTRA_CATEGORIES.architecture.items.filter(
-      (i) => state.entries[i.id].stampedBy,
-    ).length;
-    const cuDone = EXTRA_CATEGORIES.cuisine.items.filter(
-      (i) => state.entries[i.id].stampedBy,
-    ).length;
-    const lsDone = EXTRA_CATEGORIES.lifestyle.items.filter(
-      (i) => state.entries[i.id].stampedBy,
-    ).length;
-    const totals = getTotals();
-
-    return [
-      {
-        id: "khai-mo",
-        title: "Khai Mở Cố Đô",
-        rank: "Khởi hành Kinh kỳ",
-        req: "Đạt 1 đường Bingo hoặc 5 ấn",
-        unlocked: totals.totalBingos >= 1 || totals.done >= 5,
-        desc: "Đã bắt đầu đọc được quy luật kiến trúc và lịch sử kinh thành Huế.",
-      },
-      {
-        id: "noi-cung",
-        title: "Quốc Sử Biên Tu",
-        rank: "Quốc Sử Quán",
-        req: "Đóng ấn từ 6 trạm Đại Nội",
-        unlocked: dnDone >= 6,
-        desc: "Thạo trình tự triều nghi từ Kỳ Đài, Ngọ Môn tới Điện Thái Hòa.",
-      },
-      {
-        id: "tam-lang",
-        title: "Thông Hiểu Tam Lăng",
-        rank: "Khâm Thiên Giám",
-        req: "Đóng từ 3 ấn ở ít nhất 2 lăng",
-        unlocked: tombsDone >= 2,
-        desc: "Đọc được thế đất vạn niên và dấu ấn riêng của Minh Mạng, Tự Đức, Khải Định.",
-      },
-      {
-        id: "cong-bo",
-        title: "Công Bộ Thị Lang",
-        rank: "Bộ Công triều Nguyễn",
-        req: "Đóng ấn từ 4 mục Kiến trúc",
-        unlocked: arDone >= 4,
-        desc: "Tinh mắt nhận diện móng rồng, bình phong, pháp lam, nhất thi nhất họa.",
-      },
-      {
-        id: "ngu-thien",
-        title: "Tinh Hoa Thượng Thiện",
-        rank: "Thượng Thiện Sở",
-        req: "Đóng ấn từ 3 món Huế",
-        unlocked: cuDone >= 3,
-        desc: "Hiểu chiều sâu mắm ruốc, bánh nhỏ chén cạn và cách cân vị Huế.",
-      },
-      {
-        id: "tri-ky",
-        title: "Tri Kỷ Cố Đô",
-        rank: "Song hành Kinh kỳ",
-        req: "Từ 10 ấn & có trải nghiệm Nhịp sống",
-        unlocked: totals.done >= 10 && lsDone >= 1,
-        desc: "Hai người đồng hành chậm rãi qua 4 ngày 3 đêm bên dòng Hương.",
-      },
-    ];
-  }
+  const getDiplomas = () => awards(state.entries, getTotals());
   function renderHome() {
     const totals = getTotals();
     const overallPct = Math.round((totals.done / totals.total) * 100);
@@ -1066,116 +996,6 @@ export function renderPages(state) {
   }
 
   // Screen: Recap (Hồi Ký 4N3Đ)
-  function renderRecap() {
-    const totals = getTotals();
-    const p1 = pInfo("p1");
-    const p2 = pInfo("p2");
-    const personal = ALL_ITEMS.filter(({ item }) => state.entries[item.id].notes[state.activePlayer]?.trim());
-    const topFood = EXTRA_CATEGORIES.cuisine.items
-      .map((i) => {
-        const e = state.entries[i.id];
-        const vs = [e.ratings?.p1, e.ratings?.p2].filter(Boolean);
-        return {
-          item: i,
-          avg: vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : 0,
-        };
-      })
-      .filter((x) => x.avg > 0)
-      .sort((a, b) => b.avg - a.avg);
-
-    return `
-          <div class="space-y-4 pb-2">
-            ${state.online?`<button id="btnAlbum" class="w-full p-2 rounded-[6px] text-sm font-bold" style="border:2px solid var(--vien);color:var(--lam);">Ảnh kỷ niệm · ${totals.photoCount} ảnh${state.waiting?" · "+state.waiting+" chờ gửi":""}</button>`:""}
-            <div class="seal-frame-subtle p-4 text-center space-y-2.5">
-              <div class="hue-kicker text-xs" style="color:var(--lam);">Hồi ký Cố đô · 4N3Đ</div>
-              <h2 class="hue-serif text-xl font-semibold" style="color:var(--muc);">${esc(p1.name)} &amp; ${esc(p2.name)} ở Huế</h2>
-              <div class="grid grid-cols-3 py-2 text-xs divide-x" style="border-top:2px solid var(--vien);border-bottom:2px solid var(--vien);border-color:var(--vien);">
-                <div style="border-color:var(--vien);"><div class="tabular-nums font-bold text-sm" style="color:var(--muc);">${totals.done}/${totals.total}</div><div style="color:var(--muc-phu);">Dấu ấn</div></div>
-                <div style="border-color:var(--vien);"><div class="tabular-nums font-bold text-sm" style="color:var(--do-son);">${totals.totalBingos}</div><div style="color:var(--muc-phu);">Bingo</div></div>
-                <div style="border-color:var(--vien);"><div class="tabular-nums font-bold text-sm" style="color:var(--lam);">${totals.photoCount}</div><div style="color:var(--muc-phu);">Ảnh ghim</div></div>
-              </div>
-            </div>
-
-            <div class="space-y-2">
-              <div class="hue-kicker text-xs" style="color:var(--muc);">Bưu thiếp kỷ niệm</div>
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" data-open-item="dn-02" class="cursor-pointer block rounded-[6px] overflow-hidden" style="background:var(--the);border:2px solid var(--vien);">
-                  <svg viewBox="0 0 180 96" class="w-full h-24 block" role="img" aria-label="Bưu thiếp Ngọ Môn">
-                    <rect width="180" height="96" fill="var(--lam-nhat)"/>
-                    <circle cx="146" cy="20" r="10" fill="var(--the)" stroke="var(--lam)" stroke-width="1.5"/>
-                    <!-- Lầu Ngũ Phụng (2 tầng mái) -->
-                    <polygon points="44,31 90,19 136,31" fill="var(--muc)"/>
-                    <polygon points="70,31 90,22 110,31" fill="var(--lam)"/>
-                    <rect x="52" y="31" width="76" height="8" fill="var(--the)" stroke="var(--muc)" stroke-width="1"/>
-                    <polygon points="28,48 42,38 138,38 152,48" fill="var(--muc)"/>
-                    <!-- Nền đài Ngọ Môn mở 5 lối đi -->
-                    <rect x="16" y="48" width="148" height="24" fill="var(--lam)"/>
-                    <!-- 2 cửa vòm Dịch môn ngoài cùng -->
-                    <path d="M34 72 V61 a5 5 0 0 1 10 0 V72 Z" fill="var(--muc)"/>
-                    <path d="M136 72 V61 a5 5 0 0 1 10 0 V72 Z" fill="var(--muc)"/>
-                    <!-- 2 cửa Giáp môn thẳng hai bên -->
-                    <rect x="65" y="57" width="10" height="15" fill="var(--muc)"/>
-                    <rect x="105" y="57" width="10" height="15" fill="var(--muc)"/>
-                    <!-- Cửa Ngọ Môn chính giữa -->
-                    <rect x="83" y="55" width="14" height="17" fill="var(--do-son)"/>
-                    <rect y="72" width="180" height="24" fill="var(--muc)"/>
-                    <text x="10" y="88" fill="var(--the)" font-size="12" font-family="'Source Serif 4 Variable', Georgia, serif">Ngọ Môn · Đại Nội</text>
-                  </svg>
-                </button>
-                <button type="button" data-open-item="cu-01" class="cursor-pointer block rounded-[6px] overflow-hidden" style="background:var(--the);border:2px solid var(--vien);">
-                  <svg viewBox="0 0 180 96" class="w-full h-24 block" role="img" aria-label="Bưu thiếp Bún bò Huế">
-                    <rect width="180" height="96" fill="var(--lam-nhat)"/>
-                    <path d="M36 44 Q90 88 144 44 Z" fill="var(--lam)"/>
-                    <ellipse cx="90" cy="44" rx="54" ry="14" fill="var(--the)" stroke="var(--muc)" stroke-width="1.5"/>
-                    <ellipse cx="90" cy="44" rx="46" ry="10" fill="var(--do-nhat)"/>
-                    <circle cx="72" cy="43" r="6" fill="var(--do-son)"/>
-                    <circle cx="106" cy="42" r="5.5" fill="var(--lam)"/>
-                    <text x="10" y="88" fill="var(--muc)" font-size="12" font-family="'Source Serif 4 Variable', Georgia, serif">Bún bò Huế · Ẩm thực</text>
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="space-y-2">
-              <div class="hue-kicker text-xs" style="color:var(--muc);">Vị Huế được chấm cao</div>
-              <div class="space-y-1.5">
-                ${
-                  topFood.length
-                    ? topFood
-                        .slice(0, 3)
-                        .map(
-                          (x, idx) => `
-                  <button type="button" data-open-item="${x.item.id}" class="w-full px-3 py-2 rounded-[6px] flex items-center justify-between text-xs" style="background:var(--the);border:2px solid var(--vien);">
-                    <span class="hue-serif font-semibold" style="color:var(--muc);"><span class="tabular-nums">0${idx + 1}.</span> ${x.item.title}</span>
-                    <span class="tabular-nums font-bold" style="color:var(--lam);">${x.avg.toFixed(1)}★</span>
-                  </button>
-                `,
-                        )
-                        .join("")
-                    : `
-                  <button type="button" data-open-section="cuisine" class="w-full px-3 py-2.5 rounded-[6px] flex items-center justify-between gap-2 text-xs cursor-pointer" style="background:var(--the);border:2px solid var(--vien);color:var(--muc-phu);">
-                    <span>Chưa chấm sao món Huế nào</span>
-                    <span class="font-bold shrink-0" style="color:var(--lam);">Mở Ẩm thực →</span>
-                  </button>
-                `
-                }
-              </div>
-            </div>
-
-            <button type="button" id="btnSavePostcard" class="w-full py-2.5 rounded-[6px] text-xs font-bold cursor-pointer" style="background:var(--lam);color:var(--the);border:2px solid var(--lam);">
-              Lưu bưu thiếp Hồi ký
-            </button>
-            ${personal.length ? `<section class="space-y-2 text-xs">
-              <h3 class="hue-kicker">Ghi chú riêng của ${esc(pInfo(state.activePlayer).name)}</h3>
-              ${personal.map(({item,groupName}) => `
-                <button type="button" data-open-item="${item.id}" class="block w-full text-left p-3 rounded-[6px]" style="border:2px solid var(--vien);background:var(--the);">
-                  <strong class="block" style="color:var(--lam);">${esc(groupName)} · ${esc(item.title)}</strong>
-                  ${esc(state.entries[item.id].notes[state.activePlayer])}
-                </button>`).join("")}
-            </section>` : ""}
-          </div>
-        `;
-  }
   function renderSheetContent(itemId) {
     const meta = findMeta(itemId);
     const e = state.entries[itemId];
@@ -1669,7 +1489,7 @@ export function renderPages(state) {
     board: renderBoard,
     codex: () => "",
     seals: renderSeals,
-    recap: renderRecap,
+    recap: () => "",
   };
   const { sheetHeader = "", sheet = "" } =
     (state.openItemId && renderSheetContent(state.openItemId)) || {};

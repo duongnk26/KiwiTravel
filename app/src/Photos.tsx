@@ -215,8 +215,8 @@ async function changeQueue(item: Waiting | string) {
     db.close();
   }
 }
-type Album = ReturnType<typeof usePhotos>;
-type Photo = Pin | Waiting;
+export type Album = ReturnType<typeof usePhotos>;
+export type Photo = Pin | Waiting;
 const stations = boards.flatMap((b) =>
   b.items.map((i) => ({ id: i.id, title: i.title })),
 );
@@ -359,7 +359,7 @@ function PinForm({ station, album }: { station: string; album: Album }) {
 
 // Each dialog owns its requests. Off-screen tiles leave the queue before
 // starting, while completed previews live only as long as their visible pin.
-function loader() {
+export function loader() {
   let active = 0;
   const tasks = new Set<() => Promise<void>>();
   function pump() {
@@ -382,12 +382,14 @@ function loader() {
   };
 }
 
-function Tile({
+export function Tile({
+  compact,
   pin,
   album,
   schedule,
   open,
 }: {
+  compact?: number;
   pin: Photo;
   album: Album;
   schedule: ReturnType<typeof loader>;
@@ -425,7 +427,7 @@ function Tile({
             }
           });
       },
-      { root: element.closest("dialog"), rootMargin: "100px 0px" },
+      { root: element.closest("dialog, #phoneBody"), rootMargin: "100px 0px" },
     );
     observer.observe(element);
     return () => {
@@ -435,6 +437,45 @@ function Tile({
     };
   }, [pending, pin.id, call, schedule, url, error]);
   const image = pending ? src(pin.jpeg) : url;
+  if (compact !== undefined)
+    return (
+      <figure ref={ref} className="relative min-w-0">
+        <button
+          type="button"
+          className="relative block w-full aspect-square overflow-hidden bg-(--lam-nhat) rounded-[6px] text-xs font-bold"
+          aria-label={
+            error ? "Thử tải lại ảnh" : "Xem ảnh " + titles.get(pin.station)
+          }
+          onClick={() => (error ? fail(false) : open())}
+        >
+          {image ? (
+            <img
+              className="w-full h-full object-cover"
+              src={image}
+              alt=""
+              onError={() => {
+                show("");
+                fail(true);
+              }}
+            />
+          ) : error ? (
+            "Thử lại"
+          ) : (
+            "…"
+          )}
+          {compact > 0 && !error && (
+            <span className="absolute inset-0 grid place-items-center bg-black/55 text-white text-lg">
+              +{compact}
+            </span>
+          )}
+          {pending && (
+            <span className="absolute bottom-0 left-0 right-0 bg-(--muc) text-white">
+              Chờ gửi
+            </span>
+          )}
+        </button>
+      </figure>
+    );
   return (
     <figure className="seal-frame-subtle" ref={ref}>
       <button
@@ -559,11 +600,13 @@ function LargePhoto({
 }
 
 function Viewer({
+  openStation,
   photos,
   initial,
   album,
   close,
 }: {
+  openStation?: (id: string) => void;
   photos: Photo[];
   initial: string;
   album: Album;
@@ -639,6 +682,14 @@ function Viewer({
         <h2 className="hue-serif text-lg font-bold">
           {titles.get(pin.station)}
         </h2>
+        {openStation && (
+          <button
+            className="min-h-11 font-bold"
+            onClick={() => openStation(pin.station)}
+          >
+            Mở trạm →
+          </button>
+        )}
         <p>
           {t.profiles[pin.slot].name} · {dayLabel(pin.visitDay)}
           {"jpeg" in pin && " · Chờ gửi"} · {index + 1} / {photos.length}
@@ -657,12 +708,21 @@ function Viewer({
   );
 }
 
+export type AlbumLaunch = {
+  day: number | null | "all";
+  photoId?: string;
+  journal: boolean;
+};
 export function Photos({
+  launch,
+  openStation,
   album,
   station,
   close,
 }: {
   album: Album;
+  launch?: AlbumLaunch;
+  openStation?: (id: string) => void;
   station: string | null;
   close: () => void;
 }) {
@@ -675,8 +735,13 @@ export function Photos({
     ref.current?.showModal();
     void sync();
   }, [sync]);
-  const [filter, setFilter] = useState<number | null | "all">("all");
-  const [journal, setJournal] = useState(false);
+  useEffect(() => {
+    if (launch?.photoId) view(launch.photoId);
+  }, [launch?.photoId]);
+  const [filter, setFilter] = useState<number | null | "all">(
+    launch ? launch.day : "all",
+  );
+  const [journal, setJournal] = useState(launch?.journal ?? false);
   const all: Photo[] = [...pins, ...pending].filter(
     (p) => !station || p.station === station,
   );
@@ -776,7 +841,15 @@ export function Photos({
                 {journal && (
                   <div className="mb-2">
                     <h4 className="hue-serif text-lg font-bold">
-                      {titles.get(row[0].station)}
+                      {titles.get(row[0].station)}{" "}
+                      {openStation && (
+                        <button
+                          className="text-sm text-(--lam) min-h-11"
+                          onClick={() => openStation(row[0].station)}
+                        >
+                          Mở trạm →
+                        </button>
+                      )}
                     </h4>
                     {(["p1", "p2"] as const).map((slot) => {
                       const stars = t.entries[row[0].station]?.ratings?.[slot];
@@ -809,6 +882,7 @@ export function Photos({
       </div>
       {selected && visible.length > 0 && (
         <Viewer
+          openStation={openStation}
           photos={groups.flatMap((g) => g.rows.flat())}
           initial={selected}
           album={album}

@@ -22,9 +22,7 @@ it("protects pending and single-fail DOM and retries a failed write", async () =
   await screen.findByText(item.challenge.question);
   expect(document.body.innerHTML).not.toContain(item.answerKey[0][1]);
   expect(document.body.innerHTML).not.toContain(item.decode);
-  expect(
-    document.querySelectorAll("[data-pick-option]"),
-  ).toHaveLength(4);
+  expect(document.querySelectorAll("[data-pick-option]")).toHaveLength(4);
   // First try wrong option with write failure + retry
   vi.spyOn(storage, "save").mockRejectedValueOnce(Error("quota"));
   fireEvent.click(document.querySelector(`[data-pick-option="${wrong}"]`)!);
@@ -39,7 +37,9 @@ it("protects pending and single-fail DOM and retries a failed write", async () =
   // Partner rescues with all 4 options intact
   fireEvent.click(screen.getByText(/Chuyển sang máy/));
   await screen.findByText(/Lượt cứu ô:/);
-  expect(document.querySelectorAll("[data-pick-option]:not([disabled])")).toHaveLength(4);
+  expect(
+    document.querySelectorAll("[data-pick-option]:not([disabled])"),
+  ).toHaveLength(4);
   expect(document.body.innerHTML).not.toContain(item.answerKey[0][1]);
   expect(document.body.innerHTML).not.toContain(item.decode);
   fireEvent.click(document.querySelector(`[data-pick-option="${right}"]`)!);
@@ -91,9 +91,7 @@ it("upgrades a 0.3.2 trial (79 stations) to 0.5.0 (97 stations) preserving stamp
   }
   const incomplete = { ...entries };
   delete incomplete["dn-01"];
-  expect(() =>
-    storage.restore({ ...legacy, entries: incomplete }),
-  ).toThrow();
+  expect(() => storage.restore({ ...legacy, entries: incomplete })).toThrow();
 });
 it("upgrades a 0.4.0 trial (97 stations) to 0.5.0 and resets legacy reviewing status to pending", () => {
   const t = storage.fresh();
@@ -114,9 +112,7 @@ it("upgrades a 0.4.0 trial (97 stations) to 0.5.0 and resets legacy reviewing st
   expect(upgraded.contentVersion).toBe("0.5.0");
   expect(upgraded.entries["mm-01"].stampedBy).toBe("p1");
   expect(upgraded.entries["mm-02"].playerStatus.p1).toBe("pending");
-  expect(() =>
-    storage.restore({ ...t, entries }),
-  ).toThrow();
+  expect(() => storage.restore({ ...t, entries })).toThrow();
 });
 it("updates option selection and submit button even when note input is focused", async () => {
   const t = storage.fresh();
@@ -162,6 +158,7 @@ it("renders accurate Seals and Recap states for 8 sites and unrated cuisine", as
 
   fireEvent.click(document.querySelector('[data-phone-nav="recap"]')!);
   await screen.findByText("Chưa chấm sao món Huế nào");
+  fireEvent.click(screen.getByRole("button", { name: "Bún bò Huế" }));
   expect(document.body.innerHTML).toContain("Bún bò Huế · Ẩm thực");
   expect(document.body.innerHTML).not.toContain("Bún bò Huế · 5★");
 });
@@ -209,4 +206,47 @@ it("checks codex references and both resolution paths", () => {
   fireEvent.click(v.getByText("Từ điển"));
   expect(v.container.textContent).toContain(desc);
   v.unmount();
+});
+
+import { recap } from "../app/src/recap";
+it("recap separates Hue dates, rescues, locks, personal notes and manually assigned photos", () => {
+  const t = storage.fresh();
+  t.startDate = "2026-12-26";
+  for (const [id, time] of Object.entries({
+    "dn-01": "2026-12-26T16:59:59Z",
+    "dn-02": "2026-12-26T17:00:00Z",
+    "mm-01": undefined,
+    "td-01": "2026-12-31T12:00:00Z",
+  })) {
+    Object.assign(t.entries[id], {
+      completedAt: time,
+      stampedBy: "p1",
+      playerStatus: { p1: "passed", p2: id === "dn-01" ? "failed" : "pending" },
+    });
+  }
+  t.entries["dn-03"].playerStatus = { p1: "failed", p2: "failed" };
+  t.entries["dn-03"].notes.p2 = "private";
+  t.entries["cu-01"].ratings = { p1: 5 };
+  t.entries["cu-02"].ratings = { p1: 5, p2: 5 };
+  t.entries["cu-03"].ratings = { p1: 1, p2: 5 };
+  const r = recap(t, [
+    { id: "photo", slot: "p1", station: "dn-01", visitDay: 3 },
+  ]);
+  expect(r.timeline.map((d) => [d.day, d.count, d.pics.length])).toEqual([
+    [1, 1, 0],
+    [2, 1, 0],
+    [3, 0, 1],
+    [null, 2, 0],
+  ]);
+  expect([r.one, r.two, r.done, r.notes.length]).toEqual([1, 0, 4, 0]);
+  expect(r.favorite?.id).toBe("cu-02");
+  expect(r.contrast?.id).toBe("cu-03");
+  expect(r.food.map((i) => i.avg)).toEqual([5, 5, 3]);
+  for (const e of Object.values(t.entries))
+    Object.assign(e, {
+      stampedBy: "p1",
+      playerStatus: { p1: "passed", p2: "pending" },
+    });
+  expect(recap(t).done).toBe(97);
+  expect(recap(t).earned).toHaveLength(6);
 });
