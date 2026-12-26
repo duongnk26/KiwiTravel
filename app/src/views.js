@@ -627,7 +627,7 @@ export function renderPages(state) {
     ) {
       html += `
             <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-[6px] text-xs font-bold" style="background:var(--muc);color:var(--the);">
-              <span>BINGO · ${nonRowLines.map((l) => l.label).join(" · ")}</span>
+              <span data-bingo-banner>BINGO · ${nonRowLines.map((l) => l.label).join(" · ")}</span>
               <span class="tabular-nums shrink-0">+${nonRowLines.length}</span>
             </div>
           `;
@@ -746,7 +746,7 @@ export function renderPages(state) {
                 ${
                   stamped
                     ? `
-                  <span class="seal-ink seal-press-anim absolute top-1 right-1 z-20" style="--seal-rot:${rot};transform:rotate(${rot});">
+                  <span class="seal-ink absolute top-1 right-1 z-20" style="--seal-rot:${rot};transform:rotate(${rot});">
                     ${renderSealStamp(inf.slot, inf.name, cfg.cols === 4 ? "w-8 h-8" : "w-10 h-10")}
                   </span>
                 `
@@ -1216,7 +1216,7 @@ export function renderPages(state) {
             ${
               stamped
                 ? `
-              <span class="seal-ink seal-press-anim absolute bottom-1.5 right-9 z-20" style="--seal-rot:${rot};transform:rotate(${rot});">
+              <span class="seal-ink absolute bottom-1.5 right-9 z-20" style="--seal-rot:${rot};transform:rotate(${rot});">
                 ${renderSealStamp(inf.slot, inf.name, "w-12 h-12")}
               </span>
             `

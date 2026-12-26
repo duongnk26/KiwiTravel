@@ -1,3 +1,4 @@
+import { useDownloadFeedback } from "./useDownloadFeedback";
 import { useState, useRef } from "react";
 import { type Trip } from "./storage";
 import { recap } from "./recap";
@@ -29,6 +30,7 @@ export function RecapView({
   const [expanded, expand] = useState(false);
   const [art, choose] = useState<Art>("Ngọ Môn");
   const preview = useRef<HTMLDivElement>(null);
+  const [sent, feedback] = useDownloadFeedback();
   const [busy, setBusy] = useState(false);
   const r = recap(t, album ? [...album.pins, ...album.pending] : []);
   const a = t.profiles.p1.name,
@@ -37,12 +39,14 @@ export function RecapView({
   const stampCount = Object.keys(t.entries).length;
   async function save() {
     setBusy(true);
+    feedback(false);
     try {
       await savePostcard(
         t,
         preview.current!.querySelector("svg")!,
         r.earned.at(-1)?.title,
       );
+      feedback(true);
     } catch {
       toast("Không lưu được bưu thiếp. Hãy thử lại.");
     } finally {
@@ -257,7 +261,19 @@ export function RecapView({
               }
               key={k}
               aria-pressed={art === k}
-              onClick={() => choose(k)}
+              onClick={() => {
+                feedback(false);
+                choose(k);
+                if (
+                  k !== art &&
+                  !window.matchMedia?.("(prefers-reduced-motion: reduce)")
+                    .matches
+                )
+                  preview.current?.animate?.(
+                    [{ opacity: 0.3 }, { opacity: 1 }],
+                    180,
+                  );
+              }}
             >
               {k}
             </button>
@@ -274,7 +290,11 @@ export function RecapView({
           disabled={busy}
           onClick={save}
         >
-          Lưu bưu thiếp Hồi ký
+          {busy
+            ? "Đang tạo ảnh…"
+            : sent
+              ? "✓ Đã yêu cầu tải ảnh"
+              : "Lưu bưu thiếp Hồi ký"}
         </button>
       </section>
     </div>

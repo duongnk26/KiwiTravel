@@ -1,3 +1,4 @@
+import { useTripMotion } from "./useTripMotion";
 import { diplomas } from "../../shared/seals";
 import { Certificate, SealsView, Celebration } from "./SealsView";
 import { useMemo } from "react";
@@ -99,6 +100,8 @@ export function Phone({
   const [dropdown, drop] = useState(false);
   const [filter, filterBy] = useState("all");
   const [diploma, show] = useState("");
+  useTripMotion(t, confirmedEntries, readOnly);
+  const [celebrate, setCelebrate] = useState(false);
   const [editing, editNote] = useState(false);
   const [picked, pickOption] = useState<number | null>(null);
   const [message, toast] = useState("");
@@ -219,7 +222,10 @@ export function Phone({
     if (d.editSlot) return edit(d.editSlot as PlayerId);
     if (d.pickChar) return profile({ char: d.pickChar });
     if (d.openItem) return navigate({ open: d.openItem });
-    if (d.openDiploma) return show(d.openDiploma);
+    if (d.openDiploma) {
+      setCelebrate(false);
+      return show(d.openDiploma);
+    }
     if (d.phoneNav) return navigate({ screen: d.phoneNav as Trip["screen"] });
     if (d.jumpSite || d.selectSite)
       return navigate({
@@ -538,6 +544,7 @@ export function Phone({
             {selected && (
               <Certificate
                 a={selected}
+                celebrate={celebrate}
                 ready={ids.includes(selected.id)}
                 names={[profiles.p1.name, profiles.p2.name]}
                 readOnly={readOnly}
@@ -568,7 +575,10 @@ export function Phone({
           paused={
             !!(blocked || message || open || diploma || photos || visionOpen)
           }
-          show={show}
+          show={(id) => {
+            setCelebrate(true);
+            show(id);
+          }}
         />
       )}
       {message && (

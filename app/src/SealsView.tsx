@@ -1,3 +1,4 @@
+import { useDownloadFeedback } from "./useDownloadFeedback";
 import { useEffect, useState, useRef } from "react";
 import { boards, type Trip } from "./storage";
 import { portraits } from "./portraits";
@@ -23,7 +24,7 @@ function Meter({
       </span>
       <span className="block h-1 mt-1 bg-(--vien)">
         <span
-          className="block h-full bg-(--lam)"
+          className="progress-fill block h-full bg-(--lam)"
           style={{ width: Math.min(100, (value / target) * 100) + "%" }}
         />
       </span>
@@ -171,6 +172,7 @@ export function SealsView({
   );
 }
 export function Certificate({
+  celebrate,
   a,
   names,
   ready,
@@ -178,9 +180,11 @@ export function Certificate({
 }: {
   a: Diploma;
   names: string[];
+  celebrate: boolean;
   ready: boolean;
   readOnly: boolean;
 }) {
+  const [sent, feedback] = useDownloadFeedback();
   const [busy, setBusy] = useState(false),
     [error, fail] = useState(false);
   useEffect(() => {
@@ -192,6 +196,7 @@ export function Certificate({
   }, [a.id]);
   async function save() {
     setBusy(true);
+    feedback(false);
     fail(false);
     try {
       await document.fonts.ready;
@@ -234,6 +239,7 @@ export function Certificate({
       link.href = c.toDataURL();
       link.download = "sac-phong-" + a.id + ".png";
       link.click();
+      feedback(true);
     } catch {
       fail(true);
     } finally {
@@ -252,7 +258,12 @@ export function Certificate({
         (ready ? (
           <>
             <strong className="block">{names.join(" & ")}</strong>
-            <span className="inline-block border-[3px] p-2 text-(--do-son) font-bold -rotate-6">
+            <span
+              className={
+                "inline-block border-[3px] p-2 text-(--do-son) font-bold -rotate-6 " +
+                (celebrate ? "award-press" : "")
+              }
+            >
               ĐẠT
             </span>
             {!readOnly && (
@@ -261,7 +272,11 @@ export function Certificate({
                 className="block w-full bg-(--lam) text-white rounded-[6px] min-h-11"
                 onClick={save}
               >
-                Lưu ảnh Sắc phong
+                {busy
+                  ? "Đang tạo ảnh…"
+                  : sent
+                    ? "✓ Đã yêu cầu tải ảnh"
+                    : "Lưu ảnh Sắc phong"}
               </button>
             )}
           </>
@@ -308,6 +323,8 @@ export function Celebration({
   return (
     <div
       role="status"
+      key={current}
+      data-celebration
       className="absolute z-50 bottom-16 left-3 right-3 p-3 text-sm bg-(--muc) text-white rounded-[6px]"
     >
       Mở khóa Sắc phong · {a.title}
