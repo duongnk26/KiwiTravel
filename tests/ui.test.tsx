@@ -165,3 +165,48 @@ it("renders accurate Seals and Recap states for 8 sites and unrated cuisine", as
   expect(document.body.innerHTML).toContain("Bún bò Huế · Ẩm thực");
   expect(document.body.innerHTML).not.toContain("Bún bò Huế · 5★");
 });
+
+import { CodexView } from "../app/src/CodexView";
+import { normalize, stations, opened } from "../app/src/codex";
+import book from "../data/hue-codex.json";
+import content from "../data/hue-stations.json";
+it("checks codex references and both resolution paths", () => {
+  expect(normalize(" ĐẠI Nội ")).toBe("dai noi");
+  expect(book.sites.map((s) => s.siteId)).toEqual(
+    content.historicalSites.map((s) => s.id),
+  );
+  expect(new Set(book.terms.map((t) => t.term)).size).toBe(12);
+  const ids = new Set(stations.map((i) => i.id));
+  expect(ids.size).toBe(97);
+  for (const term of book.terms) {
+    for (const id of [...term.stations, ...term.unlockAfter])
+      expect(ids.has(id)).toBe(true);
+  }
+  const trip = storage.fresh();
+  const e = trip.entries["ar-04"];
+  e.playerStatus.p1 = "failed";
+  const view = () => (
+    <CodexView
+      trip={trip}
+      onOpenSite={vi.fn()}
+      onOpenStation={vi.fn()}
+      onExplore={vi.fn()}
+    />
+  );
+  const v = render(view());
+  fireEvent.click(v.getByText("Từ điển"));
+  const desc = content.dictionaryTabs.kientruc.entries[1].desc;
+  expect(v.container.innerHTML).not.toContain(desc);
+  fireEvent.click(v.getByText("Giải mã"));
+  expect(v.container.innerHTML).not.toContain("Pháp lam");
+  expect(opened(trip.entries)).toHaveLength(0);
+  e.playerStatus.p2 = "passed";
+  e.stampedBy = "p2";
+  trip.entries["dn-03"].playerStatus = { p1: "failed", p2: "failed" };
+  v.rerender(view());
+  expect(opened(trip.entries)).toHaveLength(2);
+  expect(v.container.textContent).toContain("✕ Ô khóa");
+  fireEvent.click(v.getByText("Từ điển"));
+  expect(v.container.textContent).toContain(desc);
+  v.unmount();
+});

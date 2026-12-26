@@ -1,0 +1,249 @@
+{
+  "sites": [
+    {
+      "siteId": "dai-noi",
+      "period": "Thế kỷ XIX–XX",
+      "context": "Hoàng thành triều Nguyễn",
+      "trait": "Từ quảng trường trước Ngọ Môn, hãy nhìn dọc lối đi vào các sân điện. Khi đi qua từng lớp cổng, thử ngoảnh lại để thấy cách người xưa dùng khoảng sân, mặt nước và mái điện để dẫn tầm mắt vào trung tâm.",
+      "sources": [
+        "https://vdt.hueworldheritage.org.vn/diem-den/dai-noi",
+        "https://vietnamtourism.vn/index.php/tourism/items/446/1"
+      ]
+    },
+    {
+      "siteId": "minh-mang",
+      "period": "1840–1843",
+      "context": "Hiếu Lăng · Minh Mạng",
+      "trait": "Ở mỗi điểm dừng, hãy nhìn tiếp về phía trước rồi quay lại nhìn công trình vừa đi qua. Đường đi nối sân chầu, điện thờ và mặt hồ cho thấy cách người thiết kế đưa cả những ngọn đồi vào bố cục lăng.",
+      "sources": [
+        "https://vdt.hueworldheritage.org.vn/diem-den/minh-mang",
+        "https://csdl.vietnamtourism.gov.vn/dest/?item=124"
+      ]
+    },
+    {
+      "siteId": "tu-duc",
+      "period": "1864–1867",
+      "context": "Khiêm Lăng · Tự Đức",
+      "trait": "Theo đường ven hồ Lưu Khiêm, bạn có thể nhìn thấy các mái nhà từ nhiều góc khác nhau. Hãy thử đứng ở hai bờ để so sánh cách bóng cây, mặt nước và những công trình nhỏ tạo nên vẻ gần gũi của một khu vườn.",
+      "sources": [
+        "https://vdt.hueworldheritage.org.vn/diem-den/tu-duc",
+        "https://hue.nssc.gov.vn/lang-tu-duc-hue/"
+      ]
+    },
+    {
+      "siteId": "khai-dinh",
+      "period": "1920–1931",
+      "context": "Ứng Lăng · Khải Định",
+      "trait": "Từ chân lăng, hãy dõi theo những khoảng sân nối tiếp nhau trên sườn núi. Khi lên đến cung Thiên Định, thử quay lại nhìn xuống để thấy các bậc cấp và khoảng sân vừa đi qua thu nhỏ dần về phía dưới.",
+      "sources": [
+        "https://vdt.hueworldheritage.org.vn/diem-den/khai-dinh",
+        "https://vietnamtourism.vn/index.php/tourism/items/462/1"
+      ]
+    },
+    {
+      "siteId": "thien-mu",
+      "period": "Từ 1601",
+      "context": "Thời chúa Nguyễn Hoàng",
+      "trait": "Từ phía sông Hương, bóng tháp là điểm dễ nhận ra từ xa. Khi bước sâu vào khuôn viên chùa, hãy để ý cách những khoảng sân, hàng cây và mái điện lần lượt che khuất rồi mở ra tầm nhìn về phía tháp.",
+      "sources": [
+        "https://hue.gov.vn/Du-dia-chi/tb/Chua-Thien-Mu-485886?page=1",
+        "https://phatgiao.org.vn/chua-thien-mu--co-tu-xu-hue-d41668.html"
+      ]
+    },
+    {
+      "siteId": "an-dinh",
+      "period": "Đầu thế kỷ XX",
+      "context": "Khải Định và gia đình",
+      "trait": "Từ bờ sông An Cựu đi vào, hãy dừng lại ở sân trước để nhìn toàn bộ mặt đứng của lầu Khải Tường. Sau đó chọn một chi tiết trang trí ở cổng và thử tìm một họa tiết tương tự trên lầu.",
+      "sources": [
+        "https://hueworldheritage.org.vn",
+        "https://hue.gov.vn"
+      ]
+    },
+    {
+      "siteId": "quoc-hoc",
+      "period": "Từ 1896",
+      "context": "Thời vua Thành Thái",
+      "trait": "Đứng ở phía đường Lê Lợi, bạn có thể quan sát cổng trường trong mối liên hệ với khoảng sân bên trong. Khi được phép vào trường, hãy đi chậm dưới tán cây và nhìn dọc các hành lang nối những phòng học.",
+      "sources": [
+        "https://hue.gov.vn",
+        "https://www.tapchikientruc.com.vn"
+      ]
+    },
+    {
+      "siteId": "bao-tang-co-vat",
+      "period": "Điện Long An · 1845",
+      "context": "Thời vua Thiệu Trị",
+      "trait": "Trước khi xem từng món đồ trong tủ kính, hãy dành một lượt nhìn khắp gian điện. Chính tòa nhà trưng bày cũng là một phần của câu chuyện cung đình. Thử tìm một họa tiết xuất hiện trên cả kiến trúc và đồ dùng.",
+      "sources": [
+        "https://hueworldheritage.org.vn",
+        "https://hue.gov.vn"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "group": "kientruc",
+      "term": "Trùng thiềm điệp ốc",
+      "safeDescription": "Một thuật ngữ mô tả cách tổ chức không gian trong kiến trúc cung đình.",
+      "stations": [
+        "dn-05",
+        "bt-01"
+      ],
+      "unlockAfter": [
+        "bt-01"
+      ],
+      "sources": [
+        "hue-stations.json#dictionaryTabs.kientruc"
+      ]
+    },
+    {
+      "group": "kientruc",
+      "term": "Pháp lam",
+      "safeDescription": "Kỹ thuật trang trí nhiều màu thường gặp trong mỹ thuật cung đình.",
+      "stations": [
+        "ar-04",
+        "dn-03",
+        "bt-03"
+      ],
+      "unlockAfter": [
+        "ar-04",
+        "dn-03"
+      ],
+      "sources": [
+        "hue-stations.json#dictionaryTabs.kientruc"
+      ]
+    },
+    {
+      "group": "kientruc",
+      "term": "Cổ diềm",
+      "safeDescription": "Một bộ phận trang trí ở phần mái công trình.",
+      "stations": [
+        "dn-06",
+        "ar-06"
+      ],
+      "unlockAfter": [
+        "dn-06",
+        "ar-06"
+      ],
+      "sources": [
+        "hue-stations.json#dictionaryTabs.kientruc"
+      ]
+    },
+    {
+      "group": "kientruc",
+      "term": "Bình phong",
+      "safeDescription": "Một thành phần kiến trúc giúp tạo khoảng riêng tư.",
+      "stations": [
+        "ar-03",
+        "qh-03"
+      ],
+      "unlockAfter": [
+        "ar-03"
+      ],
+      "sources": [
+        "hue-stations.json#dictionaryTabs.kientruc"
+      ]
+    },
+    {
+      "group": "banhhue",
+      "term": "Bánh bèo",
+      "safeDescription": "Món bánh nhỏ thường được dọn thành nhiều phần.",
+      "stations": [
+        "cu-03"
+      ],
+      "unlockAfter": [
+        "cu-03"
+      ],
+      "sources": [
+        "hue-stations.json#dictionaryTabs.banhhue"
+      ]
+    },
+    {
+      "group": "banhhue",
+      "term": "Bánh nậm",
+      "safeDescription": "Một loại bánh gói lá của Huế.",
+      "stations": [
+        "cu-04"
+      ],
+      "unlockAfter": [
+        "cu-04"
+      ],
+      "sources": [
+        "hue-stations.json#dictionaryTabs.banhhue"
+      ]
+    },
+    {
+      "group": "banhhue",
+      "term": "Bánh bột lọc",
+      "safeDescription": "Món bánh Huế có cả dạng gói lá và dạng trần.",
+      "stations": [
+        "cu-04"
+      ],
+      "unlockAfter": [
+        "cu-04"
+      ],
+      "sources": [
+        "hue-stations.json#dictionaryTabs.banhhue"
+      ]
+    },
+    {
+      "group": "banhhue",
+      "term": "Bánh khoái",
+      "safeDescription": "Món bánh chiên thường ăn nóng cùng rau sống.",
+      "stations": [
+        "cu-06"
+      ],
+      "unlockAfter": [
+        "cu-06"
+      ],
+      "sources": [
+        "hue-stations.json#dictionaryTabs.banhhue"
+      ]
+    },
+    {
+      "group": "tienghue",
+      "term": "Mô · Tê · Răng · Rứa",
+      "safeDescription": "Bốn từ địa phương thường gặp khi hỏi chuyện.",
+      "stations": [
+        "ls-05"
+      ],
+      "unlockAfter": [
+        "ls-05"
+      ],
+      "sources": [
+        "hue-stations.json#dictionaryTabs.tienghue"
+      ]
+    },
+    {
+      "group": "tienghue",
+      "term": "Rất chi là / Dễ ợt",
+      "safeDescription": "Cách nhấn nhẹ câu nói và biểu thị sự thân thiện, khiêm tốn.",
+      "stations": [],
+      "unlockAfter": [],
+      "sources": [
+        "hue-stations.json#dictionaryTabs.tienghue"
+      ]
+    },
+    {
+      "group": "tienghue",
+      "term": "Bữa ni / Bữa tê",
+      "safeDescription": "Hôm nay / Hôm trước — rất hay nghe ở chợ Đông Ba.",
+      "stations": [],
+      "unlockAfter": [],
+      "sources": [
+        "hue-stations.json#dictionaryTabs.tienghue"
+      ]
+    },
+    {
+      "group": "tienghue",
+      "term": "Dạ, có liền",
+      "safeDescription": "Câu cửa miệng ôn hòa, chậm rãi làm nên ấn tượng rất riêng khi gọi món.",
+      "stations": [],
+      "unlockAfter": [],
+      "sources": [
+        "hue-stations.json#dictionaryTabs.tienghue"
+      ]
+    }
+  ]
+}

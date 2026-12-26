@@ -13,7 +13,6 @@ export function renderPages(state: {
   openDiplomaId: string;
   entries: Trip["entries"];
   dropdownOpen: boolean;
-  dictTab: string;
   cuisineFilter: string;
   selectedOption: number | null;
   editingNoteId: string | null;

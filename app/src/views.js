@@ -13,7 +13,6 @@ const {
   historicalSites: HISTORICAL_SITES,
   extraCategories: EXTRA_CATEGORIES,
   cuisineFilters: CUISINE_FILTERS,
-  dictionaryTabs: DICTIONARY_TABS,
 } = data;
 function sealDisplayText(rawName, fallback) {
   const clean = (rawName || fallback).trim().toUpperCase();
@@ -975,88 +974,6 @@ export function renderPages(state) {
         `;
   }
 
-  // Screen: Codex (Sổ Tay Cố Đô)
-  function renderCodex() {
-    const kings = [
-      {
-        sid: "minh-mang",
-        name: "Minh Mạng",
-        tomb: "Hiếu Lăng · 1840–1843",
-        trait:
-          "Trục Thần Đạo đối xứng tuyệt đối trái – phải, rừng thông và hồ Tân Nguyệt bao bọc uy nghiêm.",
-      },
-      {
-        sid: "tu-duc",
-        name: "Tự Đức",
-        tomb: "Khiêm Lăng · 1864–1867",
-        trait:
-          "Đường cong ôm hồ sen như công viên thiền; gần 50 công trình đều mang chữ 'Khiêm'.",
-      },
-      {
-        sid: "khai-dinh",
-        name: "Khải Định",
-        tomb: "Ứng Lăng · 1920–1931",
-        trait:
-          "Bê tông cốt thép châu Âu bên ngoài nhưng nội thất khảm sành sứ rực rỡ suốt 11 năm.",
-      },
-    ];
-    const curDict = DICTIONARY_TABS[state.dictTab];
-
-    return `
-          <div class="space-y-4 pb-2">
-            <div class="pb-2" style="border-bottom:2px solid var(--muc);">
-              <div class="hue-kicker text-xs" style="color:var(--lam);">Tư liệu lữ hành</div>
-              <h2 class="hue-serif text-xl font-semibold" style="color:var(--muc);">Sổ Tay Cố Đô</h2>
-            </div>
-
-            <div class="space-y-2">
-              ${kings
-                .map((k) => {
-                  const s = HISTORICAL_SITES.find((x) => x.id === k.sid);
-                  const done = s.items.filter(
-                    (i) => state.entries[i.id].stampedBy,
-                  ).length;
-                  return `
-                  <button type="button" data-jump-site="${k.sid}" class="w-full text-left p-3 rounded-[6px] cursor-pointer space-y-1" style="background:var(--the);border:2px solid var(--vien);">
-                    <div class="flex items-baseline justify-between gap-2">
-                      <span class="hue-kicker text-xs tabular-nums" style="color:var(--muc-phu);">${k.tomb}</span>
-                      <span class="text-xs tabular-nums font-bold" style="color:var(--lam);">${done}/${s.items.length}</span>
-                    </div>
-                    <div class="hue-serif text-base font-semibold" style="color:var(--muc);">Vua ${k.name}</div>
-                    <p class="text-xs" style="color:var(--muc-phu);line-height:1.4;">${done >= 1 ? k.trait : "Đóng ấn ít nhất 1 trạm để mở ghi chép này."}</p>
-                  </button>
-                `;
-                })
-                .join("")}
-            </div>
-
-            <div class="space-y-2.5">
-              <div class="hue-kicker text-xs" style="color:var(--muc);">Từ điển nhanh nét Huế</div>
-              <div class="flex items-center gap-5" style="border-bottom:2px solid var(--vien);">
-                ${Object.entries(DICTIONARY_TABS)
-                  .map(([dk, dv]) => {
-                    const act = state.dictTab === dk;
-                    return `<button type="button" data-dict-tab="${dk}" class="text-xs font-bold pb-1.5 cursor-pointer" style="color:${act ? "var(--lam)" : "var(--muc-phu)"};border-bottom:${act ? "3px solid var(--lam)" : "3px solid transparent"};">${dv.label}</button>`;
-                  })
-                  .join("")}
-              </div>
-              <div class="space-y-2">
-                ${curDict.entries
-                  .map(
-                    (en) => `
-                  <div class="p-3 rounded-[6px] space-y-0.5" style="background:var(--the);border:2px solid var(--vien);">
-                    <div class="hue-serif text-sm font-semibold" style="color:var(--muc);">${en.term}</div>
-                    <p class="text-xs" style="color:var(--muc-phu);line-height:1.4;">${en.desc}</p>
-                  </div>
-                `,
-                  )
-                  .join("")}
-              </div>
-            </div>
-          </div>
-        `;
-  }
-
   // Screen: Seals & Sắc Phong
   function renderSeals() {
     const totals = getTotals();
@@ -1750,7 +1667,7 @@ export function renderPages(state) {
     setup: renderOnboarding,
     home: renderHome,
     board: renderBoard,
-    codex: renderCodex,
+    codex: () => "",
     seals: renderSeals,
     recap: renderRecap,
   };

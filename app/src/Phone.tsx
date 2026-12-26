@@ -1,3 +1,4 @@
+import { CodexView } from "./CodexView";
 import { StationPlayer } from "./StationPlayer";
 import { Narration } from "./Narration";
 import { AudioPack } from "./AudioPack";
@@ -86,7 +87,6 @@ export function Phone({
   const [visionOpen, setVisionOpen] = useState(false);
   const [slot, edit] = useState(active);
   const [dropdown, drop] = useState(false);
-  const [dictTab, tab] = useState("kientruc");
   const [filter, filterBy] = useState("all");
   const [diploma, show] = useState("");
   const [editing, editNote] = useState(false);
@@ -112,7 +112,6 @@ export function Phone({
     openDiplomaId: diploma,
     entries,
     dropdownOpen: dropdown,
-    dictTab,
     cuisineFilter: filter,
     selectedOption: picked,
     editingNoteId: editing ? open : null,
@@ -217,7 +216,6 @@ export function Phone({
         screen: "board",
       });
     if (d.historyMode) return navigate({ mode: d.historyMode as Trip["mode"] });
-    if (d.dictTab) return tab(d.dictTab);
     if (d.cuisineFilter) return filterBy(d.cuisineFilter);
     switch (el.id) {
       case "btnResetTrial":
@@ -383,11 +381,18 @@ export function Phone({
           <AudioPack key={t.tripId} trip={t.tripId} />
         )}
         {!online && t.screen === "setup" && <AudioPack />}
-        <Panel
+        {t.screen === "codex" ? (
+          <div id="phoneBody" className="relative z-10 phone-scroll flex-1 overflow-y-auto px-3 pt-3 pb-5 min-h-0">
+            <CodexView key={identity} trip={t}
+              onOpenStation={open => navigate({ open })}
+              onOpenSite={site => navigate({ site, section:"history", mode:"route", screen:"board" })}
+              onExplore={() => navigate({screen:"home"})} />
+          </div>
+        ) : <Panel
           id="phoneBody"
           className="relative z-10 phone-scroll flex-1 overflow-y-auto px-3 pt-3 pb-5 min-h-0"
           html={pages.body}
-        />
+        />}
         {!articles.some((a) => a.recording) && (
           <StationPlayer station={open} slot={audioSlot} />
         )}
