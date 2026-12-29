@@ -306,6 +306,78 @@ export function renderPages(state) {
     return isTileComplete(e) || isTileBothFailed(e);
   }
 
+  function archPriority(it) {
+    const e = state.entries[it.id];
+    if (isTileOneFailed(e)) return 0;
+    if (!isTileResolved(e)) return 1;
+    if (isTileComplete(e)) return 2;
+    return 3;
+  }
+
+  function sortArchItems(items) {
+    return items
+      .map((it, idx) => ({ it, idx, p: archPriority(it) }))
+      .sort((a, b) => a.p - b.p || a.idx - b.idx)
+      .map((x) => x.it);
+  }
+
+  function getArchItemsForSite(siteId) {
+    return sortArchItems(
+      EXTRA_CATEGORIES.architecture.items.filter((it) =>
+        (it.relatedSpots || []).some((s) => s.siteId === siteId),
+      ),
+    );
+  }
+
+  function getArchItemsForStation(stationId) {
+    return sortArchItems(
+      EXTRA_CATEGORIES.architecture.items.filter((it) =>
+        (it.relatedSpots || []).some((s) =>
+          (s.stationIds || []).includes(stationId),
+        ),
+      ),
+    );
+  }
+
+  function archItemMeta(it) {
+    const e = state.entries[it.id];
+    if (isTileComplete(e)) {
+      const inf = pInfo(e.stampedBy);
+      return {
+        style: `background:${inf.soft};border:2px solid ${inf.border};color:${inf.color};`,
+        badgeStyle: `color:${inf.color};`,
+        badgeText: `Đã đóng ấn · ${esc(inf.name)}`,
+      };
+    }
+    if (isTileBothFailed(e)) {
+      return {
+        style:
+          "background:var(--khoa);border:2px solid var(--vien);color:var(--khoa-chu);",
+        badgeStyle: "color:var(--khoa-chu);",
+        badgeText: "Đã khóa",
+      };
+    }
+    if (isTileOneFailed(e)) {
+      const waiting = e.playerStatus.p1 === "failed" ? "p2" : "p1";
+      const label =
+        waiting === state.activePlayer
+          ? "Cứu ô →"
+          : `Chờ ${esc(pInfo(waiting).name)}`;
+      return {
+        style:
+          "background:var(--lam-nhat);border:2px dashed var(--lam);color:var(--muc);",
+        badgeStyle: "color:var(--lam);",
+        badgeText: label,
+      };
+    }
+    return {
+      style:
+        "background:var(--the);border:2px solid var(--lam);color:var(--muc);",
+      badgeStyle: "color:var(--lam);",
+      badgeText: "Săn ngay →",
+    };
+  }
+
   function renderFailedStampSvg(sizeClass = "w-9 h-9") {
     return `<svg viewBox="0 0 40 40" class="${sizeClass} block" aria-hidden="true">
           <rect x="4" y="4" width="32" height="32" rx="4" fill="none" stroke="var(--muc-phu)" stroke-width="2" stroke-dasharray="3 2"/>
@@ -626,6 +698,47 @@ export function renderPages(state) {
 
     if (!cfg.isHistory || state.historyViewMode === "bingo") {
       html += `<p class="text-xs text-pretty" style="color:var(--muc-phu)">Đóng đủ ấn trên một hàng${cfg.rows === cfg.cols ? ", cột hoặc đường chéo" : " hoặc cột"} để đạt Bingo. Nếu cả hai cùng sai một ô, mọi đường qua ô đó đều bị khóa.</p>`;
+    }
+
+    if (cfg.isHistory) {
+      const siteArchItems = getArchItemsForSite(cfg.site.id);
+      if (siteArchItems.length > 0) {
+        const remaining = siteArchItems.filter(
+          (it) => !isTileResolved(state.entries[it.id]),
+        ).length;
+        const doneArch = siteArchItems.filter((it) =>
+          isTileComplete(state.entries[it.id]),
+        ).length;
+        const panelOpen = Boolean(state.archPanelOpen);
+        const countText =
+          remaining > 0
+            ? `còn <span class="tabular-nums">${remaining}/${siteArchItems.length}</span> ô`
+            : `Đã xong <span class="tabular-nums">${doneArch}/${siteArchItems.length}</span>`;
+        html += `
+          <div data-site-arch-panel class="space-y-1.5">
+            <button type="button" data-toggle-arch-panel aria-expanded="${panelOpen}" class="w-full min-h-[44px] px-3 py-2 rounded-[6px] flex items-center justify-between gap-2 text-left text-xs cursor-pointer" style="background:var(--the);border:2px solid var(--vien);color:var(--muc);">
+              <span class="font-bold">Kiến trúc tại đây · <span class="font-semibold" style="color:${remaining > 0 ? "var(--lam)" : "var(--muc-phu)"};">${countText}</span></span>
+              <span class="font-bold shrink-0" style="color:var(--lam);">${panelOpen ? "Thu gọn" : "Xem"}</span>
+            </button>
+            ${
+              panelOpen
+                ? `<div class="grid grid-cols-1 gap-1.5">
+                  ${siteArchItems
+                    .map((it) => {
+                      const meta = archItemMeta(it);
+                      return `
+                        <button type="button" data-open-item="${it.id}" class="w-full min-h-[44px] px-3 py-2 rounded-[6px] flex items-center justify-between gap-2 text-left text-xs cursor-pointer" style="${meta.style}line-height:1.4;">
+                          <span class="font-semibold">${esc(it.title)}</span>
+                          <span class="font-bold shrink-0" style="${meta.badgeStyle}">${meta.badgeText}</span>
+                        </button>`;
+                    })
+                    .join("")}
+                </div>`
+                : ""
+            }
+          </div>
+        `;
+      }
     }
 
     // Winning Bingo Banner for non-row wins (columns / diagonals)
@@ -1139,7 +1252,14 @@ export function renderPages(state) {
           `;
     };
 
-    const advance = `${
+    const returnMeta =
+      groupType === "architecture" && state.returnToItemId
+        ? findMeta(state.returnToItemId)
+        : null;
+    const stationArchItems = isSite ? getArchItemsForStation(itemId) : [];
+    const advance = returnMeta
+      ? `<button type="button" data-open-item="${returnMeta.item.id}" class="w-full min-h-[44px] py-2.5 rounded-[6px] text-xs font-bold cursor-pointer" style="border:2px solid var(--lam);color:var(--the);background:var(--lam);">← Quay lại ${esc(returnMeta.item.title)}</button>`
+      : `${
             nextInSite
               ? `
             <button type="button" id="btnNextStop" data-open-item="${nextInSite.id}" class="w-full min-h-[44px] py-2.5 rounded-[6px] text-xs font-bold cursor-pointer" style="border:2px solid var(--lam);color:var(--the);background:var(--lam);">
@@ -1209,7 +1329,11 @@ export function renderPages(state) {
     const sheetHeader = `
           <!-- Clean Editorial Header -->
           <div class="relative pb-3 ${isResolved ? "pr-16" : ""} space-y-1.5" style="border-bottom:2px solid var(--vien);">
-
+            ${
+              returnMeta
+                ? `<button type="button" data-open-item="${returnMeta.item.id}" class="text-xs font-bold cursor-pointer hover:underline" style="color:var(--lam);">← Quay lại ${esc(returnMeta.item.title)}</button>`
+                : ""
+            }
             <div class="flex flex-wrap items-center gap-2 pt-0.5">
               <span class="hue-kicker text-xs" style="color:var(--muc-phu);">${microHeader}</span>
               <span class="hue-kicker text-xs px-2 py-0.5 rounded-[4px]" style="${badgeStyle}">
@@ -1305,6 +1429,28 @@ export function renderPages(state) {
                 `;
                 })
                 .join("")}
+            </section>
+          `
+              : ""
+          }
+
+          ${
+            stationArchItems.length > 0
+              ? `
+            <section data-station-arch-links class="pt-3 space-y-2" style="border-top:2px solid var(--vien);">
+              <div class="hue-kicker text-xs" style="color:var(--lam);">Tiện mắt săn luôn · Kiến trúc tại trạm này</div>
+              <div class="space-y-1.5">
+                ${stationArchItems
+                  .map((ar) => {
+                    const meta = archItemMeta(ar);
+                    return `
+                      <button type="button" data-open-item="${ar.id}" data-open-arch-from="${itemId}" class="w-full min-h-[44px] px-3 py-2 rounded-[6px] flex items-center justify-between gap-2 text-left text-xs cursor-pointer" style="${meta.style}line-height:1.4;">
+                        <span class="font-semibold">${esc(ar.title)}</span>
+                        <span class="font-bold shrink-0" style="${meta.badgeStyle}">${meta.badgeText}</span>
+                      </button>`;
+                  })
+                  .join("")}
+              </div>
             </section>
           `
               : ""

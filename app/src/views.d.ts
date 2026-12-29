@@ -16,6 +16,8 @@ export function renderPages(state: {
   selectedOption: number | null;
   editingNoteId: string | null;
   draftObs: Record<string, string>;
+  archPanelOpen?: boolean;
+  returnToItemId?: string | null;
   photoCount: number;
   waiting: number;
   online: boolean;

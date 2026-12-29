@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import "fake-indexeddb/auto";
 import { it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import * as storage from "../app/src/storage";
 import { App } from "../app/src/main";
 it("protects pending and single-fail DOM and retries a failed write", async () => {
@@ -377,5 +377,134 @@ it("requests the paired session even when the local trial cannot be read", async
     document.cookie = "soan-online=; Max-Age=0; path=/";
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
+  }
+});
+
+it("shows architecture side-quest panel on Đại Nội board, updates counts, and excludes ar-07/ar-08", async () => {
+  cleanup();
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close = function () {
+    this.open = false;
+  };
+  const t = storage.fresh();
+  t.screen = "board";
+  t.section = "history";
+  t.site = "dai-noi";
+  t.mode = "route";
+  t.open = null;
+  await storage.save(t);
+  const view = render(<App />);
+  try {
+    const toggle = await screen.findByText(/Kiến trúc tại đây/);
+    expect(toggle.closest("button")?.textContent).toContain("9/9");
+    fireEvent.click(toggle.closest("button")!);
+    const panel = view.container.querySelector("[data-site-arch-panel]")!;
+    for (const id of ["ar-01", "ar-02", "ar-03", "ar-04", "ar-05", "ar-06", "ar-09", "ar-10", "ar-12"]) {
+      expect(panel.querySelector(`[data-open-item="${id}"]`)).not.toBeNull();
+    }
+    expect(panel.querySelector('[data-open-item="ar-07"]')).toBeNull();
+    expect(panel.querySelector('[data-open-item="ar-08"]')).toBeNull();
+    // Open ar-02 directly from the site panel, answer correctly, close back to Đại Nội
+    const ar02 = storage.boards.find((b) => b.id === "architecture")!.items.find((i) => i.id === "ar-02")!;
+    fireEvent.click(panel.querySelector('[data-open-item="ar-02"]')!);
+    await screen.findByText(ar02.challenge.question);
+    fireEvent.click(view.container.querySelector(`[data-pick-option="${ar02.challenge.answerIndex}"]`)!);
+    fireEvent.click(view.container.querySelector('[data-action="submit-answer"]')!);
+    await screen.findByText("Giải mã câu chuyện");
+    fireEvent.click(view.container.querySelector("#btnCloseSheet")!);
+    await vi.waitFor(() => {
+      expect(view.container.querySelector("[data-toggle-arch-panel]")?.textContent).toContain("8/9");
+    });
+    await vi.waitFor(async () => {
+      const saved = await storage.load();
+      expect(saved.site).toBe("dai-noi");
+      expect(saved.entries["ar-02"].stampedBy).toBe("p1");
+    });
+  } finally {
+    view.unmount();
+  }
+});
+
+it("cross-links multi-site architecture items, prevents spoilers, and returns to the source station", async () => {
+  cleanup();
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close = function () {
+    this.open = false;
+  };
+  const archBoard = storage.boards.find((b) => b.id === "architecture")!;
+  const ar02 = archBoard.items.find((i) => i.id === "ar-02")!;
+  const ar05 = archBoard.items.find((i) => i.id === "ar-05")!;
+
+  const t = storage.fresh();
+  t.screen = "board";
+  t.section = "history";
+  t.site = "dai-noi";
+  t.open = "dn-02";
+  await storage.save(t);
+  const view = render(<App />);
+  try {
+    // Anti-spoiler on dn-02: ar-02 is linked, but its subtitle/answerKey/decode must NOT leak
+    await vi.waitFor(() => {
+      expect(view.container.querySelector('[data-station-arch-links] [data-open-item="ar-02"]')).not.toBeNull();
+    });
+    expect(view.container.innerHTML).not.toContain(ar02.subtitle);
+    expect(view.container.innerHTML).not.toContain(ar02.answerKey[0][1]);
+    expect(view.container.innerHTML).not.toContain(ar02.decode);
+
+    // Jump from dn-02 to ar-02, seal it, and return directly to Ngọ Môn
+    fireEvent.click(view.container.querySelector('[data-station-arch-links] [data-open-item="ar-02"]')!);
+    await screen.findByText(ar02.challenge.question);
+    fireEvent.click(view.container.querySelector(`[data-pick-option="${ar02.challenge.answerIndex}"]`)!);
+    fireEvent.click(view.container.querySelector('[data-action="submit-answer"]')!);
+    await screen.findByText("Giải mã câu chuyện");
+    const backBtns = await screen.findAllByText(/← Quay lại Ngọ Môn/);
+    fireEvent.click(backBtns[0]);
+    await vi.waitFor(() => {
+      expect(view.container.querySelector('[data-station-arch-links] [data-open-item="ar-02"]')?.textContent).toContain("Đã đóng ấn");
+    });
+
+    // Multi-site check for ar-05 (Khảm sành): dn-16 -> seal -> kd-07 reflects Đã đóng ấn
+    await vi.waitFor(async () => {
+      expect((await storage.load()).entries["ar-02"].stampedBy).toBe("p1");
+    });
+    const t2 = await storage.load();
+    t2.open = "dn-16";
+    await storage.save(t2);
+    view.unmount();
+    const view2 = render(<App />);
+    try {
+      await vi.waitFor(() => {
+        expect(view2.container.querySelector('[data-station-arch-links] [data-open-item="ar-05"]')).not.toBeNull();
+      });
+      fireEvent.click(view2.container.querySelector('[data-station-arch-links] [data-open-item="ar-05"]')!);
+      await screen.findByText(ar05.challenge.question);
+      fireEvent.click(view2.container.querySelector(`[data-pick-option="${ar05.challenge.answerIndex}"]`)!);
+      fireEvent.click(view2.container.querySelector('[data-action="submit-answer"]')!);
+      await screen.findByText("Giải mã câu chuyện");
+      await vi.waitFor(async () => {
+        expect((await storage.load()).entries["ar-05"].stampedBy).toBe("p1");
+      });
+      const t3 = await storage.load();
+      t3.site = "khai-dinh";
+      t3.open = "kd-07";
+      await storage.save(t3);
+      view2.unmount();
+      const view3 = render(<App />);
+      try {
+        await vi.waitFor(() => {
+          expect(view3.container.querySelector('[data-station-arch-links] [data-open-item="ar-05"]')?.textContent).toContain("Đã đóng ấn");
+        });
+      } finally {
+        view3.unmount();
+      }
+    } finally {
+      view2.unmount();
+    }
+  } finally {
+    view.unmount();
   }
 });

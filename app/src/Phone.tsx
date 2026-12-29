@@ -96,6 +96,8 @@ export function Phone({
   const [visionOpen, setVisionOpen] = useState(false);
   const [slot, edit] = useState(active);
   const [dropdown, drop] = useState(false);
+  const [archPanelOpen, setArchPanelOpen] = useState(false);
+  const [returnToItemId, setReturnToItemId] = useState<string | null>(null);
   const [filter, filterBy] = useState("all");
   const [diploma, show] = useState("");
   useTripMotion(t, confirmedEntries, readOnly);
@@ -162,6 +164,8 @@ export function Phone({
     selectedOption: picked,
     editingNoteId: editing ? open : null,
     draftObs: {},
+    archPanelOpen,
+    returnToItemId,
     canSwitch: canSwitch && !online,
     online,
   });
@@ -178,6 +182,19 @@ export function Phone({
     pickOption(null);
     editNote(false);
     show("");
+    if (
+      patch.open === null ||
+      patch.screen !== undefined ||
+      patch.site !== undefined ||
+      patch.section !== undefined
+    )
+      setReturnToItemId(null);
+    if (
+      patch.screen !== undefined ||
+      patch.site !== undefined ||
+      patch.section !== undefined
+    )
+      setArchPanelOpen(false);
     update(patch);
   }
   useEffect(() => {
@@ -303,8 +320,17 @@ export function Phone({
     }
     if (d.editSlot) return edit(d.editSlot as PlayerId);
     if (d.pickChar) return profile({ char: d.pickChar });
+    if (d.toggleArchPanel !== undefined)
+      return setArchPanelOpen((v) => !v);
     if (d.closeStation !== undefined) return navigate({ open: null });
-    if (d.openItem) return navigate({ open: d.openItem });
+    if (d.openArchFrom && d.openItem) {
+      setReturnToItemId(d.openArchFrom);
+      return navigate({ open: d.openItem });
+    }
+    if (d.openItem) {
+      if (d.openItem === returnToItemId) setReturnToItemId(null);
+      return navigate({ open: d.openItem });
+    }
     if (d.openDiploma) {
       setCelebrate(false);
       return show(d.openDiploma);

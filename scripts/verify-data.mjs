@@ -22,6 +22,9 @@ export function validate(d, progress) {
   assert.equal(new Set(d.characters.map(c => c.id)).size, 4);
   assert.match(d.meta.version, /^\d+\.\d+\.\d+$/);
   const ids = new Set();
+  const siteStationMap = new Map(
+    d.historicalSites.map(s => [s.id, new Set(s.items.map(i => i.id))]),
+  );
   const answerDist = [0, 0, 0, 0];
   const answerSeq = [];
   let legends = 0;
@@ -59,6 +62,23 @@ export function validate(d, progress) {
         legends++;
       }
       if (key === "cuisine") assert.ok(d.cuisineFilters.some(f => f.id === item.subTag), id);
+      if (key === "architecture") {
+        assert.ok(Array.isArray(item.relatedSpots), id);
+        const seenSites = new Set();
+        for (const spot of item.relatedSpots) {
+          assert.ok(spot && filled(spot.siteId) && siteStationMap.has(spot.siteId), `${id}:${spot?.siteId}`);
+          assert.ok(!seenSites.has(spot.siteId), `duplicate siteId ${spot.siteId} in ${id}`);
+          seenSites.add(spot.siteId);
+          assert.ok(Array.isArray(spot.stationIds), `${id}:${spot.siteId}`);
+          const validStations = siteStationMap.get(spot.siteId);
+          const seenStations = new Set();
+          for (const stId of spot.stationIds) {
+            assert.ok(validStations.has(stId), `${id}:${spot.siteId}:${stId}`);
+            assert.ok(!seenStations.has(stId), `duplicate stationId ${stId} in ${id}`);
+            seenStations.add(stId);
+          }
+        }
+      }
     }
   }
   assert.ok(answerDist.every(n => n >= 18), `Unbalanced answerIndex distribution: ${JSON.stringify(answerDist)}`);
