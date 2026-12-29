@@ -22,6 +22,7 @@ export function renderPages(state: {
   canSwitch: boolean;
 }): {
   body: string;
+  stationTitle: string;
   nav: string;
   sheetHeader: string;
   sheet: string;

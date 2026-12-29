@@ -2,7 +2,7 @@ import { createRoot } from "react-dom/client";
 import { useRef, useState, useReducer, useEffect } from "react";
 import { fresh, load, save, type Trip } from "./storage";
 import { Context } from "./session";
-import { Pair } from "./Pair";
+import { Pair, hasOnlineSession } from "./Pair";
 import "@fontsource-variable/source-serif-4";
 import "@fontsource/be-vietnam-pro/400.css";
 import "@fontsource/be-vietnam-pro/500.css";
@@ -13,16 +13,23 @@ import "./style.css";
 export function App() {
   const [t, set] = useReducer((_: Trip | null, v: Trip) => v, null);
   const [error, fail] = useState(false);
+  const [trialUnavailable, markUnavailable] = useState(false);
   const pending = useRef<Trip | null>(null);
   const busy = useRef(false);
   const queue = useRef(Promise.resolve());
   useEffect(() => {
     load()
       .then(set)
-      .catch(() => fail(true));
+      .catch(() => {
+        // A stale trial must never prevent restoring a separate paired trip.
+        if (hasOnlineSession()) {
+          markUnavailable(true);
+          set(fresh());
+        } else fail(true);
+      });
   }, []);
   function commit(value: Trip, draft = false) {
-    if (busy.current) return;
+    if (trialUnavailable || busy.current) return;
     busy.current = !draft;
     if (draft) set(value);
     queue.current = queue.current.then(async () => {
@@ -80,7 +87,7 @@ export function App() {
             update: (patch, draft) => commit({ ...t, ...patch }, draft),
           }}
         >
-          <Pair />
+          <Pair trialUnavailable={trialUnavailable} />
         </Context.Provider>
       ) : (
         <p>Đang mở sổ…</p>

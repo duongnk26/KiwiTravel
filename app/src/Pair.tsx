@@ -89,7 +89,9 @@ async function api<T = unknown>(
   return result;
 }
 const marker = "soan-online";
-export function Pair() {
+export const hasOnlineSession = () =>
+  document.cookie.split("; ").includes(marker + "=1");
+export function Pair({ trialUnavailable = false } = {}) {
   const trial = useTrip().t;
   const [invitation, setInvitation] = useState(() =>
     new URLSearchParams(location.hash.slice(1)).get("invite"),
@@ -114,9 +116,7 @@ export function Pair() {
   const [notice, tell] = useState("");
   const [waiting, wait] = useState(false);
   const [browsing, browse] = useState(false);
-  const [online, enable] = useState(() =>
-    document.cookie.split("; ").includes(marker + "=1"),
-  );
+  const [online, enable] = useState(hasOnlineSession);
   const snapshot = useRef<Snapshot | null>(null);
   const syncing = useRef<Promise<void> | null>(null);
   const journal = useRef<Journal | undefined>(undefined);
@@ -658,12 +658,18 @@ export function Pair() {
                 Khôi phục chuyến
               </button>
               <div className="border-t-2 border-[var(--vien)] pt-4">
+                {trialUnavailable ? (
+                  <button onClick={() => location.reload()}>
+                    Thử mở lại bản lưu trên máy
+                  </button>
+                ) : (
                 <button
                   className="w-full"
                   onClick={() => tryLocal(trial.tripId)}
                 >
                   Thử trên một máy
                 </button>
+                )}
                 <p className="mt-2 text-xs text-[var(--muc-phu)]">
                   Bản thử chỉ lưu trên máy này.
                 </p>

@@ -4,8 +4,6 @@ import {
   download,
   removeAudio,
   storedAudio,
-  getLocal,
-  saveLocal,
   recordings,
   stationAudio,
   type Recording,
@@ -107,26 +105,31 @@ async function transfer(group: string, items: Recording[], remove = false) {
   }
 }
 const snapshot = () => state;
-export function AudioPack({ trip }: { trip?: string }) {
-  const key = "soan-offer:" + trip + ":" + recordings.length;
-  const [hidden, hide] = useState(() => !!trip && !!getLocal(key));
+export function AudioPack({ compact = false }: { compact?: boolean }) {
   const [selection, select] = useState("all");
   const { stored, job, error, result } = useSyncExternalStore(
     subscribe,
     snapshot,
   );
   useEffect(() => {
-    if (!hidden) void refresh();
-  }, [hidden]);
-  if (!recordings.length || hidden) return null;
-  if (!stored) return error && !trip ? <p role="status">{error}</p> : null;
-  if (trip && !job && !result && stored.size === recordings.length) return null;
+    void refresh();
+  }, []);
+  if (!recordings.length) return null;
+  if (!stored)
+    return error ? (
+      <section className="narration audio-pack">
+        <p role="alert">{error}</p>
+        <div className="listen-controls">
+          <button onClick={() => void refresh()}>Thử lại</button>
+        </div>
+      </section>
+    ) : null;
   const group =
     groups.find((g) => g.id === (job?.group ?? selection)) ?? groups[0];
   const missing = group.items.filter((r) => !stored.has(r.audioUrl));
   const count = group.items.length - missing.length;
   const busy = !!job;
-  return (
+  const controls = (
     <section className="narration audio-pack">
       <div className="listen-controls">
         <strong>Nghe offline</strong>
@@ -147,6 +150,7 @@ export function AudioPack({ trip }: { trip?: string }) {
           <span>{recordings.length} bài</span>
         )}
       </div>
+      <p>Tải trước trên từng máy để nghe khi không có mạng.</p>
       <p role="status">
         {job
           ? job.controller
@@ -177,7 +181,7 @@ export function AudioPack({ trip }: { trip?: string }) {
                   : "Tải thuyết minh"}
               </button>
             )}
-            {!!count && (!trip || !missing.length) && (
+            {!!count && (
               <button
                 onClick={() => void transfer(group.id, group.items, true)}
               >
@@ -186,17 +190,26 @@ export function AudioPack({ trip }: { trip?: string }) {
             )}
           </>
         )}
-        {trip && (
-          <button
-            onClick={() => {
-              saveLocal(key, "1");
-              hide(true);
-            }}
-          >
-            {missing.length && !busy ? "Để sau" : "Đóng"}
-          </button>
-        )}
       </div>
     </section>
+  );
+  if (!compact) return controls;
+  const remaining = recordings.filter((r) => !stored.has(r.audioUrl));
+  return (
+    <details className="audio-offer">
+      <summary>
+        Nghe offline ·{" "}
+        {job
+          ? job.controller
+            ? `Đang tải ${job.done}/${job.total}`
+            : "Đang xóa…"
+          : error
+            ? "Kiểm tra gói tải"
+            : remaining.length
+              ? `Có thể tải sau (${mb(remaining)})`
+              : "Đã tải đủ"}
+      </summary>
+      {controls}
+    </details>
   );
 }

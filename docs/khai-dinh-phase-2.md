@@ -1,6 +1,8 @@
 # Lăng Khải Định · Đánh giá ngày 30/12/2026
 
-**Chưa duyệt sửa.** Trục chính trên app phù hợp ở mức tổng thể. Sơ đồ bỏ qua sân dưới và hai khối nhà hai bên. Các mũi tên chỉ bên rẽ và đường trong cung vượt quá bằng chứng hiện có. Giữ cả 9 trạm ở `field-check`.
+**Đã duyệt sửa và tích hợp cục bộ ngày 30/12/2026** (chưa triển khai). Đã vẽ lại nền `360×670` tách sân dưới với hai khối nhà bên, hai nhánh thang kẹp Bi Đình, rào trước bia và thang trước mặt tiền; đặt vùng quan sát chung đầu sân chầu cho `kd-02` và `kd-03`; ngắt nét (`gap: true`) tại `kd-02`, `kd-03`, `kd-05`, `kd-07`, `kd-08`, `kd-09`; cập nhật `kd-06.spot` sang “theo biển chỉ lối vào khu tham quan”. Giữ nguyên 9 ID và `access: field-check` chờ xác minh thực địa (câu hỏi về cổng khách/lối ra, điểm dừng `kd-05`, cửa vào/ra Cung Thiên Định và góc nhìn `kd-08..09`).
+
+Phần bên dưới lưu hồ sơ đối chiếu ban đầu trước khi tích hợp.
 
 Bản làm việc 0.6.0 trên `audit/lang-khai-dinh`, nền Git `749a04d` có thay đổi cục bộ. Đối chiếu [nền và mũi tên](../app/src/routeMap.js), [điểm và góc rẽ](../data/hue-routes.json), [lời dẫn](../data/hue-stations.json) với Google Maps và [nhật ký 29/12](doi-chieu-lo-trinh.md).
 

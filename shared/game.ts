@@ -8,6 +8,7 @@ export type PlayerStatus = z.infer<typeof status>;
 export const progress = z
   .object({
     stationId: z.string(),
+    questionVersion: z.literal(2).optional(),
     stampedBy: player.nullable(),
     playerStatus: z.record(player, status),
     notes: z.partialRecord(player, z.string()),
@@ -19,7 +20,7 @@ export const progress = z
     ),
   );
 export type StationProgress = z.infer<typeof progress>;
-export type Board = { cols: number; rows: number; items: { id: string }[] };
+export type Board = { id?: string; cols: number; rows: number; items: { id: string }[] };
 type Entries = Record<string, StationProgress>;
 export function createInitialProgress(board: Board): Entries {
   return Object.fromEntries(
@@ -56,6 +57,10 @@ export function applyAnswer(
   const passed = choice === answerIndex;
   return {
     ...e,
+    // A rescue continues the first player's question, even across a release.
+    ...(players.every((slot) => e.playerStatus[slot] === "pending")
+      ? { questionVersion: 2 as const }
+      : {}),
     stampedBy: passed ? p : null,
     playerStatus: { ...e.playerStatus, [p]: passed ? "passed" : "failed" },
     choices: { ...(e.choices ?? {}), [p]: choice },
@@ -80,7 +85,9 @@ export function getStationView(
     decode: done ? item.decode : null,
   };
 }
-export function buildBingoLines({ cols, rows, items }: Board) {
+export function buildBingoLines(board: Board) {
+  const { cols, rows } = board;
+  const items = walkingOrder(board);
   const line = (label: string, n: number, start: number, step: number) => ({
     label,
     ids: Array.from({ length: n }, (_, i) => items[start + step * i].id),

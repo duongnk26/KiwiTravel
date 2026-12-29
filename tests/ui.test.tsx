@@ -35,8 +35,8 @@ it("protects pending and single-fail DOM and retries a failed write", async () =
   expect(document.body.innerHTML).not.toContain("Đáp án chuẩn tại hiện trường");
   expect(document.body.innerHTML).not.toContain(">Đáp án đúng<");
   // Partner rescues with all 4 options intact
-  fireEvent.click(screen.getByText(/Chuyển sang máy/));
-  await screen.findByText(/Lượt cứu ô:/);
+  fireEvent.click(screen.getByText(/Đổi sang/));
+  await screen.findByText(/^Đến lượt bạn cứu ô$/);
   expect(
     document.querySelectorAll("[data-pick-option]:not([disabled])"),
   ).toHaveLength(4);
@@ -60,15 +60,15 @@ it("upgrades an existing Minh Mang trial without replacing its notes or stamps",
   expect(upgraded.site).toBe("minh-mang");
   expect(upgraded.open).toBe("mm-01");
   expect(upgraded.entries).toMatchObject(entries);
-  expect(Object.keys(upgraded.entries)).toHaveLength(97);
+  expect(Object.keys(upgraded.entries)).toHaveLength(103);
   expect(upgraded.entries["dn-01"].stampedBy).toBeNull();
   expect(() => storage.restore({ ...legacy, entries: {} })).toThrow();
 });
-it("upgrades a 0.3.2 trial (79 stations) to 0.5.0 (97 stations) preserving stamps, notes and ratings", () => {
+it("upgrades a 0.3.2 trial (79 stations) to 0.7.0 (103 stations) preserving stamps, notes and ratings", () => {
   const t = storage.fresh();
   const entries = { ...t.entries };
   for (const id of Object.keys(entries)) {
-    if (/^(ad|qh|bt)-\d{2}$/.test(id)) delete entries[id];
+    if (/^(ad|qh|bt)-\d{2}$|^td-1[012]$/.test(id)) delete entries[id];
   }
   expect(Object.keys(entries)).toHaveLength(79);
   entries["mm-01"].playerStatus.p1 = "passed";
@@ -77,8 +77,8 @@ it("upgrades a 0.3.2 trial (79 stations) to 0.5.0 (97 stations) preserving stamp
   entries["cu-01"].ratings = { p1: 5, p2: 4 };
   const legacy = { ...t, version: 2, contentVersion: "0.3.2", entries };
   const upgraded = storage.restore(legacy);
-  expect(upgraded.contentVersion).toBe("0.5.0");
-  expect(Object.keys(upgraded.entries)).toHaveLength(97);
+  expect(upgraded.contentVersion).toBe("0.7.0");
+  expect(Object.keys(upgraded.entries)).toHaveLength(103);
   expect(upgraded.entries["mm-01"].stampedBy).toBe("p1");
   expect(upgraded.entries["mm-01"].notes.p1).toBe("Ghi chú 0.3.2");
   expect(upgraded.entries["cu-01"].ratings).toEqual({ p1: 5, p2: 4 });
@@ -93,7 +93,7 @@ it("upgrades a 0.3.2 trial (79 stations) to 0.5.0 (97 stations) preserving stamp
   delete incomplete["dn-01"];
   expect(() => storage.restore({ ...legacy, entries: incomplete })).toThrow();
 });
-it("upgrades a 0.4.0 trial (97 stations) to 0.5.0 and resets legacy reviewing status to pending", () => {
+it("upgrades a 0.4.0 trial (97 stations) to 0.7.0 and resets legacy reviewing status to pending", () => {
   const t = storage.fresh();
   const entries = {
     ...t.entries,
@@ -107,9 +107,10 @@ it("upgrades a 0.4.0 trial (97 stations) to 0.5.0 and resets legacy reviewing st
       playerStatus: { p1: "reviewing", p2: "pending" },
     },
   };
+  for (const id of ["bt-07","bt-08","bt-09","td-10","td-11","td-12"]) Reflect.deleteProperty(entries, id);
   const legacy = { ...t, version: 2, contentVersion: "0.4.0", entries };
   const upgraded = storage.restore(legacy);
-  expect(upgraded.contentVersion).toBe("0.5.0");
+  expect(upgraded.contentVersion).toBe("0.7.0");
   expect(upgraded.entries["mm-01"].stampedBy).toBe("p1");
   expect(upgraded.entries["mm-02"].playerStatus.p1).toBe("pending");
   expect(() => storage.restore({ ...t, entries })).toThrow();
@@ -120,9 +121,9 @@ it("updates option selection and submit button even when note input is focused",
   t.open = "mm-01";
   await storage.save(t);
   render(<App />);
-  const input = (await screen.findByPlaceholderText(
-    "Ghi chú riêng (tùy chọn)...",
-  )) as HTMLInputElement;
+  const input = (await screen.findByLabelText(
+    "Ghi chú riêng (tùy chọn)",
+  )) as HTMLTextAreaElement;
   input.focus();
   fireEvent.input(input, { target: { value: "Đang ghi chú" } });
   expect(document.activeElement).toBe(input);
@@ -174,7 +175,7 @@ it("checks codex references and both resolution paths", () => {
   );
   expect(new Set(book.terms.map((t) => t.term)).size).toBe(26);
   const ids = new Set(stations.map((i) => i.id));
-  expect(ids.size).toBe(97);
+  expect(ids.size).toBe(103);
   for (const term of book.terms) {
     for (const id of [...term.stations, ...term.unlockAfter])
       expect(ids.has(id)).toBe(true);
@@ -247,7 +248,7 @@ it("recap separates Hue dates, rescues, locks, personal notes and manually assig
       stampedBy: "p1",
       playerStatus: { p1: "passed", p2: "pending" },
     });
-  expect(recap(t).done).toBe(97);
+  expect(recap(t).done).toBe(103);
   expect(recap(t).earned).toHaveLength(9);
   t.entries["dn-01"].playerStatus.p2 = "failed";
   t.entries["dn-02"].playerStatus.p2 = "failed";
@@ -282,4 +283,99 @@ it("checks all dictionary groups, sources and answer gates", () => {
   for (const x of book.terms)
     expect(v.container.textContent).toContain(x.description);
   v.unmount();
+});
+
+it("keeps original questions on review and rescue, including after reload", async () => {
+  const { renderPages } = await import("../app/src/views.js");
+  const { applyAnswer } = await import("../shared/game");
+  const { default: original } = await import("../data/hue-questions-v1.json");
+  const t = storage.fresh();
+  for (const id of ["tm-01","tm-02","tm-06","cu-01"] as const) {
+    const old = original[id].challenge;
+    const current = storage.boards.flatMap(b => b.items.map(i => ({id:i.id,challenge:i.challenge}))).find(i => i.id === id)!.challenge;
+    const right = current.answerIndex;
+    expect(old.answerIndex).toBe(right);
+    const empty = t.entries[id];
+    const sheet = (entry: typeof empty) => renderPages({
+      screen: "board", activeSiteId: "thien-mu", activeSection: id.startsWith("cu") ? "cuisine" : "history",
+      historyViewMode: "grid", players: {
+        p1: { name: "Minh", charId: t.profiles.p1.char },
+        p2: { name: "An", charId: t.profiles.p2.char },
+      }, activePlayer: "p2", editingSlot: "p2", openItemId: id,
+      entries: storage.restore({...t, entries:{...t.entries,[id]:entry}}).entries,
+      dropdownOpen: false, cuisineFilter: "all", selectedOption: null,
+      editingNoteId: null, draftObs: {}, photoCount: 0, waiting: 0, online: true, canSwitch: false,
+    }).sheet;
+    const fresh = applyAnswer(empty,"p2",right,right);
+    const { questionVersion: version, ...legacy } = fresh;
+    expect(version).toBe(2);
+    expect(sheet(empty)).toContain(current.question);
+    expect(sheet(fresh)).toContain(current.question);
+    expect(sheet(legacy)).toContain(old.question);
+    for (const option of old.options) expect(sheet(legacy)).toContain(option);
+    const miss = applyAnswer(empty,"p1",(right+1)%4,right);
+    delete miss.questionVersion;
+    expect(sheet(miss)).toContain(old.question);
+    expect(sheet(miss)).not.toContain(original[id].answerKey[0][1]);
+    expect(sheet(applyAnswer(miss,"p2",right,right))).toContain(old.question);
+  }
+});
+
+it("adds three museum stops and three Tự Đức stops to a complete 0.5.0 trip without losing question versions", () => {
+  const t = storage.fresh();
+  const entries = { ...t.entries };
+  for (const id of ["bt-07","bt-08","bt-09","td-10","td-11","td-12"]) delete entries[id];
+  expect(Object.keys(entries)).toHaveLength(97);
+  Object.assign(entries["bt-03"], {
+    questionVersion: 2, choices: { p1: 1 }, notes: { p1: "Sân" },
+    stampedBy: "p1", playerStatus: { p1: "passed", p2: "pending" },
+  });
+  const legacy = { ...t, contentVersion: "0.5.0", entries };
+  const upgraded = storage.restore(legacy);
+  expect(upgraded.entries["bt-03"]).toEqual(entries["bt-03"]);
+  for (const id of ["bt-07","bt-08","bt-09","td-10","td-11","td-12"])
+    expect(upgraded.entries[id]).toEqual(t.entries[id]);
+  delete entries["bt-06"];
+  expect(() => storage.restore(legacy)).toThrow();
+});
+
+it("adds three Tự Đức stops to a complete 0.6.0 trip without losing progress", () => {
+  const t = storage.fresh();
+  const entries = { ...t.entries };
+  for (const id of ["td-10","td-11","td-12"]) delete entries[id];
+  expect(Object.keys(entries)).toHaveLength(100);
+  Object.assign(entries["td-05"], {
+    questionVersion: 2, choices: { p1: 2 }, notes: { p1: "Nhà hát" },
+    stampedBy: "p1", playerStatus: { p1: "passed", p2: "pending" },
+  });
+  const legacy = { ...t, contentVersion: "0.6.0", entries };
+  const upgraded = storage.restore(legacy);
+  expect(upgraded.contentVersion).toBe("0.7.0");
+  expect(upgraded.entries["td-05"]).toEqual(entries["td-05"]);
+  for (const id of ["td-10","td-11","td-12"])
+    expect(upgraded.entries[id]).toEqual(t.entries[id]);
+  delete entries["td-09"];
+  expect(() => storage.restore(legacy)).toThrow();
+});
+
+it("requests the paired session even when the local trial cannot be read", async () => {
+  document.cookie = "soan-online=1; path=/";
+  const request = vi.fn(() => new Promise<Response>(() => {}));
+  vi.stubGlobal("fetch", request);
+  vi.stubGlobal("localStorage", { getItem: () => null });
+  vi.spyOn(document, "hidden", "get").mockReturnValue(false);
+  const save = vi.spyOn(storage, "save").mockClear();
+  vi.spyOn(storage, "load").mockRejectedValueOnce(Error("Thiếu tiến độ"));
+  const view = render(<App />);
+  try {
+    await vi.waitFor(() => expect(request).toHaveBeenCalled());
+    expect(JSON.stringify(request.mock.calls)).toContain("session");
+    expect(view.queryByText("Chưa thể lưu hoặc mở sổ")).toBeNull();
+    expect(save).not.toHaveBeenCalled();
+  } finally {
+    view.unmount();
+    document.cookie = "soan-online=; Max-Age=0; path=/";
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  }
 });

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "bt-07",
+    "ten_tram": "Đại pháo",
+    "cum": "Bảo tàng Cổ vật Cung đình Huế",
+    "nhiem_vu_quan_sat": "Đứng trên lối lát gạch, nhìn khẩu đại pháo gần lối vào sân bên trái khi hướng mặt về điện. Nòng pháo nằm trên loại giá đỡ nào?",
+    "giai_ma_lich_su": "Nhìn dọc theo cạnh bệ, bạn sẽ thấy các đường gấp khúc lặp lại. Bệ này giữ nòng pháo nghiêng trên thảm cỏ. Hai dãy pháo cùng hướng mắt người xem về lối lát gạch giữa sân.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "Ảnh toàn cảnh sân Điện Long An do người tham quan cung cấp ngày 29/12/2026, góc trái tiền cảnh.",
+    "status": "verified"
+  },
+  {
+    "id": "bt-08",
+    "ten_tram": "Pháp lam",
+    "cum": "Bảo tàng Cổ vật Cung đình Huế",
+    "nhiem_vu_quan_sat": "Từ giữa điện, nhìn về bên trái theo hướng từ cửa vào để tìm tủ pháp lam và nhìn kỹ phần hoa văn trên đồ dùng cung đình. Bề mặt hoa văn có đặc điểm nào?",
+    "giai_ma_lich_su": "Vẻ bóng và màu sắc dễ khiến người xem liên tưởng đến đồ sứ. Với pháp lam Huế, người thợ phủ men màu lên cốt đồng đỏ rồi nung. Ngoài khay, bát và hộp trầu, kỹ thuật này còn xuất hiện trên các chi tiết trang trí cung điện.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://huetourism.gov.vn/Thang-tram-Phap-lam-Hue.html/?pid=MTk3NDJ8Y3NkbGRs0 • TS. Trần Đức Anh Sơn, 'Những nhận thức mới về pháp lam Huế thời Nguyễn'",
+    "status": "verified"
+  },
+  {
+    "id": "bt-09",
+    "ten_tram": "Nhà Tế Tửu",
+    "cum": "Bảo tàng Cổ vật Cung đình Huế",
+    "nhiem_vu_quan_sat": "Từ Kho Chàm đi tiếp về bên phải theo biển chỉ dẫn. Tìm bảng giới thiệu chuyên đề về cuộc đời và nghệ thuật tại Nhà Tế Tửu. Tên vị vua nào xuất hiện trong tiêu đề chuyên đề?",
+    "giai_ma_lich_su": "Không gian trưng bày mở tại Nhà Tế Tửu ngày 10/1/2023. Qua những bản sao tranh và tượng sáng tác trong thời gian lưu đày ở Alger, người xem có thể tìm hiểu một phần cuộc đời vua Hàm Nghi qua nghệ thuật.",
+    "loai_thong_tin": "su_kien",
+    "nguon": "https://khamphahue.com.vn/Chuyen-trang-truyen-thong/San-vat-Phu-Loc/Chi-tiet/tid/Khong-gian-trung-bay-%E2%80%9CVua-Ham-Nghi-cuoc-doi-va-nghe-thuat%E2%80%9D.html/pid/17904/cid/81 • https://khamphahue.com.vn/Du-lich/Chi-tiet/tid/Bao-tang/cid/369/pid/0",
+    "status": "verified"
+  }
+]

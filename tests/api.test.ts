@@ -31,6 +31,19 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
   await db.query(await readFile("migrations/001.sql", "utf8"));
   await db.query(await readFile("migrations/002.sql", "utf8"));
   await db.query(await readFile("migrations/003.sql", "utf8"));
+  const migration = await readFile("migrations/004.sql", "utf8");
+  const migration5 = await readFile("migrations/005.sql", "utf8");
+  const sample = (await db.query("INSERT INTO trips(content) VALUES('0.5.0') RETURNING id")).rows[0].id;
+  await db.query("INSERT INTO station_progress VALUES($1,'bt-03',$2)", [sample, { stampedBy: "p1" }]);
+  await db.query(migration);
+  await db.query(migration);
+  const upgraded = await db.query("SELECT content, revision, state FROM trips JOIN station_progress ON trip=id WHERE id=$1", [sample]);
+  assert.deepEqual(upgraded.rows, [{content: "0.6.0", revision: 2, state: {stampedBy: "p1"}}]);
+  await db.query(migration5);
+  await db.query(migration5);
+  const upgraded5 = await db.query("SELECT content, revision, state FROM trips JOIN station_progress ON trip=id WHERE id=$1", [sample]);
+  assert.deepEqual(upgraded5.rows, [{content: "0.7.0", revision: 3, state: {stampedBy: "p1"}}]);
+  await db.query("DELETE FROM trips WHERE id=$1", [sample]);
   url.searchParams.set("options", "-c search_path=" + schema);
   process.env.DATABASE_URL = url.href;
   const { default: handler } = await import("../server/handler.js");
@@ -70,8 +83,14 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
   const a = device(),
     b = device(),
     c = device();
-  const { code } = await a("trips", profile);
-  const { tripId } = await a("session");
+  const firstDevice = device();
+  const initial = await firstDevice("trips", profile);
+  const { tripId } = await firstDevice("session");
+  await db.query("UPDATE trips SET created=now()-interval '25 hours' WHERE id=$1", [tripId]);
+  assert.equal((await firstDevice("session")).tripId, tripId);
+  const { code } = await a("recover", initial);
+  await firstDevice("session", undefined, 401);
+  assert.equal((await a("session")).tripId, tripId);
   const first = await a("invites", {});
   const invite = await a("invites", {});
   await b("join", { ...first, profile }, 403);
@@ -315,7 +334,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
     .locator(`[data-pick-option="${(mm01Right + 1) % 4}"]`)
     .click();
   await left.locator("[data-action=submit-answer]").click();
-  await expect(right.locator("#sheetContent")).toContainText("Lượt cứu ô", {
+  await expect(right.locator("#sheetContent")).toContainText("Đến lượt bạn cứu ô", {
     timeout: 10000,
   });
   await expect(right.locator("#sheetObsInput")).toHaveValue("");
@@ -608,7 +627,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
   await original.getByText("Xuất bản sao cá nhân").click();
   const buffer = await readFile(await (await download).path());
   const backup = JSON.parse(buffer.toString());
-  assert.equal(Object.keys(backup.trip.entries).length, 97);
+  assert.equal(Object.keys(backup.trip.entries).length, 103);
   assert.equal(backup.pending.length, 1);
   assert.deepEqual(Object.keys(backup).sort(), [
     "created",
@@ -625,7 +644,7 @@ test("paired trips, private notes, races, recovery and browser sync", async (ctx
   await replacement.goto(vite.resolvedUrls!.local[0]);
   await replacement.locator("[data-online=true] #btnPhonePersona").click();
   async function loadBackup() {
-    await replacement.locator("summary").click();
+    await replacement.locator("summary", { hasText: "Sao lưu" }).click();
     await replacement.locator("input[type=file]").setInputFiles({
       name: "backup.json",
       mimeType: "application/json",

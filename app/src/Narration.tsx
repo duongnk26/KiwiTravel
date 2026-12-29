@@ -19,7 +19,7 @@ export function Narration({
   identity: string;
 }) {
   const article = articles.find((a) => a.stationIds.includes(station));
-  if (!article) return null;
+  if (!article?.recording) return null;
   const { chapters, recording: r, title } = article;
   const chapter = chapters.find((c) => c.stationId === station)!;
   return (
@@ -37,19 +37,6 @@ export function Narration({
           chapter={chapter}
         />
       )}
-      <details>
-        <summary>
-          {chapter.startSec || chapter !== chapters[0]
-            ? "Đọc phần " + chapter.title
-            : "Xem lời thuyết minh"}
-        </summary>
-        {chapters.slice(chapters.indexOf(chapter)).map((c) => (
-          <div key={c.stationId}>
-            {chapters.length > 1 && <strong>{c.title}</strong>}
-            <p>{c.transcript}</p>
-          </div>
-        ))}
-      </details>
     </section>
   );
 }
@@ -195,8 +182,7 @@ function Player({
       )}
       {error && (
         <p role="status">
-          Không phát được bài. Hãy kiểm tra mạng hoặc đọc lời thuyết minh bên
-          dưới.
+          Không phát được bài. Hãy kiểm tra mạng rồi thử lại.
         </p>
       )}
     </>

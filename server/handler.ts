@@ -183,9 +183,6 @@ export default async function handler(req: Request, res: ServerResponse) {
       if (create) {
         const { startDate, ...info } = tripProfile.parse(b);
         await rows("SELECT pg_advisory_xact_lock(79581)");
-        await rows(
-          "DELETE FROM trips WHERE status='waiting' AND created<now()-interval '24 hours'",
-        );
         await rows("DELETE FROM rate_limits WHERE expires<now()");
         await capacity();
         const { id } = await one(
@@ -201,7 +198,7 @@ export default async function handler(req: Request, res: ServerResponse) {
         if (path === "join") await rows("SELECT pg_advisory_xact_lock(79581)");
         const room = await one(
           `SELECT t.id,m.profile->>'name' AS name FROM trips t JOIN invites i ON i.trip=t.id JOIN members m ON m.trip=t.id AND m.slot='p1'
- WHERE i.token=$1 AND i.expires>now() AND t.status='waiting' AND t.created>now()-interval '24 hours' FOR UPDATE OF t`,
+ WHERE i.token=$1 AND i.expires>now() AND t.status='waiting' FOR UPDATE OF t`,
           invite,
         );
         if (!room) invalid();
@@ -242,7 +239,7 @@ export default async function handler(req: Request, res: ServerResponse) {
           "SELECT trip,slot FROM recovery_tokens WHERE token=$1 FOR UPDATE",
           code,
         );
-        if (!member) invalid();
+        if (!member) fail(403, "Không tìm thấy mã khôi phục. Hãy dùng mã mới nhất của chuyến.");
         return start(member.trip, member.slot);
       }
       if (path === "logout") {
@@ -251,7 +248,7 @@ export default async function handler(req: Request, res: ServerResponse) {
         return {};
       }
       const t = await one(
-        `SELECT t.*,to_char(t.start_date,'YYYY-MM-DD') AS departure,s.slot FROM trips t JOIN sessions s ON s.trip=t.id WHERE s.token=$1 AND s.expires>now() AND (t.status!='waiting' OR t.created>now()-interval '24 hours') ${path === "photos" ? "" : read ? "FOR SHARE OF t" : "FOR UPDATE OF t,s"}`,
+        `SELECT t.*,to_char(t.start_date,'YYYY-MM-DD') AS departure,s.slot FROM trips t JOIN sessions s ON s.trip=t.id WHERE s.token=$1 AND s.expires>now() ${path === "photos" ? "" : read ? "FOR SHARE OF t" : "FOR UPDATE OF t,s"}`,
         token,
       );
       if (!t) fail(401, "Phiên đã hết hạn. Hãy khôi phục bằng mã cá nhân.");

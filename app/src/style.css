@@ -483,7 +483,7 @@ body {
   height: 100%;
 }
 .route-map .water {
-  fill: #98bee2;
+  fill: var(--lam-nhat);
 }
 .route-map .court {
   fill: white;
@@ -585,20 +585,6 @@ body {
   overflow: auto;
   margin-top: 8px;
 }
-.walk.zoomed .walk-scroll {
-  max-height: 58dvh;
-}
-.walk.zoomed .route-map {
-  width: 175%;
-}
-.walk [data-zoom] {
-  min-height: 44px;
-  color: var(--lam);
-  border: 2px solid var(--vien);
-  background: white;
-  padding: 4px 8px;
-  border-radius: 6px;
-}
 .route-map[data-site="minh-mang"] {
   min-height: 458px;
 }
@@ -625,4 +611,57 @@ body {
 @keyframes pick-answer {from{border-color:var(--vien);background-color:var(--the)}}
 @media (prefers-reduced-motion:reduce){
  #phoneViewport *,#phoneViewport *::before,#phoneViewport *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+.route-map[data-site="bao-tang-co-vat"] .route-stop span {
+  max-width: 76px;
+}
+.map-frame { position: relative; }
+.map-view {
+  position: absolute;
+  z-index: 1;
+  top: 3px;
+  right: 3px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--lam);
+  background: var(--the);
+  border: 2px solid var(--vien);
+  border-radius: 6px;
+}
+.map-view[aria-pressed="false"] path:last-child,
+.map-view[aria-pressed="true"] path:first-child { display: none; }
+.map-frame:has([data-site="bao-tang-co-vat"]) .map-view {
+  top: auto;
+  bottom: 3px;
+}
+.walk-scroll.overview .route-map {
+  min-height: 0;
+  margin-inline: auto;
+  width: min(100%, var(--overview-width));
+}
+.route-map[data-site="bao-tang-co-vat"] {
+  width: clamp(550px, 185%, 760px);
+  min-height: 0;
+}
+.walk-scroll.overview .route-map[data-site="bao-tang-co-vat"] { width: 100%; }
+.route-map[data-site="tu-duc"] {
+  width: clamp(540px, 175%, 640px);
+  min-height: 0;
+}
+.walk-scroll.overview .route-map[data-site="tu-duc"] { width: 100%; }
+.route-map[data-site="tu-duc"] .route-stop span {
+  max-width: 76px;
+}
+.route-map[data-site="khai-dinh"] .route-stop span {
+  max-width: 78px;
+}
+.overview .route-stop span { display:none; }
+.overview .route-stop b { width:24px; height:24px; font-size:12px; }
+.overview .route-stop:is([data-open-item="bt-06"],[data-open-item="bt-09"]) span {
+  display:block;
+  top:36px;
+  max-width:60px;
 }

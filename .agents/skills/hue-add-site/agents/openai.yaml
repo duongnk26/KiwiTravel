@@ -1,0 +1,4 @@
+interface:
+  display_name: "Địa điểm và bản đồ Huế"
+  short_description: "Kiểm chứng mặt bằng, sửa sơ đồ và thêm địa điểm Bingo Huế"
+  default_prompt: "Dùng $hue-add-site để kiểm chứng mặt bằng và tuyến tham quan theo Phase 2 trước khi thêm hoặc sửa sơ đồ Huế."

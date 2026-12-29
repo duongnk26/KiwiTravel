@@ -8,6 +8,16 @@ Mở trực tiếp `index.html` hoặc chạy `npm run dev:prototype` với Pyth
 
 ## Cập nhật nội dung
 
+Để thêm di tích có bảng Bingo riêng, dùng [quy trình hue-add-site](.agents/skills/hue-add-site/SKILL.md). Ví dụ yêu cầu trong Codex
+
+> $hue-add-site Thêm [tên di tích] vào app. Xếp trạm theo lối đi từ cổng, kiểm chứng nguồn và kiểm thử cả chuyến đi cũ.
+
+Để tạo riêng bản nháp 2 cột × 3 hàng, thay mã địa điểm, tiền tố hai chữ cái và tên trong lệnh sau. Tệp chứa bảng, tuyến đi và tiến độ mẫu. Lệnh giữ nguyên dữ liệu app và từ chối ghi đè tệp có sẵn.
+
+```sh
+node .agents/skills/hue-add-site/scripts/draft.mjs diem-mau xy 2x3 "Điểm mẫu" diem-mau.json
+```
+
 Dùng Node.js 22.12 trở lên. Chỉnh trạm, từ điển và bộ lọc tại `data/hue-stations.json`, tăng `meta.version` khi thay nội dung. Giữ ID và thứ tự trạm. Tiến độ mẫu theo ID nằm riêng tại `fixtures/demo-progress.json`. Năm tệp cụm là hồ sơ đợt đầu, xem báo cáo 79/79 tại [needs_check.md](needs_check.md).
 
 ```sh
@@ -44,11 +54,15 @@ npm run test:e2e
 npm run preview
 ```
 
-Kiểm thử giao diện so từng ảnh với khung điện thoại P0 tại 390 × 740, dùng cùng font và tiến độ. E2E tự chạy Vite dev ở 5188 và bản build production ở 4188. Chạy kiểm thử sau build production, không đặt biến Preview cho các bài này. Dùng Vercel preset Vite từ gốc repo, bật System Environment Variables để có VITE_VERCEL_ENV=preview khi build Preview. Chỉ phục vụ dist. Xem [kiến trúc và lộ trình](docs/ke-hoach-trien-khai.md).
+Kiểm thử giao diện dùng 42 ảnh chuẩn React ở 320, 390 và 430 px trên Chromium và WebKit macOS. Các ảnh bao gồm trang chủ, lộ trình, Bingo, thử thách có audio, lượt cứu, ô khóa và hồi ký. Tạo đủ bộ audio trước khi so sánh. Chỉ cập nhật ảnh sau khi xem và duyệt thay đổi giao diện. Chạy riêng mốc HTML cũ bằng `COMPARE_P0=1 npm run test:e2e -- p0-reference.spec.ts`. Mốc này giúp đối chiếu lịch sử, có thể báo khác biệt với React.
+
+Ba kịch bản mới nằm trong `docs/thuyet-minh/bao-tang-100.json`. Lệnh `npm run voice:batch -- --museum` dùng VieNeu v4 Diệu Ly 1×, có thể tiêu tốn hạn mức nếu thiếu bản thu. Giữ thư mục .voice/museum cùng các tệp trạng thái để tránh tạo lại. Chạy `npm run voice:manifest` và `npm run voice:manifest:check` trước build.
+
+ E2E tự chạy Vite dev ở 5188 và bản build production ở 4188. Chạy kiểm thử sau build production, không đặt biến Preview cho các bài này. Dùng Vercel preset Vite từ gốc repo, bật System Environment Variables để có VITE_VERCEL_ENV=preview khi build Preview. Chỉ phục vụ dist. Xem [kiến trúc và lộ trình](docs/ke-hoach-trien-khai.md).
 
 ## Phase 2 · v0.5.0 Preview
 
-Từ màn hình chào, chọn **Tạo chuyến mới**, chọn tên và chân dung rồi lưu mã khôi phục cá nhân. Mời bạn đồng hành bằng QR hoặc liên kết dùng một lần trong 10 phút. Trên Preview, cả hai trình duyệt cần qua lớp bảo vệ của Vercel trước khi mở liên kết. Chuyến chưa ghép hết hạn sau 24 giờ. Mỗi người có một phiên thiết bị trong 30 ngày. Khôi phục sẽ thay mã và thu hồi phiên cũ. Mất cả phiên và mã sẽ mất quyền vào chuyến.
+Từ màn hình chào, chọn **Tạo chuyến mới**, chọn tên và chân dung rồi lưu mã khôi phục cá nhân. Mời bạn đồng hành bằng QR hoặc liên kết dùng một lần trong 10 phút. Trên Preview, cả hai trình duyệt cần qua lớp bảo vệ của Vercel trước khi mở liên kết. Chuyến chờ ghép vẫn dùng được sau 24 giờ. Nếu liên kết hết hạn, hãy tạo lời mời mới. Mỗi người có một phiên thiết bị trong 30 ngày. Khôi phục sẽ thay mã và thu hồi phiên cũ. Mất cả phiên và mã sẽ mất quyền vào chuyến.
 
 Bản thử một máy vẫn dùng IndexedDB. Chuyến hai máy dùng trạng thái máy chủ, ghi chú riêng và hai điểm món ăn. Mỗi máy tự điều hướng. P3 lưu thao tác chờ trong IndexedDB trên từng máy.
 
@@ -79,7 +93,7 @@ Test API tạo và dọn schema riêng trong database thử. Bài tải bổ sun
 
 Giữ migration riêng khỏi build Vercel. Chạy migration bằng kết nối trực tiếp của đúng nhánh trước khi triển khai. Chỉ đưa DATABASE_URL của role ứng dụng nhánh tương ứng lên môi trường Vercel. Preview và production phải tách tên đăng nhập, mật khẩu và endpoint. Dùng BotID Basic cho POST /api/trips và một quy tắc WAF theo IP cho /api/trips, /api/invites*, /api/join và /api/recover. Kiểm tra trạng thái published trên Vercel.
 
-Mặc định tạo chuyến mở, tối đa 10 chuyến đã ghép có thay đổi trong 24 giờ. Server giới hạn 3 lần tạo/IP/giờ, 10 lần thử mã lỗi/IP/15 phút. Dọn chuyến chưa ghép quá 24 giờ khi có lượt tạo mới. Không tự xóa chuyến đã ghép. Đặt TRIP_CREATION_ENABLED=false để tạm dừng tạo mới. MAX_ACTIVE_TRIPS, INVITE_TTL_MINUTES, POLL_INTERVAL_MS và IDLE_POLL_INTERVAL_MS mặc định lần lượt 10, 10, 4000 và 30000. Triển khai lại sau khi đổi biến. Theo dõi thủ công ở dashboard Vercel và Neon. Từ 60% cân nhắc tăng lên 8 giây, từ 80% đóng tạo mới, từ 90% ưu tiên cập nhật khi mở app và thao tác.
+Mặc định tạo chuyến mở, tối đa 10 chuyến đã ghép có thay đổi trong 24 giờ. Server giới hạn 3 lần tạo/IP/giờ, 10 lần thử mã lỗi/IP/15 phút. Không tự xóa chuyến chờ ghép hoặc đã ghép. Đặt TRIP_CREATION_ENABLED=false để tạm dừng tạo mới. MAX_ACTIVE_TRIPS, INVITE_TTL_MINUTES, POLL_INTERVAL_MS và IDLE_POLL_INTERVAL_MS mặc định lần lượt 10, 10, 4000 và 30000. Triển khai lại sau khi đổi biến. Theo dõi thủ công ở dashboard Vercel và Neon. Từ 60% cân nhắc tăng lên 8 giây, từ 80% đóng tạo mới, từ 90% ưu tiên cập nhật khi mở app và thao tác.
 
 Trước khi gắn tag v0.5.0, thử hai máy thật chơi đủ 9 trạm Minh Mạng, khôi phục, tắt mở màn hình, thử sau khi Neon ngủ và kiểm tra p95 qua mạng thật. Chỉ sau khi nghiệm thu mới chuẩn bị DB production và phát hành. Khi rollback về v0.4.1 giữ nguyên Neon và mã khôi phục.
 

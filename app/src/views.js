@@ -2,18 +2,31 @@ import {stepNumber,walkingOrder} from "../../shared/routes";
 // Original mobile templates from P0. Only trusted SVG and escaped user text enter markup.
 import { routeMap } from "./routeMap";
 import data from "../../data/hue-stations.json";
+import previousQuestions from "../../data/hue-questions-v1.json";
+
+function questionFor(item, entry) {
+  const previous = item && previousQuestions[item.id];
+  if (!previous || !entry || entry.questionVersion === 2 ||
+      Object.values(entry.playerStatus).every(status => status === "pending")) return item;
+  return { ...item, ...previous };
+}
 import { portraits as CHARACTERS } from "./portraits";
 import {
+  buildBingoLines,
   computeBingo,
   getNextStation,
   locked as isTileBothFailed,
   other as otherSlot,
 } from "../../shared/game";
 const {
-  historicalSites: HISTORICAL_SITES,
+  historicalSites,
   extraCategories: EXTRA_CATEGORIES,
   cuisineFilters: CUISINE_FILTERS,
 } = data;
+// Keep marker indices, grid positions and line calculations in walking order.
+const HISTORICAL_SITES = historicalSites.map((site) => ({
+  ...site, items: walkingOrder(site),
+}));
 function sealDisplayText(rawName, fallback) {
   const clean = (rawName || fallback).trim().toUpperCase();
   if (!clean) return fallback;
@@ -225,6 +238,10 @@ function esc(s) {
 }
 
 export function renderPages(state) {
+  function rescueLabel(slot) {
+    return slot === state.activePlayer ? "Đến lượt bạn cứu ô" : "Chờ " + esc(pInfo(slot).name);
+  }
+
   function pInfo(slot) {
     const p = state.players[slot];
     const ch = getChar(p.charId);
@@ -291,8 +308,8 @@ export function renderPages(state) {
 
   function renderFailedStampSvg(sizeClass = "w-9 h-9") {
     return `<svg viewBox="0 0 40 40" class="${sizeClass} block" aria-hidden="true">
-          <rect x="4" y="4" width="32" height="32" rx="4" fill="none" stroke="var(--khoa-chu)" stroke-width="2" stroke-dasharray="3 2"/>
-          <path d="M12 12 L28 28 M28 12 L12 28" stroke="var(--khoa-chu)" stroke-width="3" stroke-linecap="square"/>
+          <rect x="4" y="4" width="32" height="32" rx="4" fill="none" stroke="var(--muc-phu)" stroke-width="2" stroke-dasharray="3 2"/>
+          <path d="M12 12 L28 28 M28 12 L12 28" stroke="var(--muc-phu)" stroke-width="3" stroke-linecap="square"/>
         </svg>`;
   }
 
@@ -420,7 +437,7 @@ export function renderPages(state) {
                 <div class="min-w-0 space-y-0.5">
                   <div class="hue-kicker text-xs" style="color:var(--lam);">Trạm kế tiếp · ${activeSite.shortName}</div>
                   <div class="hue-serif text-base font-semibold break-words" style="color:var(--muc);"><span class="tabular-nums">${String(stepNumber(activeSite,nextStop.id)).padStart(2, "0")}</span> · ${nextStop.title}</div>
-                  <div class="text-xs break-words" style="color:var(--muc-phu);">${oneFail ? `${esc(failedInf.name)} chưa đạt · Chờ ${esc(rescueInf.name)} cứu ô` : nextStop.subtitle}</div>
+                  <div class="text-xs break-words" style="color:var(--muc-phu);">${oneFail ? `${esc(failedInf.name)} chưa đạt · ${rescueLabel(rescueInf.slot)}` : "Mở thử thách quan sát"}</div>
                 </div>
                 <span class="text-xs font-bold shrink-0 px-2.5 py-1.5 rounded-[6px]" style="background:var(--lam);color:var(--the);">Mở →</span>
               </button>
@@ -429,10 +446,24 @@ export function renderPages(state) {
                 : ""
             }
 
+            <nav aria-label="Mục lục" class="grid grid-cols-2 gap-2">
+              ${["history", "architecture", "cuisine", "lifestyle"].map(id => {
+                const cat = EXTRA_CATEGORIES[id];
+                const done = cat ? cat.items.filter(i => state.entries[i.id].stampedBy).length : histDone;
+                const total = cat ? cat.items.length : histTotal;
+                const wins = cat ? totals.bingoMap[`cat:${id}`] : HISTORICAL_SITES.reduce((sum, site) => sum + (totals.bingoMap[`site:${site.id}`] || 0), 0);
+                return `
+                  <button type="button" data-open-section="${id}" class="text-left p-2 rounded-[6px] text-xs font-bold" style="background:var(--lam-nhat);border:2px solid var(--lam);color:var(--muc);">
+                    ${cat ? cat.name : "Di tích &amp; Lịch sử"}
+                    <span class="block tabular-nums font-medium" style="color:var(--lam)">${done}/${total} ấn${wins ? ` · ${wins} Bingo` : ""}</span>
+                  </button>`;
+              }).join("")}
+            </nav>
+
             <!-- Di tích & Lịch sử — Clean 2-Column Compact Monument Cards -->
             <section class="space-y-2 pt-1">
               <div class="flex items-baseline justify-between gap-2 pb-1" style="border-bottom:2px solid var(--vien);">
-                <button type="button" data-open-section="history" class="hue-kicker text-xs cursor-pointer hover:underline" style="color:var(--muc);">Di tích &amp; Lịch sử</button>
+                <h3 class="hue-kicker text-xs">Chọn di tích</h3>
                 <span class="text-xs tabular-nums font-bold" style="color:var(--lam);">${histDone}/${histTotal}</span>
               </div>
               <div class="grid grid-cols-2 gap-2">
@@ -474,36 +505,7 @@ export function renderPages(state) {
               </div>
             </section>
 
-            <!-- 3 Thematic Categories — Crisp Solid Rows -->
-            <section class="space-y-2">
-              ${[{ id: "architecture" }, { id: "cuisine" }, { id: "lifestyle" }]
-                .map(({ id }) => {
-                  const cat = EXTRA_CATEGORIES[id];
-                  const d = cat.items.filter(
-                    (i) => state.entries[i.id].stampedBy,
-                  ).length;
-                  const p = Math.round((d / cat.items.length) * 100);
-                  const b = totals.bingoMap[`cat:${id}`] || 0;
-                  return `
-                  <button type="button" data-open-section="${id}" class="w-full text-left px-3 py-2.5 rounded-[6px] space-y-1.5 cursor-pointer" style="background:var(--the);border:2px solid var(--vien);">
-                    <div class="flex items-baseline justify-between gap-2">
-                      <div class="min-w-0">
-                        <div class="hue-serif text-base font-semibold" style="color:var(--muc);">${cat.name}</div>
-                        <div class="text-xs mt-0.5 break-words" style="color:var(--muc-phu);">${cat.subtitle}</div>
-                      </div>
-                      <div class="text-right shrink-0">
-                        <div class="text-xs tabular-nums font-bold" style="color:var(--lam);">${d}/${cat.items.length}</div>
-                        ${b > 0 ? `<div class="text-xs font-bold" style="color:var(--muc);">${b} Bingo</div>` : ""}
-                      </div>
-                    </div>
-                    <div class="h-[4px] rounded-[6px] overflow-hidden" style="background:var(--vien);">
-                      <div class="h-full" style="width:${p}%;background:${b > 0 ? "var(--muc)" : "var(--lam)"};"></div>
-                    </div>
-                  </button>
-                `;
-                })
-                .join("")}
-            </section>
+
           </div>
         `;
   }
@@ -537,6 +539,7 @@ export function renderPages(state) {
     // Slim top row (no duplicate title/size on history boards since dropdown is right below)
     let html = `
           <div class="space-y-2.5 pb-2">
+            ${cfg.isHistory ? '<div data-board-header class="sticky top-0 z-40 bg-(--nen) space-y-1 pb-1">' : ""}
             <div class="flex items-center justify-between gap-2 pb-1.5" style="border-bottom:2px solid var(--vien);">
               <button type="button" id="btnBackToHome" class="text-xs font-bold cursor-pointer hover:underline shrink-0" style="color:var(--lam);">
                 ← Trang chủ
@@ -595,13 +598,15 @@ export function renderPages(state) {
               }
             </div>
 
-            <div class="flex items-center gap-5 whitespace-nowrap" style="border-bottom:2px solid var(--vien);">
-              <button type="button" data-history-mode="route" aria-pressed="${state.historyViewMode === "route"}" class="text-xs font-bold pb-1.5 cursor-pointer" style="color:${state.historyViewMode === "route" ? "var(--lam)" : "var(--muc-phu)"};border-bottom:${state.historyViewMode === "route" ? "3px solid var(--lam)" : "3px solid transparent"};">
+            <div class="flex items-center gap-4 whitespace-nowrap" style="border-bottom:2px solid var(--vien);">
+              <button type="button" data-history-mode="route" aria-pressed="${state.historyViewMode === "route"}" class="text-xs font-bold min-h-[44px] cursor-pointer" style="color:${state.historyViewMode === "route" ? "var(--lam)" : "var(--muc-phu)"};border-bottom:${state.historyViewMode === "route" ? "3px solid var(--lam)" : "3px solid transparent"};">
                 Lộ trình
               </button>
-              <button type="button" data-history-mode="bingo" aria-pressed="${state.historyViewMode === "bingo"}" class="text-xs font-bold pb-1.5 cursor-pointer" style="color:${state.historyViewMode === "bingo" ? "var(--lam)" : "var(--muc-phu)"};border-bottom:${state.historyViewMode === "bingo" ? "3px solid var(--lam)" : "3px solid transparent"};">
+              <button type="button" data-history-mode="bingo" aria-pressed="${state.historyViewMode === "bingo"}" class="text-xs font-bold min-h-[44px] cursor-pointer" style="color:${state.historyViewMode === "bingo" ? "var(--lam)" : "var(--muc-phu)"};border-bottom:${state.historyViewMode === "bingo" ? "3px solid var(--lam)" : "3px solid transparent"};">
                 Bảng Bingo
               </button>
+              ${state.historyViewMode === "route" ? '<span class="ml-auto text-xs whitespace-normal text-right text-(--muc-phu)">Xem luật ở Bảng Bingo</span>' : ""}
+            </div>
             </div>
           `;
     } else if (state.activeSection === "cuisine") {
@@ -610,13 +615,17 @@ export function renderPages(state) {
               ${CUISINE_FILTERS.map((f) => {
                 const act = state.cuisineFilter === f.id;
                 return `
-                  <button type="button" data-cuisine-filter="${f.id}" class="text-xs font-bold pb-1.5 cursor-pointer shrink-0" style="color:${act ? "var(--lam)" : "var(--muc-phu)"};border-bottom:${act ? "3px solid var(--lam)" : "3px solid transparent"};">
+                  <button type="button" data-cuisine-filter="${f.id}" class="text-xs font-bold min-h-[44px] cursor-pointer shrink-0" style="color:${act ? "var(--lam)" : "var(--muc-phu)"};border-bottom:${act ? "3px solid var(--lam)" : "3px solid transparent"};">
                     ${f.label}
                   </button>
                 `;
               }).join("")}
             </div>
           `;
+    }
+
+    if (!cfg.isHistory || state.historyViewMode === "bingo") {
+      html += `<p class="text-xs text-pretty" style="color:var(--muc-phu)">Đóng đủ ấn trên một hàng${cfg.rows === cfg.cols ? ", cột hoặc đường chéo" : " hoặc cột"} để đạt Bingo. Nếu cả hai cùng sai một ô, mọi đường qua ô đó đều bị khóa.</p>`;
     }
 
     // Winning Bingo Banner for non-row wins (columns / diagonals)
@@ -662,15 +671,14 @@ export function renderPages(state) {
           return {
             kind: "rescue",
             next,
-            status: "Chờ " + esc(pInfo(waiting).name),
+            status: rescueLabel(waiting),
           };
         }
         return { kind: "", next, status: next ? "Kế tiếp" : "Chưa đối chiếu" };
       });
       const pending = markers.find((m) => m.next);
-      html += `<div class="text-xs flex justify-between gap-2 flex-wrap">
-        <button type="button" class="font-bold" ${nextStop ? `data-open-item="${nextStop.id}"` : "disabled"} style="color:var(--lam)">${nextStop ? `${pending.status} · ${stepNumber(cfg.site,nextStop.id)}. ${nextStop.title}` : "Đã đi hết các trạm"}</button>
-        <span style="color:var(--muc-phu)">Chạm số để mở trạm</span>
+      html += `<div data-route-next class="text-xs">
+        <button type="button" class="font-bold w-full min-h-[44px] rounded-[6px] px-2 py-2 enabled:bg-[var(--lam)] enabled:text-white" ${nextStop ? `data-open-item="${nextStop.id}"` : "disabled"}>${nextStop ? `${pending.status} · ${stepNumber(cfg.site,nextStop.id)}. ${nextStop.title}` : "Đã đi hết các trạm"}</button>
       </div>${routeMap(cfg.site, markers)}`;
     } else {
       // Row-grouped Bingo grid so winning rows get a thick --muc border + solid --muc header bar
@@ -717,13 +725,13 @@ export function renderPages(state) {
         const ownerColor = stamped
           ? inf.color
           : bothFailed
-            ? "var(--khoa-chu)"
+            ? "var(--muc-phu)"
             : isNext || oneFailed
               ? "var(--lam)"
               : "var(--muc-phu)";
-        const titleColor = bothFailed ? "var(--khoa-chu)" : "var(--muc)";
+        const titleColor = "var(--muc)";
         const numColor = bothFailed
-          ? "var(--khoa-chu)"
+          ? "var(--muc-phu)"
           : isNext
             ? "var(--lam)"
             : "var(--muc-phu)";
@@ -774,7 +782,7 @@ export function renderPages(state) {
                         : bothFailed
                           ? "Không đạt"
                           : oneFailed
-                            ? `Chờ ${esc(rescueInf.name)}`
+                            ? rescueLabel(rescueInf.slot)
                             : isNext
                               ? "Kế tiếp"
                               : ""
@@ -811,6 +819,7 @@ export function renderPages(state) {
       html += `</div>`;
     }
 
+    if (onRoute) return html + "</div>";
     // Minimal Stamp Legend
     const p1 = pInfo("p1");
     const p2 = pInfo("p2");
@@ -820,7 +829,7 @@ export function renderPages(state) {
                 <span class="flex items-center gap-1.5"><span class="seal-ink">${renderSealStamp("p1", p1.name, "w-5 h-5", { rough: false })}</span>${esc(p1.name)}</span>
                 <span class="flex items-center gap-1.5"><span class="seal-ink">${renderSealStamp("p2", p2.name, "w-5 h-5", { rough: false })}</span>${esc(p2.name)}</span>
               </div>
-              <span class="font-medium" style="color:var(--muc-phu);">${onRoute ? "Sơ đồ minh họa, không theo tỷ lệ" : "Chạm vào ô để mở nhiệm vụ"}</span>
+              <span class="font-medium" style="color:var(--muc-phu);">Chạm vào ô để mở nhiệm vụ</span>
             </div>
           </div>
         `;
@@ -906,7 +915,8 @@ export function renderPages(state) {
     const meta = findMeta(itemId);
     const e = state.entries[itemId];
     if (!meta || !e) return;
-    const { item, groupType, groupId, groupName } = meta;
+    const { groupType, groupId, groupName } = meta;
+    const item = questionFor(meta.item, e);
     const isSite = groupType === "history";
     const site = isSite ? HISTORICAL_SITES.find((s) => s.id === groupId) : null;
     const nextInSite = site
@@ -965,7 +975,7 @@ export function renderPages(state) {
       badgeStyle =
         "color:var(--lam);border:2px dashed var(--lam);background:var(--lam-nhat);";
     } else if (isRescueTurn) {
-      badgeText = `Lượt cứu ô · Chờ ${esc(curInf.name)}`;
+      badgeText = rescueLabel(cur);
       badgeStyle =
         "color:var(--lam);border:2px dashed var(--lam);background:var(--lam-nhat);";
     }
@@ -985,14 +995,17 @@ export function renderPages(state) {
           </ul>
         `;
 
+    const noteField = `
+      <label for="sheetObsInput" class="block text-xs font-semibold">Ghi chú riêng (tùy chọn)</label>
+      <textarea id="sheetObsInput" maxlength="1000" rows="2" class="journal-input w-full py-1.5 text-xs min-h-[44px] max-h-40 resize-y [field-sizing:content]">${esc(draftVal)}</textarea>`;
     const renderNoteRow = (allowEdit) => {
       if (allowEdit && state.editingNoteId === itemId) {
         return `
               <div class="space-y-1.5">
-                <input id="sheetObsInput" maxlength="1000" type="text" value="${esc(draftVal)}" placeholder="Ghi nhanh điều bạn thấy..." class="journal-input w-full py-1 text-xs" />
+                ${noteField}
                 <div class="flex justify-end gap-2">
-                  <button type="button" id="btnCancelEditNote" class="text-xs px-2 py-1 cursor-pointer" style="color:var(--muc-phu);">Hủy</button>
-                  <button type="button" id="btnSaveEditedNote" class="text-xs font-bold px-2.5 py-1 rounded-[6px] cursor-pointer" style="border:2px solid var(--lam);color:var(--lam);background:var(--the);">Lưu ghi chú</button>
+                  <button type="button" id="btnCancelEditNote" class="min-h-[44px] min-w-[44px] text-xs px-2 py-1 cursor-pointer" style="color:var(--muc-phu);">Hủy</button>
+                  <button type="button" id="btnSaveEditedNote" class="min-h-[44px] min-w-[44px] text-xs font-bold px-2.5 py-1 rounded-[6px] cursor-pointer" style="border:2px solid var(--lam);color:var(--lam);background:var(--the);">Lưu ghi chú</button>
                 </div>
               </div>
             `;
@@ -1000,14 +1013,14 @@ export function renderPages(state) {
       const ownerLabel = esc(curInf.name);
       return `
             <div class="flex items-start justify-between gap-2 text-xs" style="line-height:1.4;">
-              <span style="color:var(--muc);">
+              <span class="min-w-0 wrap-anywhere" style="color:var(--muc);">
                 ${
                   savedNote
-                    ? `<span class="font-bold" style="color:var(--muc-phu);">Ghi chú của ${ownerLabel}:</span> “${esc(savedNote)}”`
+                    ? `<span class="font-bold" style="color:var(--muc-phu);">Ghi chú của ${ownerLabel}:</span> <span class="whitespace-pre-wrap">“${esc(savedNote)}”</span>`
                     : `<span style="color:var(--muc-phu);">Chưa có ghi chú riêng của ${ownerLabel}.</span>`
                 }
               </span>
-              ${allowEdit ? `<button type="button" id="btnEditNote" class="text-xs font-bold underline shrink-0 cursor-pointer" style="color:var(--lam);">${savedNote ? "Sửa" : "Thêm ghi chú"}</button>` : ""}
+              ${allowEdit ? `<button type="button" id="btnEditNote" class="min-h-[44px] min-w-[44px] text-xs font-bold underline shrink-0 cursor-pointer" style="color:var(--lam);">${savedNote ? "Sửa" : "Thêm ghi chú"}</button>` : ""}
             </div>
           `;
     };
@@ -1033,6 +1046,7 @@ export function renderPages(state) {
                   })
                   .join("")}
               </div>
+              <div class="sticky bottom-0 z-10 bg-(--the) pt-1" style="padding-bottom:max(4px,env(safe-area-inset-bottom));">
               <button type="button" data-action="submit-answer" ${selectedOption === null ? "disabled" : ""} class="${selectedOption === null ? "w-full py-3 px-4 rounded-[6px] flex items-center justify-center gap-2" : "stamp-cta w-full py-3 px-4 flex items-center justify-center gap-2 cursor-pointer"}" style="${selectedOption === null ? "background:var(--nen);border:2px solid var(--vien);color:var(--muc-phu);" : `background:${curInf.color};border-color:${curInf.color};`}">
                 ${selectedOption === null ? "" : renderButtonSealIcon(curInf.slot, "var(--the)")}
                 <span class="text-xs font-bold">${
@@ -1043,6 +1057,7 @@ export function renderPages(state) {
                       : `Chốt đáp án ${letters[selectedOption]} · Đóng ấn (${esc(curInf.name)})`
                 }</span>
               </button>
+              </div>
             `;
       }
       if (!isResolved && isCurFailed) {
@@ -1124,59 +1139,53 @@ export function renderPages(state) {
           `;
     };
 
+    const advance = `${
+            nextInSite
+              ? `
+            <button type="button" id="btnNextStop" data-open-item="${nextInSite.id}" class="w-full min-h-[44px] py-2.5 rounded-[6px] text-xs font-bold cursor-pointer" style="border:2px solid var(--lam);color:var(--the);background:var(--lam);">
+              Trạm tiếp theo · <span class="tabular-nums">${String(stepNumber(site,nextInSite.id)).padStart(2, "0")}</span> ${nextInSite.title} →
+            </button>
+          `
+              : ""
+          }` || (isResolved ? `<button type="button" data-close-station class="w-full min-h-[44px] rounded-[6px] text-xs font-bold" style="background:var(--lam);color:var(--the)">Quay lại</button>` : "");
+    const resultDetails = () => `
+            ${advance}
+            <div class="px-3 py-2.5 space-y-2 rounded-[6px]" style="background:var(--nen);border:2px solid var(--vien);border-left:4px solid var(--lam);">
+              <div class="hue-kicker text-xs" style="color:var(--lam);">Đáp án chuẩn tại hiện trường</div>
+              ${renderAnswerKeyList()}
+            </div>
+            <aside aria-label="Ghi chú riêng" class="pt-2">${renderNoteRow(true)}</aside>
+          `;
     let statusPanelHtml = "";
     if (stamped) {
       statusPanelHtml = `
-            <div class="px-3 py-2.5 space-y-2 rounded-[6px]" style="background:var(--nen);border:2px solid var(--vien);border-left:4px solid var(--lam);">
-              <div class="hue-kicker text-xs" style="color:var(--lam);">Đáp án chuẩn tại hiện trường</div>
-              ${renderNoteRow(true)}
-              ${renderAnswerKeyList()}
-            </div>
-            <div>
-              ${
-                e.stampedBy === cur && !state.online
-                  ? `
-                <button type="button" data-action="reset-tile" class="w-full py-2 px-4 rounded-[6px] flex items-center justify-center gap-2 cursor-pointer" style="background:var(--the);border:2px solid var(--vien);color:var(--muc-phu);">
-                  ${renderButtonSealIcon(inf.slot, inf.color)}
-                  <span class="text-xs font-bold">Gỡ ấn &amp; đặt lại ô</span>
-                </button>
-              `
-                  : `
-                <div class="py-2 px-3 rounded-[6px] text-center text-xs font-medium" style="border:2px solid var(--vien);color:var(--muc-phu);background:var(--nen);">
-                  ${esc(inf.name)} đã đóng ấn hoàn thành ô này
-                </div>
-              `
-              }
+            <div class="flex items-center gap-3 text-sm font-bold" style="color:${inf.color}">
+              <span class="seal-ink shrink-0" style="transform:rotate(${rot})">${renderSealStamp(inf.slot, inf.name, "w-12 h-12")}</span>
+              ${esc(inf.name)} đã ${Object.values(e.playerStatus).includes("failed") ? "cứu ô và " : ""}đóng ấn
             </div>
           `;
     } else if (bothFailed) {
+      const board = site ?? Object.values(EXTRA_CATEGORIES).find((b) => b.id === groupId);
+      const blocked = buildBingoLines(board).filter((line) => line.ids.includes(itemId));
       statusPanelHtml = `
             <div class="px-3 py-2.5 space-y-1 rounded-[6px]" style="background:var(--khoa);border:2px solid var(--vien);">
               <div class="hue-serif text-sm font-semibold" style="color:var(--muc);">Ô này đã khóa (Cả hai chọn chưa đúng)</div>
               <p class="text-xs" style="color:var(--muc-phu);line-height:1.4;">
-                Cả ${esc(pInfo("p1").name)} và ${esc(pInfo("p2").name)} đều chọn chưa đúng. Ô này đã bị khóa — các đường Bingo đi qua đây không thể hoàn thành.
+                Cả ${esc(pInfo("p1").name)} và ${esc(pInfo("p2").name)} đều chọn chưa đúng. Đường Bingo bị khóa: ${blocked.map((line) => line.label).join(", ")}.
               </p>
             </div>
-            <div class="px-3 py-2.5 space-y-2 rounded-[6px]" style="background:var(--nen);border:2px solid var(--vien);border-left:4px solid var(--lam);">
-              <div class="hue-kicker text-xs" style="color:var(--lam);">Đáp án chuẩn tại hiện trường</div>
-              ${renderNoteRow(true)}
-              ${renderAnswerKeyList()}
-            </div>
-            ${state.online?"":`<button type="button" data-action="reset-tile" class="w-full py-2 px-3 rounded-[6px] text-xs font-bold cursor-pointer" style="background:var(--the);border:2px solid var(--vien);color:var(--muc-phu);">
-              Đặt lại ô này
-            </button>`}
           `;
     } else if (isCurFailed) {
       statusPanelHtml = `
             <div class="px-3 py-2.5 space-y-2 rounded-[6px]" style="background:var(--lam-nhat);border:2px dashed var(--lam);">
               <div class="hue-serif text-sm font-semibold" style="color:var(--muc);">${esc(curInf.name)} đã chọn chưa đúng</div>
               <p class="text-xs" style="color:var(--muc-phu);line-height:1.4;">
-                Đáp án đúng và giải mã đang được giữ kín để ${esc(otherInf.name)} tự quan sát và cứu ô Bingo này. Hãy cùng bàn bạc trước khi chốt lượt cuối.
+                Còn một lượt cho ${esc(otherInf.name)} cứu ô. Hãy cùng quan sát và bàn bạc trước khi chốt.
               </p>
               ${
                 state.canSwitch
-                  ? `<button type="button" data-action="switch-to-other" class="w-full py-2 px-3 rounded-[6px] text-xs font-bold cursor-pointer" style="border:2px solid var(--lam);color:var(--lam);background:var(--the);">
-                Chuyển sang máy ${esc(otherInf.name)} để cứu ô này →
+                  ? `<button type="button" data-action="switch-to-other" class="min-h-[44px] w-full py-2 px-3 rounded-[6px] text-xs font-bold cursor-pointer" style="border:2px solid var(--lam);color:var(--lam);background:var(--the);">
+                Đổi sang ${esc(otherInf.name)} để cứu ô này →
               </button>`
                   : ""
               }
@@ -1199,30 +1208,25 @@ export function renderPages(state) {
     const showDecode = isResolved;
     const sheetHeader = `
           <!-- Clean Editorial Header -->
-          <div class="relative pb-3 pr-10 space-y-1.5" style="border-bottom:2px solid var(--vien);">
-            <button type="button" id="btnCloseSheet" aria-label="Đóng thẻ" class="absolute top-0 right-0 w-7 h-7 rounded-[6px] flex items-center justify-center text-xs font-bold cursor-pointer" style="background:var(--nen);border:2px solid var(--vien);color:var(--muc);z-index:25;">
-              ✕
-            </button>
+          <div class="relative pb-3 ${isResolved ? "pr-16" : ""} space-y-1.5" style="border-bottom:2px solid var(--vien);">
+
             <div class="flex flex-wrap items-center gap-2 pt-0.5">
               <span class="hue-kicker text-xs" style="color:var(--muc-phu);">${microHeader}</span>
               <span class="hue-kicker text-xs px-2 py-0.5 rounded-[4px]" style="${badgeStyle}">
                 ${badgeText}
               </span>
             </div>
-            <h3 class="hue-serif text-xl font-semibold" style="color:var(--muc);">
-              ${item.title}
-            </h3>
-            <p class="text-xs" style="color:var(--muc-phu);">${item.subtitle}</p>
+            ${isResolved ? `<p class="text-xs" style="color:var(--muc-phu);">${item.subtitle}</p>` : ""}
             ${
               stamped
                 ? `
-              <span class="seal-ink absolute bottom-1.5 right-9 z-20" style="--seal-rot:${rot};transform:rotate(${rot});">
+              <span class="seal-ink absolute bottom-1.5 right-1 z-20" style="--seal-rot:${rot};transform:rotate(${rot});">
                 ${renderSealStamp(inf.slot, inf.name, "w-12 h-12")}
               </span>
             `
                 : bothFailed
                   ? `
-              <span class="absolute bottom-1.5 right-9 z-20 pointer-events-none" style="transform:rotate(-8deg);">
+              <span class="absolute bottom-1.5 right-1 z-20 pointer-events-none" style="transform:rotate(-8deg);">
                 ${renderFailedStampSvg("w-11 h-11")}
               </span>
             `
@@ -1233,13 +1237,11 @@ export function renderPages(state) {
     const sheet = `
           <!-- Step 01: Observation & A/B/C/D Challenge -->
           <section class="space-y-2.5">
-            <div class="hue-kicker text-xs" style="color:var(--lam);">Quan sát &amp; Thử thách</div>
-            <p class="text-sm" style="color:var(--muc);line-height:1.45;">${esc(item.spot)}</p>
             ${
               isRescueTurn
                 ? `
               <div class="px-3 py-2 text-xs rounded-[6px]" style="background:var(--lam-nhat);border:2px dashed var(--lam);color:var(--muc);line-height:1.4;">
-                Lượt cứu ô: <strong>${esc(otherInf.name)}</strong> đã chọn chưa đúng — hãy bàn nhau và quan sát kỹ lại! Nếu chọn sai lần nữa, ô này sẽ bị khóa và chặn đường Bingo.
+                <strong>${esc(otherInf.name)}</strong> đã chọn chưa đúng. Nếu bạn chọn sai, ô này và các đường Bingo đi qua ô sẽ bị khóa.
               </div>
             `
                 : ""
@@ -1249,16 +1251,17 @@ export function renderPages(state) {
             ${
               !isResolved && curStatus === "pending"
                 ? `
-              <input id="sheetObsInput" maxlength="1000" type="text" value="${esc(draftVal)}" placeholder="Ghi chú riêng (tùy chọn)..." class="journal-input w-full py-1.5 text-xs" />
+              ${noteField}
             `
                 : ""
             }
           </section>
 
           <!-- Step 02: Verdict & Answer Key (STRICTLY LOCKED until resolved) -->
-          <section class="pt-3 space-y-2.5" style="border-top:2px solid var(--vien);">
+          <section id="stationVerdict" tabindex="-1" aria-label="Kết quả lần chốt" class="pt-3 space-y-2.5" style="border-top:2px solid var(--vien);">
             <div class="hue-kicker text-xs" style="color:${isResolved ? "var(--lam)" : "var(--muc-phu)"};">Kết quả &amp; Đáp án</div>
             ${statusPanelHtml}
+            ${isResolved ? resultDetails() : ""}
           </section>
 
           <!-- Step 03: Historical Decode (ONLY after stamped or both-failed) -->
@@ -1319,15 +1322,13 @@ export function renderPages(state) {
             </button>
           </section>
 
-          ${
-            nextInSite
-              ? `
-            <button type="button" id="btnNextStop" data-open-item="${nextInSite.id}" class="w-full py-2.5 rounded-[6px] text-xs font-bold cursor-pointer" style="border:2px solid var(--lam);color:var(--lam);background:var(--the);">
-              Trạm tiếp theo · <span class="tabular-nums">${String(stepNumber(site,nextInSite.id)).padStart(2, "0")}</span> ${nextInSite.title} →
-            </button>
-          `
-              : ""
-          }
+          ${!isResolved && (curStatus === "failed" || isRescueTurn)
+            ? '<button type="button" data-close-station class="min-h-[44px] w-full text-xs font-semibold underline">Để sau · Giữ lượt cứu ô</button>'
+            : !isResolved ? advance : ""}
+          ${!state.online && (bothFailed || e.stampedBy === cur) ? `
+            <button type="button" data-action="reset-tile" class="w-full min-h-[44px] text-xs font-medium underline" style="color:var(--muc-phu)">
+              ${bothFailed ? "Đặt lại ô này" : "Gỡ ấn &amp; đặt lại ô"}
+            </button>` : ""}
         `;
     return { sheetHeader, sheet };
   }
@@ -1380,6 +1381,7 @@ export function renderPages(state) {
   const { sheetHeader = "", sheet = "" } =
     (state.openItemId && renderSheetContent(state.openItemId)) || {};
   return {
+    stationTitle: state.openItemId ? questionFor(findMeta(state.openItemId)?.item, state.entries[state.openItemId])?.title : "",
     body: screens[state.screen](),
     nav: state.screen === "setup" ? "" : navigation(),
     sheetHeader,

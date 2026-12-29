@@ -1,0 +1,1632 @@
+{
+  "dn-01": {
+    "challenge": {
+      "question": "Kỳ Đài có mấy tầng bệ chồng nhau và bao nhiêu khẩu Cửu Vị Thần Công bày gần đó?",
+      "options": [
+        "2 tầng bệ, 8 khẩu súng",
+        "3 tầng bệ, 9 khẩu súng",
+        "3 tầng bệ, 12 khẩu súng",
+        "4 tầng bệ, 9 khẩu súng"
+      ],
+      "answerIndex": 1
+    },
+    "answerKey": [
+      [
+        "Số tầng bệ Kỳ Đài",
+        "3 tầng chóp cụt chồng nhau (cao ~17,5m)"
+      ],
+      [
+        "Súng thần công",
+        "9 khẩu — 4 khẩu (Tứ thời) và 5 khẩu (Ngũ hành)"
+      ]
+    ]
+  },
+  "dn-02": {
+    "subtitle": "5 lối vòm & Lầu Ngũ Phụng",
+    "challenge": {
+      "question": "Hai cửa vòm cong ngoài cùng ở hai cánh chữ U của Ngọ Môn xưa dành cho ai?",
+      "options": [
+        "Các hoàng tử và phi tần",
+        "Binh lính, voi và ngựa theo hầu",
+        "Hoàng đế khi đại triều",
+        "Quan văn võ tam phẩm trở lên"
+      ],
+      "answerIndex": 1
+    },
+    "answerKey": [
+      [
+        "Cửa chính giữa",
+        "Viền khung vàng, dành riêng cho nhà vua"
+      ],
+      [
+        "2 cửa ngoài cùng",
+        "Vòm cong đặt trên cánh chữ U, cho binh lính – voi ngựa"
+      ]
+    ]
+  },
+  "dn-04": {
+    "challenge": {
+      "question": "Đứng từ ngai vàng nhìn ra sân Đại Triều Nghi, hai hàng bia phẩm quan xếp ra sao?",
+      "options": [
+        "Cả hai dãy đều chỉ khắc phẩm quan võ",
+        "Bên Đông quan võ, bên Tây quan văn",
+        "Xen kẽ văn võ trên cả hai dãy bia",
+        "Bên Đông quan văn, bên Tây quan võ"
+      ],
+      "answerIndex": 3
+    },
+    "answerKey": [
+      [
+        "Bố trí trên sân",
+        "2 dãy đối xứng: bên Đông quan văn, bên Tây quan võ"
+      ],
+      [
+        "Nội dung khắc bia",
+        "Ghi thứ bậc từ Chánh/Tòng Nhất đến Cửu phẩm"
+      ]
+    ]
+  },
+  "dn-05": {
+    "challenge": {
+      "question": "Hệ thống cột gỗ lim sơn son thếp vàng chịu lực bên trong Điện Thái Hòa có bao nhiêu cột?",
+      "options": [
+        "128 cột gỗ lim",
+        "48 cột gỗ lim",
+        "64 cột gỗ lim",
+        "80 cột gỗ lim"
+      ],
+      "answerIndex": 3
+    },
+    "answerKey": [
+      [
+        "Kiểu mái đặc trưng",
+        "2 mái nối liền nhau ('trùng thiềm điệp ốc')"
+      ],
+      [
+        "Hệ cột chịu lực",
+        "80 cột gỗ lim sơn son thếp vàng chạm rồng mây"
+      ]
+    ]
+  },
+  "dn-07": {
+    "challenge": {
+      "question": "Ngói lợp trên Tả Vu và Hữu Vu có màu gì khác với mái chính Điện Thái Hòa?",
+      "options": [
+        "Ngói đất nung màu nâu đỏ",
+        "Ngói xám xi măng phẳng",
+        "Ngói xanh Thanh Lưu Ly",
+        "Ngói vàng Hoàng Lưu Ly"
+      ],
+      "answerIndex": 2
+    },
+    "answerKey": [
+      [
+        "Phân vai hai dãy",
+        "Tả Vu (Đông): quan văn · Hữu Vu (Tây): quan võ"
+      ],
+      [
+        "Màu ngói so với chính điện",
+        "Ngói xanh Thanh Lưu Ly (thấp bậc hơn ngói vàng)"
+      ]
+    ]
+  },
+  "dn-08": {
+    "challenge": {
+      "question": "Đứng từ sân Thế Miếu, đếm phần nhà trước giữa hai chái có bao nhiêu gian?",
+      "options": [
+        "13 gian chính giữa",
+        "7 gian chính giữa",
+        "11 gian chính giữa",
+        "9 gian chính giữa"
+      ],
+      "answerIndex": 2
+    },
+    "answerKey": [
+      [
+        "Nhà trước",
+        "11 gian"
+      ],
+      [
+        "Phần bỏ qua",
+        "Hai chái đơn ở hai đầu"
+      ]
+    ]
+  },
+  "dn-09": {
+    "subtitle": "Lầu 3 tầng cao nhất Hoàng thành",
+    "challenge": {
+      "question": "Hiển Lâm Các có mấy tầng mái ngói vàng và độ cao thế nào so với công trình quanh khu?",
+      "options": [
+        "3 tầng mái, cao nhất trong Đại Nội",
+        "2 tầng mái, thấp hơn Điện Thái Hòa",
+        "4 tầng mái, ngang với Lầu Ngũ Phụng",
+        "3 tầng mái, thấp hơn Ngọ Môn 2 tầng"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Số tầng mái",
+        "3 tầng mái ngói vàng, cao ~17m"
+      ],
+      [
+        "Độ cao quanh khu",
+        "Cao nhất trong Đại Nội theo quy chế triều Nguyễn"
+      ]
+    ]
+  },
+  "dn-11": {
+    "challenge": {
+      "question": "Các tòa nhà trong Cung Diên Thọ được nối liền với nhau bằng kết cấu nào?",
+      "options": [
+        "Đường hầm lát gạch ngầm dưới nền đất",
+        "Hệ trường lang gỗ có mái che chạy kín",
+        "Lối đi ngoài trời không có mái che",
+        "Cầu đá nổi bắc ngang qua sân gạch"
+      ],
+      "answerIndex": 1
+    },
+    "answerKey": [
+      [
+        "Điểm nối các tòa nhà",
+        "Hệ trường lang gỗ có mái che chạy kín quanh cung"
+      ],
+      [
+        "Công dụng thực tế",
+        "Giúp Hoàng Thái Hậu di chuyển không ướt mưa, tránh nắng"
+      ]
+    ]
+  },
+  "dn-12": {
+    "challenge": {
+      "question": "Yếu tố cảnh quan nào chạy bao quanh khuôn viên Cung Trường Sanh để làm dịu khí hậu?",
+      "options": [
+        "Bãi cát trắng rộng trồng cây thông",
+        "Hàng cột bê tông cao bao bọc bốn mặt",
+        "Dãy tường đá dày không trổ cửa sổ",
+        "Hào nước và kênh uốn quanh cùng non bộ"
+      ],
+      "answerIndex": 3
+    },
+    "answerKey": [
+      [
+        "Địa hình bao quanh",
+        "Hào nước/kênh uốn quanh kết hợp hòn non bộ"
+      ],
+      [
+        "Tác dụng vi khí hậu",
+        "Giảm nhiệt mùa hè ~2–3°C, tạo không gian dưỡng lão"
+      ]
+    ]
+  },
+  "dn-13": {
+    "subtitle": "Dấu tích hành lang sơn đỏ",
+    "challenge": {
+      "question": "Trong khu vực Tử Cấm Thành sau Điện Thái Hòa, hệ trường lang nối liền hai điện nào xưa kia?",
+      "options": [
+        "Điện Cần Chánh và Điện Càn Thành",
+        "Điện Long An và Điện Sùng Ân",
+        "Điện Đại Hùng và Điện Khải Thành",
+        "Điện Hòa Khiêm và Điện Kiến Trung"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Hướng chạy hành lang",
+        "Chạy dọc bao quanh sân, nối thẳng vào khu nội cung"
+      ],
+      [
+        "Vai trò lịch sử",
+        "Nối Điện Cần Chánh – Càn Thành, che nắng mưa cho vua quan"
+      ]
+    ]
+  },
+  "dn-14": {
+    "challenge": {
+      "question": "Cặp chi tiết Đông – Tây nào cùng hiện diện nổi bật trên mặt tiền Điện Kiến Trung?",
+      "options": [
+        "Vòm cuốn kiểu Âu và mái lưu ly khảm sành",
+        "Cột gỗ để mộc và mái tranh nhiều lớp",
+        "Vách kính cường lực và khung thép đen",
+        "Tường đá sa thạch và tháp nhọn Gothic"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Nét châu Âu",
+        "Vòm cửa cuốn kiểu Ý/Pháp, lan can con tiện, phù điêu đắp nổi"
+      ],
+      [
+        "Nét Việt Nam",
+        "Mái ngói lưu ly, rồng chầu khảm sành sứ rực rỡ"
+      ]
+    ]
+  },
+  "dn-16": {
+    "challenge": {
+      "question": "Cửa Hiển Nhơn nằm ở mặt thành nào của Hoàng thành Huế và xưa phân luồng cho ai?",
+      "options": [
+        "Mặt Bắc, dành cho binh lính vận chuyển lương",
+        "Mặt Tây, dành riêng cho hoàng hậu và nữ giới",
+        "Mặt Đông, dành cho quan lại và nam giới",
+        "Mặt Nam, chỉ mở khi vua ra ngoài du hành"
+      ],
+      "answerIndex": 2
+    },
+    "answerKey": [
+      [
+        "Cấu trúc mái",
+        "Cổng Tam Quan 3 tầng mái uốn cong khảm gốm"
+      ],
+      [
+        "Phân luồng xưa",
+        "Bên Đông cho quan/nam giới (đối xứng Chương Đức bên Tây)"
+      ]
+    ]
+  },
+  "mm-01": {
+    "challenge": {
+      "question": "Trong 3 lối của Đại Hồng Môn, lối nào đóng kín vĩnh viễn và khách đi qua lối nào?",
+      "options": [
+        "Đóng cửa chính giữa, khách đi 2 cửa phụ",
+        "Đóng cả 2 cửa phụ, khách đi cửa chính giữa",
+        "Đóng cửa trái, khách đi cửa giữa và phải",
+        "Mở cả 3 cửa nhưng chỉ dùng 1 cửa vào"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Cửa khóa kín",
+        "Cửa chính giữa (chỉ mở 1 lần năm 1841)"
+      ],
+      [
+        "Lối khách đi",
+        "2 cửa phụ Tả Hồng Môn và Hữu Hồng Môn"
+      ]
+    ]
+  },
+  "mm-03": {
+    "challenge": {
+      "question": "Tấm bia 'Thánh Đức Thần Công' trong Bi Đình đặt trên bệ nào và nhà bia có mấy cửa vòm?",
+      "options": [
+        "Gắn chìm vào tường gạch, có 2 cửa bên",
+        "Đặt trên bệ đá, nhà bia vuông 4 cửa vòm",
+        "Đặt trên lưng rùa, nhà bia bát giác 8 cửa",
+        "Treo trên khung gỗ lim, không có cửa vòm"
+      ],
+      "answerIndex": 1
+    },
+    "answerKey": [
+      [
+        "Tác giả văn bia",
+        "Vua Thiệu Trị (con trai vua Minh Mạng)"
+      ],
+      [
+        "Bệ đỡ & kiến trúc",
+        "Đặt trên bệ đá vững trong lầu Bi Đình vuông 4 cửa vòm"
+      ]
+    ]
+  },
+  "mm-04": {
+    "challenge": {
+      "question": "Khi bước qua Hiển Đức Môn từ sân Bái Đình vào khu điện thờ, nền đất thay đổi ra sao?",
+      "options": [
+        "Nâng cao hơn hẳn so với sân Bái Đình",
+        "Hạ thấp dần xuống sát mặt nước hồ",
+        "Chạy dốc nghiêng rồi rẽ gắt sang trái",
+        "Giữ bằng phẳng tuyệt đối không có bậc"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Thay đổi cao độ",
+        "Nền khu tẩm điện nâng cao hơn hẳn sân Bái Đình"
+      ],
+      [
+        "Ý nghĩa thiết kế",
+        "Chuyển nhịp không gian từ trần thế sang chốn linh thiêng"
+      ]
+    ]
+  },
+  "mm-05": {
+    "challenge": {
+      "question": "Điện Sùng Ân nằm ở vị trí nào trên tổng thể Lăng Minh Mạng?",
+      "options": [
+        "Đúng tâm điểm trên trục Thần Đạo thẳng",
+        "Trên đảo nhỏ tách biệt giữa hồ Tân Nguyệt",
+        "Cuối góc Đông Nam sát vòng tường ngoài",
+        "Lệch hẳn về phía Tây để tránh hồ nước"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Vị trí bố cục",
+        "Nằm đúng tâm điểm trục Thần Đạo"
+      ],
+      [
+        "Thẩm mỹ đối lập",
+        "Nội thất sơn son ấm nóng nổi bật giữa rừng thông trầm tĩnh"
+      ]
+    ]
+  },
+  "mm-07": {
+    "subtitle": "Lầu sáng 8 mái đồi Tam Tài",
+    "challenge": {
+      "question": "Phóng tầm mắt từ Minh Lâu dọc trước sau, trục Thần Đạo của Lăng Minh Mạng có đặc điểm gì?",
+      "options": [
+        "Uốn lượn chữ S quanh sườn đồi và hồ",
+        "Cổng, điện và hồ thẳng hàng tuyệt đối",
+        "Gấp khúc vuông góc ngay sau Điện Sùng Ân",
+        "Chia làm hai nhánh chéo hình chữ V"
+      ],
+      "answerIndex": 1
+    },
+    "answerKey": [
+      [
+        "Kiểm chứng trục",
+        "Tất cả cổng, điện và hồ thẳng hàng tuyệt đối (~700m)"
+      ],
+      [
+        "Ý nghĩa đồi Tam Tài",
+        "Tượng trưng Thiên – Địa – Nhân giao hòa"
+      ]
+    ]
+  },
+  "mm-09": {
+    "challenge": {
+      "question": "Từ chân đồi Khải Trạch Sơn dẫn lên cổng Bửu Thành có tất cả bao nhiêu bậc cấp?",
+      "options": [
+        "21 bậc cấp",
+        "51 bậc cấp",
+        "45 bậc cấp",
+        "33 bậc cấp"
+      ],
+      "answerIndex": 3
+    },
+    "answerKey": [
+      [
+        "Số bậc cấp",
+        "33 bậc"
+      ],
+      [
+        "Đoạn cần đếm",
+        "Từ chân đồi đến cổng Bửu Thành"
+      ]
+    ]
+  },
+  "td-01": {
+    "subtitle": "Cổng uốn cong giữa rừng thông",
+    "challenge": {
+      "question": "Con đường lát gạch Bát Tràng ngay sau cửa Vụ Khiêm Môn được thiết kế theo hướng nào?",
+      "options": [
+        "Thẳng tắp xuyên tâm như trục Minh Mạng",
+        "Rẽ gấp khúc vuông góc theo tường thành",
+        "Đi ngầm dưới dãy hành lang gỗ mái kín",
+        "Uốn cong mềm mại ôm theo hồ Lưu Khiêm"
+      ],
+      "answerIndex": 3
+    },
+    "answerKey": [
+      [
+        "Hướng lối đi",
+        "Uốn cong mềm mại ôm theo bờ hồ Lưu Khiêm"
+      ],
+      [
+        "Ý đồ bố cục",
+        "Phá bỏ trục thẳng cứng nhắc để giống hoa viên thơ mộng"
+      ]
+    ]
+  },
+  "td-02": {
+    "subtitle": "Hồ sen & đảo Tịnh Khiêm",
+    "challenge": {
+      "question": "Hòn đảo nhỏ nằm giữa lòng hồ Lưu Khiêm và lối sang đảo có tên gọi, đặc điểm gì?",
+      "options": [
+        "Đảo Khiêm Cung, nối bằng cầu đá thẳng",
+        "Đảo Tịnh Khiêm, nối bằng cầu uốn quanh",
+        "Đảo Minh Lâu, chỉ đi sang bằng thuyền",
+        "Đảo Bửu Thành, dựng tường đá cao kín"
+      ],
+      "answerIndex": 1
+    },
+    "answerKey": [
+      [
+        "Đảo giữa hồ",
+        "Đảo Tịnh Khiêm (nơi nuôi thú quý, trồng hoa xưa)"
+      ],
+      [
+        "Bố trí lối sang",
+        "Nối với bờ bằng hệ cầu gỗ/đá uốn quanh mặt sen"
+      ]
+    ],
+    "decode": "Hồ Lưu Khiêm vốn được đào rộng từ một con suối nhỏ để đóng vai trò \"minh đường\" tụ thủy theo phong thủy toàn khu lăng. Giữa hồ là đảo Tịnh Khiêm — nơi xưa vua Tự Đức cho trồng hoa quý và dựng hang nhỏ nuôi thú hiếm, nối với bờ bằng ba cây cầu Tuần Khiêm, Tiễn Khiêm và Do Khiêm. Không gian hồ nước, sen nở và đồi thông tạo nên vẻ trầm lắng, nên thơ đặc trưng của Khiêm Lăng."
+  },
+  "td-03": {
+    "challenge": {
+      "question": "Ngôi nhà thủy tạ Xung Khiêm Tạ ven bờ Bắc hồ Lưu Khiêm mở thoáng bao nhiêu mặt ra mặt nước?",
+      "options": [
+        "2 mặt đối diện nhau dọc theo bờ kè",
+        "4 mặt đều lắp cửa kính khung gỗ cố định",
+        "3 mặt thoáng vươn hẳn ra trên mặt hồ",
+        "1 mặt trước, 3 mặt xây tường gạch kín"
+      ],
+      "answerIndex": 2
+    },
+    "answerKey": [
+      [
+        "Mặt mở không vách",
+        "3 mặt thoáng vươn hẳn ra mặt nước hồ"
+      ],
+      [
+        "Tên vua gọi xưa",
+        "Thuộc quần thể 'Vạn Niên Cơ' nơi vua nghỉ dưỡng"
+      ]
+    ]
+  },
+  "td-04": {
+    "subtitle": "Lầu cổng 2 tầng lên tẩm điện",
+    "challenge": {
+      "question": "Khiêm Cung Môn có cấu trúc mái như thế nào và chữ nào lặp lại gần 50 công trình tại lăng?",
+      "options": [
+        "Lầu 2 tầng mái, lặp lại chữ 'Khiêm'",
+        "1 tầng mái bằng, lặp lại chữ 'Thọ'",
+        "Mái vòm bê tông, lặp lại chữ 'Đức'",
+        "3 tầng mái bát giác, lặp lại chữ 'Minh'"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Cấu trúc lầu cổng",
+        "Kiểu vọng lâu 2 tầng mái rợp bóng cây cổ thụ"
+      ],
+      [
+        "Chữ lặp lại",
+        "Chữ 'Khiêm' — xuất hiện ở gần 50 công trình trong lăng"
+      ]
+    ]
+  },
+  "td-06": {
+    "challenge": {
+      "question": "So với người trưởng thành và tượng ở Lăng Khải Định, tượng đá sân Bái Đình Khiêm Lăng thế nào?",
+      "options": [
+        "Thấp hơn hẳn, chỉ khoảng 1,3–1,5m",
+        "Cao vượt trội, trên 2m mỗi bức",
+        "Chỉ có tượng voi ngựa, không có quan",
+        "Gần đúng tỷ lệ 1:1 với người thật"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Tỉ lệ chiều cao",
+        "Thấp hơn hẳn tượng quan ở Lăng Khải Định (~1,3–1,5m)"
+      ],
+      [
+        "Lý do lịch sử",
+        "Phải tạc thấp hơn vóc dáng nhỏ nhắn của vua Tự Đức"
+      ]
+    ]
+  },
+  "td-07": {
+    "challenge": {
+      "question": "Tấm bia đá thanh Khiêm Cung Ký bên trong Bi Đình có điểm gì khác thường khi quan sát?",
+      "options": [
+        "Mặt sau bỏ trống không khắc dòng chữ nào",
+        "Khắc kín chữ Hán trên cả 2 mặt bia đá",
+        "Chỉ khắc tên vua bằng chữ Quốc ngữ lớn",
+        "Đúc bằng đồng nguyên khối đặt trên rùa"
+      ],
+      "answerIndex": 1
+    },
+    "answerKey": [
+      [
+        "Độ dày chữ khắc",
+        "Khắc kín cả 2 mặt bia (~4.935 chữ Hán)"
+      ],
+      [
+        "Người chấp bút",
+        "Chính vua Tự Đức tự viết vì không có con trai nối dõi"
+      ]
+    ]
+  },
+  "td-09": {
+    "challenge": {
+      "question": "So với cụm hồ Lưu Khiêm và điện Hòa Khiêm bên dưới, khu mộ Bửu Thành trông thế nào?",
+      "options": [
+        "Nhỏ gọn và đơn sơ hơn rất nhiều",
+        "Lộng lẫy hơn với tường khảm gốm sứ dày",
+        "Cao đồ sộ hơn hẳn với 3 tầng tháp đá",
+        "Mở rộng gấp đôi nhờ sân chầu lát đá"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Độ tương phản",
+        "Khu mộ nhỏ gọn, đơn sơ so với quần thể hồ điện rộng lớn"
+      ],
+      [
+        "Bí ẩn lịch sử",
+        "Tương truyền nơi chôn thật vẫn còn là ẩn số để tránh trộm mộ"
+      ]
+    ]
+  },
+  "kd-01": {
+    "challenge": {
+      "question": "Đứng từ chân 37 bậc đầu nhìn lên cổng chính Ứng Lăng, khối công trình được quy hoạch trên mặt bằng nào?",
+      "options": [
+        "Khối chữ nhật dốc đứng nhiều tầng bậc",
+        "Vòng thành tròn khép kín giữa đồng bằng",
+        "Trục đường ngang thấp hơn mặt suối phía trước",
+        "Khu hoa viên phẳng rộng uốn quanh hồ sen"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Số bậc chặng đầu",
+        "Đúng 37 bậc dẫn lên tầng sân đầu tiên"
+      ],
+      [
+        "Vật liệu chính",
+        "Bê tông cốt thép & sắt nhập ngoại (thay gỗ lim xưa)"
+      ]
+    ]
+  },
+  "kd-03": {
+    "challenge": {
+      "question": "Tượng quan hầu, binh lính, voi ngựa ở sân chầu Lăng Khải Định có tỷ lệ thế nào với người thật?",
+      "options": [
+        "Thu nhỏ dạng tượng đặt trên bệ cao",
+        "Gần đúng tỷ lệ 1:1 với người thật",
+        "Thấp nhỏ chỉ khoảng 1,2–1,4m",
+        "Lớn gấp đôi người thật như đài tượng"
+      ],
+      "answerIndex": 1
+    },
+    "answerKey": [
+      [
+        "Tỉ lệ tạc tượng",
+        "Gần đúng 1:1 với người thật"
+      ],
+      [
+        "Độ chi tiết",
+        "Râu, nếp áo và thần thái sinh động hơn hẳn các lăng trước"
+      ]
+    ]
+  },
+  "kd-04": {
+    "subtitle": "Lầu bát giác vòm bê tông",
+    "challenge": {
+      "question": "Khối nhà bia Bi Đình ở cuối sân Bái Đình Lăng Khải Định mang hình dáng gì?",
+      "options": [
+        "Mặt bằng vuông có mái ngói vàng cong",
+        "Hình bát giác đúc bê tông, vòm kiểu Pháp",
+        "Mặt bằng tròn dựng bằng cột gỗ lim",
+        "Mặt bằng chữ nhật 3 gian cổ điển"
+      ],
+      "answerIndex": 1
+    },
+    "answerKey": [
+      [
+        "Cấu trúc nhà bia",
+        "Hình bát giác đúc bê tông, các ô vòm kiểu Pháp"
+      ],
+      [
+        "Người dựng bia",
+        "Vua Bảo Đại (con trai Khải Định)"
+      ]
+    ]
+  },
+  "kd-07": {
+    "title": "Khảm sành sứ",
+    "subtitle": "Mảnh chai Tây & bộ trà sứ",
+    "challenge": {
+      "question": "Các bức khảm sành sứ và thủy tinh màu trên tường, cột Cung Thiên Định thể hiện đề tài chủ đạo nào?",
+      "options": [
+        "Chân dung toàn bộ các vị vua từ Gia Long trở đi",
+        "Bản đồ hành chính 31 tỉnh thành triều Nguyễn",
+        "Cảnh sinh hoạt chợ búa và thuyền buôn sông Hương",
+        "Tứ quý tùng – cúc – trúc – mai và bát bửu"
+      ],
+      "answerIndex": 3
+    },
+    "answerKey": [
+      [
+        "Vật liệu ghép nổi",
+        "Mảnh chai thủy tinh xanh, sứ châu Âu, bộ trà – đồng hồ cổ"
+      ],
+      [
+        "Đề tài chủ đạo",
+        "Tứ quý tùng – cúc – trúc – mai và tranh bát bửu"
+      ]
+    ]
+  },
+  "kd-08": {
+    "subtitle": "Trần 9 rồng ẩn vân",
+    "challenge": {
+      "question": "Bức bích họa 'Cửu long ẩn vân' trên trần Điện Khải Thành có gam màu chủ đạo nào và gắn với nghệ nhân nào?",
+      "options": [
+        "Gam đen trắng mực tàu, do chính vua Khải Định vẽ",
+        "Gam lục bảo khảm ngọc, do thợ Cảnh Đức Trấn làm",
+        "Gam mây trắng – xanh, do nghệ nhân Phan Văn Tánh vẽ",
+        "Gam son đỏ – thếp vàng rực, do thợ Pháp vẽ năm 1931"
+      ],
+      "answerIndex": 2
+    },
+    "answerKey": [
+      [
+        "Số rồng trên trần",
+        "Đúng 9 con rồng ẩn hiện trong mây trắng – xanh"
+      ],
+      [
+        "Giai thoại tác giả",
+        "Nghệ nhân Phan Văn Tánh vẽ nằm ngửa bằng cả tay và chân"
+      ]
+    ]
+  },
+  "kd-09": {
+    "challenge": {
+      "question": "Chiếc bửu tán treo mềm như nếp lụa phía trên tượng đồng vua Khải Định thực chất làm bằng gì?",
+      "options": [
+        "Lụa tơ tằm dát vàng thật ở Huế",
+        "Vải bố phết sơn mài nhiều lớp nhẹ",
+        "Bê tông cốt thép nặng khoảng 1 tấn",
+        "Gỗ mít nguyên khối chạm rỗng mỏng"
+      ],
+      "answerIndex": 2
+    },
+    "answerKey": [
+      [
+        "Vật liệu bửu tán",
+        "Bê tông cốt thép nặng ~1 tấn (nhìn mềm như vải lụa)"
+      ],
+      [
+        "Xuất xứ tượng vua",
+        "Đúc đồng tỉ lệ 1:1 tại Pháp rồi đưa về Huế"
+      ]
+    ]
+  },
+  "tm-01": {
+    "subtitle": "4 trụ biểu nhìn sông Hương",
+    "challenge": {
+      "question": "Ngôi cổ tự trên đồi Hà Khê nhìn ra sông Hương này được vị chúa nào khởi lập và vào năm nào?",
+      "options": [
+        "Chúa Tiên Nguyễn Hoàng lập năm 1601",
+        "Vua Gia Long lập năm 1802 khi lên ngôi",
+        "Chúa Nguyễn Phúc Chu lập năm 1710",
+        "Vua Minh Mạng lập năm 1820 cùng Kinh thành"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Số trụ biểu",
+        "4 trụ gạch vôi cổ đứng quay thẳng ra bến sông Hương"
+      ],
+      [
+        "Dấu mốc dựng chùa",
+        "Năm 1601 bởi chúa Tiên Nguyễn Hoàng"
+      ]
+    ]
+  },
+  "tm-02": {
+    "subtitle": "Tháp bát giác 7 tầng",
+    "challenge": {
+      "question": "Tháp Phước Duyên bên sân chùa Thiên Mụ có đáy mấy cạnh và vươn cao mấy tầng?",
+      "options": [
+        "Đáy lục giác 6 cạnh, 9 tầng",
+        "Đáy vuông 4 cạnh, 5 tầng",
+        "Đáy tròn không cạnh, 7 tầng",
+        "Đáy bát giác 8 cạnh, 7 tầng"
+      ],
+      "answerIndex": 3
+    },
+    "answerKey": [
+      [
+        "Thông số tháp",
+        "Đáy bát giác (8 cạnh), 7 tầng, cao ~21m"
+      ],
+      [
+        "Mốc thời gian",
+        "Chùa lập 1601, còn tháp xây năm 1844 thời Thiệu Trị"
+      ]
+    ]
+  },
+  "tm-06": {
+    "subtitle": "Tháp mộ phía sau chùa",
+    "challenge": {
+      "question": "Ở khu vườn thông tĩnh mịch phía cuối hậu viện sau Điện Đại Hùng có công trình nổi bật nào?",
+      "options": [
+        "Gian nhà bếp lớn đón khách hành hương",
+        "Cặp tượng voi đá canh trước cổng phụ",
+        "Ngôi tháp mộ cố Hòa thượng Thích Đôn Hậu",
+        "Bến đò gỗ riêng nối thẳng ra bờ sông"
+      ],
+      "answerIndex": 2
+    },
+    "answerKey": [
+      [
+        "Vị trí không gian",
+        "Vườn thông phía sau cùng điện Đại Hùng (rất yên vắng)"
+      ],
+      [
+        "Tháp mộ",
+        "Nơi đặt xá lợi cố Hòa thượng Thích Đôn Hậu"
+      ]
+    ]
+  },
+  "ad-01": {
+    "subtitle": "Tam quan 2 tầng khảm sành sứ",
+    "challenge": {
+      "question": "Cổng chính Cung An Định bên bờ sông An Cựu có cấu trúc mấy tầng mấy lối và đắp chữ gì?",
+      "options": [
+        "2 tầng 3 lối, chữ 'An Định Môn'",
+        "1 tầng 1 lối, chữ 'Khải Tường Cung'",
+        "3 tầng 5 lối, chữ 'Đại Nội Môn'",
+        "2 tầng 3 lối, chữ 'An Định Cung'"
+      ],
+      "answerIndex": 3
+    },
+    "answerKey": [
+      [
+        "Cấu trúc & chữ cổng",
+        "Tam quan 2 tầng 3 lối, trên vòm giữa đắp nổi chữ 'An Định Cung' (安定宮)"
+      ],
+      [
+        "Chất liệu trang trí",
+        "Đắp nổi và khảm sành sứ, thủy tinh màu rực rỡ (đỉnh mái gắn viên trân châu)"
+      ]
+    ]
+  },
+  "ad-03": {
+    "subtitle": "Mặt tiền lâu đài Á – Âu 3 tầng",
+    "challenge": {
+      "question": "Tòa Lầu Khải Tường có tất cả mấy tầng (tổng 22 phòng) và phối hợp kiểu trang trí nào?",
+      "options": [
+        "3 tầng gạch bê tông, Đông – Tây đan xen",
+        "2 tầng gỗ lim, thuần họa tiết cung đình",
+        "4 tầng kính thép, tối giản kiểu hiện đại",
+        "3 tầng đá ong, chỉ đắp hoa văn châu Âu"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Quy mô tòa lầu",
+        "3 tầng (tổng 22 phòng), kết cấu gạch – bê tông kiểu lâu đài châu Âu"
+      ],
+      [
+        "Họa tiết Đông – Tây",
+        "Phù điêu thiên thần, Bắc Đẩu bội tinh, hoa văn Roman xen lẫn rồng, phượng, bát bửu"
+      ]
+    ]
+  },
+  "ad-04": {
+    "challenge": {
+      "question": "6 bức bích họa khổ lớn ở đại sảnh tầng 1 Lầu Khải Tường thể hiện bằng kỹ thuật và đề tài gì?",
+      "options": [
+        "Sơn dầu vẽ trực tiếp tường, lăng các vua",
+        "Khảm sành sứ màu, tích truyện cổ phương Đông",
+        "Phù điêu gỗ chạm nổi, cảnh triều đình chầu",
+        "Tranh lụa treo khung, vẽ hoa lá bốn mùa"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Kỹ thuật thể hiện",
+        "6 bức sơn dầu vẽ trực tiếp lên tường xi măng"
+      ],
+      [
+        "Chủ đề bức tranh",
+        "Phong cảnh lăng tẩm các vua Nguyễn (Gia Long, Minh Mạng, Thiệu Trị, Tự Đức, Đồng Khánh)"
+      ]
+    ]
+  },
+  "ad-06": {
+    "subtitle": "Nền móng nhà hát hoàng gia xưa",
+    "challenge": {
+      "question": "Nhà hát Cửu Tư Đài xưa ngay sau Lầu Khải Tường có quy mô thế nào và hiện nay còn lại gì?",
+      "options": [
+        "Từng là rạp lộ thiên 100 chỗ, nay chỉ còn cổng vòm đá giữa hồ",
+        "Từng là nhà hát gỗ 3 tầng mái lưu ly, nay còn nguyên khán đài",
+        "Từng là thủy tạ 1 tầng bằng tre, nay đã dựng lại thành bảo tàng",
+        "Từng là nhà hát 2 tầng hơn 500 chỗ, nay chỉ còn nền sân vườn"
+      ],
+      "answerIndex": 3
+    },
+    "answerKey": [
+      [
+        "Hiện trạng quan sát",
+        "Không còn kiến trúc nổi — chỉ còn dấu tích mặt bằng nền móng rộng được chỉnh trang thành sân vườn cây cỏ"
+      ],
+      [
+        "Quy mô nhà hát xưa",
+        "Diện tích ~1.150–1.200m², 2 tầng, sức chứa hơn 500 khán giả"
+      ]
+    ],
+    "decode": "Nằm ngay phía sau Lầu Khải Tường, Nhà hát Cửu Tư Đài được vua Khải Định cho xây bằng bê tông cốt thép khoảng năm 1922–1923 với diện tích chừng 1.150–1.200m², gồm 2 tầng và sức chứa hơn 500 chỗ ngồi. Khác hẳn nhà hát gỗ Duyệt Thị Đường trong Đại Nội, Cửu Tư Đài mang dáng dấp nhà hát châu Âu (thường được so sánh với Nhà hát Lớn Hà Nội) kết hợp nội thất đắp nổi khảm sành sứ rực rỡ, phục vụ hoàng gia và quan khách thưởng thức tuồng, cải lương và đại yến. Trong chiến sự tiêu thổ kháng chiến tháng 2/1947 tại Huế, nhà hát bị phá hủy hoàn toàn chỉ còn lại nền móng; nay khoảng mặt bằng rộng phía sau Lầu Khải Tường được Trung tâm Bảo tồn Di tích Cố đô Huế dọn dẹp, chỉnh trang thành vườn cây thoáng đãng để du khách dễ hình dung quy mô nhà hát một thời."
+  },
+  "qh-01": {
+    "challenge": {
+      "question": "Đài Chiến sĩ trận vong (Bia Quốc Học) có mấy tầng mái và chi tiết nào gắn chính giữa mặt trước?",
+      "options": [
+        "1 tầng mái bằng, gắn biển đồng chữ Hán",
+        "2 tầng 12 mái, gắn huy chương trên kim khánh",
+        "3 tầng tháp tròn, gắn ngôi sao năm cánh",
+        "2 tầng 8 mái, gắn phù điêu rồng chầu nguyệt"
+      ],
+      "answerIndex": 1
+    },
+    "answerKey": [
+      [
+        "Hình khối & số tầng",
+        "Dạng bình phong 2 tầng (12 mái ngói), 2 trụ biểu hai bên"
+      ],
+      [
+        "Chi tiết mặt trước",
+        "Huy chương đắp nổi treo trên tấm kim khánh, hướng ra sông Hương"
+      ]
+    ]
+  },
+  "qh-02": {
+    "challenge": {
+      "question": "Cổng chính Trường Quốc Học số 12 Lê Lợi mang kiểu dáng và màu sắc đặc trưng nào?",
+      "options": [
+        "Cổng đá xám 1 tầng kiểu khải hoàn môn",
+        "Tam quan 2 tầng đỏ sẫm, mái ngói cong",
+        "Tam quan 3 tầng sơn vàng kiểu Đại Nội",
+        "Cổng sắt xanh 3 lối không lợp mái che"
+      ],
+      "answerIndex": 1
+    },
+    "answerKey": [
+      [
+        "Kết cấu & màu sắc",
+        "Cổng tam quan 2 tầng sơn đỏ sẫm, lợp ngói truyền thống uốn cong"
+      ],
+      [
+        "Điểm giao thoa",
+        "Cổng mang dáng lầu Á Đông, mở vào khu giảng đường kiểu Pháp"
+      ]
+    ]
+  },
+  "qh-03": {
+    "subtitle": "Long Mã 1896 · Logo Festival Huế",
+    "challenge": {
+      "question": "Bức bình phong khảm sành sứ cổ cạnh cổng trường (dựng 1896) khắc hình linh vật nào?",
+      "options": [
+        "Long Mã đầu rồng thân ngựa tung vó ngoái đầu",
+        "Rùa đá cõng bia chữ Hán tròn lớn",
+        "Cặp phượng hoàng xòe cánh giữa mây ngũ sắc",
+        "Kỳ lân xanh đứng trước cây tùng cổ"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Linh vật khảm sứ",
+        "Long Mã — đầu rồng, vảy rồng, thân ngựa đang tung vó ngoái đầu"
+      ],
+      [
+        "Niên đại & dấu ấn",
+        "Dựng tháng 11/1896 · nguyên mẫu logo chính thức của Festival Huế"
+      ]
+    ]
+  },
+  "qh-06": {
+    "challenge": {
+      "question": "Khu nhà cánh phải sân trường (Nhà truyền thống) có mấy tầng và màu tường thế nào?",
+      "options": [
+        "2 tầng tường đỏ sẫm đồng bộ giảng đường",
+        "2 tầng tường xanh lam có tháp đồng hồ",
+        "3 tầng tường vàng giống các phủ đệ Huế",
+        "1 tầng tường trắng tách biệt khu lớp học"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Cấu trúc 2 tầng",
+        "Tầng 1: Nhà truyền thống · Tầng 2: Không gian lưu niệm Bác Hồ"
+      ],
+      [
+        "Kiến trúc & hiện vật",
+        "Tường đỏ sẫm đồng bộ · lưu giữ biển 'Pháp tự Quốc học trường môn' & chuông cổ"
+      ],
+      [
+        "Danh hiệu di tích",
+        "Di tích quốc gia đặc biệt (QĐ 2280/QĐ-TTg ngày 31/12/2020)"
+      ]
+    ]
+  },
+  "bt-01": {
+    "challenge": {
+      "question": "Điện Long An (số 3 Lê Trực) có kiểu mái và màu ngói nào đặc trưng?",
+      "options": [
+        "Mái kép 'trùng thiềm', ngói xanh lục",
+        "Mái đơn phẳng lợp ngói xám bê tông",
+        "Mái kép 'trùng thiềm', ngói vàng lưu ly",
+        "Mái vòm tròn lợp ngói đỏ Pháp cổ"
+      ],
+      "answerIndex": 2
+    },
+    "answerKey": [
+      [
+        "Kiểu & màu mái",
+        "Mái kép 'trùng thiềm điệp ốc', lợp ngói vàng Hoàng lưu ly"
+      ],
+      [
+        "Cổ vật ngoài sân",
+        "Súng thần công thời chúa – vua Nguyễn và vạc đồng cổ"
+      ],
+      [
+        "Hành trình tòa điện",
+        "Xây 1845 (Cung Bảo Định) → dời 1909 → mở bảo tàng 1923"
+      ]
+    ]
+  },
+  "bt-02": {
+    "subtitle": "Gỗ lim để mộc & thơ hồi văn",
+    "challenge": {
+      "question": "Bề mặt 128 cột gỗ lim trong Điện Long An khác gì so với cột ở Điện Thái Hòa?",
+      "options": [
+        "Sơn trắng xám giả đá cẩm thạch châu Âu",
+        "Ốp gạch men xanh trắng kiểu gốm ký kiểu",
+        "Bọc đồng nguyên khối từ chân đến đỉnh cột",
+        "Gỗ lim để mộc trơn, không sơn son kín"
+      ],
+      "answerIndex": 3
+    },
+    "answerKey": [
+      [
+        "Bề mặt 128 cột lim",
+        "Gỗ lim để mộc trơn, chạm khắc tinh xảo (không phủ sơn son kín)"
+      ],
+      [
+        "Quy mô nhà kép",
+        "Tiền điện 7 gian 2 chái đơn · Chính điện 5 gian 2 chái kép"
+      ],
+      [
+        "Bức thơ vòng tròn",
+        "Thơ hồi văn 'Vũ trung sơn thủy' khảm xà cừ (56 chữ, 128 cách đọc)"
+      ]
+    ]
+  },
+  "bt-04": {
+    "subtitle": "Sứ 'Bleu de Hué' & hiệu đề",
+    "challenge": {
+      "question": "Nhiều bát đĩa sứ ký kiểu ('Bleu de Hué') tại Điện Long An có chi tiết gia cố gì ở vành miệng?",
+      "options": [
+        "Để viền gốm đất nung thô không tráng men",
+        "Viền mạ men vàng đắp nổi hình hoa sen",
+        "Bịt đồng hoặc bọc bạc mảnh chống mẻ",
+        "Khảm xà cừ trắng vòng quanh lòng bát"
+      ],
+      "answerIndex": 2
+    },
+    "answerKey": [
+      [
+        "Sắc men chủ đạo",
+        "Sứ trắng vẽ lam cô-ban ('Bleu de Hué'), trang trí rồng mây & thơ văn"
+      ],
+      [
+        "Chi tiết viền miệng",
+        "Nhiều bát đĩa quý được thợ kim hoàn xưa bịt đồng hoặc bọc bạc chống mẻ"
+      ],
+      [
+        "Nơi sản xuất thực sự",
+        "Đặt riêng theo mẫu Việt tại lò Cảnh Đức Trấn (Giang Tây, Trung Quốc)"
+      ]
+    ]
+  },
+  "bt-05": {
+    "challenge": {
+      "question": "Ngai vua Duy Tân đặt trong lồng kính giữa Điện Long An có kích thước nhỏ gọn bất ngờ (cao chưa tới 1 m) vì lý do gì?",
+      "options": [
+        "Đặt làm riêng vừa vóc dáng vua lên ngôi lúc 7 tuổi",
+        "Làm mẫu thu nhỏ 1:3 để trưng bày tại bảo tàng năm 1923",
+        "Chế tác lại theo quy cách ghế ngự phụ của các hoàng tử",
+        "Đóng gọn để mang theo khi vua Duy Tân đi tuần du đường thủy"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Kích thước khác lạ",
+        "Nhỏ gọn bất ngờ: cao chỉ 94,3 cm, nặng 17,5 kg (gỗ dổi sơn son thếp vàng)"
+      ],
+      [
+        "Lý do chế tác nhỏ",
+        "Đặt làm riêng cho vua Duy Tân lên ngôi năm 1907 lúc mới 7 tuổi"
+      ],
+      [
+        "Danh hiệu hiện vật",
+        "Bảo vật quốc gia (QĐ 1712/QĐ-TTg ngày 31/12/2024), đặt trong lồng kính"
+      ]
+    ]
+  },
+  "bt-06": {
+    "subtitle": "Điêu khắc sa thạch Champa",
+    "challenge": {
+      "question": "Khu trưng bày 'Kho Chàm' phía sau Điện Long An nổi bật với nhóm hiện vật chất liệu gì?",
+      "options": [
+        "Tranh sơn dầu khổ lớn vẽ cảnh lăng tẩm",
+        "Tượng và phù điêu bằng đá sa thạch Champa",
+        "Đồ pháp lam cốt đồng phủ men nhiều màu",
+        "Hoành phi gỗ lim chạm lộng thếp vàng"
+      ],
+      "answerIndex": 1
+    },
+    "answerKey": [
+      [
+        "Chất liệu & niên đại",
+        "Đá sa thạch Champa, niên đại từ thế kỷ VII đến thế kỷ XIII–XIV"
+      ],
+      [
+        "Đề tài thường gặp",
+        "Tượng thần Hindu, sư tử/nhân sư, trụ cửa và đài thờ Linga – Yoni"
+      ],
+      [
+        "Chi tiết lịch sử ít biết",
+        "Lập 12/1927, đóng cửa 71 năm sau 1945 và mở lại ngày 23/11/2016"
+      ]
+    ]
+  },
+  "ar-01": {
+    "title": "Rồng 5 móng",
+    "subtitle": "Rồng hoàng đế vs rồng phủ",
+    "challenge": {
+      "question": "Số móng trên bàn chân rồng Hoàng đế trong Đại Nội khác gì so với rồng ở đền phủ ngoài cung?",
+      "options": [
+        "Đại Nội 6 móng, ngoài cung 5 móng",
+        "Cả trong và ngoài cung đều đúng 5 móng",
+        "Đại Nội 5 móng, ngoài cung 4 móng",
+        "Đại Nội 4 móng, ngoài cung 3 móng"
+      ],
+      "answerIndex": 2
+    },
+    "answerKey": [
+      [
+        "Rồng Đại Nội (hoàng đế)",
+        "5 móng chân — độc quyền của Thiên tử"
+      ],
+      [
+        "Rồng đền phủ / chùa",
+        "4 móng chân (mãng/giao long)"
+      ]
+    ],
+    "decode": "Rồng dành cho Hoàng đế trong cung điện triều Nguyễn thường có đủ 5 móng (ngũ trảo long), trong khi hoàng thân, đại thần và các công trình ngoài cung chỉ được phép dùng rồng 4 móng (mãng hoặc giao long). Theo quy chế phục sức, nghi lễ và chế tác ghi trong Khâm định Đại Nam hội điển sự lệ, số lượng móng là ranh giới pháp lý phân định uy quyền tối thượng của Thiên tử. Việc tự ý chạm hoặc thêu rồng 5 móng trái ngạch trật thời phong kiến bị xem là phạm thượng."
+  },
+  "ar-02": {
+    "challenge": {
+      "question": "Theo quy chế triều Nguyễn, ngói vàng (Hoàng lưu ly) và ngói xanh (Thanh lưu ly) phân biệt ra sao?",
+      "options": [
+        "Chỉ khác hướng nắng, không phân thứ bậc",
+        "Ngói vàng chỉ lợp chùa, ngói xanh lợp miếu",
+        "Ngói vàng cho hành lang, ngói xanh cho vua",
+        "Ngói vàng cho chính điện, ngói xanh cho dãy phụ"
+      ],
+      "answerIndex": 3
+    },
+    "answerKey": [
+      [
+        "Ngói vàng (Hoàng lưu ly)",
+        "Lợp chính điện của vua & miếu thờ tối cao"
+      ],
+      [
+        "Ngói xanh (Thanh lưu ly)",
+        "Lợp dãy phụ, hành lang, Tả – Hữu Vu"
+      ]
+    ],
+    "decode": "Theo quy chế kiến trúc triều Nguyễn, ngói tráng men lưu ly được phân cấp nghiêm ngặt theo hai màu chủ đạo. Ngói Hoàng lưu ly (màu vàng) chỉ dành cho các công trình chính thể hiện quyền uy Thiên tử, còn ngói Thanh lưu ly (màu xanh lục) dùng cho các công trình phụ, cung điện hậu cung, hoàng thân hoặc miếu mạo phụ cận."
+  },
+  "ar-04": {
+    "challenge": {
+      "question": "Cốt bên trong của những mảng họa tiết pháp lam bóng mịn nhiều màu trong Đại Nội là vật liệu gì?",
+      "options": [
+        "Gỗ lim mỏng phủ giấy màu tráng sáp",
+        "Đất sét trắng phết sơn dầu ngoài trời",
+        "Xi măng đúc khuôn gắn mảnh gương soi",
+        "Cốt đồng phủ men thủy tinh nung nhiều lửa"
+      ],
+      "answerIndex": 3
+    },
+    "answerKey": [
+      [
+        "Chất liệu gốc",
+        "Cốt đồng phủ men thủy tinh nung nhiều lửa"
+      ],
+      [
+        "Độ bền màu",
+        "Bóng mịn, ít phai dưới nắng mưa miền Trung"
+      ]
+    ],
+    "decode": "Đó là pháp lam Huế thuộc dòng họa pháp lam, được chế tác bằng cách phủ lớp men nền lên cốt đồng rồi dùng cọ vẽ hoa văn, chữ viết bằng men màu và nung ở nhiệt độ cao để lớp men bám bền vào kim loại. Theo Đại Nam thực lục, vào tháng 11 năm Đinh Hợi (1827, năm Minh Mạng thứ 8), triều đình cho lập Pháp Lam tượng cục chuyên sản xuất đồ pháp lam phục vụ kiến trúc và nghi lễ cung đình. Tên gọi 'pháp lam' thay vì 'pháp lang' bắt nguồn từ lệ kiêng húy chữ 'Lan' (Thượng Vương Nguyễn Phúc Lan) dưới triều Nguyễn."
+  },
+  "ar-06": {
+    "challenge": {
+      "question": "Trên cổ diềm kiến trúc cung đình Huế, mối liên hệ giữa ô tranh và ô thơ chữ Hán trong lối 'Nhất thi nhất họa' có điểm gì thú vị?",
+      "options": [
+        "Toàn bộ ô thơ nằm ở mái trên, còn toàn bộ ô tranh tách riêng xuống chân cột",
+        "Ô tranh trang trí độc lập (tứ thời, bát bửu), không minh họa trực tiếp bài thơ cạnh bên",
+        "Mỗi ô tranh bắt buộc vẽ đúng từng câu chữ của bài thơ ngay sát bên cạnh",
+        "Các ô tranh chỉ được vẽ độc nhất một đề tài rồng mây màu xanh lam"
+      ],
+      "answerIndex": 1
+    },
+    "answerKey": [
+      [
+        "Quy tắc xen kẽ",
+        "1 ô thơ chữ Hán đứng cạnh 1 ô tranh vẽ"
+      ],
+      [
+        "Nơi dễ gặp nhất",
+        "Cổ diềm mái Điện Thái Hòa và các cung điện lớn"
+      ]
+    ]
+  },
+  "ar-07": {
+    "subtitle": "Khung gỗ không đinh sắt",
+    "challenge": {
+      "question": "Bộ khung cột và kèo của một ngôi nhà rường cổ Huế liên kết với nhau bằng kỹ thuật nào?",
+      "options": [
+        "Mộng gỗ chốt khít hoàn toàn không đinh",
+        "Chốt bu-lông sắt xuyên qua lõi gỗ lim",
+        "Dây mây quấn chặt quanh đầu cột tròn",
+        "Keo nhựa thông dán kín không tháo rời"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Dùng đinh sắt không?",
+        "Không — liên kết hoàn toàn bằng mộng gỗ chốt khít"
+      ],
+      [
+        "Ưu điểm kỹ thuật",
+        "Chịu gió bão tốt, có thể tháo lắp di chuyển nguyên căn"
+      ]
+    ],
+    "decode": "Khung gỗ nhà rường (cột, kèo, trính, xuyên) liên kết hoàn toàn bằng mộng và chốt gỗ khít nhau chứ không dùng đinh sắt, còn chân cột được kê trên các tảng đá (chân tán) thay vì chôn xuống đất. Kết cấu này giúp chống ẩm mốc thấm từ nền, tạo độ đàn hồi chịu lực gió bão miền Trung và cho phép tháo rời, di dời hoặc tu bổ từng cấu kiện dễ dàng. Đặt trong tổng thể nhà vườn theo trục phong thủy (cổng, ngõ, bình phong, bể cạn, sân và nhà chính số gian lẻ), kiến trúc này kết hợp hài hòa giữa kỹ thuật mộc truyền thống với nếp sống kín đáo xứ Huế."
+  },
+  "ar-08": {
+    "title": "Chữ Thọ",
+    "subtitle": "Chữ Thọ & Bát Bửu",
+    "challenge": {
+      "question": "Trên ô cửa tròn hoặc bình phong Huế, chữ Thọ cách điệu thường đi kèm nhóm biểu trưng nào?",
+      "options": [
+        "Mỏ neo và bánh lái tàu biển phương Tây",
+        "Hình sóng biển lớn không kèm đồ vật nào",
+        "Tứ linh hoặc bộ Bát Bửu chúc bình an",
+        "Chữ số La Mã ghi năm khởi công xây dựng"
+      ],
+      "answerIndex": 2
+    },
+    "answerKey": [
+      [
+        "Hình dáng chữ Thọ",
+        "Biến thể chữ Thọ tròn hoặc vuông cách điệu"
+      ],
+      [
+        "Đi kèm Bát Bửu",
+        "Quạt, bầu rượu, cuốn thư, sáo, đàn... chúc bình an trí tuệ"
+      ]
+    ]
+  },
+  "ar-09": {
+    "subtitle": "Long · Lân · Quy · Phụng",
+    "challenge": {
+      "question": "Bộ 4 linh vật Tứ Linh thường xuất hiện trong trang trí di tích Huế gồm đúng những con nào?",
+      "options": [
+        "Long, Hổ, Hạc, Phụng",
+        "Long, Ngựa, Sư tử, Phụng",
+        "Long, Voi, Quy, Hươu",
+        "Long, Lân, Quy, Phụng"
+      ],
+      "answerIndex": 3
+    },
+    "answerKey": [
+      [
+        "Đủ bộ 4 linh vật",
+        "Long (rồng) · Lân (kỳ lân) · Quy (rùa) · Phụng (phượng)"
+      ],
+      [
+        "Ý nghĩa biểu trưng",
+        "Quyền uy, thái bình, trường thọ & phẩm hạnh cao quý"
+      ]
+    ],
+    "decode": "Bốn linh vật đại diện cho quyền uy, thái bình, trường thọ và phẩm hạnh cao quý."
+  },
+  "ar-10": {
+    "challenge": {
+      "question": "Đứng trên trục Kỳ Đài – Ngọ Môn nhìn về núi Ngự Bình, mặt Kinh thành thực tế quay hướng nào?",
+      "options": [
+        "Quay chính Tây về phía dãy Trường Sơn",
+        "Quay chính Bắc thẳng về phía đồi cao",
+        "Quay Tây Nam đối diện phá Tam Giang",
+        "Quay Đông Nam thẳng về núi Ngự Bình"
+      ],
+      "answerIndex": 3
+    },
+    "answerKey": [
+      [
+        "Hướng mặt Kinh thành",
+        "Quay Đông Nam thẳng về núi Ngự Bình (không phải chính Nam)"
+      ],
+      [
+        "Tứ thế phong thủy",
+        "Sông Hương minh đường · Ngự Bình tiền án · 2 cồn tả hữu"
+      ]
+    ]
+  },
+  "ar-11": {
+    "challenge": {
+      "question": "Trên cổng Tam Quan của ngôi chùa cổ ở Huế, kích thước 3 lối đi thường được chia thế nào?",
+      "options": [
+        "Cửa giữa lớn và cao vượt trội hai cửa bên",
+        "Hai cửa phụ hai bên lớn hơn cửa giữa",
+        "Ba cửa bằng nhau hoàn toàn cả rộng lẫn cao",
+        "Cửa bên phải lớn nhất để khách hành hương đi"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Tỷ lệ cửa",
+        "Cửa giữa lớn & cao vượt trội so với 2 cửa phụ hai bên"
+      ],
+      [
+        "Ý nghĩa không gian",
+        "Tạo nhịp chuyển từ đời thường vào vùng tĩnh lặng"
+      ]
+    ]
+  },
+  "ar-12": {
+    "challenge": {
+      "question": "Điểm khác biệt vật liệu giữa công trình thời Minh Mạng và cuối Nguyễn (Khải Định, Kiến Trung) là gì?",
+      "options": [
+        "Đầu dùng gỗ lim lưu ly, cuối thêm bê tông",
+        "Đầu dùng vòm Pháp, cuối dùng mái Nho giáo",
+        "Đầu dùng bê tông, cuối quay lại gỗ lim",
+        "Cả hai thời đều chỉ dựng bằng đá sa thạch"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Giai đoạn Minh Mạng",
+        "Gỗ lim, ngói lưu ly, đối xứng Nho giáo truyền thống"
+      ],
+      [
+        "Giai đoạn cuối Nguyễn",
+        "Bê tông, vòm cửa Pháp – Ý phối hợp khảm sành sứ Việt"
+      ]
+    ],
+    "decode": "Cuộc đối thoại thú vị giữa gỗ – gốm Việt và kết cấu bê tông Pháp – Ý đầu thế kỷ 20."
+  },
+  "cu-01": {
+    "challenge": {
+      "question": "Nét nhận diện chuẩn của tô bún bò gốc Huế theo khảo cứu là gì?",
+      "options": [
+        "Nước dùng nấu từ tương đậu, không dùng sả",
+        "Ăn kèm rất nhiều giá đỗ và rau húng quế",
+        "Sợi to bằng đũa, nước dùng ngọt đường phèn",
+        "Sợi nhỏ vừa, nền vị mắm ruốc và sả thanh"
+      ],
+      "answerIndex": 3
+    },
+    "answerKey": [
+      [
+        "Cỡ sợi bún gốc Huế",
+        "Sợi bún nhỏ (hoặc vừa), không to như bản miền Nam"
+      ],
+      [
+        "Nền vị nước dùng",
+        "Mặn thanh mùi mắm ruốc & sả đập dập (ít ngọt)"
+      ]
+    ]
+  },
+  "cu-03": {
+    "challenge": {
+      "question": "Chén bánh bèo chuẩn Huế thường ăn theo chồng và có lớp topping đặc trưng nào?",
+      "options": [
+        "Tàu hũ ky, đậu xanh nghiền và hành phi",
+        "Tôm chấy cam mịn, mỡ hành, da heo giòn",
+        "Chả cá thu cắt lát mỏng và thì là",
+        "Thịt băm xào nấm mèo và nước tương ngọt"
+      ],
+      "answerIndex": 1
+    },
+    "answerKey": [
+      [
+        "Nhận diện chuẩn Huế",
+        "Đổ bột mỏng trong chén sứ cạn, ăn theo từng chồng"
+      ],
+      [
+        "Topping đặc trưng",
+        "Tôm chấy cam mịn, mỡ hành & da heo chiên giòn"
+      ]
+    ]
+  },
+  "cu-05": {
+    "challenge": {
+      "question": "Sự đối lập nhiệt độ đặc trưng khi bưng ra một phần cơm hến Huế gồm những gì?",
+      "options": [
+        "Cơm nóng hổi ăn kèm nước dùng đá lạnh",
+        "Cơm nguội ăn kèm nước luộc hến nóng hổi",
+        "Cơm chiên giòn rắc ruốc không dùng nước",
+        "Cơm và nước dùng đều để nguội hoàn toàn"
+      ],
+      "answerIndex": 1
+    },
+    "answerKey": [
+      [
+        "Chênh nhiệt độ",
+        "Cơm để nguội ăn kèm nước luộc hến bưng nóng hổi"
+      ],
+      [
+        "Số vị/topping",
+        "Hơn 10–15 thành phần: hến, tóp mỡ, khế, rau thơm, ruốc, ớt..."
+      ]
+    ],
+    "decode": "Cơm hến gắn liền với Cồn Hến trên sông Hương — nơi nổi tiếng có nguồn hến ngọt thịt và được xem như thế đất Tả Thanh Long đối ứng Cồn Dã Viên. Nét độc đáo nhất của món ăn bình dân này là phối cơm nguội tơi xốp với chén nước luộc hến nóng bốc khói, kết hợp hến xào, tóp mỡ, đậu phộng, khế chua, bắp chuối bào và mắm ruốc cay tạo đủ vị chua, cay, mặn, ngọt, bùi."
+  },
+  "cu-06": {
+    "challenge": {
+      "question": "Chén nước lèo sánh nâu béo bùi ăn kèm bánh khoái và nem lụi Huế được nấu từ nhóm nguyên liệu cốt lõi nào?",
+      "options": [
+        "Nước mắm nguyên chất pha tỏi ớt và đường cát",
+        "Nước cốt dừa nấu đặc cùng bột năng và nghệ tươi",
+        "Gan heo, đậu phộng, mè rang và tương đậu nành",
+        "Mắm ruốc chưng sả ớt cùng nước cốt chanh tươi"
+      ],
+      "answerIndex": 2
+    },
+    "answerKey": [
+      [
+        "Độ dày vỏ bánh",
+        "Dày, giòn và nhỏ gọn hơn bánh xèo miền Nam"
+      ],
+      [
+        "Bí quyết nước lèo",
+        "Sánh nâu béo bùi từ gan heo, đậu phộng, mè rang & tương"
+      ]
+    ]
+  },
+  "cu-07": {
+    "challenge": {
+      "question": "Nước đường ấm của chén chè bột lọc heo quay thường nấu cùng gia vị nào để cân độ béo?",
+      "options": [
+        "Quế thanh đập vụn với lá dứa tươi",
+        "Sả cây cắt khúc cùng tiêu sọ giã nhỏ",
+        "Vỏ cam sấy khô và hồi hương nguyên tai",
+        "Gừng tươi xắt lát nấu với đường phèn"
+      ],
+      "answerIndex": 3
+    },
+    "answerKey": [
+      [
+        "Gia vị cân độ béo",
+        "Gừng tươi xắt lát nấu cùng nước đường phèn ấm"
+      ],
+      [
+        "Cấu trúc vị đặc trưng",
+        "Vỏ lọc dẻo ngọt ôm nhân thịt quay mặn giòn bì"
+      ]
+    ]
+  },
+  "cu-08": {
+    "subtitle": "Bánh ép giòn vỉa hè",
+    "challenge": {
+      "question": "Bánh ép Huế bắt nguồn từ vùng nào và thường được ép từ loại bột chính nào?",
+      "options": [
+        "Làng Nam Phổ, tráng từ bột gạo tẻ",
+        "Phố cổ Bao Vinh, nướng từ bột mì",
+        "Vùng biển Thuận An, ép từ bột lọc",
+        "Vùng đồi Vọng Cảnh, hấp từ bột nếp"
+      ],
+      "answerIndex": 2
+    },
+    "answerKey": [
+      [
+        "Cách chế biến",
+        "Ép dẹt bột lọc giữa 2 mặt khuôn gang nóng trên bếp"
+      ],
+      [
+        "Nhân & đồ cuốn",
+        "Trứng/thịt/pâté + cuốn cùng đồ chua, dưa leo, rau răm"
+      ]
+    ]
+  },
+  "cu-09": {
+    "challenge": {
+      "question": "Nước dùng của chén bánh canh Nam Phổ Huế có màu đỏ gạch cam tự nhiên từ nguyên liệu nào?",
+      "options": [
+        "Tôm và cua giã nhuyễn tạo màu tự nhiên",
+        "Nước cốt củ dền nấu loãng cùng nước dùng",
+        "Dầu gấc pha thêm ớt bột và tương cà",
+        "Bột nghệ đỏ trộn cùng nước luộc xương"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Màu nước dùng",
+        "Đỏ gạch cam tự nhiên từ tôm – cua giã nhuyễn"
+      ],
+      [
+        "Bột làm sợi",
+        "Pha bột gạo với bột lọc nên mềm mượt & hơi sánh"
+      ]
+    ],
+    "decode": "Bánh canh Nam Phổ có nguồn gốc từ làng cổ Nam Phổ (phường Phú Thượng, Huế), nổi bật với nước dùng đặc sánh sắc đỏ cam tự nhiên từ tôm, cua và gạch cua vùng đầm phá. Sợi bánh (con bột) ngắn và mềm mượt được làm từ bột gạo pha bột lọc, thường thưởng thức nóng kèm nước mắm ruốc pha ớt xanh cay nồng."
+  },
+  "cu-10": {
+    "subtitle": "Nem lụi & Gỏi vả trộn",
+    "challenge": {
+      "question": "Lát quả tròn xanh nhạt, vị chát nhẹ giòn bùi hay kẹp ăn cùng nem lụi Huế là quả gì?",
+      "options": [
+        "Quả cóc non thái mỏng",
+        "Dưa chuột bao tử non",
+        "Cà pháo xanh muối xổi",
+        "Trái vả non họ sung"
+      ],
+      "answerIndex": 3
+    },
+    "answerKey": [
+      [
+        "Tên loại quả đặc trưng",
+        "Trái vả non (họ sung, đặc sản xứ Huế)"
+      ],
+      [
+        "Vai trò vị giác",
+        "Chát nhẹ & giòn bùi, giúp cân vị béo thịt nướng sả"
+      ]
+    ],
+    "decode": "Đó là trái vả non — đặc sản xứ Huế có vị chát nhẹ, giòn bùi rất hợp để cân vị thịt nướng sả."
+  },
+  "cu-11": {
+    "challenge": {
+      "question": "Nếp ăn đồ chay ở Huế thường gắn liền với đặc điểm văn hóa và nguyên liệu quen thuộc nào?",
+      "options": [
+        "Dùng nhiều gia vị bơ sữa kiểu phương Tây",
+        "Gắn với chùa chiền, hay dùng nấm và trái vả",
+        "Chỉ dùng hải sản khô thay thế thịt tươi",
+        "Chỉ phục vụ riêng vào dịp Tết Nguyên Đán"
+      ],
+      "answerIndex": 1
+    },
+    "answerKey": [
+      [
+        "Nền văn hóa",
+        "Gắn sâu với hàng trăm ngôi chùa & nếp ăn thanh đạm Huế"
+      ],
+      [
+        "Món nên thử",
+        "Mít non trộn, bún chay Huế, nem rán chay hoặc vả trộn"
+      ]
+    ],
+    "decode": "Nhờ ảnh hưởng sâu đậm của Phật giáo và truyền thống ăn chay tịnh tâm của triều Nguyễn trước các đại lễ, Huế là một trong những nơi có nền ẩm thực chay tinh tế bậc nhất Việt Nam. Vào ngày rằm và mùng một, người dân duy trì nếp ăn chay thanh đạm với nguyên liệu thuần thực vật cân bằng âm dương, bày trí trang nhã trong không gian nhẹ nhàng."
+  },
+  "cu-12": {
+    "challenge": {
+      "question": "Vì sao người Huế thường nhấp thêm một ngụm trà thảo mộc ấm ngay sau khi ăn mè xửng?",
+      "options": [
+        "Giúp tăng thêm vị ngọt gắt của đường",
+        "Để át hẳn mùi thơm của hạt mè rang",
+        "Cân lại độ ngọt dẻo, mở hậu vị mè rang",
+        "Làm đông cứng lớp mạch nha trong miệng"
+      ],
+      "answerIndex": 2
+    },
+    "answerKey": [
+      [
+        "Tác dụng ngụm trà ấm",
+        "Cân lại độ ngọt dẻo mạch nha & mở hậu vị mè rang"
+      ],
+      [
+        "Cặp quà đặc trưng",
+        "Mè xửng dẻo/giòn + trà cung đình thảo mộc"
+      ]
+    ]
+  },
+  "ls-02": {
+    "challenge": {
+      "question": "Khu chợ Đông Ba sầm uất sát bờ sông Hương gần cầu Trường Tiền được dời ra vị trí này năm nào?",
+      "options": [
+        "Năm 1899 thời Thành Thái",
+        "Năm 1841 thời Minh Mạng",
+        "Năm 1954 sau chia cắt",
+        "Năm 1923 thời Khải Định"
+      ],
+      "answerIndex": 0
+    },
+    "answerKey": [
+      [
+        "Mắm đặc sản tiêu biểu",
+        "Mắm ruốc, mắm tôm chua, mắm rò hoặc mắm nêm Huế"
+      ],
+      [
+        "Đặc sản nón & năm lập",
+        "Nón bài thơ (soi nắng thấy thơ/hình) · dời ra đây năm 1899"
+      ]
+    ],
+    "decode": "Tiền thân chợ là Quy Giả thị ngoài cửa Chánh Đông thời vua Gia Long; bị thiêu rụi năm 1885 rồi được dựng lại năm 1887 thời vua Đồng Khánh với tên Đông Ba (từng là Đông Hoa, đổi để kiêng húy bà Hồ Thị Hoa). Năm 1899, vua Thành Thái cho dời chợ ra vị trí sát bờ bắc sông Hương hiện nay gần cầu Trường Tiền, đi vào câu ca dao 'Chợ Đông Ba đem ra ngoài giại, Cầu Trường Tiền đúc lại xi-moong'."
+  },
+  "ls-04": {
+    "challenge": {
+      "question": "Ngôi nhà rường chính trong nhà vườn Huế điển hình có bố cục mấy gian và cặp gì trước sân?",
+      "options": [
+        "5 gian không chái, sân bỏ trống phẳng",
+        "3 gian 2 chái, có bình phong và non bộ",
+        "4 gian xếp chữ L, tường đá cao sát hiên",
+        "2 tầng gạch vuông, cổng sắt cao trước sân"
+      ],
+      "answerIndex": 1
+    },
+    "answerKey": [
+      [
+        "Số gian điển hình",
+        "Nhà rường 3 gian 2 chái (cấu trúc gỗ truyền thống)"
+      ],
+      [
+        "Cặp phong thủy trước sân",
+        "Bình phong đá/gạch + hòn non bộ & hồ nước nhỏ"
+      ]
+    ]
+  },
+  "ls-05": {
+    "subtitle": "Học 3 từ địa phương Huế",
+    "challenge": {
+      "question": "Trong tiếng Huế, cặp từ phương ngữ 'mô – tê – răng – rứa' lần lượt mang nghĩa nào?",
+      "options": [
+        "Ở nhà – ngoài phố – đi chợ – về quê",
+        "Đâu – kia – sao – vậy",
+        "Hôm nay – hôm qua – ngày mai – bây giờ",
+        "Ngon – cay – ngọt – đắng"
+      ],
+      "answerIndex": 1
+    },
+    "answerKey": [
+      [
+        "Bộ 4 từ hỏi quen thuộc",
+        "Mô (đâu) · Tê (kia) · Răng (sao) · Rứa (vậy)"
+      ],
+      [
+        "Từ chỉ thời gian hay gặp",
+        "Bữa ni (hôm nay) · Bữa tê (hôm trước) · Dạ (tiếng thưa ôn hòa)"
+      ]
+    ]
+  },
+  "ls-06": {
+    "challenge": {
+      "question": "Để bó hương Thủy Xuân cháy đều và thơm dịu tự nhiên, người thợ thường dùng chất kết dính và nguyên liệu cốt lõi nào?",
+      "options": [
+        "Nhựa thông hóa học, thân nứa non và tinh dầu công nghiệp",
+        "Sáp ong đun chảy, thân cỏ lau và phẩm màu tổng hợp",
+        "Keo bời lời tự nhiên, ruột tre già và bột trầm – quế",
+        "Hồ gạo nếp nấu đặc, cành liễu khô và bột gỗ thông"
+      ],
+      "answerIndex": 2
+    },
+    "answerKey": [
+      [
+        "3 làng nghề nổi tiếng",
+        "Hương Thủy Xuân · Hoa giấy Thanh Tiên · Tranh làng Sình"
+      ],
+      [
+        "Công đoạn cốt lõi",
+        "Chẻ tre – nhuộm màu tự nhiên – se/vẽ – phơi nắng thủ công"
+      ]
+    ],
+    "decode": "[Giai thoại] Theo truyền miệng địa phương, làng nghề làm hương Thủy Xuân phát triển mạnh dưới thời triều Nguyễn để cung ứng hương trầm sạch cho nghi lễ cung đình và các lăng tẩm gần đó. Tăm hương chọn từ ruột tre già cháy đều, kết hợp keo bời lời tự nhiên cùng bột trầm, quế và thảo mộc dịu nhẹ. Dù truyền thông du lịch hay gọi là làng nghề '700 năm tuổi', các bộ chính sử và địa chí triều Nguyễn chưa có tài liệu xác thực niên đại 7 thế kỷ này."
+  }
+}

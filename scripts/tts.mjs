@@ -16,12 +16,24 @@ const slug = (s) =>
     .replaceAll("đ", "d")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+// Published track names remain stable when question titles change.
+const trackTitles = new Map(Object.entries({
+  "td-05": "Hòa Khiêm",
+  "kd-05": "Bậc Rồng", "kd-07": "Khảm sành sứ", "ad-05": "Tầng 2 Hoàng Gia",
+  "bt-03": "Vạc đồng & Pháp lam", "ar-01": "Rồng 5 móng", "ar-08": "Chữ Thọ",
+}));
 export const stations = sites.flatMap(({ id: site, items }) => {
   const names = new Map(items.map((x) => [x.id, x.title]));
   const order = routes[site].stops.map((x) => x.id);
   assert.deepEqual([...order].sort(), items.map((x) => x.id).sort());
-  return order.map((id) => {
-    const title = names.get(id);
+  // Đợt 27 retains the six original museum recordings and the nine original Tự Đức recordings.
+  const recorded = site === "bao-tang-co-vat"
+    ? ["bt-01", "bt-02", "bt-03", "bt-04", "bt-05", "bt-06"]
+    : site === "tu-duc"
+      ? order.filter((id) => !/^td-1[012]$/.test(id))
+      : order;
+  return recorded.map((id) => {
+    const title = trackTitles.get(id) ?? names.get(id);
     return {
       site,
       id,
@@ -230,7 +242,7 @@ export function portfolio() {
     for (const { id, title } of extraCategories[site].items) {
       const slug = files.get(id).file.slice("ban-nhap/".length, -3);
       assert(slug.startsWith(id + "-"));
-      catalog.push({ site, id, title, path: `audio/${site}/${slug}.mp3` });
+      catalog.push({ site, id, title: trackTitles.get(id) ?? title, path: `audio/${site}/${slug}.mp3` });
     }
   }
   assert.equal(catalog.length, 97);

@@ -30,6 +30,7 @@ const entrySchema = progress.safeExtend({
 const legacyStatus = z.enum(["pending", "reviewing", "passed", "failed"]);
 const legacyProgress = z
   .object({
+    questionVersion: z.literal(2).optional(),
     stationId: z.string(),
     stampedBy: player.nullable(),
     playerStatus: z.record(player, legacyStatus),
@@ -163,7 +164,7 @@ export function restore(value: unknown): Trip {
       !board.items.every((i) => old2.data.entries[i.id]?.stationId === i.id) ||
       !keys.every(
         (k) =>
-          items.some((i) => i.id === k) &&
+          !/^(ad|qh|bt)-|^td-1[012]$/.test(k) && items.some((i) => i.id === k) &&
           old2.data.entries[k].stationId === k,
       )
     )
@@ -177,20 +178,41 @@ export function restore(value: unknown): Trip {
   const old3 = z
     .object({
       version: z.literal(2),
-      contentVersion: z.literal("0.4.0"),
+      contentVersion: z.enum(["0.4.0", "0.5.0"]),
       entries: z.record(z.string(), legacyEntrySchema),
     })
     .passthrough()
     .safeParse(value);
   if (old3.success) {
     if (
-      !items.every((i) => old3.data.entries[i.id]?.stationId === i.id)
+      Object.keys(old3.data.entries).length !== 97 ||
+      !items.filter(i => !/^(bt-0[789]|td-1[012])$/.test(i.id)).every((i) => old3.data.entries[i.id]?.stationId === i.id)
     )
       throw Error("Thiếu tiến độ");
     return schema.parse({
       ...old3.data,
       contentVersion: content.meta.version,
       entries: normalizeEntries({ ...empty(), ...old3.data.entries }),
+    });
+  }
+  const old4 = z
+    .object({
+      version: z.literal(2),
+      contentVersion: z.literal("0.6.0"),
+      entries: z.record(z.string(), legacyEntrySchema),
+    })
+    .passthrough()
+    .safeParse(value);
+  if (old4.success) {
+    if (
+      Object.keys(old4.data.entries).length !== 100 ||
+      !items.filter(i => !/^td-1[012]$/.test(i.id)).every((i) => old4.data.entries[i.id]?.stationId === i.id)
+    )
+      throw Error("Thiếu tiến độ");
+    return schema.parse({
+      ...old4.data,
+      contentVersion: content.meta.version,
+      entries: normalizeEntries({ ...empty(), ...old4.data.entries }),
     });
   }
   return schema.parse(value);

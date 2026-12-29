@@ -217,8 +217,18 @@ export function retakes() {
 async function main([cmd, arg, flag]) {
   if (fs.existsSync(".env.local")) process.loadEnvFile(".env.local");
   const retry = cmd === "batch" && arg === "--retakes";
-  const rows = retry ? retakes() : productionCatalog(),
-    sample = pilot.map((id) => rows.find((r) => r.id === id));
+  const museum = cmd === "batch" && arg === "--museum";
+  const tuDuc = cmd === "batch" && arg === "--tu-duc";
+  const rows = museum
+    ? Object.entries(JSON.parse(fs.readFileSync("docs/thuyet-minh/bao-tang-100.json", "utf8")))
+        .map(([id, text]) => ({ id, text, file: "museum/" + id + ".mp3" }))
+    : tuDuc
+      ? Object.entries(JSON.parse(fs.readFileSync("docs/thuyet-minh/tu-duc-103.json", "utf8")))
+          .map(([id, text]) => ({ id, text, file: "tu-duc/" + id + ".mp3" }))
+      : retry
+        ? retakes()
+        : productionCatalog(),
+    sample = museum || tuDuc ? rows : pilot.map((id) => rows.find((r) => r.id === id));
   const key = process.env.VIENEU_API_KEY;
   async function api(path, body, id) {
     const res = await fetch("https://api.vieneu.io/api/v1/" + path, {
@@ -295,7 +305,7 @@ async function main([cmd, arg, flag]) {
   console.log("Diệu Ly", voice);
   if (cmd === "check") return;
   if (cmd === "batch") {
-    requireOk((!arg || retry) && !flag && voice === "dieu-ly" && rate <= 1.2, "Kiểm tra lại cấu hình sản xuất");
+    requireOk((!arg || retry || museum || tuDuc) && !flag && voice === "dieu-ly" && rate <= 1.2, "Kiểm tra lại cấu hình sản xuất");
     const root = retry ? ".voice/take2" : ".voice";
     const lock = ".voice/render.lock";
     fs.mkdirSync(".voice", { recursive: true });

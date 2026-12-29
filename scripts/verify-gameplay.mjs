@@ -149,7 +149,7 @@ function submitAnswer(idx) {
 
 // Initial state assertions
 const totals0 = T.getTotals();
-assert.equal(totals0.total, 97);
+assert.equal(totals0.total, 103);
 assert.equal(totals0.done, 25);
 assert.equal(totals0.p1, 14);
 assert.equal(totals0.p2, 11);
@@ -161,7 +161,7 @@ assert.equal(totals0.p2Failed, 1);
 const td = T.HISTORICAL_SITES.find((s) => s.id === "tu-duc");
 const tdBingo = T.computeGridBingos(td.items, td.cols, td.rows);
 assert.equal(tdBingo.failedCount, 1);
-assert.equal(tdBingo.blockedLines.length, 3);
+assert.equal(tdBingo.blockedLines.length, 2);
 
 const dn = T.HISTORICAL_SITES.find((s) => s.id === "dai-noi");
 assert.equal(T.getNextSequentialStop(dn).id, "dn-07");
@@ -297,5 +297,5 @@ for (const board of [...T.HISTORICAL_SITES,...Object.values(T.EXTRA_CATEGORIES)]
   assert.equal(bingo().blockedLines.length,blocked);
   assert.equal(bingo().lines.length,expected-blocked);
 }
-assert.equal(total,73);
-console.log("PASS gameplay · A/B/C/D · 73 lines");
+assert.equal(total,75);
+console.log("PASS gameplay · A/B/C/D · 75 lines");

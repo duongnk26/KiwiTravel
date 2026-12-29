@@ -9,7 +9,7 @@ import {
   progress,
 } from "../shared/game";
 const mm = data.historicalSites[1];
-it("counts every line across 97 stations", () => {
+it("counts every line across 103 stations", () => {
   let total = 0;
   for (const b of [
     ...data.historicalSites,
@@ -34,7 +34,7 @@ it("counts every line across 97 stations", () => {
     e[first].playerStatus.p2 = "failed";
     expect(computeBingo(b, e).blocked.length).toBe(b.cols === b.rows ? 3 : 2);
   }
-  expect(total).toBe(73);
+  expect(total).toBe(75);
 });
 it("enforces one stamp, keeps answer hidden on single fail, and blocks four center lines", () => {
   const entries = createInitialProgress(mm),
@@ -169,7 +169,7 @@ it("assigns Vietnam calendar days at midnight with EXIF, completion and pin prec
 });
 
 import { planFor, walkingOrder, stepNumber } from "../shared/routes";
-it("covers all stops and follows walking numbers without moving Bingo cells", () => {
+it("covers all stops and follows walking numbers for Bingo without mutating source data", () => {
   for (const site of data.historicalSites) {
     const plan = planFor(site)!;
     expect(plan.sources.length).toBeGreaterThanOrEqual(2);
@@ -184,7 +184,7 @@ it("covers all stops and follows walking numbers without moving Bingo cells", ()
     expect(site.items.map((t) => t.id)).toEqual(before);
     expect(getBoardStats(site, entries).next).toBeNull();
     expect(computeBingo(site, entries).won[1].ids).toEqual(
-      before.slice(site.cols, site.cols * 2),
+      plan.stops.slice(site.cols, site.cols * 2).map((stop) => stop.id),
     );
   }
   const dn = data.historicalSites[0];
@@ -227,4 +227,132 @@ it("recalculates thresholds and counts distinct dishes, boards and rescues", () 
   expect(has("dong-tam")).toBe(false);
   e["cu-02"].playerStatus.p2="failed";
   expect(has("dong-tam")).toBe(true);
+});
+
+it("recomputes Đại Nội wins and locks by walking order from persisted station IDs", () => {
+  const site = data.historicalSites[0];
+  const entries = createInitialProgress(site);
+  for (const id of ["dn-05", "dn-06", "dn-07", "dn-09"])
+    entries[id].stampedBy = "p1";
+  entries["dn-08"].playerStatus = {p1: "failed", p2: "failed"};
+  const saved = JSON.stringify(entries);
+  const {won, blocked} = computeBingo(site, entries);
+  expect(won.map(l=>l.label)).toEqual(["Hàng 2"]);
+  expect(blocked.map(l=>l.label)).toEqual(["Hàng 3","Cột 2","Chéo phụ"]);
+  expect(JSON.stringify(entries)).toBe(saved);
+});
+
+it("keeps the Austin stop left of and behind Đại Hùng when entering from the river", () => {
+  const site = data.historicalSites.find((s) => s.id === "thien-mu")!;
+  const { stops } = planFor(site)!;
+  const point = (id: string) => stops.find((s) => s.id === id)!.point;
+  const [axis, yard] = point("tm-04");
+  const [car, display] = point("tm-05");
+  expect(point("tm-01")[1]).toBeGreaterThan(yard);
+  expect(car).toBeLessThan(axis);
+  expect(display).toBeLessThan(yard);
+  expect(point("tm-06")[1]).toBeLessThan(display);
+});
+
+it("places the bell left of the tower at roughly the same depth in the forecourt", () => {
+  const site = data.historicalSites.find((s) => s.id === "thien-mu")!;
+  const [, tower, bell] = planFor(site)!.stops;
+  expect(bell.point[0]).toBeLessThan(tower.point[0]);
+  expect(Math.abs(bell.point[1] - tower.point[1])).toBeLessThan(12);
+});
+
+it("preserves the approach axes and observation groups of the other seven sites", () => {
+  const route = (id: string) => planFor(data.historicalSites.find((s) => s.id === id)!)!.stops;
+  const palace = route("dai-noi");
+  expect(palace[13].point[0]).toBe(palace[1].point[0]);
+  expect(palace[14].point[0]).toBeGreaterThan(palace[13].point[0]);
+  const mm = route("minh-mang");
+  expect(new Set(mm.map((s) => s.point[0])).size).toBe(1);
+  expect(mm[1].via?.length).toBeGreaterThan(0);
+  const td = route("tu-duc");
+  const tdStop = (id: string) => td.find((s) => s.id === id)!;
+  expect(tdStop("td-02").point[0]).toBeGreaterThan(tdStop("td-05").point[0]);
+  expect(tdStop("td-09").point[0]).toBeLessThan(tdStop("td-06").point[0]);
+  const kd = route("khai-dinh");
+  expect(kd[3].point[0]).toBe(kd[2].point[0]);
+  expect(kd[1].point[0]).toBeLessThan(kd[3].point[0]);
+  const ad = route("an-dinh");
+  expect(ad[3].anchorId).toBe(ad[4].anchorId);
+  expect(ad[5].point[1]).toBeLessThan(ad[2].point[1]);
+  const qh = route("quoc-hoc");
+  expect(qh[2].point[0]).toBeGreaterThan(qh[1].point[0]);
+  const bt = route("bao-tang-co-vat");
+  expect(bt.map(s => s.id)).toEqual(["bt-01","bt-07","bt-03","bt-02","bt-08","bt-04","bt-05","bt-06","bt-09"]);
+  const [, guns, pots, columns, enamel, china, throne, cham, house] = bt;
+  expect(guns.point[1]).toBeGreaterThan(pots.point[1]);
+  expect(pots.point[1]).toBeGreaterThan(enamel.point[1]);
+  expect(new Set(bt.slice(3,7).map(s => s.anchorId))).toEqual(new Set(["Điện Long An"]));
+  expect(enamel.point[1]).toBe(china.point[1]);
+  expect(enamel.point[0]).toBeLessThan(columns.point[0]);
+  expect(china.point[0]).toBeGreaterThan(columns.point[0]);
+  expect(throne.point[0]).toBe(columns.point[0]);
+  expect(throne.point[1]).toBeLessThan(columns.point[1]);
+  expect(cham.point[0]).toBeGreaterThan(china.point[0]);
+  expect(Math.abs(cham.point[1]-throne.point[1])).toBeLessThan(20);
+  expect(cham.via).toContainEqual([188,296]);
+  expect(house.point[0]).toBeGreaterThan(cham.point[0] + 120);
+  expect(house.point[1]).toBeGreaterThan(cham.point[1]);
+  expect(house.via).toEqual([[cham.point[0], 320], [house.point[0], 320]]);
+  expect(house.point[1]).toBeLessThan(320);
+
+});
+
+it("keeps unverified Khải Định and Tự Đức legs disconnected without red pickup styling", async () => {
+  const { routeMap } = await import("../app/src/routeMap.js");
+  const makeMarkers = (n: number) =>
+    Array.from({ length: n }, () => ({ kind: "", status: "Chưa chơi", next: false }));
+
+  const kdSite = data.historicalSites.find((s) => s.id === "khai-dinh")!;
+  const kdPlan = planFor(kdSite)!;
+  const kdStop = (id: string) => kdPlan.stops.find((s) => s.id === id)!;
+  expect(kdPlan.height).toBe(670);
+  expect(kdStop("kd-02").anchorId).toBe("sân chầu");
+  expect(kdStop("kd-03").anchorId).toBe("sân chầu");
+  expect(kdStop("kd-02").gap).toBe(true);
+  expect(kdStop("kd-03").gap).toBe(true);
+  expect(kdStop("kd-04").point[0]).toBe(180);
+  expect(kdStop("kd-04").point[1]).toBeGreaterThan(363);
+  expect(kdStop("kd-05").gap).toBe(true);
+  for (const id of ["kd-07", "kd-08", "kd-09"]) {
+    expect(kdStop(id).anchorId).toBe("Thiên Định");
+    expect(kdStop(id).gap).toBe(true);
+  }
+  expect(kdPlan.stops.every((s) => s.access === "field-check" && !("via" in s))).toBe(true);
+  expect(kdSite.items.find((i) => i.id === "kd-06")!.spot).not.toContain("bước qua cửa chính");
+  const kdHtml = routeMap(kdSite, makeMarkers(kdSite.items.length));
+  expect((kdHtml.match(/<polyline /g) ?? []).length).toBe(4);
+  expect(kdHtml).not.toContain("var(--do-son)");
+  expect(kdHtml).toContain('x="44" y="440" width="272" height="58"');
+
+  const tdSite = data.historicalSites.find((s) => s.id === "tu-duc")!;
+  const tdPlan = planFor(tdSite)!;
+  const tdStop = (id: string) => tdPlan.stops.find((s) => s.id === id)!;
+  expect("width" in tdPlan ? tdPlan.width : 360).toBe(560);
+  expect(tdPlan.height).toBe(520);
+  expect(tdPlan.stops.map((s) => s.id)).toEqual([
+    "td-01", "td-02", "td-10", "td-03",
+    "td-04", "td-11", "td-05", "td-12",
+    "td-06", "td-07", "td-08", "td-09",
+  ]);
+  expect(tdStop("td-01").point[1]).toBeGreaterThan(tdStop("td-02").point[1]);
+  expect(tdStop("td-02").point[1]).toBeGreaterThan(tdStop("td-10").point[1]);
+  expect(tdStop("td-10").point[1]).toBeGreaterThan(tdStop("td-03").point[1]);
+  for (const id of ["td-04", "td-11", "td-05", "td-12", "td-06", "td-08", "td-09"]) {
+    expect(tdStop(id).gap).toBe(true);
+  }
+  expect(tdStop("td-06").point[0]).toBeGreaterThan(tdStop("td-07").point[0]);
+  expect(tdStop("td-07").point[0]).toBeGreaterThan(tdStop("td-08").point[0]);
+  expect(tdStop("td-08").point[0]).toBeGreaterThan(tdStop("td-09").point[0]);
+  expect(tdStop("td-07").point[0]).toBeGreaterThan(240);
+  expect(tdStop("td-08").point[1]).toBeGreaterThan(148);
+  expect(tdStop("td-09").point[0]).toBeGreaterThan(76);
+  expect(tdPlan.stops.every((s) => s.access === "field-check" && !("via" in s))).toBe(true);
+  const tdHtml = routeMap(tdSite, makeMarkers(tdSite.items.length));
+  expect((tdHtml.match(/<polyline /g) ?? []).length).toBe(4);
+  expect(tdHtml).not.toContain("var(--do-son)");
 });

@@ -28,7 +28,8 @@ export function StationPlayer({
   station: string | null;
   slot: HTMLDivElement | null;
 }) {
-  const candidate = stationAudio.get(station ?? "");
+  const candidate =
+    station ? stationAudio.get(station) : undefined;
   const ref = useRef<HTMLAudioElement>(null);
   const [track, setTrack] = useState<StationAudio>();
   const [position, setPosition] = useState(0);

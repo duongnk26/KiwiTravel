@@ -62,8 +62,8 @@
   margin-top: 0;
 }
 .station-player .listen-controls .audio-play {
-  background: var(--lam);
-  color: white;
+  background: var(--lam-nhat);
+  color: var(--lam);
 }
 .station-player .listen-controls .audio-title {
   flex: 1 1 40%;
@@ -97,4 +97,18 @@
 }
 .audio-pack [role="alert"] {
   color: var(--do-son);
+}
+.audio-offer {
+  flex: none;
+  max-height: 42dvh;
+  overflow-y: auto;
+  background: var(--the);
+  border-bottom: 2px solid var(--vien);
+}
+.audio-offer summary {
+  padding: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lam);
+  cursor: pointer;
 }

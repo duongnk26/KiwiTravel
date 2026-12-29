@@ -111,7 +111,7 @@ export function SealsView({
             <Meter
               label="8 khu di tích"
               value={history.reduce((s, x) => s + x.done, 0)}
-              target={67}
+              target={70}
             />
           </summary>
           {history.map(({ b, done }) => (
@@ -327,6 +327,19 @@ export function Celebration({
       data-celebration
       className="absolute z-50 bottom-16 left-3 right-3 p-3 text-sm bg-(--muc) text-white rounded-[6px]"
     >
+      <button
+        type="button"
+        aria-label="Đóng thông báo Sắc phong"
+        className="float-right size-11"
+        onFocus={() => hold(true)}
+        onBlur={() => hold(false)}
+        onClick={() => {
+          hold(false);
+          set((q) => q.slice(1));
+        }}
+      >
+        ✕
+      </button>
       Mở khóa Sắc phong · {a.title}
       <button
         className="block font-bold min-h-11 underline"

@@ -15,12 +15,13 @@ import type { AlbumLaunch } from "./Photos";
 import {
   memo,
   useState,
+  useLayoutEffect,
   useEffect,
   useRef,
   type MouseEvent,
   type FormEvent,
 } from "react";
-import { applyAnswer, other, type PlayerId } from "../../shared/game";
+import { applyAnswer, other, resolved, type PlayerId } from "../../shared/game";
 import { useTrip } from "./session";
 import { boards, canSwitch, fresh, type Trip } from "./storage";
 import { renderPages } from "./views.js";
@@ -31,11 +32,8 @@ const stationAnswer = new Map(
   ),
 );
 
-const stripInputValue = (html: string, id: string) =>
-  html.replace(
-    new RegExp(`(<input\\b[^>]*\\bid="${id}"[^>]*?)\\svalue="[^"]*"`),
-    "$1",
-  );
+const stripNote = (html: string) =>
+  html.replace(/(<textarea[^>]*id="sheetObsInput"[^>]*>)[\s\S]*?<\/textarea>/, "$1</textarea>");
 
 // Do not replace the focused input while its draft is persisted.
 const Panel = memo(
@@ -60,13 +58,13 @@ const Panel = memo(
     if (a.html === b.html) return true;
     const el = document.activeElement;
     if (
-      el?.tagName === "INPUT" &&
+      (el?.tagName === "INPUT" || el?.tagName === "TEXTAREA") &&
       el.id &&
       el.parentElement?.closest("#" + a.id) != null
     ) {
       if (el.id === "sheetObsInput")
         return (
-          stripInputValue(a.html, el.id) === stripInputValue(b.html, el.id)
+          stripNote(a.html) === stripNote(b.html)
         );
       return b.html.includes('id="' + el.id + '"');
     }
@@ -116,6 +114,32 @@ export function Phone({
   const selected = awards.find((a) => a.id === diploma);
   const panel = useRef<HTMLDivElement>(null);
   const entry = open ? entries[open] : null;
+  // Two existing recordings cover the next question as well.
+  const knownEntries = confirmedEntries ?? entries;
+  const audioQuestion = open === "ad-04" ? "ad-05" : open === "bt-03" ? "bt-08" : open;
+  const warnBeforeListening =
+    !!(
+      audioQuestion &&
+      [
+        "dn-03", "dn-10", "kd-05", "ad-02", "ad-05",
+        "dn-01", "dn-04", "dn-05", "dn-07", "dn-08", "dn-09",
+        "mm-01", "mm-04", "mm-05", "mm-07", "mm-09",
+        "td-02", "td-03", "td-05", "td-06", "td-10", "td-11", "td-12",
+        "kd-02", "kd-03", "kd-06", "kd-08",
+        "ad-01", "ad-06", "qh-01", "qh-06", "bt-04",
+        "ar-01", "ar-08", "ar-11", "cu-01", "cu-03", "cu-05",
+        "cu-06", "cu-09", "cu-10", "ls-04",
+        "dn-02", "dn-11", "dn-12", "dn-13", "dn-14", "dn-16",
+        "mm-03", "td-01", "td-04", "td-07", "td-09", "kd-01",
+        "kd-04", "kd-07", "kd-09", "tm-01", "tm-02", "tm-06",
+        "ad-03", "qh-02", "qh-03", "bt-01", "bt-02", "bt-05",
+        "bt-06", "bt-08", "ar-02", "ar-04", "ar-06", "ar-07", "ar-09",
+        "ar-10", "ar-12", "cu-07", "cu-08", "cu-11", "cu-12",
+        "ls-02", "ls-05", "ls-06",
+      ].includes(audioQuestion) &&
+      open !== "ad-05" &&
+      !resolved(knownEntries[audioQuestion])
+    );
   const player = (p: PlayerId) => ({
     name: profiles[p].name,
     charId: profiles[p].char,
@@ -145,7 +169,7 @@ export function Phone({
     if (readOnly)
       document
         .querySelectorAll<HTMLInputElement | HTMLButtonElement>(
-          "#sheetContent input:not([type=range]),#sheetContent [data-action],#sheetContent [data-pick-option],#sheetContent [data-rate-slot],#btnEditNote",
+          "#sheetContent textarea,#sheetContent input:not([type=range]),#sheetContent [data-action],#sheetContent [data-pick-option],#sheetContent [data-rate-slot],#btnEditNote",
         )
         .forEach((el) => (el.disabled = true));
   });
@@ -162,8 +186,46 @@ export function Phone({
       return () => clearTimeout(timer);
     }
   }, [message]);
-  useEffect(() => {
-    document.getElementById("phoneBody")!.scrollTop = 0;
+  function focusMuseum(map: HTMLElement) {
+    const stop = map.querySelector<HTMLElement>('[aria-current="step"]');
+    if (t.site === "tu-duc") {
+      map.scrollLeft = stop
+        ? Math.max(0, stop.offsetLeft + stop.offsetWidth / 2 - map.clientWidth / 2)
+        : 0;
+      return;
+    }
+    map.scrollLeft = stop && ["bt-06", "bt-09"].includes(stop.dataset.openItem ?? "")
+      ? stop.offsetLeft + stop.offsetWidth / 2 - map.clientWidth / 2 : 0;
+  }
+  useLayoutEffect(() => {
+    if ((t.site !== "bao-tang-co-vat" && t.site !== "tu-duc") || open) return;
+    const map = document.querySelector<HTMLElement>("#phoneBody .walk-scroll");
+    if (map) focusMuseum(map);
+  }, [t.site, pages.body, open]);
+  useLayoutEffect(() => {
+    const body = document.getElementById("phoneBody")!;
+    body.scrollTop = 0;
+    const header = body.querySelector("[data-board-header]");
+    const next = body.querySelector("[data-route-next]");
+    const map = body.querySelector<HTMLElement>(".walk-scroll");
+    const step = map?.querySelector('.route-stop[aria-current="step"]');
+    if (!step || !map || !header || !next) return;
+    // Keep the action clear of the sticky header. On short screens only
+    // the remaining distance needs to scroll inside the map.
+    const room = next.getBoundingClientRect().top - header.getBoundingClientRect().bottom - 6;
+    const edge = body.getBoundingClientRect().bottom - 12;
+    // Map labels can extend below the 44px tap target.
+    const label = step.querySelector("span");
+    const stepBottom = () => Math.max(
+      step.getBoundingClientRect().bottom,
+      label?.getBoundingClientRect().bottom ?? 0,
+    );
+    body.scrollTop = Math.max(0, Math.min(room, stepBottom() - edge));
+    const overflow = stepBottom() - edge;
+    if (overflow > 0) {
+      map.style.maxHeight = Math.max(180, edge - map.getBoundingClientRect().top) + "px";
+      map.scrollTop = Math.ceil(overflow) + 4;
+    }
   }, [t.screen, t.site, t.mode, t.section]);
   useEffect(() => {
     if (open) {
@@ -173,6 +235,18 @@ export function Phone({
     }
     pickOption(null);
   }, [open, diploma, active]);
+  const turn = entry?.playerStatus[active];
+  const previousTurn = useRef({ open, active, turn });
+  useEffect(() => {
+    const prev = previousTurn.current;
+    previousTurn.current = { open, active, turn };
+    if (open && !diploma && prev.open === open && prev.active === active &&
+        prev.turn === "pending" && turn && turn !== "pending") {
+      const verdict = document.getElementById("stationVerdict");
+      verdict?.focus({ preventScroll: true });
+      verdict?.scrollIntoView?.({ block: "start" });
+    }
+  }, [open, active, turn, diploma]);
   useEffect(() => {
     function escape(e: KeyboardEvent) {
       if (photos || e.key !== "Escape") return;
@@ -213,14 +287,23 @@ export function Phone({
     );
     if (!el) return;
     const d = el.dataset;
-    if (d.zoom !== undefined) {
-      const zoomed = el.closest(".walk")!.classList.toggle("zoomed");
-      el.textContent = zoomed ? "Toàn cảnh" : "Phóng to";
-      el.setAttribute("aria-pressed", String(zoomed));
+    if (d.overview !== undefined) {
+      const map = el.nextElementSibling as HTMLElement;
+      const full = map.classList.toggle("overview");
+      el.setAttribute("aria-pressed", String(full));
+      el.title = full ? "Xem chi tiết" : "Xem toàn cảnh";
+      el.setAttribute("aria-label", el.title);
+      map.style.maxHeight = "";
+      map.scrollTop = 0;
+      if (!full) focusMuseum(map);
+      const body = document.getElementById("phoneBody")!;
+      const header = body.querySelector("[data-board-header]")!;
+      body.scrollTop += map.getBoundingClientRect().top - header.getBoundingClientRect().bottom - 6;
       return;
     }
     if (d.editSlot) return edit(d.editSlot as PlayerId);
     if (d.pickChar) return profile({ char: d.pickChar });
+    if (d.closeStation !== undefined) return navigate({ open: null });
     if (d.openItem) return navigate({ open: d.openItem });
     if (d.openDiploma) {
       setCelebrate(false);
@@ -280,7 +363,7 @@ export function Phone({
         return editNote(false);
       case "btnSaveEditedNote":
         note(
-          (document.getElementById("sheetObsInput") as HTMLInputElement).value,
+          (document.getElementById("sheetObsInput") as HTMLTextAreaElement).value,
         );
         return editNote(false);
       case "btnTogglePhoto":
@@ -365,7 +448,7 @@ export function Phone({
         inert={!!open || !!diploma}
       >
         <span className="hue-kicker text-xs">
-          {readOnly ? "Bản sao · Chỉ xem" : "Sổ Ấn Huế"}
+          {readOnly ? "Bản sao · Chỉ xem" : "Sổ Ấn Kinh Kỳ"}
         </span>
         <div className="flex items-center gap-2">
           {online && !readOnly && t.screen !== "setup" && !open && (
@@ -403,10 +486,6 @@ export function Phone({
         </div>
       </div>
       <div className="contents" inert={!!open || !!diploma}>
-        {t.screen === "home" && !readOnly && (
-          <AudioPack key={t.tripId} trip={t.tripId} />
-        )}
-        {!online && t.screen === "setup" && <AudioPack />}
         {t.screen === "seals" ||
         t.screen === "codex" ||
         t.screen === "recap" ? (
@@ -456,14 +535,21 @@ export function Phone({
             )}
           </div>
         ) : (
-          <Panel
+          <div
             id="phoneBody"
             className="relative z-10 phone-scroll flex-1 overflow-y-auto px-3 pt-3 pb-5 min-h-0"
-            html={pages.body}
-          />
+          >
+            <Panel id="phonePage" className="contents" html={pages.body} />
+            {t.screen === "home" && !readOnly && (
+              <AudioPack key={t.tripId} compact />
+            )}
+          </div>
         )}
         {!articles.some((a) => a.recording) && (
-          <StationPlayer station={open} slot={audioSlot} />
+          <StationPlayer
+            station={open}
+            slot={audioSlot}
+          />
         )}
         {pages.nav && (
           <nav
@@ -503,6 +589,12 @@ export function Phone({
               borderTop: "3px solid var(--lam)",
             }}
           >
+            {open && (
+              <div className="flex shrink-0 items-center justify-between pl-4 pr-2 text-xs font-bold border-b-2" style={{ borderColor: "var(--vien)" }}>
+                <h3 className="hue-serif text-lg font-semibold">{pages.stationTitle}</h3>
+                <button type="button" id="btnCloseSheet" aria-label="Đóng thẻ" className="size-[44px] shrink-0 text-base">✕</button>
+              </div>
+            )}
             {open ? (
               <div
                 id="sheetContent"
@@ -513,6 +605,21 @@ export function Phone({
                   className=""
                   html={pages.sheetHeader}
                 />
+                {warnBeforeListening && (
+                  <p className="narration">
+                    {open === "ad-04"
+                      ? "Bài nghe có đáp án của trạm Khung tranh đại sảnh. Bạn có thể nghe sau khi hoàn thành trạm đó."
+                      : open === "bt-03"
+                        ? "Bài nghe có gợi ý cho trạm Pháp lam. Bạn có thể nghe sau khi hoàn thành trạm đó."
+                        : "Bài nghe có thể gợi ý đáp án. Hãy thử quan sát trước khi nghe."}
+                  </p>
+                )}
+                {open === "ad-05" && (
+                  <p className="narration">
+                    Làm thử thách ngay ở tầng một. Bài nghe kể thêm về gia đình
+                    hoàng gia ở tầng hai. Hãy theo biển hướng dẫn tại chỗ nếu muốn lên tầng.
+                  </p>
+                )}
                 <div ref={setAudioSlot} className="contents" />
                 <Narration
                   key={identity + ":" + open}

@@ -9,9 +9,9 @@ export const data = JSON.parse(read("data/hue-stations.json"));
 export const demo = JSON.parse(read("fixtures/demo-progress.json"));
 
 const layout = [
-  ["dai-noi","dn",4,4], ["minh-mang","mm",3,3], ["tu-duc","td",3,3],
+  ["dai-noi","dn",4,4], ["minh-mang","mm",3,3], ["tu-duc","td",3,4],
   ["khai-dinh","kd",3,3], ["thien-mu","tm",2,3],
-  ["an-dinh","ad",2,3], ["quoc-hoc","qh",2,3], ["bao-tang-co-vat","bt",2,3],
+  ["an-dinh","ad",2,3], ["quoc-hoc","qh",2,3], ["bao-tang-co-vat","bt",3,3],
   ["architecture","ar",3,4], ["cuisine","cu",3,4], ["lifestyle","ls",2,3]
 ];
 const filled = value => typeof value === "string" && !!value.trim();
@@ -71,10 +71,10 @@ export function validate(d, progress) {
       `More than 3 consecutive identical answerIndex at index ${i}`,
     );
   }
-  assert.equal(legends, 7);
+  assert.equal(legends, 6);
   assert.deepEqual(new Set(Object.keys(progress)), ids);
-  assert.deepEqual(d.meta.counts, { totalItems:97, historicalSites:8, historicalItems:67,
-    extraCategories:3, extraItems:30, flaggedTodos:0, verifiedItems:97 });
+  assert.deepEqual(d.meta.counts, { totalItems:103, historicalSites:8, historicalItems:73,
+    extraCategories:3, extraItems:30, flaggedTodos:0, verifiedItems:103 });
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -94,5 +94,5 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     .flatMap(b => b.items)
     .forEach((it, idx) => { it.challenge.answerIndex = idx % 4; });
   assert.throws(() => validate(cycled, demo), assert.AssertionError);
-  console.log("PASS data · 97 verified · 11 boards · 7 legends · 97 A/B/C/D");
+  console.log("PASS data · 103 verified · 11 boards · 6 legends · 103 A/B/C/D");
 }
